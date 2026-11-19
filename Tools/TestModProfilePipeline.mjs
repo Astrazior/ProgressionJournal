@@ -85,6 +85,17 @@ for (const modDirectory of fs.readdirSync(modsRoot, { withFileTypes: true })) {
       || !fs.existsSync(path.join(directory, "snapshot.json"))) continue;
   const support = readJson(path.join(directory, "support.json"));
   const snapshot = readJson(path.join(directory, "snapshot.json"));
+  const profile = readJson(path.join(directory, "profile.json"));
+  const crimsonRodSource = profile.worldGenSources.find(source =>
+    source.item.mod === "Terraria" && source.item.item === "CrimsonRod");
+  if (crimsonRodSource) {
+    const crimsonHeartConditions = crimsonRodSource.conditions.filter(condition =>
+      condition?.key === "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition");
+    assert.equal(crimsonHeartConditions.length, crimsonRodSource.conditions.length,
+      `${support.targetMod}: Crimson Rod profile conditions must use stable localization keys`);
+    assert(crimsonRodSource.conditions.length === 0 || crimsonHeartConditions.length === 1,
+      `${support.targetMod}: Crimson Rod must contain at most one Crimson Heart condition`);
+  }
   for (const profileClass of support.classes.filter(entry => !vanillaClassIds.has(entry.id))) {
     assert.equal(profileClass.previewArmor?.length, 3,
       `${support.targetMod}: custom class '${profileClass.id}' must have three cover armor pieces`);
@@ -530,10 +541,26 @@ assert(exactDropCatalogSource.includes('"Terraria/WaterBolt"')
 "World-generation tile sources must retain their exact biome, growth, and progression conditions");
 assert(itemSourceResolverSource.includes("MergeWorldGenSourceGroup")
   && itemSourceResolverSource.includes("source.SourceItemId.HasValue")
-  && itemSourceResolverSource.includes("SelectMany(static source => source.Conditions)")
+  && itemSourceResolverSource.includes("source.ConditionIdentities[index]")
+  && itemSourceResolverSource.includes("DistinctBy(static condition => condition.Identity")
+  && itemSourceResolverSource.includes("NormalizeProfileWorldGenSource(source, referenceCandidates, exactSourceModels)")
+  && itemSourceResolverSource.includes("candidate.Conditions.Count == source.Conditions.Count")
+  && itemSourceResolverSource.includes("exactSource.Conditions")
+  && itemSourceResolverSource.includes("GetExactConditionIdentity")
+  && itemSourceResolverSource.includes("conditionIdentities: source.Conditions.Select")
+  && itemSourceResolverSource.includes("JournalLocalizedText.CreateKeyIdentity")
+  && localizedTextSource.includes("CreateKeyIdentity(Key, Arguments.Select")
+  && localizedTextSource.includes('? $"key:{key}"')
   && itemSourceResolverSource.includes("NormalizeProfileWorldGenSource")
   && itemSourceResolverSource.includes("source.SourceReference")
-  && itemSourceResolverSource.includes("NormalizeWorldGenSourceReference"),
+  && itemSourceResolverSource.includes("NormalizeWorldGenSourceReference")
+  && exactDropCatalogSource.includes("JournalLocalizedText.FromKey(sourceLocalizationKey)")
+  && exactDropCatalogSource.includes("ResolveConditionArguments(condition)")
+  && exactDropCatalogSource.includes('"Terraria/CrimsonRod"')
+  && exactDropCatalogSource.includes("VanillaCrimsonHeartLocationCondition")
+  && npcDropCollectorSource.includes("Args: [.. condition.Arguments,]")
+  && !itemSourceResolverSource.includes("exactSourceReferences.Contains")
+  && localizedTextSource.includes("TryResolveFallback"),
 "Profile and runtime world-container records must merge into one condition-rich source card");
 assert(journalUiStateSource.includes("if (conditionIndex > 0)")
   && journalUiStateSource.includes("top += 4f;")

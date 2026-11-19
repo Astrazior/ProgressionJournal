@@ -993,11 +993,12 @@ function createWorldGenSources(snapshot, profileEntries, profileBuffs, itemById,
         showDropRate: drop.hideDropRate !== true && drop.sourceType !== "tile",
         conditions: uniqueBy(
           (drop.conditions ?? [])
-            .map(condition => typeof condition === "string"
+            .map(toProfileCondition)
+            .filter(condition => typeof condition === "string"
               ? condition
-              : condition?.description ?? "")
+              : condition?.key ?? condition?.literal ?? "")
             .filter(Boolean),
-          condition => condition)
+          profileConditionIdentity)
       };
     })
     .filter(Boolean);
@@ -1027,10 +1028,62 @@ function createWorldGenSources(snapshot, profileEntries, profileBuffs, itemById,
     sources,
     source => `${source.item.mod}/${source.item.item}\n${source.sourceName}\n`
       + `${source.sourceItem?.mod ?? ""}/${source.sourceItem?.item ?? ""}\n`
-      + `${source.conditions.join("\n")}`)
+      + `${source.conditions.map(profileConditionIdentity).join("\n")}`)
     .sort((left, right) =>
       `${left.item.mod}/${left.item.item}`.localeCompare(`${right.item.mod}/${right.item.item}`)
       || left.sourceName.localeCompare(right.sourceName));
+}
+
+function toProfileCondition(condition) {
+  if (typeof condition === "string") return condition;
+  const key = condition?.key
+    || (condition?.type?.startsWith("Mods.") ? condition.type : "");
+  if (key) {
+    return {
+      key,
+      ...(condition?.args ? { args: condition.args } : {}),
+      ...(condition?.description
+        ? { fallback: condition.description }
+        : {})
+    };
+  }
+  return condition?.description ?? "";
+}
+
+function profileConditionIdentity(condition) {
+  return typeof condition === "string"
+    ? `literal:${condition}`
+    : condition?.key
+      ? createLocalizedTextKeyIdentity(condition.key, condition.args ?? [])
+      : `literal:${condition?.literal ?? ""}`;
+}
+
+function createLocalizedTextKeyIdentity(key, args) {
+  const identities = args.map(localizedTextIdentity);
+  return identities.length === 0
+    ? `key:${key}`
+    : `key:${key}:${JSON.stringify(identities)}`;
+}
+
+function localizedTextIdentity(value) {
+  if (typeof value === "string") return `literal:${value}`;
+  if (value?.key) return createLocalizedTextKeyIdentity(value.key, value.args ?? []);
+  if (typeof value?.literal === "string" && value.literal) return `literal:${value.literal}`;
+  if (Array.isArray(value?.join)) {
+    return `join:${JSON.stringify(value.join.map(localizedTextIdentity))}`;
+  }
+
+  const localizedValues = Object.entries(value ?? {})
+    .filter(([locale, text]) => locale !== "fallback"
+      && locale !== "args"
+      && locale !== "join"
+      && locale !== "key"
+      && typeof text === "string"
+      && text.trim())
+    .sort(([left], [right]) => left.localeCompare(right, "en", { sensitivity: "base" }));
+  return localizedValues.length === 1
+    ? `literal:${localizedValues[0][1]}`
+    : `localized:${JSON.stringify(localizedValues)}`;
 }
 
 function normalizeWorldGenSourceReference(reference) {

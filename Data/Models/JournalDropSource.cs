@@ -1,15 +1,6 @@
 namespace ProgressionJournal.Data.Models;
 
-public sealed class JournalDropSource(
-    string sourceName,
-    int? sourceNpcType,
-    int? sourceItemId,
-    float dropRate,
-    int stackMin,
-    int stackMax,
-    IEnumerable<string> conditions,
-    bool showDropRate = true,
-    string? sourceReference = null)
+public sealed class JournalDropSource
 {
     public JournalDropSource(
         string sourceName,
@@ -31,24 +22,62 @@ public sealed class JournalDropSource(
     {
     }
 
-    public string SourceName { get; } = sourceName;
+    public JournalDropSource(
+        string sourceName,
+        int? sourceNpcType,
+        int? sourceItemId,
+        float dropRate,
+        int stackMin,
+        int stackMax,
+        IEnumerable<string> conditions,
+        bool showDropRate = true,
+        string? sourceReference = null,
+        IEnumerable<string>? conditionIdentities = null)
+    {
+        SourceName = sourceName;
+        SourceNpcType = sourceNpcType;
+        SourceItemId = sourceItemId;
+        DropRate = dropRate;
+        StackMin = stackMin;
+        StackMax = stackMax;
+        ShowDropRate = showDropRate;
+        SourceReference = sourceReference ?? string.Empty;
 
-    public int? SourceNpcType { get; } = sourceNpcType;
+        var identities = conditionIdentities?.ToArray();
+        var distinctConditions = conditions
+            .Select((condition, index) => new
+            {
+                Text = condition,
+                Identity = identities is not null && index < identities.Length
+                    ? identities[index]
+                    : condition
+            })
+            .Where(static condition =>
+                !string.IsNullOrWhiteSpace(condition.Text)
+                && !string.IsNullOrWhiteSpace(condition.Identity))
+            .DistinctBy(static condition => condition.Identity, StringComparer.Ordinal)
+            .ToArray();
+        Conditions = distinctConditions.Select(static condition => condition.Text).ToArray();
+        ConditionIdentities = distinctConditions.Select(static condition => condition.Identity).ToArray();
+    }
 
-    public int? SourceItemId { get; } = sourceItemId;
+    public string SourceName { get; }
 
-    public string SourceReference { get; } = sourceReference ?? string.Empty;
+    public int? SourceNpcType { get; }
 
-    public float DropRate { get; } = dropRate;
+    public int? SourceItemId { get; }
 
-    public bool ShowDropRate { get; } = showDropRate;
+    public string SourceReference { get; }
 
-    public int StackMin { get; } = stackMin;
+    public float DropRate { get; }
 
-    public int StackMax { get; } = stackMax;
+    public bool ShowDropRate { get; }
 
-    public IReadOnlyList<string> Conditions { get; } = conditions
-        .Where(static condition => !string.IsNullOrWhiteSpace(condition))
-        .Distinct()
-        .ToArray();
+    public int StackMin { get; }
+
+    public int StackMax { get; }
+
+    public IReadOnlyList<string> Conditions { get; }
+
+    public IReadOnlyList<string> ConditionIdentities { get; }
 }

@@ -1097,7 +1097,10 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {

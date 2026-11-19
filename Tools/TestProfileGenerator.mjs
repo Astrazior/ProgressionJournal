@@ -441,7 +441,44 @@ const snapshot = {
       stackMin: 1,
       stackMax: 1,
       hideDropRate: true,
-      conditions: [{ description: "Grows after entering Hardmode" }]
+      conditions: [
+        {
+          type: "Mods.ProgressionJournal.UI.FishingWorldHardmode",
+          description: "Grows after entering Hardmode"
+        },
+        {
+          type: "Mods.ProgressionJournal.UI.FishingWorldHardmode",
+          description: "Вырастает после перехода в сложный режим"
+        },
+        {
+          type: "Mods.ProgressionJournal.UI.SelectedItemBelowSurfaceCondition",
+          description: "Below the surface"
+        },
+        {
+          type: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+          description: "Найдено под землёй",
+          args: ["underground"]
+        },
+        {
+          type: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+          description: "Found underground",
+          args: ["underground"]
+        },
+        {
+          type: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+          description: "Found on the surface",
+          args: ["surface"]
+        },
+        {
+          type: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+          description: "Found in forest",
+          args: [
+            {
+              key: "Mods.ProgressionJournal.Tests.ForestTreeType"
+            }
+          ]
+        }
+      ]
     },
     {
       source: "Test/WorldHerbTile",
@@ -1001,8 +1038,155 @@ assert.deepEqual(
     stackMin: 1,
     stackMax: 1,
     showDropRate: false,
-    conditions: ["Grows after entering Hardmode"]
+    conditions: [
+      {
+        key: "Mods.ProgressionJournal.UI.FishingWorldHardmode",
+        fallback: "Вырастает после перехода в сложный режим"
+      },
+      {
+        key: "Mods.ProgressionJournal.UI.SelectedItemBelowSurfaceCondition",
+        fallback: "Below the surface"
+      },
+      {
+        key: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+        args: ["underground"],
+        fallback: "Found underground"
+      },
+      {
+        key: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+        args: ["surface"],
+        fallback: "Found on the surface"
+      },
+      {
+        key: "Mods.ProgressionJournal.Tests.ParameterizedCondition",
+        args: [
+          {
+            key: "Mods.ProgressionJournal.Tests.ForestTreeType"
+          }
+        ],
+        fallback: "Found in forest"
+      }
+    ]
   });
+const potionConditions = profile.worldGenSources.find(source =>
+  source.item.item === "Potion").conditions;
+assert.equal(
+  potionConditions.filter(condition =>
+    condition.key === "Mods.ProgressionJournal.UI.FishingWorldHardmode").length,
+  1,
+  "The same localized condition must remain unique when snapshot descriptions differ by language");
+assert.equal(
+  potionConditions.find(condition =>
+    condition.key === "Mods.ProgressionJournal.Tests.ParameterizedCondition"
+      && condition.args?.[0] === "underground")?.fallback,
+  "Found underground",
+  "Parameterized conditions must retain their description as a fallback");
+const russianSnapshot = structuredClone(snapshot);
+const russianPotionDrop = russianSnapshot.drops.find(drop =>
+  drop.item === "Test/Potion" && drop.sourceType === "world");
+russianPotionDrop.conditions = russianPotionDrop.conditions.map(condition => ({
+  ...condition,
+  description: condition.type === "Mods.ProgressionJournal.UI.FishingWorldHardmode"
+    ? "Растёт после перехода в сложный режим"
+    : condition.type === "Mods.ProgressionJournal.Tests.ParameterizedCondition"
+      && condition.args?.[0] === "underground"
+      ? "Найдено под землёй"
+      : condition.description
+}));
+const russianGeneratedConditions = generateProfile(russianSnapshot, manifest, wikiProfile)
+  .profile.worldGenSources.find(source => source.item.item === "Potion").conditions;
+assert.deepEqual(
+  russianGeneratedConditions.map(condition =>
+    condition.key ? `${condition.key}:${JSON.stringify(condition.args ?? [])}` : condition),
+  potionConditions.map(condition =>
+    condition.key ? `${condition.key}:${JSON.stringify(condition.args ?? [])}` : condition),
+  "Changing localized descriptions must not change condition identities or create duplicates");
+assert.equal(
+  russianGeneratedConditions.find(condition =>
+    condition.key === "Mods.ProgressionJournal.UI.FishingWorldHardmode")?.fallback,
+  "Растёт после перехода в сложный режим");
+assert.equal(
+  russianGeneratedConditions.find(condition =>
+    condition.key === "Mods.ProgressionJournal.Tests.ParameterizedCondition"
+      && condition.args?.[0] === "underground")?.fallback,
+  "Найдено под землёй");
+const crimsonRodSnapshot = structuredClone(snapshot);
+crimsonRodSnapshot.items.push(item("Terraria/CrimsonRod", {
+  damageClass: "Magic",
+  damage: 12
+}));
+crimsonRodSnapshot.drops.push({
+  source: "Terraria/CrimsonHeart",
+  sourceType: "world",
+  sourceDisplayName: "Crimson Heart",
+  item: "Terraria/CrimsonRod",
+  rate: 1,
+  stackMin: 1,
+  stackMax: 1,
+  hideDropRate: true,
+  conditions: [
+    {
+      type: "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+      description: "Generated in the underground chasms of the Crimson"
+    },
+    {
+      type: "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+      description: "Генерируется в подземных провалах Багрянца"
+    }
+  ]
+});
+const crimsonRodSources = generateProfile(crimsonRodSnapshot, manifest, wikiProfile)
+  .profile.worldGenSources.filter(source => source.item.item === "CrimsonRod");
+assert.equal(crimsonRodSources.length, 1, "Crimson Rod must have one merged Crimson Heart source");
+assert.equal(
+  crimsonRodSources[0].sourceReference,
+  "Terraria/CrimsonHeart",
+  "Crimson Rod must be tested against the Crimson Heart source");
+assert.deepEqual(
+  crimsonRodSources[0].conditions,
+  [{
+    key: "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+    fallback: "Генерируется в подземных провалах Багрянца"
+  }],
+  "Crimson Rod must deduplicate the English and Russian descriptions by condition key");
+const englishCrimsonRodSnapshot = structuredClone(crimsonRodSnapshot);
+const englishCrimsonRodDrop = englishCrimsonRodSnapshot.drops.find(drop =>
+  drop.item === "Terraria/CrimsonRod");
+englishCrimsonRodDrop.conditions = englishCrimsonRodDrop.conditions.map(condition => ({
+  ...condition,
+  description: "Generated in the underground chasms of the Crimson"
+}));
+const englishCrimsonRodConditions = generateProfile(
+  englishCrimsonRodSnapshot,
+  manifest,
+  wikiProfile).profile.worldGenSources
+  .find(source => source.item.item === "CrimsonRod").conditions;
+assert.deepEqual(
+  englishCrimsonRodConditions,
+  [{
+    key: "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+    fallback: "Generated in the underground chasms of the Crimson"
+  }],
+  "Crimson Rod's deduplicated condition must retain the English fallback");
+const russianCrimsonRodSnapshot = structuredClone(crimsonRodSnapshot);
+const russianCrimsonRodDrop = russianCrimsonRodSnapshot.drops.find(drop =>
+  drop.item === "Terraria/CrimsonRod");
+russianCrimsonRodDrop.conditions = russianCrimsonRodDrop.conditions.map(condition => ({
+  ...condition,
+  description: "Генерируется в подземных провалах Багрянца"
+}));
+const russianCrimsonRodConditions = generateProfile(
+  russianCrimsonRodSnapshot,
+  manifest,
+  wikiProfile).profile.worldGenSources
+  .find(source => source.item.item === "CrimsonRod").conditions;
+assert.deepEqual(
+  russianCrimsonRodConditions,
+  [{
+    key: "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+    fallback: "Генерируется в подземных провалах Багрянца"
+  }],
+  "Crimson Rod's deduplicated condition must retain the Russian fallback");
 assert.equal(
   profile.worldGenSources.find(source => source.item.item === "SupportTool")?.sourceName,
   "Tool Rock");

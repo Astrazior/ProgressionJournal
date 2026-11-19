@@ -13,19 +13,65 @@ public sealed class JournalLocalizedText
 
     public string Literal { get; internal set; } = string.Empty;
 
+    public string Fallback { get; internal set; } = string.Empty;
+
     public List<JournalLocalizedText> Arguments { get; } = [];
 
     public List<JournalLocalizedText> JoinedValues { get; } = [];
+
+    public string Identity
+    {
+        get
+        {
+            if (!string.IsNullOrWhiteSpace(Key))
+            {
+                return CreateKeyIdentity(Key, Arguments.Select(static argument => argument.Identity));
+            }
+
+            if (JoinedValues.Count > 0)
+            {
+                return $"join:{JsonSerializer.Serialize(JoinedValues.Select(static value => value.Identity))}";
+            }
+
+            if (!string.IsNullOrWhiteSpace(Literal))
+            {
+                return $"literal:{Literal}";
+            }
+
+            var values = Values
+                .Where(static pair => !string.IsNullOrWhiteSpace(pair.Value))
+                .OrderBy(static pair => pair.Key, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+            return values.Length == 1
+                ? $"literal:{values[0].Value}"
+                : $"localized:{JsonSerializer.Serialize(values.Select(static pair => new[] { pair.Key, pair.Value }))}";
+        }
+    }
+
+    public static string CreateKeyIdentity(string key, IEnumerable<string>? argumentIdentities = null)
+    {
+        var arguments = argumentIdentities?.ToArray() ?? [];
+        return arguments.Length == 0
+            ? $"key:{key}"
+            : $"key:{key}:{JsonSerializer.Serialize(arguments)}";
+    }
 
     public string Resolve()
     {
         if (!string.IsNullOrWhiteSpace(Key) && Language.Exists(Key))
         {
-            return Language.GetTextValue(
-                Key,
-                Arguments
-                    .Select(static argument => (object)argument.Resolve())
-                    .ToArray());
+            try
+            {
+                return Language.GetTextValue(
+                    Key,
+                    Arguments
+                        .Select(static argument => (object)argument.Resolve())
+                        .ToArray());
+            }
+            catch (FormatException) when (TryResolveFallback(out var fallback))
+            {
+                return fallback;
+            }
         }
 
         if (JoinedValues.Count > 0)
@@ -42,18 +88,32 @@ public sealed class JournalLocalizedText
             return Literal;
         }
 
+        return TryResolveFallback(out var value) ? value : string.Empty;
+    }
+
+    private bool TryResolveFallback(out string value)
+    {
         var culture = Language.ActiveCulture.Name;
         if (Values.TryGetValue(culture, out var localized) && !string.IsNullOrWhiteSpace(localized))
         {
-            return localized;
+            value = localized;
+            return true;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Fallback))
+        {
+            value = Fallback;
+            return true;
         }
 
         if (Values.TryGetValue("en-US", out var english) && !string.IsNullOrWhiteSpace(english))
         {
-            return english;
+            value = english;
+            return true;
         }
 
-        return Values.Values.FirstOrDefault(static value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;
+        value = Values.Values.FirstOrDefault(static candidate => !string.IsNullOrWhiteSpace(candidate)) ?? string.Empty;
+        return !string.IsNullOrWhiteSpace(value);
     }
 
     public bool IsEmpty =>
@@ -129,6 +189,11 @@ public sealed class JournalLocalizedTextConverter : JsonConverter<JournalLocaliz
         if (root.TryGetProperty("key", out var keyElement))
         {
             result.Key = keyElement.GetString() ?? string.Empty;
+            if (root.TryGetProperty("fallback", out var fallbackElement))
+            {
+                result.Fallback = fallbackElement.GetString() ?? string.Empty;
+            }
+
             if (root.TryGetProperty("args", out var argumentsElement)
                 && argumentsElement.ValueKind == JsonValueKind.Array)
             {
@@ -173,7 +238,7 @@ public sealed class JournalLocalizedTextConverter : JsonConverter<JournalLocaliz
         // ReSharper disable once LoopCanBePartlyConvertedToQuery
         foreach (var property in root.EnumerateObject())
         {
-            if (property.Name is "key" or "args")
+            if (property.Name is "key" or "args" or "fallback")
             {
                 continue;
             }
@@ -194,6 +259,11 @@ public sealed class JournalLocalizedTextConverter : JsonConverter<JournalLocaliz
             {
                 writer.WritePropertyName("args");
                 JsonSerializer.Serialize(writer, value.Arguments, options);
+            }
+
+            if (!string.IsNullOrWhiteSpace(value.Fallback))
+            {
+                writer.WriteString("fallback", value.Fallback);
             }
 
             WriteLocaleValues(writer, value);

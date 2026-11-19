@@ -64,11 +64,13 @@ internal static class JournalSnapshotNpcDropCollector
                 drop.DropRate,
                 drop.StackMin,
                 drop.StackMax,
-                drop.Conditions
-                    .Select(static condition => new SnapshotCondition(
-                        condition.Type,
-                        condition.Description))
-                    .ToList()))
+                [
+                    .. drop.Conditions
+                        .Select(static condition => new SnapshotCondition(
+                            condition.Type,
+                            condition.Description,
+                            Args: [.. condition.Arguments,])),
+                ]))
             .ToArray();
         result.AddRange(exactNpcDrops.Where(drop => !ContainsEquivalentDrop(result, drop)));
         result.AddRange(JournalExactDropCatalog.GetAllGlobalDrops()
@@ -80,11 +82,13 @@ internal static class JournalSnapshotNpcDropCollector
                 drop.DropRate,
                 drop.StackMin,
                 drop.StackMax,
-                drop.Conditions
-                    .Select(static condition => new SnapshotCondition(
-                        condition.Type,
-                        condition.Description))
-                    .ToList())));
+                [
+                    .. drop.Conditions
+                        .Select(static condition => new SnapshotCondition(
+                            condition.Type,
+                            condition.Description,
+                            Args: [.. condition.Arguments,])),
+                ])));
         result.AddRange(JournalExactDropCatalog.GetAllWorldDrops()
             .Where(drop => includedItems.Contains(drop.TargetItemId))
             .Select(drop => new SnapshotDrop(
@@ -94,11 +98,13 @@ internal static class JournalSnapshotNpcDropCollector
                 drop.DropRate,
                 drop.StackMin,
                 drop.StackMax,
-                drop.Conditions
-                    .Select(static condition => new SnapshotCondition(
-                        condition.Type,
-                        condition.Description))
-                    .ToList(),
+                [
+                    .. drop.Conditions
+                        .Select(static condition => new SnapshotCondition(
+                            condition.Type,
+                            condition.Description,
+                            Args: [.. condition.Arguments,])),
+                ],
                 drop.SourceName,
                 HideDropRate: !drop.ShowDropRate)));
         return result;

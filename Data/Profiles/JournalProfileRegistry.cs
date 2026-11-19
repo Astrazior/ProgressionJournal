@@ -88,30 +88,33 @@ public static class JournalProfileRegistry
 
     private static void LoadBundledProfiles()
     {
-        try
+        var mod = ProgressionJournal.Instance;
+        if (mod is null)
         {
-            var mod = ProgressionJournal.Instance;
-            if (mod is null)
-            {
-                return;
-            }
+            return;
+        }
 
-            foreach (var path in mod.GetFileNames()
-                         .Where(static path =>
-                             path.StartsWith("Profiles/Mods/", StringComparison.OrdinalIgnoreCase)
-                             && path.EndsWith("/profile.json", StringComparison.OrdinalIgnoreCase)))
+        foreach (var path in mod.GetFileNames()
+                     .Where(static path =>
+                         path.StartsWith("Profiles/Mods/", StringComparison.OrdinalIgnoreCase)
+                         && path.EndsWith("/profile.json", StringComparison.OrdinalIgnoreCase)))
+        {
+            try
             {
                 var json = System.Text.Encoding.UTF8.GetString(mod.GetFileBytes(path));
-                if (JournalProfileStorage.TryParseBuiltIn(json, out var profile, out _)
+                if (JournalProfileStorage.TryParseBuiltIn(json, out var profile, out var error)
                     && profile is not null)
                 {
                     Register(profile);
+                    continue;
                 }
+
+                mod.Logger.Error($"Failed to load bundled profile '{path}': {error}");
             }
-        }
-        catch
-        {
-            // A missing optional bundled profile must not prevent the journal from loading.
+            catch (Exception exception)
+            {
+                mod.Logger.Error($"Failed to load bundled profile '{path}'.", exception);
+            }
         }
     }
 }

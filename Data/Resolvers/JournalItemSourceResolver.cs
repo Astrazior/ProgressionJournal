@@ -266,7 +266,9 @@ public static class JournalItemSourceResolver
             source.StackMin,
             source.StackMax,
             source.ConditionLocalizationKeys.Select(static key => Language.GetTextValue(key)),
-            sourceReference: NormalizeWorldGenSourceReference(source.SourceReference)))
+            sourceReference: NormalizeWorldGenSourceReference(source.SourceReference),
+            conditionIdentities: source.ConditionLocalizationKeys.Select(static key =>
+                JournalLocalizedText.CreateKeyIdentity(key))))
             .ToArray();
 
         var exactSources = JournalExactDropCatalog.GetSources(targetItemId)
@@ -282,7 +284,8 @@ public static class JournalItemSourceResolver
                 source.StackMax,
                 source.Conditions.Select(static condition => condition.Description),
                 source.ShowDropRate,
-                NormalizeWorldGenSourceReference(source.SourceReference!)))
+                NormalizeWorldGenSourceReference(source.SourceReference!),
+                source.Conditions.Select(GetExactConditionIdentity)))
             .ToArray();
         var referenceCandidates = catalogSources
             .Select(source => (
@@ -301,7 +304,7 @@ public static class JournalItemSourceResolver
             && JournalProfileRegistry.Active.WorldGenSources.TryGetValue(targetItemId, out var profileSources))
         {
             sources.AddRange(profileSources.Select(source =>
-                NormalizeProfileWorldGenSource(source, referenceCandidates)));
+                NormalizeProfileWorldGenSource(source, referenceCandidates, exactSourceModels)));
         }
 
         sources.AddRange(catalogSourceModels);
@@ -324,7 +327,8 @@ public static class JournalItemSourceResolver
 
     private static JournalDropSource NormalizeProfileWorldGenSource(
         JournalDropSource source,
-        (string SourceName, string SourceReference)[] referenceCandidates)
+        (string SourceName, string SourceReference)[] referenceCandidates,
+        IReadOnlyList<JournalDropSource> exactSources)
     {
         var reference = string.IsNullOrWhiteSpace(source.SourceReference)
             ? referenceCandidates
@@ -338,6 +342,28 @@ public static class JournalItemSourceResolver
             return source;
         }
 
+        var normalizedReference = NormalizeWorldGenSourceReference(reference.SourceReference);
+        var exactSource = exactSources.FirstOrDefault(candidate =>
+            string.Equals(candidate.SourceReference, normalizedReference, StringComparison.OrdinalIgnoreCase)
+            && candidate.StackMin == source.StackMin
+            && candidate.StackMax == source.StackMax
+            && candidate.ShowDropRate == source.ShowDropRate
+            && candidate.Conditions.Count == source.Conditions.Count);
+        if (exactSource is not null)
+        {
+            return new JournalDropSource(
+                reference.SourceName,
+                source.SourceNpcType,
+                source.SourceItemId,
+                source.DropRate,
+                source.StackMin,
+                source.StackMax,
+                exactSource.Conditions,
+                source.ShowDropRate,
+                normalizedReference,
+                exactSource.ConditionIdentities);
+        }
+
         return new JournalDropSource(
             reference.SourceName,
             source.SourceNpcType,
@@ -347,7 +373,8 @@ public static class JournalItemSourceResolver
             source.StackMax,
             source.Conditions,
             source.ShowDropRate,
-            NormalizeWorldGenSourceReference(reference.SourceReference));
+            normalizedReference,
+            source.ConditionIdentities);
     }
 
     private static bool IsLegacyWorldGenSourceMatch(
@@ -406,8 +433,9 @@ public static class JournalItemSourceResolver
             .Select(static source => source.SourceReference)
             .FirstOrDefault(static sourceReference => !string.IsNullOrWhiteSpace(sourceReference));
         var conditions = sources
-            .SelectMany(static source => source.Conditions)
-            .Distinct(StringComparer.Ordinal)
+            .SelectMany(source => source.Conditions
+                .Select((condition, index) => (Text: condition, Identity: source.ConditionIdentities[index])))
+            .DistinctBy(static condition => condition.Identity, StringComparer.Ordinal)
             .ToArray();
         return new JournalDropSource(
             primary.SourceName,
@@ -416,9 +444,10 @@ public static class JournalItemSourceResolver
             primary.DropRate,
             primary.StackMin,
             primary.StackMax,
-            conditions,
+            conditions.Select(static condition => condition.Text),
             primary.ShowDropRate,
-            sourceReference);
+            sourceReference,
+            conditions.Select(static condition => condition.Identity));
     }
 
     private static void AppendExactDropSources(List<JournalDropSource> drops, int targetItemId)
@@ -435,7 +464,27 @@ public static class JournalItemSourceResolver
                 AppendNpcSpawnConditions(
                     source.SourceNpcType,
                     source.Conditions.Select(static condition => condition.Description)),
-                source.ShowDropRate)));
+                source.ShowDropRate,
+                conditionIdentities: source.Conditions.Select(GetExactConditionIdentity))));
+    }
+
+    private static string GetExactConditionIdentity(JournalExactDropCondition condition)
+    {
+        var argumentIdentities = condition.Arguments.Select(static argument => argument.Identity);
+        if (condition.Type.StartsWith("Mods.", StringComparison.Ordinal))
+        {
+            return JournalLocalizedText.CreateKeyIdentity(condition.Type, argumentIdentities);
+        }
+
+        if (condition.Type.StartsWith("ProgressionJournal.", StringComparison.Ordinal))
+        {
+            var arguments = argumentIdentities.ToArray();
+            return arguments.Length == 0
+                ? $"condition:{condition.Type}"
+                : $"condition:{condition.Type}:{System.Text.Json.JsonSerializer.Serialize(arguments)}";
+        }
+
+        return $"description:{condition.Description}";
     }
 
     private static JournalShopSource[] BuildShops(int itemId)

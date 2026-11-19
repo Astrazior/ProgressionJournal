@@ -1413,7 +1413,9 @@ public sealed record SnapshotCondition(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     string Combination = "",
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    List<SnapshotCondition>? Conditions = null);
+    List<SnapshotCondition>? Conditions = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    List<JournalLocalizedText>? Args = null);
 public sealed record SnapshotConditionFact(string Kind, string Item);
 public sealed record SnapshotRecipe(
     string Result,

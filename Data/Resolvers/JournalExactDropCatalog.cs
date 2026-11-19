@@ -3,6 +3,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using ProgressionJournal.Data.Profiles;
 
 namespace ProgressionJournal.Data.Resolvers;
 
@@ -106,7 +107,8 @@ public static class JournalExactDropCatalog
             entry.Conditions
                 .Select(static condition => new JournalExactDropCondition(
                     condition.Type,
-                    ResolveConditionDescription(condition)))
+                    ResolveConditionDescription(condition),
+                    ResolveConditionArguments(condition)))
                 .ToArray(),
             entry.Provenance,
             entry.SourceReference);
@@ -162,6 +164,15 @@ public static class JournalExactDropCatalog
                 condition.Arguments),
             _ => string.Empty
         };
+    }
+
+    private static JournalLocalizedText[] ResolveConditionArguments(ConditionBuilder condition)
+    {
+        return condition.LocalizedArguments
+            ?? condition.Arguments
+                .Select(static argument => JournalLocalizedText.FromLiteral(
+                    Convert.ToString(argument, System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty))
+                .ToArray();
     }
 
     private static Entry[] CreateEntries()
@@ -256,7 +267,8 @@ public static class JournalExactDropCatalog
             new(
                 "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
                 ConditionKind.LocalizationKey,
-                [sourceName])
+                [sourceName],
+                [JournalLocalizedText.FromKey(sourceLocalizationKey)])
         ];
         foreach (var targetReference in targetReferences)
         {
@@ -829,7 +841,8 @@ public static class JournalExactDropCatalog
             new(
                 "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
                 ConditionKind.LocalizationKey,
-                [sourceName])
+                [sourceName],
+                [JournalLocalizedText.FromKey(sourceLocalizationKey)])
         ];
         foreach (var targetReference in targetReferences)
         {
@@ -1702,7 +1715,11 @@ public static class JournalExactDropCatalog
         bool IncludeInSnapshot,
         string? SourceReference);
 
-    private sealed record ConditionBuilder(string Type, ConditionKind Kind, object[] Arguments);
+    private sealed record ConditionBuilder(
+        string Type,
+        ConditionKind Kind,
+        object[] Arguments,
+        JournalLocalizedText[]? LocalizedArguments = null);
 
     private enum ConditionKind
     {
@@ -1765,4 +1782,7 @@ public sealed record JournalExactDropSource(
     }
 }
 
-public sealed record JournalExactDropCondition(string Type, string Description);
+public sealed record JournalExactDropCondition(
+    string Type,
+    string Description,
+    JournalLocalizedText[] Arguments);

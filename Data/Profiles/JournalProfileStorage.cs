@@ -101,19 +101,21 @@ public static class JournalProfileStorage
                 CreateVanillaClass(JournalClassIds.Magic, "Magic", "Magic"),
                 CreateVanillaClass(JournalClassIds.Summoner, "Summoner", "Summon")
             ],
-            Stages = ProgressionStageCatalog.All
-                .Select(static stage => new JournalProfileStageDocument
-                {
-                    Id = JournalStageIds.FromLegacy(stage.Id),
-                    Name = stage.LocalizationKey,
-                    AccessorySlots = stage.Id >= ProgressionStageId.HardmodeEntry ? 6 : 5,
-                    Unlock = new JournalUnlockConditionDocument
+            Stages =
+            [
+                .. ProgressionStageCatalog.All
+                    .Select(static stage => new JournalProfileStageDocument
                     {
-                        Type = "vanilla-stage",
-                        Key = JournalStageIds.FromLegacy(stage.Id)
-                    }
-                })
-                .ToList()
+                        Id = JournalStageIds.FromLegacy(stage.Id),
+                        Name = stage.LocalizationKey,
+                        AccessorySlots = stage.Id >= ProgressionStageId.HardmodeEntry ? 6 : 5,
+                        Unlock = new JournalUnlockConditionDocument
+                        {
+                            Type = "vanilla-stage",
+                            Key = JournalStageIds.FromLegacy(stage.Id)
+                        }
+                    }),
+            ]
         };
 
         return new JournalProfile(document, entries, [], new Dictionary<int, IReadOnlyList<JournalDropSource>>(), hasVersionMismatch: false);
@@ -261,8 +263,9 @@ public static class JournalProfileStorage
 
     private static List<JournalEntry> ResolveEntries(JournalProfileDocument document)
     {
-        List<JournalEntry> result = [];
-        result.AddRange(from entryDocument in document.Entries
+        List<JournalEntry> result =
+        [
+            .. from entryDocument in document.Entries
             let groups = entryDocument.ItemGroups.Select(@group => @group.Select(TryResolveItem)
                     .Where(static itemId => itemId > ItemID.None)
                     .ToArray())
@@ -270,15 +273,27 @@ public static class JournalProfileStorage
                 .Select(static @group => new JournalItemGroup(@group))
                 .ToArray()
             where groups.Length != 0
-            select new JournalEntry(entryDocument.Key, entryDocument.Category, entryDocument.Classes, groups, entryDocument.Evaluations.Select(static value => new StageEvaluation(value.StageId, value.Tier, scope: value.Scope)), entryDocument.EventCategory, entryDocument.IsSupportWeapon, entryDocument.CustomEventName, entryDocument.EventIcon, entryDocument.Wiki.Select(static value => new JournalWikiRecommendation(value.StageId, value.Classes.ToHashSet(StringComparer.OrdinalIgnoreCase), value.SourceName, value.SourceUrl, value.Target)), entryDocument.FishingSources.Select(static source => new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve()))), entryDocument.IsAnyMechanicalBossUnlock));
+            select new JournalEntry(entryDocument.Key, entryDocument.Category, entryDocument.Classes, groups,
+                entryDocument.Evaluations.Select(static value =>
+                    new StageEvaluation(value.StageId, value.Tier, scope: value.Scope)), entryDocument.EventCategory,
+                entryDocument.IsSupportWeapon, entryDocument.CustomEventName, entryDocument.EventIcon,
+                entryDocument.Wiki.Select(static value => new JournalWikiRecommendation(value.StageId,
+                    value.Classes.ToHashSet(StringComparer.OrdinalIgnoreCase), value.SourceName, value.SourceUrl,
+                    value.Target)),
+                entryDocument.FishingSources.Select(static source =>
+                    new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve()))),
+                entryDocument.IsAnyMechanicalBossUnlock),
+
+        ];
 
         return result;
     }
 
     private static List<JournalCombatBuffEntry> ResolveCombatBuffEntries(JournalProfileDocument document)
     {
-        List<JournalCombatBuffEntry> result = [];
-        result.AddRange(from buffDocument in document.CombatBuffs
+        List<JournalCombatBuffEntry> result =
+        [
+            .. from buffDocument in document.CombatBuffs
             let groups = buffDocument.ItemGroups.Select(@group => @group.Select(TryResolveItem)
                     .Where(static itemId => itemId > ItemID.None)
                     .ToArray())
@@ -293,12 +308,14 @@ public static class JournalProfileStorage
                 groups,
                 buffDocument.StageId,
                 fishingSources: buffDocument.FishingSources.Select(static source =>
-                    new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve())))));
+                    new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve())))),
+
+        ];
 
         return result;
     }
 
-    private static IReadOnlyDictionary<int, IReadOnlyList<JournalDropSource>> ResolveWorldGenSources(
+    private static Dictionary<int, IReadOnlyList<JournalDropSource>> ResolveWorldGenSources(
         JournalProfileDocument document)
     {
         return document.WorldGenSources
@@ -318,15 +335,18 @@ public static class JournalProfileStorage
                     source.StackMax,
                     source.Conditions.Select(static condition => condition.Resolve()),
                     source.ShowDropRate,
-                    source.SourceReference)
+                    source.SourceReference,
+                    source.Conditions.Select(static condition => condition.Identity))
             })
             .Where(static value => value.ItemId > ItemID.None)
             .GroupBy(static value => value.ItemId)
             .ToDictionary(
                 static group => group.Key,
-                static group => (IReadOnlyList<JournalDropSource>)group
-                    .Select(static value => value.Source)
-                    .ToArray());
+                static group => (IReadOnlyList<JournalDropSource>)
+                [
+                    .. group
+                        .Select(static value => value.Source),
+                ]);
     }
 
     private static int TryResolveItem(JournalItemReferenceDocument reference)
