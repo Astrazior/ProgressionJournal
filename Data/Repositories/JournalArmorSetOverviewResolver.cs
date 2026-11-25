@@ -8,31 +8,42 @@ namespace ProgressionJournal.Data.Repositories;
 internal static class JournalArmorSetOverviewResolver
 {
     private static readonly Type[] ArmorSetParameterTypes = [typeof(Item), typeof(Item), typeof(Item)];
+
     private static readonly Lazy<GlobalItem[]> GlobalArmorSetHooks = new(() => ModContent
         .GetContent<GlobalItem>()
         .Where(static globalItem => OverridesArmorSetHook(globalItem.GetType()))
         .ToArray());
+
     private static readonly Lazy<JournalArmorSetFamily[]> VanillaArmorSets = new(CreateVanillaArmorSets);
     private static readonly Dictionary<ArmorSetKey, string[]> ModArmorSetClaimCache = [];
     private static readonly Dictionary<OverviewKey, IReadOnlyList<JournalStageEntry>> PreparedOverviews = [];
     private static readonly HashSet<string> LoggedHookFailures = new(StringComparer.Ordinal);
 
+
     public static void Prepare()
     {
         PreparedOverviews.Clear();
 
-        foreach (var profile in JournalProfileRegistry.All)
+        try
         {
-            foreach (var stage in profile.Stages)
+            foreach (var profile in JournalProfileRegistry.All)
             {
-                var entries = JournalRepository.GetEntriesForArmorSetOverview(
-                    profile.Id,
-                    stage.Id,
-                    out var currentEntryCount);
-                PrepareStage(profile, stage.Id, entries, currentEntryCount);
+                foreach (var stage in profile.Stages)
+                {
+                    var entries = JournalRepository.GetEntriesForArmorSetOverview(
+                        profile.Id,
+                        stage.Id,
+                        out var currentEntryCount);
+                    PrepareStage(profile, stage.Id, entries, currentEntryCount);
+                }
             }
         }
+        finally
+        {
+            ModArmorSetClaimCache.Clear();
+        }
     }
+
 
     public static IReadOnlyList<JournalStageEntry> GetPrepared(
         string profileId,
@@ -630,7 +641,7 @@ internal static class JournalArmorSetOverviewResolver
                 twoPieceDefinition.ClaimKeys);
         }
     }
-
+    
     private static int CountPresentItems(Item head, Item body, Item legs)
     {
         return (head.type > ItemID.None ? 1 : 0)
@@ -679,8 +690,8 @@ internal static class JournalArmorSetOverviewResolver
 
         item = null!;
         return false;
-    }
-
+    } 
+    
     private static HashSet<string> ResolveModArmorSetClaims(Item head, Item body, Item legs)
     {
         var key = new ArmorSetKey(head.type, body.type, legs.type);
@@ -692,7 +703,12 @@ internal static class JournalArmorSetOverviewResolver
         var result = new HashSet<string>(StringComparer.Ordinal);
         AppendModItemArmorSetClaims(result, head, body, legs);
         AppendGlobalItemArmorSetClaims(result, head, body, legs);
-        ModArmorSetClaimCache[key] = result.ToArray();
+
+        if (result.Count > 0)
+        {
+            ModArmorSetClaimCache[key] = result.ToArray();
+        }
+
         return result;
     }
 
