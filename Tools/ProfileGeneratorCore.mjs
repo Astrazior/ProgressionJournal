@@ -1239,10 +1239,14 @@ function prioritizeAutomaticAvailability(source, manifest, manualAssignments, au
     const categoryFloorIndex = categoryFloorIndexes.length > 0
       ? Math.min(...categoryFloorIndexes)
       : -1;
-    const stageIndex = Math.max(
-      observedStageIndex,
-      eventFloorBySource.get(record.npc) ?? -1,
-      categoryFloorIndex);
+    const eventFloor = Math.max(eventFloorBySource.get(record.npc) ?? -1, categoryFloorIndex);
+    // A probe may miss a world-update flag that enables an earlier spawn.
+    const verifiedIndex = stageIndexes.get(manualAssignments.verifiedSpawnStages?.[record.npc]);
+    if (record.kind === "spawn" && verifiedIndex !== undefined
+        && verifiedIndex >= eventFloor && verifiedIndex < observedStageIndex) {
+      continue;
+    }
+    const stageIndex = Math.max(observedStageIndex, eventFloor);
     const stageId = manifest.stages[stageIndex]?.id;
     if (stageId) setAutomaticSourceStage(record.npc, stageId);
   }

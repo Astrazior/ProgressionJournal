@@ -443,6 +443,15 @@ export function normalizeAgentRules(document, support) {
           for (const source of sources) {
             requireText(source, `${label}: source`, problems);
             if (source && rule.stageId) {
+              if (rule.verifiedSpawnVersion !== undefined) {
+                const mod = support.requiredMods?.find(entry => source.startsWith(entry.name + "/"));
+                if (!mod || mod.version !== rule.verifiedSpawnVersion) {
+                  problems.push(`${label}: recheck spawn evidence for ${source} against the current mod version`);
+                  continue;
+                }
+                assignments.verifiedSpawnStages ??= {};
+                assignments.verifiedSpawnStages[source] = rule.stageId;
+              }
               assignments.sourceStages[source] = rule.stageId;
               availabilityChecks.push({
                 id: label,

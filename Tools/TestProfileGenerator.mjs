@@ -2028,6 +2028,14 @@ assert(runtimeResult.report.manualAvailabilityPriority.suppressed.sourceStages.s
   && entry.manualStageId === "late"
   && entry.automaticStageId === "boss"));
 
+const verifiedSpawn = structuredClone(runtimeManualAssignments);
+verifiedSpawn.sourceStages["Test/RuntimeEnemy"] = "start";
+verifiedSpawn.verifiedSpawnStages = { "Test/RuntimeEnemy": "start" };
+assert.deepEqual(
+  generateProfile(runtimeSnapshot, runtimeManifest, wikiProfile, verifiedSpawn)
+    .report.paths["Test/RuntimeSpawnBlade"],
+  { stage: "start", via: "npc:Test/RuntimeEnemy" });
+
 assert(report.wikiAvailabilityCorrections.some(entry =>
   entry.id === "Test/EarlyWikiSword"
   && entry.factualStage === "boss"
