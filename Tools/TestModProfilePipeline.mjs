@@ -728,7 +728,7 @@ assert(townNpcResolverSource.includes("JournalWorldStateIsolation.ApplyNeutralWo
 "Town NPC and shop probes must cover isolated world identities and time windows");
 const npcSpawnResolverSource = fs.readFileSync(
   path.join(root, "Data", "Resolvers", "JournalNpcSpawnAvailabilityResolver.cs"),
-  "utf8");
+  "utf8").replaceAll("\r\n", "\n");
 const staticNpcSpawnConditionResolverSource = fs.readFileSync(
   path.join(root, "Data", "Resolvers", "JournalStaticNpcSpawnConditionResolver.cs"),
   "utf8");
