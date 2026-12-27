@@ -2290,6 +2290,18 @@ assert(vanillaSources.initialStations.includes("Terraria/DemonAltar"));
 assert(vanillaSources.initialStations.includes("Terraria/Hellforge"));
 assert(vanillaSources.initialStations.includes("Terraria/Tombstones"));
 assert(vanillaSources.initialItems.includes("Terraria/PinkGel"));
+const flower = "Terraria/AbigailsFlower";
+const flowerSnapshot = { items: [{ id: flower }], drops: [] };
+assert.deepEqual(applyVanillaSourceCatalog(vanillaSourceSupport, flowerSnapshot).worldGenSources,
+  [{ item: flower, sourceReference: flower }]);
+for (const sourceType of ["tile", "world"]) {
+  const observed = applyVanillaSourceCatalog(vanillaSourceSupport, {
+    ...flowerSnapshot,
+    drops: [{ sourceType, source: flower, item: flower }]
+  });
+  assert(!observed.worldGenSources?.some(source => source.item === flower),
+    "An observed Abigail's Flower source must take precedence over the fallback");
+}
 assert(vanillaSources.initialItems.includes("Terraria/AbigailsFlower"));
 assert(vanillaSources.initialItems.includes("Terraria/Sunflower"));
 assert(vanillaSources.initialItems.includes("Terraria/Seed"));

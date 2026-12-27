@@ -803,6 +803,16 @@ export function applyVanillaSourceCatalog(sourceManifest, snapshot = null) {
     ...START_STATIONS
   ]);
 
+  // WorldGen.KillTile_GetItemDrops maps the flower tile to its weapon even if none grew in the sampled world.
+  const flower = "Terraria/AbigailsFlower";
+  if (snapshot?.items?.some(item => item.id === flower)
+      && !snapshot.drops?.some(drop => drop.item === flower && drop.source === flower
+        && (drop.sourceType === "tile" || drop.sourceType === "world"))
+      && !manifest.worldGenSources?.some(source => source.item === flower && source.sourceReference === flower)) {
+    manifest.worldGenSources ??= [];
+    manifest.worldGenSources.push({ item: flower, sourceReference: flower });
+  }
+
   const stages = new Map(manifest.stages.map(stage => [stage.id, stage]));
   const start = stages.get("start") ?? manifest.stages[0];
   if (start) {
