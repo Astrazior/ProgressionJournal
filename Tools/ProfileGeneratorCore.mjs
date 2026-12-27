@@ -1817,6 +1817,11 @@ function conditionsAllowed(conditions, stage, manifest, report, context) {
         && (condition.facts ?? []).length === 0) {
       continue;
     }
+    const cutoff = beforeStageIndex(condition, stageIndexes);
+    if (cutoff >= 0) {
+      if (currentStageIndex >= cutoff) return false;
+      continue;
+    }
     if (isAlternativeEarlyContainerCondition(condition, context)) continue;
     if (isKnownAvailableNeverTrueDrop(condition, context)) continue;
     if (isUnavailableCondition(condition) || isDefaultExcludedVariantCondition(condition)) return false;
@@ -1957,6 +1962,7 @@ function conditionHasAssignment(condition, sourceKind, source, manifest) {
   if (manifest.conditionRules?.[condition.type]) return true;
   const stageIndexes = manifest._stageIndexes
     ?? new Map(manifest.stages.map((stage, index) => [stage.id, index]));
+  if (beforeStageIndex(condition, stageIndexes) >= 0) return true;
   if (structuredConditionStageIndex(condition, manifest, stageIndexes) >= 0) return true;
   if (conditionKeyStageIndex(condition.key ?? "", manifest, stageIndexes) >= 0) return true;
   if (inferConditionTypeStageIndex(condition.type ?? "", manifest, stageIndexes) >= 0) return true;
@@ -1972,6 +1978,13 @@ function hasMachineReadableShopConditions(shop, manifest) {
     && (conditions.length > 0 || (shop.currencyItems?.length ?? 0) > 0)
     && conditions.every(condition =>
       conditionHasAssignment(condition, "shop", shop.npc, manifest));
+}
+
+function beforeStageIndex(condition, stageIndexes) {
+  if (condition.type !== "ProgressionJournal.BeforeStage") return -1;
+  const prefix = "ProgressionJournal.BeforeStage.";
+  const key = condition.key ?? "";
+  return key.startsWith(prefix) ? stageIndexes.get(key.slice(prefix.length)) ?? -1 : -1;
 }
 
 function structuredConditionStageIndex(condition, manifest, stageIndexes) {

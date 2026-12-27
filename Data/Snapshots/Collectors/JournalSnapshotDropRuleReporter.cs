@@ -51,7 +51,30 @@ internal static class JournalSnapshotDropRuleReporter
             {
                 try
                 {
-                    rule.ReportDroprates(reported, new DropRateInfoChainFeed(1f));
+                    var feed = new DropRateInfoChainFeed(1f);
+                    if (rule is not LeadingConditionRule leading
+                        || !leading.ChainedRules.Any(static chain => chain is Chains.TryIfDoesntFillConditions)
+                        || !TryGetStage(leading.condition, out var stageId))
+                    {
+                        rule.ReportDroprates(reported, feed);
+                        continue;
+                    }
+
+                    // LeadingConditionRule reports the positive condition on both branches.
+                    // Keep each chain's own visibility and probability, but distinguish failure.
+                    feed.AddCondition(leading.condition);
+                    foreach (var chain in leading.ChainedRules)
+                    {
+                        if (chain is not Chains.TryIfDoesntFillConditions)
+                        {
+                            chain.ReportDroprates(1f, reported, feed);
+                            continue;
+                        }
+
+                        List<DropRateInfo> failed = [];
+                        chain.ReportDroprates(1f, failed, new DropRateInfoChainFeed(1f));
+                        AppendDrops(failed, stageId);
+                    }
                 }
                 catch (Exception exception)
                 {
@@ -62,21 +85,37 @@ internal static class JournalSnapshotDropRuleReporter
                 }
             }
 
-            result.AddRange(reported
-                .Where(drop => includedItems.Contains(drop.itemId))
-                .Select(drop => new SnapshotDrop(
-                    sourceType,
-                    source,
-                    getItemReference(drop.itemId),
-                    drop.dropRate,
-                    drop.stackMin,
-                    drop.stackMax,
-                    EnumerateObjects(drop.conditions).Select(DescribeDropCondition).ToList())));
+            AppendDrops(reported, null);
         }
 
         return result
             .DistinctBy(BuildIdentity)
             .ToList();
+
+        bool TryGetStage(IItemDropRuleCondition condition, out string stageId)
+        {
+            const string prefix = "ProgressionJournal.Stage.";
+            var key = DescribeDropCondition(condition).Key;
+            stageId = key.StartsWith(prefix, StringComparison.Ordinal) ? key[prefix.Length..] : string.Empty;
+            return stageId.Length > 0;
+        }
+
+        void AppendDrops(List<DropRateInfo> drops, string? beforeStage)
+        {
+            foreach (var drop in drops.Where(drop => includedItems.Contains(drop.itemId)))
+            {
+                var conditions = EnumerateObjects(drop.conditions).Select(DescribeDropCondition).ToList();
+                if (beforeStage is not null)
+                {
+                    conditions.Add(new SnapshotCondition(
+                        "ProgressionJournal.BeforeStage", string.Empty, $"ProgressionJournal.BeforeStage.{beforeStage}"));
+                }
+
+                result.Add(new SnapshotDrop(
+                    sourceType, source, getItemReference(drop.itemId),
+                    drop.dropRate, drop.stackMin, drop.stackMax, conditions));
+            }
+        }
     }
 
     private static string GetDropStageKey(IItemDropRuleCondition rule, Action<string, Exception> logDebug)

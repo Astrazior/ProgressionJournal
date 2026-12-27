@@ -1332,6 +1332,23 @@ assert.equal(gatedPaths["Test/ConditionalBagBlade"].stage, "late",
   "A direct progression flag must override the broad rule for anonymous bag conditions");
 assert.equal(gatedPaths["Test/BagBlade"].stage, "boss",
   "A conditional reward must not delay the rest of the bag");
+const failedBranch = gatedBag.drops.find(drop => drop.item === "Test/ConditionalBagBlade");
+failedBranch.conditions = [{
+  type: "ProgressionJournal.BeforeStage",
+  key: "ProgressionJournal.BeforeStage.late"
+}];
+const beforeGate = generateProfile(gatedBag, manifest, wikiProfile);
+assert(!beforeGate.review.issues.some(issue =>
+  issue.conditions?.some(condition => condition.type === "ProgressionJournal.BeforeStage")));
+assert.equal(beforeGate.report.paths["Test/ConditionalBagBlade"].stage,
+  "boss", "An earlier failed-condition reward must not require the later flag");
+failedBranch.conditions[0].key = "ProgressionJournal.BeforeStage.boss";
+assert(!generateProfile(gatedBag, manifest, wikiProfile).report.paths["Test/ConditionalBagBlade"],
+  "The failure branch is unavailable if the source first opens at the cutoff");
+failedBranch.conditions[0].key = "ProgressionJournal.BeforeStage.unknown";
+assert(generateProfile(gatedBag, manifest, wikiProfile).review.issues.some(issue =>
+  issue.conditions?.some(condition => condition.type === "ProgressionJournal.BeforeStage")),
+"An unknown cutoff must remain unresolved");
 assert(profile.entries.some(entry =>
   entry.itemGroups[0][0].item === "CandyCaneSword"
   && entry.evaluations[0].stageId === "start"));
