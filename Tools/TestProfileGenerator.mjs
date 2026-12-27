@@ -1324,6 +1324,14 @@ assert(profile.entries.some(entry =>
   entry.itemGroups[0][0].item === "BagBlade"
   && entry.evaluations[0].stageId === "boss"));
 assert.equal(report.paths["Test/BagBlade"].via, "container:Test/BossBag");
+const gatedBag = structuredClone(snapshot);
+gatedBag.drops.find(drop => drop.item === "Test/ConditionalBagBlade")
+  .conditions[0].key = "ProgressionJournal.Stage.late";
+const gatedPaths = generateProfile(gatedBag, manifest, wikiProfile).report.paths;
+assert.equal(gatedPaths["Test/ConditionalBagBlade"].stage, "late",
+  "A direct progression flag must override the broad rule for anonymous bag conditions");
+assert.equal(gatedPaths["Test/BagBlade"].stage, "boss",
+  "A conditional reward must not delay the rest of the bag");
 assert(profile.entries.some(entry =>
   entry.itemGroups[0][0].item === "CandyCaneSword"
   && entry.evaluations[0].stageId === "start"));

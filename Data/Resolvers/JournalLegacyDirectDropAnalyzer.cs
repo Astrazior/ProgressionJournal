@@ -63,6 +63,58 @@ public static class JournalLegacyDirectDropAnalyzer
         _runtimeEntries = CreateRuntimeCatalog();
     }
 
+    // A flag reference alone proves nothing: it could be negated or optional.
+    // Follow only direct returns and wrappers that forward to a single delegate.
+    internal static MemberInfo? FindDirectBooleanFlag(MethodInfo method, object? target)
+    {
+        for (var depth = 0; depth < 4 && method.ReturnType == typeof(bool); depth++)
+        {
+            var body = ReadInstructions(method);
+            if (body.Length == 2 && body[1].OpCode == OpCodes.Ret)
+            {
+                if (body[0].OpCode == OpCodes.Ldsfld
+                    && body[0].Operand is FieldInfo { IsStatic: true } field
+                    && field.FieldType == typeof(bool))
+                {
+                    return field;
+                }
+
+                if (body[0].OpCode == OpCodes.Call
+                    && body[0].Operand is MethodInfo { IsStatic: true, IsSpecialName: true } getter
+                    && getter.Name.StartsWith("get_", StringComparison.Ordinal)
+                    && getter.GetParameters().Length == 0)
+                {
+                    return getter.DeclaringType?.GetProperty(
+                        getter.Name[4..],
+                        BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                }
+
+                return null;
+            }
+
+            if (target is null || method.IsStatic
+                || body.Length is not (4 or 5)
+                || body[0].OpCode != OpCodes.Ldarg_0
+                || body[1].OpCode != OpCodes.Ldfld
+                || body[1].Operand is not FieldInfo captured
+                || (body.Length == 5 && body[2].OpCode != OpCodes.Ldarg_1)
+                || body[^2].OpCode != OpCodes.Callvirt
+                || body[^2].Operand is not MethodInfo { Name: "Invoke" } invoke
+                || invoke.DeclaringType != captured.FieldType
+                || body[^1].OpCode != OpCodes.Ret
+                || captured.GetValue(target) is not Delegate predicate
+                || predicate.GetInvocationList().Length != 1)
+            {
+                return null;
+            }
+
+            method = predicate.Method;
+            target = predicate.Target;
+        }
+
+        return null;
+    }
+
     internal static MemberInfo[] GetReferencedMembers(MethodInfo method)
     {
         try
