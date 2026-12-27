@@ -966,7 +966,11 @@ assert(snapshotExporterSource.includes("JournalSnapshotTileDropCollector.Collect
   && tileDropCollectorSource.includes('"KillTile_GetItemDrops"')
   && tileDropCollectorSource.includes("modTile.GetItemDrops")
   && tileDropCollectorSource.includes("CollectWorldSamples()")
-  && tileDropCollectorSource.includes("CopyFrom(originalTile)"),
+  && tileDropCollectorSource.includes("tile.Restore(Main.tile[x, y])")
+  && npcSpawnResolverSource.includes("JournalTileSnapshot.Capture(Main.tile[x, y])")
+  && npcSpawnResolverSource.includes("tile.Restore(Main.tile[x, y])")
+  && ![tileDropCollectorSource, npcSpawnResolverSource].some(source =>
+    /Main\.tile\[[^\]]+\]\.Clone\(\)/u.test(source)),
 "Explicit snapshot export must discover native vanilla and modded tile drops without leaving probe tiles behind");
 assert(tileDropCollectorSource.includes("GetAllTileDrops()")
   && tileDropCollectorSource.includes("AppendLegacyRandomUpdateDrops")

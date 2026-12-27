@@ -384,7 +384,7 @@ internal static class JournalSnapshotTileDropCollector
     {
         var x = Math.Clamp(Main.spawnTileX, 1, Main.maxTilesX - 2);
         var y = Math.Clamp(Main.spawnTileY, 1, Main.maxTilesY - 2);
-        var originalTile = (Tile)Main.tile[x, y].Clone();
+        var originalTile = JournalTileSnapshot.Capture(Main.tile[x, y]);
 
         try
         {
@@ -414,7 +414,7 @@ internal static class JournalSnapshotTileDropCollector
                     for (short frameY = 0; frameY <= 72; frameY += 18)
                     {
                         var tile = Main.tile[x, y];
-                        tile.ClearEverything();
+                        JournalTileSnapshot.Clear(tile);
                         tile.HasTile = true;
                         tile.TileType = (ushort)tileType;
                         tile.TileFrameX = frameX;
@@ -433,7 +433,7 @@ internal static class JournalSnapshotTileDropCollector
         }
         finally
         {
-            Main.tile[x, y].CopyFrom(originalTile);
+            originalTile.Restore(Main.tile[x, y]);
         }
     }
 
@@ -544,7 +544,7 @@ internal static class JournalSnapshotTileDropCollector
             for (var offsetY = 0; offsetY < 2; offsetY++)
             {
                 var tile = Main.tile[x + offsetX, y + offsetY];
-                tile.ClearEverything();
+                JournalTileSnapshot.Clear(tile);
                 tile.HasTile = true;
                 tile.TileType = (ushort)tileType;
                 tile.TileFrameX = (short)(frameOffsetX + offsetX * 18);
@@ -552,9 +552,9 @@ internal static class JournalSnapshotTileDropCollector
             }
         }
 
-        Main.tile[x + 1, y + 1].ClearEverything();
-        Main.tile[x, y + 2].ClearEverything();
-        Main.tile[x + 1, y + 2].ClearEverything();
+        JournalTileSnapshot.Clear(Main.tile[x + 1, y + 1]);
+        JournalTileSnapshot.Clear(Main.tile[x, y + 2]);
+        JournalTileSnapshot.Clear(Main.tile[x + 1, y + 2]);
     }
 
     private static void ProbePots(
@@ -636,26 +636,30 @@ internal static class JournalSnapshotTileDropCollector
         }
     }
 
-    private static Dictionary<(int X, int Y), Tile> CaptureTiles(int startX, int startY, int width, int height)
+    private static Dictionary<(int X, int Y), JournalTileSnapshot> CaptureTiles(int startX, int startY, int width, int height)
     {
-        Dictionary<(int X, int Y), Tile> result = [];
+        Dictionary<(int X, int Y), JournalTileSnapshot> result = [];
         for (var x = startX; x < startX + width; x++)
         {
             for (var y = startY; y < startY + height; y++)
             {
-                result[(x, y)] = (Tile)Main.tile[x, y].Clone();
-                Main.tile[x, y].ClearEverything();
+                result[(x, y)] = JournalTileSnapshot.Capture(Main.tile[x, y]);
             }
+        }
+
+        foreach (var (x, y) in result.Keys)
+        {
+            JournalTileSnapshot.Clear(Main.tile[x, y]);
         }
 
         return result;
     }
 
-    private static void RestoreTiles(Dictionary<(int X, int Y), Tile> tiles)
+    private static void RestoreTiles(Dictionary<(int X, int Y), JournalTileSnapshot> tiles)
     {
         foreach (var ((x, y), tile) in tiles)
         {
-            Main.tile[x, y].CopyFrom(tile);
+            tile.Restore(Main.tile[x, y]);
         }
     }
 

@@ -106,7 +106,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
 
     private sealed class SpawnArena
     {
-        private readonly Dictionary<long, Tile> _originalTiles = [];
+        private readonly Dictionary<long, JournalTileSnapshot> _originalTiles = [];
 
         public void Prepare(SpawnEnvironment environment, int depth, bool ocean, bool water)
         {
@@ -129,7 +129,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
                 {
                     Backup(x, y);
                     var tile = Main.tile[x, y];
-                    tile.ClearEverything();
+                    JournalTileSnapshot.Clear(tile);
                     if (environment.WallType > 0)
                     {
                         tile.WallType = (ushort)environment.WallType;
@@ -162,7 +162,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
             {
                 var x = (int)(key >> 32);
                 var y = (int)key;
-                Main.tile[x, y].CopyFrom(tile);
+                tile.Restore(Main.tile[x, y]);
             }
 
             _originalTiles.Clear();
@@ -173,7 +173,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
             var key = ((long)x << 32) | (uint)y;
             if (!_originalTiles.ContainsKey(key))
             {
-                _originalTiles[key] = (Tile)Main.tile[x, y].Clone();
+                _originalTiles[key] = JournalTileSnapshot.Capture(Main.tile[x, y]);
             }
         }
     }
