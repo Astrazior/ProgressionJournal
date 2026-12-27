@@ -1596,6 +1596,7 @@ for (const itemId of [
 const placedTileSourceSnapshot = structuredClone(snapshot);
 placedTileSourceSnapshot.items.push(
   item("Test/PlacedDropSource", { createTile: 8001, placedTile: "Test/PlacedDropTile" }),
+  item("Test/OtherStyle", { createTile: 8001, placedTile: "Test/PlacedDropTile" }),
   item("Test/PlacedDropWeapon", { damageClass: "Ranged", damage: 12, shoot: 8002 }));
 placedTileSourceSnapshot.recipes.push({
   result: "Test/PlacedDropSource",
@@ -1609,6 +1610,12 @@ placedTileSourceSnapshot.drops.push({
   item: "Test/PlacedDropWeapon",
   conditions: []
 });
+placedTileSourceSnapshot.drops.push({
+  source: "Test/PlacedDropTile",
+  sourceType: "tile",
+  item: "Test/OtherStyle",
+  conditions: []
+});
 const placedTileSourceResult = generateProfile(
   placedTileSourceSnapshot,
   manifest,
@@ -1620,6 +1627,13 @@ assert.equal(
 assert.equal(
   placedTileSourceResult.report.paths["Test/PlacedDropWeapon"]?.via,
   "tile:Test/PlacedDropTile");
+assert.equal(placedTileSourceResult.report.paths["Test/OtherStyle"], undefined,
+  "Placing one tile style cannot unlock a different style");
+const naturalTileManifest = structuredClone(manifest);
+naturalTileManifest.stages.find(stage => stage.id === "boss").dropSources.push("Test/PlacedDropTile");
+const naturalTileResult = generateProfile(placedTileSourceSnapshot, naturalTileManifest, wikiProfile);
+assert.equal(naturalTileResult.report.paths["Test/OtherStyle"]?.stage, "boss",
+  "An independent world source can supply the other style");
 
 const manualAssignments = {
   format: "ProgressionJournalManualAssignments",

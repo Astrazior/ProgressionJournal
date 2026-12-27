@@ -307,6 +307,7 @@ function generateProfileCore(
   ]);
   const availableStations = new Set(manifest.initialStations ?? []);
   const availableDropSources = new Set();
+  const declaredDropSources = new Set();
   const availableShops = new Set();
   const legacyAvailableShops = new Set();
   const sourceStageFloors = collectSourceStageFloors(manifest, stageIndexes);
@@ -520,7 +521,9 @@ function generateProfileCore(
       ...(stage.containers ?? [])
     ];
     for (const source of stageSources) {
-      if (sourceAllowedAtStage(source, stage.id)) availableDropSources.add(source);
+      if (!sourceAllowedAtStage(source, stage.id)) continue;
+      declaredDropSources.add(source);
+      availableDropSources.add(source);
     }
     for (const npc of stage.shops ?? []) {
       if (!sourceAllowedAtStage(npc, stage.id)) continue;
@@ -544,6 +547,7 @@ function generateProfileCore(
       }
       for (const source of eventSources) {
         if (!sourceAllowedAtStage(source, stage.id)) continue;
+        declaredDropSources.add(source);
         availableDropSources.add(source);
       }
     }
@@ -552,6 +556,9 @@ function generateProfileCore(
       for (const source of availableDropSources) {
         if (!sourceAllowedAtStage(source, stage.id)) continue;
         for (const drop of dropsBySource.get(source) ?? []) {
+          // Placing one style of a shared tile cannot supply the items that place its other styles.
+          if (drop.sourceType === "tile" && itemById.get(drop.item)?.placedTile === source
+              && !declaredDropSources.has(source)) continue;
           if (!conditionsAllowed(drop.conditions, stage, manifest, report, {
             sourceKind: "drop",
             source,
