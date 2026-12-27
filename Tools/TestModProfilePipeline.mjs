@@ -738,6 +738,10 @@ assert(fishingResolverSource.includes("JournalWorldStateIsolation.ApplyNeutralBa
   && fishingResolverSource.includes("WorldGen.crimson = world.Crimson;")
   && fishingResolverSource.includes("WorldGen.crimson = true;"),
 "Fishing probes must set their own world identity instead of inheriting the export world");
+assert(fishingResolverSource.includes("contexts[variantContext with { RightShore = true }] = randomSeedCount;")
+  && fishingResolverSource.includes("context.RightShore ? Main.maxTilesX - distance : distance")
+  && fishingResolverSource.includes("Mods.ProgressionJournal.UI.FishingBiomeOneShore"),
+"Fishing probes must cover both coasts and distinguish catches observed on only one shore");
 assert(townNpcResolverSource.includes("JournalWorldStateIsolation.ApplyNeutralWorldIdentity()")
   && townNpcResolverSource.includes("static _ => WorldGen.crimson = true")
   && townNpcResolverSource.includes("static _ => Main.time = 36000d")

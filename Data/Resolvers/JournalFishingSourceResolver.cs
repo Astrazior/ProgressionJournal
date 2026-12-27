@@ -101,7 +101,8 @@ internal static class JournalFishingSourceResolver
         int WorldIndex,
         int EquipmentIndex,
         int ProgressionIndex,
-        int ProgressionVariantIndex = 0);
+        int ProgressionVariantIndex = 0,
+        bool RightShore = false);
 
     private readonly record struct PlayerState(
         Vector2 Position,
@@ -509,6 +510,11 @@ internal static class JournalFishingSourceResolver
                 if (!contexts.TryGetValue(variantContext, out var existing) || randomSeedCount > existing)
                 {
                     contexts[variantContext] = randomSeedCount;
+                    // Mods can replace either coastline. Replay the same rolls at both edges.
+                    if (catalog.Environments[context.EnvironmentIndex].IsOcean)
+                    {
+                        contexts[variantContext with { RightShore = true }] = randomSeedCount;
+                    }
                 }
             }
         }
@@ -861,9 +867,12 @@ internal static class JournalFishingSourceResolver
             _ => Main.maxTilesY - 100
         };
         var environment = catalog.Environments[context.EnvironmentIndex];
-        var x = environment.IsOcean
-            ? Math.Min(200, Main.maxTilesX / 10)
-            : Main.maxTilesX / 2;
+        var x = Main.maxTilesX / 2;
+        if (environment.IsOcean)
+        {
+            var distance = Math.Min(200, Main.maxTilesX / 10);
+            x = context.RightShore ? Main.maxTilesX - distance : distance;
+        }
         player.Center = new Vector2(x * 16f, y * 16f);
         projectile.Center = player.Center;
 
@@ -1019,10 +1028,17 @@ internal static class JournalFishingSourceResolver
 
         if (!hasWaterStyleOnlyObservation && biomeIndexes.Length < biomeCount)
         {
+            var singleShore = contexts
+                .Where(context => catalog.Environments[context.EnvironmentIndex].IsOcean)
+                .Select(static context => context.RightShore)
+                .Distinct()
+                .Count() == 1;
             conditions.Add(JournalLocalizedText.FromKey(
                 "Mods.ProgressionJournal.UI.FishingBiomeCondition",
-                JournalLocalizedText.Join(biomeIndexes
-                    .Select(index => catalog.Environments[index].DisplayName))));
+                JournalLocalizedText.Join(biomeIndexes.Select(index =>
+                    singleShore && catalog.Environments[index].IsOcean
+                        ? JournalLocalizedText.FromKey("Mods.ProgressionJournal.UI.FishingBiomeOneShore")
+                        : catalog.Environments[index].DisplayName))));
         }
 
         if (depths.Length < DepthLocalizationKeys.Length)
