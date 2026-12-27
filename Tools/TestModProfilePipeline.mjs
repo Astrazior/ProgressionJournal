@@ -2364,6 +2364,11 @@ assert(vanillaSources.stages.find(stage => stage.id === "start")
   .enemies.includes("Terraria/ZombieMerman"));
 assert(vanillaSources.events.find(event => event.eventCategory === "BloodMoon")
   .enemies.includes("Terraria/ZombieMerman"));
+assert(vanillaSources.stages.find(stage => stage.id === "start")
+  .enemies.includes("Terraria/GoblinScout"));
+assert(vanillaSources.events.find(event => event.eventCategory === "BloodMoon")
+  .enemies.includes("Terraria/Clown"));
+assert.equal(vanillaSources.sourceStageFloors["Terraria/Clown"], "hardmode");
 assert(vanillaSources.stages.find(stage => stage.id === "dungeon")
   .stations.includes("Terraria/AlchemyTable"));
 assert(vanillaSources.stages.find(stage => stage.id === "hardmode")

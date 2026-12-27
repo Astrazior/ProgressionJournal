@@ -582,6 +582,7 @@ const MILESTONE_FACTS = [
 ];
 
 const START_SOURCES = [
+  "Terraria/GoblinScout",
   "Terraria/GreenSlime",
   "Terraria/BlueSlime",
   "Terraria/PurpleSlime",
@@ -863,6 +864,13 @@ export function applyVanillaSourceCatalog(sourceManifest, snapshot = null) {
     manifest.itemStageFloors["Terraria/Megaphone"] ??= hardmodeStageId;
     // Fishing-spawn probes cannot observe Dreadnautilus, so keep this source-level fact shared.
     manifest.sourceStageFloors ??= {};
+    // Clowns require both Hardmode and a Blood Moon even when the random spawn probe misses them.
+    const bloodMoon = manifest.events?.find(event => event.eventCategory === "BloodMoon");
+    if (bloodMoon) {
+      manifest.sourceStageFloors["Terraria/Clown"] ??= hardmodeStageId;
+      bloodMoon.enemies = unique([...(bloodMoon.enemies ?? []), "Terraria/Clown"]);
+    }
+
     const existingBloodNautilusStageId =
       manifest.sourceStageFloors["Terraria/BloodNautilus"];
     const existingBloodNautilusStageIndex = manifest.stages.findIndex(stage =>
