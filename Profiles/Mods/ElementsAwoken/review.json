@@ -2,11 +2,11 @@
   "format": "ProgressionJournalManualReview",
   "version": 1,
   "profileId": "mod.elementsawoken",
-  "generatedAtUtc": "2026-08-28T11:19:06.434Z",
+  "generatedAtUtc": "2026-12-27T04:01:31.249Z",
   "summary": {
-    "total": 112,
+    "total": 110,
     "byKind": {
-      "unassigned-combat-item": 100,
+      "unassigned-combat-item": 98,
       "unresolved-condition": 12
     }
   },
@@ -734,55 +734,6 @@
       }
     },
     {
-      "id": "unassigned-combat-item.4eb8f609700e",
-      "kind": "unassigned-combat-item",
-      "item": "ElementsAwoken/CoreCharm",
-      "displayName": "Core Charm",
-      "classification": {
-        "category": "Accessory",
-        "classes": [
-          "melee",
-          "ranged",
-          "magic",
-          "summoner",
-          "thrower"
-        ]
-      },
-      "evidence": {
-        "drops": [],
-        "shops": [],
-        "recipes": [
-          {
-            "ingredients": [
-              {
-                "item": "ElementsAwoken/MagmaCrystal",
-                "stack": 8
-              },
-              {
-                "item": "Terraria/HellstoneBar",
-                "stack": 8
-              },
-              {
-                "item": "Terraria/Bone",
-                "stack": 16
-              }
-            ],
-            "stations": [
-              "Terraria/Anvils"
-            ],
-            "conditions": []
-          }
-        ],
-        "shimmer": []
-      },
-      "resolution": {
-        "itemStages": {
-          "ElementsAwoken/CoreCharm": "<stage-id>"
-        },
-        "sourceStages": {}
-      }
-    },
-    {
       "id": "unassigned-combat-item.8ba8a9c2fa4f",
       "kind": "unassigned-combat-item",
       "item": "ElementsAwoken/CorroderStaff",
@@ -991,7 +942,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.91a09e00bc4f",
+      "id": "unassigned-combat-item.55820797d239",
       "kind": "unassigned-combat-item",
       "item": "ElementsAwoken/Dictionary",
       "displayName": "Dictionary",
@@ -1013,7 +964,8 @@
                 "type": "Terraria.Condition",
                 "description": "After defeating the Eye of Cthulhu",
                 "key": "After defeating the Eye of Cthulhu",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           },
@@ -1026,7 +978,8 @@
                 "type": "Terraria.Condition",
                 "description": "After defeating the The Ancient Amalgamate",
                 "key": "After defeating the The Ancient Amalgamate",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -1204,12 +1157,12 @@
       }
     },
     {
-      "id": "unassigned-combat-item.c36446b15ff3",
+      "id": "unassigned-combat-item.0eb3b9390b29",
       "kind": "unassigned-combat-item",
-      "item": "ElementsAwoken/HellFury",
-      "displayName": "Hell Fury",
+      "item": "ElementsAwoken/HoneyCocoon",
+      "displayName": "Honey Cocoon",
       "classification": {
-        "buffCategory": "Potion",
+        "category": "Accessory",
         "classes": [
           "melee",
           "ranged",
@@ -1220,68 +1173,13 @@
       },
       "evidence": {
         "drops": [],
-        "shops": [
-          {
-            "sourceKind": "shop",
-            "source": "ElementsAwoken/Alchemist",
-            "shop": "AlchemistShop",
-            "conditions": [
-              {
-                "type": "Terraria.Condition",
-                "description": "If \"Enable Alchemist's Potion Shop\" config option is enabled",
-                "key": "If \"Enable Alchemist's Potion Shop\" config option is enabled",
-                "facts": []
-              },
-              {
-                "type": "Terraria.Condition",
-                "description": "In the \"Combat\" shop tab",
-                "key": "In the \"Combat\" shop tab",
-                "facts": []
-              },
-              {
-                "type": "Terraria.Condition",
-                "description": "After defeating the Wall of Flesh",
-                "key": "After defeating the Wall of Flesh",
-                "facts": []
-              }
-            ]
-          }
-        ],
-        "recipes": [
-          {
-            "ingredients": [
-              {
-                "item": "Terraria/BottledWater",
-                "stack": 1
-              },
-              {
-                "item": "Terraria/Fireblossom",
-                "stack": 1
-              },
-              {
-                "item": "Terraria/Hellstone",
-                "stack": 4
-              },
-              {
-                "item": "Terraria/Obsidian",
-                "stack": 4
-              },
-              {
-                "item": "ElementsAwoken/MagmaCrystal",
-                "stack": 1
-              }
-            ],
-            "stations": [
-              "Terraria/Bottles"
-            ],
-            "conditions": []
-          }
-        ],
+        "shops": [],
+        "recipes": [],
         "shimmer": []
       },
       "resolution": {
         "itemStages": {
-          "ElementsAwoken/HellFury": "<stage-id>"
+          "ElementsAwoken/HoneyCocoon": "<stage-id>"
         },
         "sourceStages": {}
       }
@@ -1311,50 +1209,57 @@
       }
     },
     {
-      "id": "unassigned-combat-item.9719446f1b42",
+      "id": "unassigned-combat-item.6fcaac7b6bea",
       "kind": "unassigned-combat-item",
-      "item": "ElementsAwoken/ImpishWarhorn",
-      "displayName": "Impish Warhorn",
+      "item": "ElementsAwoken/Honeysuckle",
+      "displayName": "Honeysuckle",
       "classification": {
-        "category": "Weapon",
+        "category": "Accessory",
         "classes": [
-          "magic"
+          "melee",
+          "ranged",
+          "magic",
+          "summoner",
+          "thrower"
         ]
       },
       "evidence": {
         "drops": [],
         "shops": [],
-        "recipes": [
-          {
-            "ingredients": [
-              {
-                "item": "Terraria/HellstoneBar",
-                "stack": 16
-              },
-              {
-                "item": "Terraria/Fireblossom",
-                "stack": 2
-              },
-              {
-                "item": "ElementsAwoken/ImpEar",
-                "stack": 8
-              },
-              {
-                "item": "ElementsAwoken/MagmaCrystal",
-                "stack": 8
-              }
-            ],
-            "stations": [
-              "Terraria/Anvils"
-            ],
-            "conditions": []
-          }
-        ],
+        "recipes": [],
         "shimmer": []
       },
       "resolution": {
         "itemStages": {
-          "ElementsAwoken/ImpishWarhorn": "<stage-id>"
+          "ElementsAwoken/Honeysuckle": "<stage-id>"
+        },
+        "sourceStages": {}
+      }
+    },
+    {
+      "id": "unassigned-combat-item.534df056ab6d",
+      "kind": "unassigned-combat-item",
+      "item": "ElementsAwoken/InfectionHeart",
+      "displayName": "Infection Heart",
+      "classification": {
+        "category": "Accessory",
+        "classes": [
+          "melee",
+          "ranged",
+          "magic",
+          "summoner",
+          "thrower"
+        ]
+      },
+      "evidence": {
+        "drops": [],
+        "shops": [],
+        "recipes": [],
+        "shimmer": []
+      },
+      "resolution": {
+        "itemStages": {
+          "ElementsAwoken/InfectionHeart": "<stage-id>"
         },
         "sourceStages": {}
       }
@@ -2090,7 +1995,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.3292a0e1d67b",
+      "id": "unassigned-combat-item.95e74cc2767b",
       "kind": "unassigned-combat-item",
       "item": "ElementsAwoken/SteakShield",
       "displayName": "Meat Shield",
@@ -2111,10 +2016,18 @@
             "source": "Terraria/Zombie",
             "conditions": [
               {
-                "type": "ElementsAwoken.EASystem.Loot.InMultipleConditionByMode",
-                "description": "Unknown condition",
+                "type": "ElementsAwoken.EASystem.Loot.EAIDRC+NPCSpawnedFromStatue",
+                "description": null,
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
+              },
+              {
+                "type": "ElementsAwoken.EASystem.Loot.EAIDRC+NoHardMode",
+                "description": null,
+                "key": "",
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -2239,55 +2152,6 @@
       "resolution": {
         "itemStages": {
           "ElementsAwoken/StellariumScepter": "<stage-id>"
-        },
-        "sourceStages": {}
-      }
-    },
-    {
-      "id": "unassigned-combat-item.f6e3715ece61",
-      "kind": "unassigned-combat-item",
-      "item": "ElementsAwoken/StompingSoles",
-      "displayName": "Stomping Soles",
-      "classification": {
-        "category": "Accessory",
-        "classes": [
-          "melee",
-          "ranged",
-          "magic",
-          "summoner",
-          "thrower"
-        ]
-      },
-      "evidence": {
-        "drops": [],
-        "shops": [],
-        "recipes": [
-          {
-            "ingredients": [
-              {
-                "item": "ElementsAwoken/MagmaCrystal",
-                "stack": 4
-              },
-              {
-                "item": "Terraria/Bomb",
-                "stack": 3
-              },
-              {
-                "item": "Terraria/Leather",
-                "stack": 3
-              }
-            ],
-            "stations": [
-              "Terraria/Anvils"
-            ],
-            "conditions": []
-          }
-        ],
-        "shimmer": []
-      },
-      "resolution": {
-        "itemStages": {
-          "ElementsAwoken/StompingSoles": "<stage-id>"
         },
         "sourceStages": {}
       }
@@ -2558,47 +2422,6 @@
       "resolution": {
         "itemStages": {
           "ElementsAwoken/StrangeWand4": "<stage-id>"
-        },
-        "sourceStages": {}
-      }
-    },
-    {
-      "id": "unassigned-combat-item.6d6f931bc6fe",
-      "kind": "unassigned-combat-item",
-      "item": "ElementsAwoken/SupremeAwakener",
-      "displayName": "Supreme Awakener",
-      "classification": {
-        "category": "Weapon",
-        "classes": [
-          "summoner"
-        ]
-      },
-      "evidence": {
-        "drops": [],
-        "shops": [],
-        "recipes": [
-          {
-            "ingredients": [
-              {
-                "item": "ElementsAwoken/Awakener",
-                "stack": 1
-              },
-              {
-                "item": "Terraria/LunarBar",
-                "stack": 15
-              }
-            ],
-            "stations": [
-              "Terraria/LunarCraftingStation"
-            ],
-            "conditions": []
-          }
-        ],
-        "shimmer": []
-      },
-      "resolution": {
-        "itemStages": {
-          "ElementsAwoken/SupremeAwakener": "<stage-id>"
         },
         "sourceStages": {}
       }
@@ -3147,7 +2970,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.e227da068e01",
+      "id": "unassigned-combat-item.a5af453e7368",
       "kind": "unassigned-combat-item",
       "item": "Terraria/BatScepter",
       "displayName": "Bat Scepter",
@@ -3167,7 +2990,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3186,7 +3010,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.eb1b81511786",
+      "id": "unassigned-combat-item.505dfd251314",
       "kind": "unassigned-combat-item",
       "item": "Terraria/BlizzardStaff",
       "displayName": "Blizzard Staff",
@@ -3206,7 +3030,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3263,7 +3088,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.b4fbd792d1a0",
+      "id": "unassigned-combat-item.099ab83b8905",
       "kind": "unassigned-combat-item",
       "item": "Terraria/CandyCorn",
       "displayName": "Candy Corn",
@@ -3290,7 +3115,8 @@
                     "kind": "item-owned",
                     "item": "Terraria/CandyCornRifle"
                   }
-                ]
+                ],
+                "combination": ""
               }
             ]
           }
@@ -3306,7 +3132,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.2f6bdc3e00ec",
+      "id": "unassigned-combat-item.dfe2c3b108fa",
       "kind": "unassigned-combat-item",
       "item": "Terraria/CandyCornRifle",
       "displayName": "Candy Corn Rifle",
@@ -3326,7 +3152,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3345,7 +3172,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.ae3c2fe5689e",
+      "id": "unassigned-combat-item.56fadf6f519d",
       "kind": "unassigned-combat-item",
       "item": "Terraria/ChainGun",
       "displayName": "Chain Gun",
@@ -3365,7 +3192,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3384,7 +3212,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.c72552f22710",
+      "id": "unassigned-combat-item.07915121567e",
       "kind": "unassigned-combat-item",
       "item": "Terraria/ChristmasTreeSword",
       "displayName": "Christmas Tree Sword",
@@ -3404,7 +3232,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3455,7 +3284,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.8c76e0e2e9ff",
+      "id": "unassigned-combat-item.a6f1abf19bf1",
       "kind": "unassigned-combat-item",
       "item": "Terraria/ElfMelter",
       "displayName": "Elf Melter",
@@ -3475,7 +3304,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3494,7 +3324,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.475d15627bcb",
+      "id": "unassigned-combat-item.bd486256e6e6",
       "kind": "unassigned-combat-item",
       "item": "Terraria/ExplosiveJackOLantern",
       "displayName": "Explosive Jack 'O Lantern",
@@ -3521,7 +3351,8 @@
                     "kind": "item-owned",
                     "item": "Terraria/JackOLanternLauncher"
                   }
-                ]
+                ],
+                "combination": ""
               }
             ]
           }
@@ -3569,7 +3400,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.188842c7f991",
+      "id": "unassigned-combat-item.08748707fccd",
       "kind": "unassigned-combat-item",
       "item": "Terraria/JackOLanternLauncher",
       "displayName": "Jack 'O Lantern Launcher",
@@ -3589,7 +3420,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3640,7 +3472,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.01133e715266",
+      "id": "unassigned-combat-item.47cf6ac363fd",
       "kind": "unassigned-combat-item",
       "item": "Terraria/NorthPole",
       "displayName": "North Pole",
@@ -3660,7 +3492,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3679,7 +3512,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.4c804725c465",
+      "id": "unassigned-combat-item.0110b4dec497",
       "kind": "unassigned-combat-item",
       "item": "Terraria/RavenStaff",
       "displayName": "Raven Staff",
@@ -3699,7 +3532,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3718,7 +3552,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.105ae65782d7",
+      "id": "unassigned-combat-item.47535dda3c03",
       "kind": "unassigned-combat-item",
       "item": "Terraria/Razorpine",
       "displayName": "Razorpine",
@@ -3738,7 +3572,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3757,7 +3592,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.c1b7a6d43e16",
+      "id": "unassigned-combat-item.7ce35e2fee42",
       "kind": "unassigned-combat-item",
       "item": "Terraria/ScytheWhip",
       "displayName": "Dark Harvest",
@@ -3777,7 +3612,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3796,7 +3632,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.4f6e24443a2b",
+      "id": "unassigned-combat-item.62441d84b90a",
       "kind": "unassigned-combat-item",
       "item": "Terraria/SnowmanCannon",
       "displayName": "Snowman Cannon",
@@ -3816,7 +3652,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+FrostMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3835,7 +3672,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.e140a6ed389d",
+      "id": "unassigned-combat-item.5fd5696ca7d2",
       "kind": "unassigned-combat-item",
       "item": "Terraria/Stake",
       "displayName": "Stake",
@@ -3862,7 +3699,8 @@
                     "kind": "item-owned",
                     "item": "Terraria/StakeLauncher"
                   }
-                ]
+                ],
+                "combination": ""
               }
             ]
           },
@@ -3880,7 +3718,8 @@
                     "kind": "item-owned",
                     "item": "Terraria/StakeLauncher"
                   }
-                ]
+                ],
+                "combination": ""
               }
             ]
           }
@@ -3896,7 +3735,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.b0217c382987",
+      "id": "unassigned-combat-item.ad3bbdd3ad07",
       "kind": "unassigned-combat-item",
       "item": "Terraria/StakeLauncher",
       "displayName": "Stake Launcher",
@@ -3916,7 +3755,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -3935,7 +3775,7 @@
       }
     },
     {
-      "id": "unassigned-combat-item.f6c9159de923",
+      "id": "unassigned-combat-item.a55b58e47ba9",
       "kind": "unassigned-combat-item",
       "item": "Terraria/TheHorsemansBlade",
       "displayName": "The Horseman's Blade",
@@ -3955,7 +3795,8 @@
                 "type": "Terraria.GameContent.ItemDropRules.Conditions+PumpkinMoonDropGatingChance",
                 "description": "Drop rate varies by Wave",
                 "key": "",
-                "facts": []
+                "facts": [],
+                "combination": ""
               }
             ]
           }
@@ -4149,22 +3990,31 @@
       }
     },
     {
-      "id": "unresolved-condition.06a7d89a1a9c",
+      "id": "unresolved-condition.14bd274e324c",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
         {
           "type": "Terraria.Condition",
-          "description": "After defeating the Eye of Cthulhu",
-          "key": "After defeating the Eye of Cthulhu",
-          "facts": []
+          "description": "In the \"Combat\" shop tab",
+          "key": "In the \"Combat\" shop tab",
+          "facts": [],
+          "combination": ""
         }
       ],
-      "affectedCount": 1,
+      "affectedCount": 3,
       "affected": [
         {
-          "item": "ElementsAwoken/Dictionary",
-          "source": "Terraria/Wizard"
+          "item": "ElementsAwoken/DemonPhilter",
+          "source": "ElementsAwoken/Alchemist"
+        },
+        {
+          "item": "ElementsAwoken/HellFury",
+          "source": "ElementsAwoken/Alchemist"
+        },
+        {
+          "item": "ElementsAwoken/CelestialEmpowerment",
+          "source": "ElementsAwoken/Alchemist"
         }
       ],
       "resolution": {
@@ -4175,21 +4025,101 @@
               "shop"
             ],
             "sourceIds": [
-              "Terraria/Wizard"
+              "ElementsAwoken/Alchemist"
             ],
             "conditionTypes": [],
             "conditionKeys": [
-              "After defeating the Eye of Cthulhu"
+              "In the \"Combat\" shop tab"
             ],
             "conditionDescriptions": [
-              "After defeating the Eye of Cthulhu"
+              "In the \"Combat\" shop tab"
             ]
           }
         ]
       }
     },
     {
-      "id": "unresolved-condition.09b23607a642",
+      "id": "unresolved-condition.3c617498f8af",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "ElementsAwoken.EASystem.Loot.EAIDRC+NoHardMode",
+          "description": null,
+          "key": "",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "ElementsAwoken/SteakShield",
+          "source": "Terraria/Zombie"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "Terraria/Zombie"
+            ],
+            "conditionTypes": [
+              "ElementsAwoken.EASystem.Loot.EAIDRC+NoHardMode"
+            ],
+            "conditionKeys": [],
+            "conditionDescriptions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.4604efab0980",
+      "kind": "unresolved-condition",
+      "sourceKind": "shop",
+      "conditions": [
+        {
+          "type": "Terraria.Condition",
+          "description": "After defeating the Wall of Flesh",
+          "key": "After defeating the Wall of Flesh",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "ElementsAwoken/HellFury",
+          "source": "ElementsAwoken/Alchemist"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "shop"
+            ],
+            "sourceIds": [
+              "ElementsAwoken/Alchemist"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "After defeating the Wall of Flesh"
+            ],
+            "conditionDescriptions": [
+              "After defeating the Wall of Flesh"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.5943db97c9fa",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
@@ -4197,7 +4127,8 @@
           "type": "Terraria.Condition",
           "description": "In the \"Other\" shop tab",
           "key": "In the \"Other\" shop tab",
-          "facts": []
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 3,
@@ -4237,21 +4168,22 @@
       }
     },
     {
-      "id": "unresolved-condition.26a0c4860fd3",
+      "id": "unresolved-condition.59add61defa2",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
         {
           "type": "Terraria.Condition",
-          "description": "After defeating the Eater of Worlds or Brain of Cthulhu",
-          "key": "After defeating the Eater of Worlds or Brain of Cthulhu",
-          "facts": []
+          "description": "After defeating any mechanical boss",
+          "key": "After defeating any mechanical boss",
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 1,
       "affected": [
         {
-          "item": "ElementsAwoken/DemonPhilter",
+          "item": "ElementsAwoken/HavocPotion",
           "source": "ElementsAwoken/Alchemist"
         }
       ],
@@ -4267,32 +4199,33 @@
             ],
             "conditionTypes": [],
             "conditionKeys": [
-              "After defeating the Eater of Worlds or Brain of Cthulhu"
+              "After defeating any mechanical boss"
             ],
             "conditionDescriptions": [
-              "After defeating the Eater of Worlds or Brain of Cthulhu"
+              "After defeating any mechanical boss"
             ]
           }
         ]
       }
     },
     {
-      "id": "unresolved-condition.35337cec2207",
+      "id": "unresolved-condition.795ce8846936",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
         {
           "type": "Terraria.Condition",
-          "description": "After defeating the The Ancient Amalgamate",
-          "key": "After defeating the The Ancient Amalgamate",
-          "facts": []
+          "description": "In the \"Health and Mana\" shop tab",
+          "key": "In the \"Health and Mana\" shop tab",
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 1,
       "affected": [
         {
-          "item": "ElementsAwoken/Dictionary",
-          "source": "Terraria/Wizard"
+          "item": "ElementsAwoken/EpicHealingPotion",
+          "source": "ElementsAwoken/Alchemist"
         }
       ],
       "resolution": {
@@ -4303,21 +4236,21 @@
               "shop"
             ],
             "sourceIds": [
-              "Terraria/Wizard"
+              "ElementsAwoken/Alchemist"
             ],
             "conditionTypes": [],
             "conditionKeys": [
-              "After defeating the The Ancient Amalgamate"
+              "In the \"Health and Mana\" shop tab"
             ],
             "conditionDescriptions": [
-              "After defeating the The Ancient Amalgamate"
+              "In the \"Health and Mana\" shop tab"
             ]
           }
         ]
       }
     },
     {
-      "id": "unresolved-condition.62b48725fb75",
+      "id": "unresolved-condition.8c254d72f445",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
@@ -4325,7 +4258,8 @@
           "type": "Terraria.Condition",
           "description": "After defeating the Moon Lord",
           "key": "After defeating the Moon Lord",
-          "facts": []
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 3,
@@ -4365,7 +4299,89 @@
       }
     },
     {
-      "id": "unresolved-condition.78a486a7fa26",
+      "id": "unresolved-condition.9af621e0a73c",
+      "kind": "unresolved-condition",
+      "sourceKind": "shop",
+      "conditions": [
+        {
+          "type": "Terraria.Condition",
+          "description": "After defeating the Eye of Cthulhu",
+          "key": "After defeating the Eye of Cthulhu",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "ElementsAwoken/Dictionary",
+          "source": "Terraria/Wizard"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "shop"
+            ],
+            "sourceIds": [
+              "Terraria/Wizard"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "After defeating the Eye of Cthulhu"
+            ],
+            "conditionDescriptions": [
+              "After defeating the Eye of Cthulhu"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a4c599d5dcc6",
+      "kind": "unresolved-condition",
+      "sourceKind": "shop",
+      "conditions": [
+        {
+          "type": "Terraria.Condition",
+          "description": "After defeating the The Ancient Amalgamate",
+          "key": "After defeating the The Ancient Amalgamate",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "ElementsAwoken/Dictionary",
+          "source": "Terraria/Wizard"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "shop"
+            ],
+            "sourceIds": [
+              "Terraria/Wizard"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "After defeating the The Ancient Amalgamate"
+            ],
+            "conditionDescriptions": [
+              "After defeating the The Ancient Amalgamate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a4f6e37893e3",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
@@ -4373,7 +4389,8 @@
           "type": "Terraria.Condition",
           "description": "If \"Enable Alchemist's Potion Shop\" config option is enabled",
           "key": "If \"Enable Alchemist's Potion Shop\" config option is enabled",
-          "facts": []
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 7,
@@ -4429,21 +4446,22 @@
       }
     },
     {
-      "id": "unresolved-condition.8ad06daff5f9",
+      "id": "unresolved-condition.ea8b867514f7",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
         {
           "type": "Terraria.Condition",
-          "description": "In the \"Health and Mana\" shop tab",
-          "key": "In the \"Health and Mana\" shop tab",
-          "facts": []
+          "description": "After defeating the Eater of Worlds or Brain of Cthulhu",
+          "key": "After defeating the Eater of Worlds or Brain of Cthulhu",
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 1,
       "affected": [
         {
-          "item": "ElementsAwoken/EpicHealingPotion",
+          "item": "ElementsAwoken/DemonPhilter",
           "source": "ElementsAwoken/Alchemist"
         }
       ],
@@ -4459,17 +4477,17 @@
             ],
             "conditionTypes": [],
             "conditionKeys": [
-              "In the \"Health and Mana\" shop tab"
+              "After defeating the Eater of Worlds or Brain of Cthulhu"
             ],
             "conditionDescriptions": [
-              "In the \"Health and Mana\" shop tab"
+              "After defeating the Eater of Worlds or Brain of Cthulhu"
             ]
           }
         ]
       }
     },
     {
-      "id": "unresolved-condition.8e5fe3734525",
+      "id": "unresolved-condition.f8fe31053e08",
       "kind": "unresolved-condition",
       "sourceKind": "shop",
       "conditions": [
@@ -4477,7 +4495,8 @@
           "type": "Terraria.Condition",
           "description": "After defeating the Plantera",
           "key": "After defeating the Plantera",
-          "facts": []
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 1,
@@ -4503,177 +4522,6 @@
             ],
             "conditionDescriptions": [
               "After defeating the Plantera"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.9dd208bef567",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "ElementsAwoken.EASystem.Loot.InMultipleConditionByMode",
-          "description": "Unknown condition",
-          "key": "",
-          "facts": []
-        }
-      ],
-      "affectedCount": 2,
-      "affected": [
-        {
-          "item": "ElementsAwoken/SteakShield",
-          "source": "Terraria/Zombie"
-        },
-        {
-          "item": "ElementsAwoken/IllusiveCharm",
-          "source": "Terraria/Tim"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "Terraria/Zombie",
-              "Terraria/Tim"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "Unknown condition"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.a6e81b608490",
-      "kind": "unresolved-condition",
-      "sourceKind": "shop",
-      "conditions": [
-        {
-          "type": "Terraria.Condition",
-          "description": "After defeating any mechanical boss",
-          "key": "After defeating any mechanical boss",
-          "facts": []
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "ElementsAwoken/HavocPotion",
-          "source": "ElementsAwoken/Alchemist"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "shop"
-            ],
-            "sourceIds": [
-              "ElementsAwoken/Alchemist"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "After defeating any mechanical boss"
-            ],
-            "conditionDescriptions": [
-              "After defeating any mechanical boss"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.ce7357af1349",
-      "kind": "unresolved-condition",
-      "sourceKind": "shop",
-      "conditions": [
-        {
-          "type": "Terraria.Condition",
-          "description": "In the \"Combat\" shop tab",
-          "key": "In the \"Combat\" shop tab",
-          "facts": []
-        }
-      ],
-      "affectedCount": 3,
-      "affected": [
-        {
-          "item": "ElementsAwoken/DemonPhilter",
-          "source": "ElementsAwoken/Alchemist"
-        },
-        {
-          "item": "ElementsAwoken/HellFury",
-          "source": "ElementsAwoken/Alchemist"
-        },
-        {
-          "item": "ElementsAwoken/CelestialEmpowerment",
-          "source": "ElementsAwoken/Alchemist"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "shop"
-            ],
-            "sourceIds": [
-              "ElementsAwoken/Alchemist"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "In the \"Combat\" shop tab"
-            ],
-            "conditionDescriptions": [
-              "In the \"Combat\" shop tab"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.e08a6caaf59b",
-      "kind": "unresolved-condition",
-      "sourceKind": "shop",
-      "conditions": [
-        {
-          "type": "Terraria.Condition",
-          "description": "After defeating the Wall of Flesh",
-          "key": "After defeating the Wall of Flesh",
-          "facts": []
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "ElementsAwoken/HellFury",
-          "source": "ElementsAwoken/Alchemist"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "shop"
-            ],
-            "sourceIds": [
-              "ElementsAwoken/Alchemist"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "After defeating the Wall of Flesh"
-            ],
-            "conditionDescriptions": [
-              "After defeating the Wall of Flesh"
             ]
           }
         ]

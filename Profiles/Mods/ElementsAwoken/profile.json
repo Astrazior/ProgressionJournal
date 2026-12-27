@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия Elements Awoken"
   },
   "author": "Progression Journal",
-  "profileVersion": "1.3.13.18",
+  "profileVersion": "1.3.13.19",
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-28T11:19:06.434Z",
+  "generatedAtUtc": "2026-12-27T04:01:31.249Z",
   "requiredMods": [
     {
       "name": "ElementsAwoken",
-      "version": "1.3.13.18"
+      "version": "1.3.13.19"
     },
     {
       "name": "Luminance",
@@ -716,7 +716,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -733,7 +741,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -799,7 +815,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -816,7 +836,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -863,7 +891,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -895,7 +927,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -931,7 +971,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -1095,7 +1143,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1172,7 +1228,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -1186,7 +1250,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 99,
+      "stackMax": 100,
       "showDropRate": false,
       "conditions": []
     },
@@ -1225,6 +1289,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -1262,7 +1327,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1279,7 +1352,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1462,7 +1543,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1701,7 +1790,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1781,7 +1878,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -1892,7 +1993,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1939,7 +2048,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1956,7 +2069,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -2003,7 +2120,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2020,7 +2141,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2037,7 +2166,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2069,7 +2206,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -2086,7 +2231,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2118,7 +2271,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2271,7 +2432,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 68,
+      "stackMax": 73,
       "showDropRate": false,
       "conditions": []
     },
@@ -2338,7 +2499,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2389,7 +2558,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -2489,7 +2666,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2506,7 +2687,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2677,7 +2862,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2709,7 +2898,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -4219,6 +4412,48 @@
           "stageId": "void-leviathan",
           "classes": [
             "melee"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "Azana",
+            "ru-RU": "Азана"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.supremeawakener",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "SupremeAwakener",
+            "displayName": "Supreme Awakener"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "void-leviathan",
+          "classes": [
+            "summoner"
           ],
           "sourceName": "Official Elements Awoken Mod Wiki",
           "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
@@ -8918,14 +9153,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -11303,14 +11535,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -14787,14 +15016,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -15570,14 +15796,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -24264,6 +24487,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.impishwarhorn",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "ImpishWarhorn",
+            "displayName": "Impish Warhorn"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.moonlordbullet",
       "category": "Ammunition",
       "classes": [
@@ -31171,7 +31423,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -39993,7 +40245,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -41079,6 +41331,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.bleedingheart",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "BleedingHeart",
+            "displayName": "Bleeding Heart"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.blindfold",
       "category": "Accessory",
       "classes": [
@@ -41190,12 +41475,29 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -41483,6 +41785,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.bubblepack",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "BubblePack",
+            "displayName": "Bubble Pack"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "aqueous",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.bundleofballoons",
       "category": "Accessory",
       "classes": [
@@ -41503,12 +41838,28 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        },
         {
           "stageId": "wasteland",
           "classes": [
@@ -41647,12 +41998,24 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "magic"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        },
         {
           "stageId": "wasteland",
           "classes": [
@@ -42374,6 +42737,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.corecharm",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "CoreCharm",
+            "displayName": "Core Charm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.corruptedfang",
       "category": "Accessory",
       "classes": [
@@ -42534,6 +42930,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.crystalnectar",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "CrystalNectar",
+            "displayName": "Crystal Nectar"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-bee",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.crystallinelocket",
       "category": "Accessory",
       "classes": [
@@ -42577,6 +43006,39 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.fadedcloth",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "FadedCloth",
+            "displayName": "Cursed Cloth"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -43282,6 +43744,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.eoiteswings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "EoitesWings",
+            "displayName": "Eoite's Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.etherealshell",
       "category": "Accessory",
       "classes": [
@@ -43413,7 +43908,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -43508,7 +44003,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -43968,6 +44463,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.hellishfleshheart",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "HellishFleshHeart",
+            "displayName": "Flesh Drive"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.fleshknuckles",
       "category": "Accessory",
       "classes": [
@@ -44199,7 +44727,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -44332,12 +44860,29 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -44638,6 +45183,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.greatlens",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "GreatLens",
+            "displayName": "Great Lens"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.greatthundertotem",
       "category": "Accessory",
       "classes": [
@@ -44720,7 +45298,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -44748,6 +45326,39 @@
             "mod": "Terraria",
             "item": "HarpyWings",
             "displayName": "Harpy Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.heartcontainer",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "HeartContainer",
+            "displayName": "Heart Container"
           }
         ]
       ],
@@ -45534,12 +46145,29 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -45691,12 +46319,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "magic"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -45891,7 +46532,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -45949,12 +46590,24 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "magic"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        },
         {
           "stageId": "wasteland",
           "classes": [
@@ -46027,7 +46680,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -46185,7 +46838,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -46276,7 +46929,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -46338,7 +46991,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -47019,7 +47672,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -47348,7 +48001,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -47704,6 +48357,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.radiantmortar",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "RadiantMortar",
+            "displayName": "Radiant Mortar"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "radiant-rain",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.rainmeter",
       "category": "Accessory",
       "classes": [
@@ -47926,7 +48612,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -48239,7 +48925,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -48272,12 +48958,28 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower"
+          ],
+          "sourceName": "Official Elements Awoken Mod Wiki",
+          "sourceUrl": "https://elementsawoken.fandom.com/wiki/Guide:Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        },
         {
           "stageId": "wasteland",
           "classes": [
@@ -48518,6 +49220,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.skyshield",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "SkyShield",
+            "displayName": "Sky Shield"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "regaroth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.skylinewhirlwind",
       "category": "Accessory",
       "classes": [
@@ -48561,6 +49296,105 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.skylinewings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "SkylineWings",
+            "displayName": "Skyline Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "regaroth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.slimebooster",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "SlimeBooster",
+            "displayName": "Slime Booster"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "king-slime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.toyslimeclaw",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "ToySlimeClaw",
+            "displayName": "Slimy Toy Claw"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -48793,6 +49627,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.sonicarm",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "SonicArm",
+            "displayName": "Sonic Arm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "destroyer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.sorcereremblem",
       "category": "Accessory",
       "classes": [
@@ -48924,7 +49791,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -49311,6 +50178,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.elementsawoken.stompingsoles",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "StompingSoles",
+            "displayName": "Stomping Soles"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.elementsawoken.stoneofhope",
       "category": "Accessory",
       "classes": [
@@ -49332,6 +50232,39 @@
       "evaluations": [
         {
           "stageId": "regaroth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.strangeukulele",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "StrangeUkulele",
+            "displayName": "Strange Ukulele"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -49649,7 +50582,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -49833,6 +50766,39 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.elementsawoken.voidlanternacc",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "VoidLanternAcc",
+            "displayName": "Void Lantern"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "dawn-of-the-void",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -50172,7 +51138,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -50437,7 +51403,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -53456,6 +54422,28 @@
             "mod": "ElementsAwoken",
             "item": "HavocPotion",
             "displayName": "Havoc Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.elementsawoken.hellfury",
+      "category": "Potion",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "thrower"
+      ],
+      "stageId": "world-evil",
+      "itemGroups": [
+        [
+          {
+            "mod": "ElementsAwoken",
+            "item": "HellFury",
+            "displayName": "Hell Fury"
           }
         ]
       ],
