@@ -3,10 +3,10 @@
   "version": 1,
   "targetMod": "CalamityMod",
   "profileId": "builtin.calamity",
-  "generatedAtUtc": "2026-12-27T18:05:32.494Z",
+  "generatedAtUtc": "2026-12-27T23:38:31.467Z",
   "snapshot": {
     "version": 12,
-    "generatedAtUtc": "2026-12-27T17:55:10.0538867Z",
+    "generatedAtUtc": "2026-12-27T23:34:07.9368554Z",
     "targetMod": "CalamityMod",
     "mods": [
       {
@@ -15,14 +15,14 @@
       }
     ],
     "accumulatedProbeEvidence": {
-      "compatible": false,
+      "compatible": true,
       "npcAvailability": 0,
       "shops": 0,
       "fishing": 0
     }
   },
   "agentRules": {
-    "rules": 107,
+    "rules": 102,
     "ignoredItems": 3,
     "ignoredIssues": 1,
     "evidence": [
@@ -496,32 +496,11 @@
         "reason": "The duplicate lambda rules only change drop chance before and after the world-evil boss; the weapons are obtainable from these pre-Hardmode Underworld enemies from the start."
       },
       {
-        "id": "acid-rain-lambda-drop",
-        "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/AcidRain",
-        "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-        "checkedAt": "2026-06-14",
-        "reason": "Nuclear Toad and its weapon drop are available in the first Acid Rain tier."
-      },
-      {
-        "id": "post-skeletron-abyss-lambda-drops",
-        "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/Abyss",
-        "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-        "checkedAt": "2026-06-14",
-        "reason": "The official Abyss enemy sources gate Abyss Shocker behind Skeletron."
-      },
-      {
         "id": "post-aureus-astral-lambda-drops",
         "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/Astral",
         "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
         "checkedAt": "2026-06-14",
         "reason": "The official Astral enemy loot definitions require Astrum Aureus to be defeated for these combat drops."
-      },
-      {
-        "id": "post-plantera-mantis-shrimp-drop",
-        "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/blob/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/NormalNPCs/MantisShrimp.cs",
-        "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-        "checkedAt": "2026-06-14",
-        "reason": "The official Mantis Shrimp loot definition requires Plantera for Mantis Claws."
       },
       {
         "id": "multipart-and-late-boss-lambda-drops",
@@ -536,13 +515,6 @@
         "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
         "checkedAt": "2026-06-14",
         "reason": "The official loot pool is emitted only by the last surviving Astrum Deus worm."
-      },
-      {
-        "id": "late-enemy-lambda-drops",
-        "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/blob/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/Crags/RenegadeWarlock.cs",
-        "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-        "checkedAt": "2026-06-14",
-        "reason": "The source enemy itself appears after Providence, which is later than the Plantera condition on its Hellkite drop."
       },
       {
         "id": "post-polterghast-eidolon-drop",
@@ -577,7 +549,7 @@
         "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/Items/TreasureBags",
         "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
         "checkedAt": "2026-06-14",
-        "reason": "Treasure bag drops inherit the encounter stage for difficulty or mode variants. Separate item floors cover the two Ravager rewards gated by downedProvidence."
+        "reason": "Difficulty and mode variants inherit the encounter stage. Explicit progression keys on individual drops can require a later stage."
       },
       {
         "id": "calamity-worldgen-and-lab-materials",
@@ -662,13 +634,6 @@
         "sourceVersion": "Calamity 2.2.1 / wiki.gg checked 2026-06-16",
         "checkedAt": "2026-06-16",
         "reason": "Necroplasm is dropped by post-Moon Lord enemies such as Phantom Spirits and Overloaded Soldiers; Polterghast is a later source, not the earliest source."
-      },
-      {
-        "id": "ravager-post-providence-rewards",
-        "sourceUrl": "https://calamitymod.wiki.gg/wiki/Necromantic_Geode",
-        "sourceVersion": "Calamity Mod 2.2.4 DLL, RavagerBag.ModifyItemLoot and RavagerBody.ModifyNPCLoot",
-        "checkedAt": "2026-12-27",
-        "reason": "RavagerBag checks downedProvidence for both rewards. The export gives the same unnamed lambda type for Fleshy Geode before Providence and these two rewards after her defeat. Gate only the latter so Bloodstone recipes inherit the correct stage."
       },
       {
         "id": "classless-weapons-as-shared-weapons",
@@ -1358,7 +1323,7 @@
   "audit": {
     "errors": [],
     "warnings": [
-      "67 recommendations precede proven availability and were suppressed",
+      "74 recommendations precede proven availability and were suppressed",
       "141 NPC drop or shop sources have neither a runtime observation nor an assigned stage"
     ],
     "sourceCoverage": {
@@ -6156,7 +6121,7 @@
   "ready": false,
   "generation": {
     "profileId": "builtin.calamity",
-    "generatedAtUtc": "2026-12-27T18:05:03.598Z",
+    "generatedAtUtc": "2026-12-27T23:38:03.771Z",
     "unknownReferences": [],
     "unresolvedConditions": [
       {
@@ -6221,42 +6186,6 @@
       },
       {
         "sourceKind": "drop",
-        "source": "CalamityMod/DevilFish",
-        "item": "CalamityMod/ScoriaOre",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/DevilFishAlt",
-        "item": "CalamityMod/ScoriaOre",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/Sunskater",
-        "item": "CalamityMod/EssenceofSunlight",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
         "source": "CalamityMod/WulfrumDrone",
         "item": "CalamityMod/EnergyCore",
         "condition": {
@@ -6295,30 +6224,6 @@
         "sourceKind": "drop",
         "source": "CalamityMod/WulfrumRover",
         "item": "CalamityMod/EnergyCore",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/Gnasher",
-        "item": "Terraria/TurtleShell",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/Clam",
-        "item": "CalamityMod/MolluskHusk",
         "condition": {
           "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
           "description": null,
@@ -8968,30 +8873,6 @@
         }
       },
       {
-        "sourceKind": "drop",
-        "source": "CalamityMod/StuffedFish",
-        "item": "Terraria/HallowedSeeds",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/StuffedFish",
-        "item": "CalamityMod/AstralGrassSeeds",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
         "sourceKind": "recipe",
         "source": "Terraria/SnowCloudBlock",
         "item": "Terraria/SnowCloudBlock",
@@ -9635,9 +9516,8 @@
           "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
           "description": "Drops only on the first kill",
           "key": "",
-          "facts": null,
-          "combination": "",
-          "args": []
+          "facts": [],
+          "combination": ""
         }
       },
       {
@@ -9648,9 +9528,8 @@
           "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
           "description": "Drops only on the first kill",
           "key": "",
-          "facts": null,
-          "combination": "",
-          "args": []
+          "facts": [],
+          "combination": ""
         }
       },
       {
@@ -9709,9 +9588,8 @@
           "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
           "description": "Drops only on the first kill",
           "key": "",
-          "facts": null,
-          "combination": "",
-          "args": []
+          "facts": [],
+          "combination": ""
         }
       },
       {
@@ -9722,9 +9600,8 @@
           "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
           "description": "Drops only on the first kill",
           "key": "",
-          "facts": null,
-          "combination": "",
-          "args": []
+          "facts": [],
+          "combination": ""
         }
       },
       {
@@ -10527,18 +10404,6 @@
           "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
           "description": "Drops: In Revengeance Mode",
           "key": "Bestiary_ItemDropConditions.SimpleCondition",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "Terraria/WallofFlesh",
-        "item": "CalamityMod/HermitsBoxofOneHundredMedicines",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
           "facts": [],
           "combination": ""
         }
@@ -15969,30 +15834,6 @@
       },
       {
         "sourceKind": "drop",
-        "source": "CalamityMod/Orthocera",
-        "item": "CalamityMod/CorrodedFossil",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/SulphurousSkater",
-        "item": "CalamityMod/CorrodedFossil",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
         "source": "Terraria/TheDestroyer",
         "item": "Terraria/DestroyerMasterTrophy",
         "condition": {
@@ -18105,30 +17946,6 @@
       },
       {
         "sourceKind": "drop",
-        "source": "CalamityMod/ShockstormShuttle",
-        "item": "Terraria/MartianConduitPlating",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
-        "source": "CalamityMod/ShockstormShuttle",
-        "item": "CalamityMod/ExodiumCluster",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
         "source": "Terraria/MartianSaucerCore",
         "item": "Terraria/UFOMasterTrophy",
         "condition": {
@@ -18633,18 +18450,6 @@
       },
       {
         "sourceKind": "drop",
-        "source": "CalamityMod/FlakCrab",
-        "item": "CalamityMod/CorrodedFossil",
-        "condition": {
-          "type": "CalamityMod.DropHelper+LambdaDropRuleCondition",
-          "description": null,
-          "key": "",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "drop",
         "source": "CalamityMod/Mauler",
         "item": "CalamityMod/MaulerRelic",
         "condition": {
@@ -18959,16 +18764,6 @@
       {
         "stage": "start",
         "id": "CalamityMod/StarterBag",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/LightningWhelkShell",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/TulipShell",
         "reason": "not combat equipment"
       },
       {
@@ -19884,16 +19679,6 @@
       {
         "stage": "start",
         "id": "Terraria/PeddlersHat",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/DemonTorch",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenTorch",
         "reason": "not combat equipment"
       },
       {
@@ -21788,12 +21573,22 @@
       },
       {
         "stage": "start",
+        "id": "Terraria/DemonTorch",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/BlueTorch",
         "reason": "not combat equipment"
       },
       {
         "stage": "start",
         "id": "Terraria/RedTorch",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/GreenTorch",
         "reason": "not combat equipment"
       },
       {
@@ -26333,76 +26128,6 @@
       },
       {
         "stage": "start",
-        "id": "Terraria/DungeonShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenBrickPlatform",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/WoodShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/CorruptionChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GoldChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/JungleChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/WaterChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenDungeonDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/ObsidianDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenDungeonCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/ObsidianCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/DeadMansChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/DungeonDesertChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/PressureTrack",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
         "id": "Terraria/CapricornLegs",
         "reason": "not combat equipment"
       },
@@ -26448,11 +26173,6 @@
       },
       {
         "stage": "start",
-        "id": "Terraria/GreenBrick",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
         "id": "Terraria/AmethystStoneBlock",
         "reason": "not combat equipment"
       },
@@ -26484,26 +26204,6 @@
       {
         "stage": "start",
         "id": "Terraria/AmberStoneBlock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/CrackedGreenBrick",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenBrickWall",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenTiledWall",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenSlabWall",
         "reason": "not combat equipment"
       },
       {
@@ -26689,16 +26389,6 @@
       {
         "stage": "start",
         "id": "Terraria/GlassWorkBench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenDungeonChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/ToiletDungeonGreen",
         "reason": "not combat equipment"
       },
       {
@@ -27793,26 +27483,6 @@
       },
       {
         "stage": "start",
-        "id": "Terraria/AncientGreenDungeonBrick",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenBrickWallUnsafe",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenSlabWallUnsafe",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenTiledWallUnsafe",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
         "id": "Terraria/WaterBucket",
         "reason": "not combat equipment"
       },
@@ -27849,11 +27519,6 @@
       {
         "stage": "start",
         "id": "Terraria/AmberStoneWallEcho",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/AncientGreenDungeonBrickWall",
         "reason": "not combat equipment"
       },
       {
@@ -27944,11 +27609,6 @@
       {
         "stage": "start",
         "id": "Terraria/PumpkinSink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GreenDungeonSink",
         "reason": "not combat equipment"
       },
       {
@@ -30003,11 +29663,6 @@
       },
       {
         "stage": "skeletron",
-        "id": "Terraria/LihzahrdPressurePlate",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
         "id": "Terraria/LockBox",
         "reason": "not combat equipment"
       },
@@ -30183,11 +29838,6 @@
       },
       {
         "stage": "skeletron",
-        "id": "Terraria/Fake_GoldChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
         "id": "Terraria/Fake_EbonwoodChest",
         "reason": "not combat equipment"
       },
@@ -30204,21 +29854,6 @@
       {
         "stage": "skeletron",
         "id": "Terraria/Fake_ShadewoodChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
-        "id": "Terraria/Fake_WaterChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
-        "id": "Terraria/Fake_JungleChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
-        "id": "Terraria/Fake_CorruptionChest",
         "reason": "not combat equipment"
       },
       {
@@ -30244,11 +29879,6 @@
       {
         "stage": "skeletron",
         "id": "Terraria/Fake_SlimeChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
-        "id": "Terraria/Fake_GreenDungeonChest",
         "reason": "not combat equipment"
       },
       {
@@ -30298,17 +29928,17 @@
       },
       {
         "stage": "skeletron",
-        "id": "Terraria/Fake_DungeonDesertChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "skeletron",
         "id": "Terraria/Fake_CoralChest",
         "reason": "not combat equipment"
       },
       {
         "stage": "skeletron",
         "id": "Terraria/Fake_AshWoodChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "skeletron",
+        "id": "Terraria/PressureTrack",
         "reason": "not combat equipment"
       },
       {
@@ -30928,6 +30558,16 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "CalamityMod/EssenceofSunlight",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/TurtleShell",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "CalamityMod/MolluskHusk",
         "reason": "not combat equipment"
       },
@@ -31004,11 +30644,6 @@
       {
         "stage": "wall-of-flesh",
         "id": "CalamityMod/EssenceofEleum",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "wall-of-flesh",
-        "id": "Terraria/TurtleShell",
         "reason": "not combat equipment"
       },
       {
@@ -31193,11 +30828,6 @@
       },
       {
         "stage": "wall-of-flesh",
-        "id": "CalamityMod/EssenceofSunlight",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "wall-of-flesh",
         "id": "Terraria/CrystalShard",
         "reason": "not combat equipment"
       },
@@ -31234,6 +30864,11 @@
       {
         "stage": "wall-of-flesh",
         "id": "Terraria/SummonerEmblem",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "CalamityMod/HermitsBoxofOneHundredMedicines",
         "reason": "not combat equipment"
       },
       {
@@ -32378,7 +32013,17 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "Terraria/CorruptionChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "Terraria/CrimsonChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/DungeonDesertChest",
         "reason": "not combat equipment"
       },
       {
@@ -32389,6 +32034,11 @@
       {
         "stage": "wall-of-flesh",
         "id": "Terraria/HallowedChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/JungleChest",
         "reason": "not combat equipment"
       },
       {
@@ -32423,6 +32073,16 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "Terraria/Fake_JungleChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Fake_CorruptionChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "Terraria/Fake_CrimsonChest",
         "reason": "not combat equipment"
       },
@@ -32434,6 +32094,11 @@
       {
         "stage": "wall-of-flesh",
         "id": "Terraria/Fake_FrozenChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Fake_DungeonDesertChest",
         "reason": "not combat equipment"
       },
       {
@@ -33148,7 +32813,17 @@
       },
       {
         "stage": "destroyer",
+        "id": "Terraria/WoodShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "destroyer",
         "id": "Terraria/BrassShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "destroyer",
+        "id": "Terraria/DungeonShelf",
         "reason": "not combat equipment"
       },
       {
@@ -35418,11 +35093,6 @@
       },
       {
         "stage": "astrum-aureus",
-        "id": "CalamityMod/AstralOre",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "astrum-aureus",
         "id": "CalamityMod/AstrumAureusBag",
         "reason": "not combat equipment"
       },
@@ -35443,22 +35113,12 @@
       },
       {
         "stage": "astrum-aureus",
-        "id": "CalamityMod/AstralBlueDye",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "astrum-aureus",
-        "id": "CalamityMod/AstralOrangeDye",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "astrum-aureus",
-        "id": "CalamityMod/AstralSwirlDye",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "astrum-aureus",
         "id": "CalamityMod/LoreAstrumAureus",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "golem",
+        "id": "CalamityMod/ScoriaOre",
         "reason": "not combat equipment"
       },
       {
@@ -35599,11 +35259,6 @@
       {
         "stage": "golem",
         "id": "CalamityMod/MartianDistressRemote",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "golem",
-        "id": "CalamityMod/ScoriaOre",
         "reason": "not combat equipment"
       },
       {
@@ -36693,32 +36348,7 @@
       },
       {
         "stage": "lunatic-cultist",
-        "id": "CalamityMod/AstralBar",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "lunatic-cultist",
         "id": "CalamityMod/ExoticPheromones",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "lunatic-cultist",
-        "id": "CalamityMod/Starcore",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "lunatic-cultist",
-        "id": "CalamityMod/AstralHamaxe",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "lunatic-cultist",
-        "id": "CalamityMod/AstralPickaxe",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "lunatic-cultist",
-        "id": "CalamityMod/Cosmolight",
         "reason": "not combat equipment"
       },
       {
@@ -36753,6 +36383,11 @@
       },
       {
         "stage": "astrum-deus",
+        "id": "CalamityMod/AstralOre",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
         "id": "CalamityMod/AstrumDeusBag",
         "reason": "not combat equipment"
       },
@@ -36779,6 +36414,51 @@
       {
         "stage": "astrum-deus",
         "id": "CalamityMod/LoreAstralInfection",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralBlueDye",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralOrangeDye",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralSwirlDye",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralBar",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/Starcore",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralHamaxe",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/AstralPickaxe",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "astrum-deus",
+        "id": "CalamityMod/Cosmolight",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "moon-lord",
+        "id": "CalamityMod/ExodiumCluster",
         "reason": "not combat equipment"
       },
       {
@@ -36874,11 +36554,6 @@
       {
         "stage": "moon-lord",
         "id": "Terraria/MusicBoxCredits",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "moon-lord",
-        "id": "CalamityMod/ExodiumCluster",
         "reason": "not combat equipment"
       },
       {
@@ -39003,10 +38678,6 @@
         "stage": "start",
         "via": "npc:CalamityMod/Gnasher"
       },
-      "Terraria/Gatligator": {
-        "stage": "start",
-        "via": "npc:CalamityMod/Trasher"
-      },
       "Terraria/BananaSplit": {
         "stage": "start",
         "via": "npc:Terraria/Antlion"
@@ -39406,7 +39077,7 @@
         "stage": "start",
         "via": "shop:Terraria/ArmsDealer",
         "evidence": {
-          "kind": "shop",
+          "kind": "observed-shop",
           "conditions": [
             {
               "type": "Terraria.Condition",
@@ -42697,6 +42368,10 @@
         "stage": "slime-god",
         "via": "recipe:CalamityMod/PurifiedGel+CalamityMod/BlightedGel"
       },
+      "Terraria/Gatligator": {
+        "stage": "wall-of-flesh",
+        "via": "npc:CalamityMod/Trasher"
+      },
       "CalamityMod/ElephantKiller": {
         "stage": "wall-of-flesh",
         "via": "npc:CalamityMod/ShadySalesman"
@@ -45625,6 +45300,10 @@
         "stage": "calamitas-clone",
         "via": "recipe:Terraria/MolotovCocktail+CalamityMod/SolarVeil"
       },
+      "CalamityMod/Hellkite": {
+        "stage": "plantera",
+        "via": "npc:CalamityMod/RenegadeWarlock"
+      },
       "CalamityMod/MantisClaws": {
         "stage": "plantera",
         "via": "npc:CalamityMod/MantisShrimp"
@@ -48050,10 +47729,6 @@
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/GrandGelatin+CalamityMod/Baroclaw+CalamityMod/GiantTortoiseShell+CalamityMod/MolluskHusk+CalamityMod/MeldBlob"
       },
-      "CalamityMod/EtherealCore": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar+Terraria/FragmentNebula+Terraria/FallenStar"
-      },
       "CalamityMod/Apathanull": {
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/SpellTome+CalamityMod/MeldBlob"
@@ -48066,10 +47741,6 @@
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/GleamingMagnolia+Terraria/FragmentNebula"
       },
-      "CalamityMod/AstralStaff": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
       "CalamityMod/PlasmaRifle": {
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/ToxicFlask+Terraria/LaserRifle+Terraria/FragmentVortex"
@@ -48077,10 +47748,6 @@
       "CalamityMod/TheSwarmer": {
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/BeeGun+Terraria/WaspGun+Terraria/FragmentStardust"
-      },
-      "CalamityMod/AstralPike": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
       },
       "CalamityMod/BalefulHarvester": {
         "stage": "lunatic-cultist",
@@ -48094,10 +47761,6 @@
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/MajesticGuard+Terraria/FragmentNebula"
       },
-      "CalamityMod/OmegaBiomeBlade": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/TrueBiomeBlade+CalamityMod/AstralBar+CalamityMod/LifeAlloy+CalamityMod/CoreofCalamity"
-      },
       "CalamityMod/StormRuler": {
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/StormSaber+CalamityMod/WindBlade+Terraria/FragmentVortex"
@@ -48105,10 +47768,6 @@
       "CalamityMod/TenebreusTides": {
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/AmidiasTrident+CalamityMod/Atlantis+Terraria/InfluxWaver+CalamityMod/Lumenyl"
-      },
-      "CalamityMod/AstralBlaster": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
       },
       "CalamityMod/ConferenceCall": {
         "stage": "lunatic-cultist",
@@ -48134,10 +47793,6 @@
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/Xenopopper+Terraria/FragmentVortex"
       },
-      "CalamityMod/RadiantStar": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/Prismalline+CalamityMod/AstralBar+Terraria/FallenStar+CalamityMod/StarblightSoot"
-      },
       "CalamityMod/ShardofAntumbra": {
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/MeldBlob"
@@ -48149,34 +47804,6 @@
       "CalamityMod/EyeofMagnus": {
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/LunicEye+Terraria/FragmentNebula"
-      },
-      "CalamityMod/DeificAmulet": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:Terraria/StarVeil+Terraria/SweetheartNecklace+CalamityMod/AstralBar"
-      },
-      "CalamityMod/AstralHelm": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
-      "CalamityMod/AstralBreastplate": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
-      "CalamityMod/AstralLeggings": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
-      "CalamityMod/LunicCorpsHelmet": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:Terraria/NightVisionHelmet+CalamityMod/AstralBar+Terraria/ChlorophyteBar+Terraria/Glass"
-      },
-      "CalamityMod/LunicCorpsVest": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/RoverDrive+CalamityMod/AstralBar+Terraria/ChlorophyteBar"
-      },
-      "CalamityMod/LunicCorpsBoots": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar+Terraria/ChlorophyteBar"
       },
       "CalamityMod/TheMicrowave": {
         "stage": "astrum-deus",
@@ -48201,6 +47828,58 @@
       "CalamityMod/HideofAstrumDeus": {
         "stage": "astrum-deus",
         "via": "container:CalamityMod/AstrumDeusBag"
+      },
+      "CalamityMod/EtherealCore": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar+Terraria/FragmentNebula+Terraria/FallenStar"
+      },
+      "CalamityMod/AstralStaff": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/AstralPike": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/OmegaBiomeBlade": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/TrueBiomeBlade+CalamityMod/AstralBar+CalamityMod/LifeAlloy+CalamityMod/CoreofCalamity"
+      },
+      "CalamityMod/AstralBlaster": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/RadiantStar": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/Prismalline+CalamityMod/AstralBar+Terraria/FallenStar+CalamityMod/StarblightSoot"
+      },
+      "CalamityMod/DeificAmulet": {
+        "stage": "astrum-deus",
+        "via": "recipe:Terraria/StarVeil+Terraria/SweetheartNecklace+CalamityMod/AstralBar"
+      },
+      "CalamityMod/AstralHelm": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/AstralBreastplate": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/AstralLeggings": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/LunicCorpsHelmet": {
+        "stage": "astrum-deus",
+        "via": "recipe:Terraria/NightVisionHelmet+CalamityMod/AstralBar+Terraria/ChlorophyteBar+Terraria/Glass"
+      },
+      "CalamityMod/LunicCorpsVest": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/RoverDrive+CalamityMod/AstralBar+Terraria/ChlorophyteBar"
+      },
+      "CalamityMod/LunicCorpsBoots": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar+Terraria/ChlorophyteBar"
       },
       "Terraria/Meowmere": {
         "stage": "moon-lord",
@@ -48579,10 +48258,6 @@
       "CalamityMod/GuidelightofOblivion": {
         "stage": "providence",
         "via": "npc:CalamityMod/Scryllar"
-      },
-      "CalamityMod/Hellkite": {
-        "stage": "providence",
-        "via": "npc:CalamityMod/RenegadeWarlock"
       },
       "CalamityMod/BloodflareCore": {
         "stage": "providence",
@@ -50609,14 +50284,6 @@
         "stage": "start",
         "via": "starting-item"
       },
-      "Terraria/LightningWhelkShell": {
-        "stage": "start",
-        "via": "tile:Terraria/BeachPiles"
-      },
-      "Terraria/TulipShell": {
-        "stage": "start",
-        "via": "tile:Terraria/BeachPiles"
-      },
       "Terraria/SpiffoPlush": {
         "stage": "start",
         "via": "npc:Terraria/Zombie"
@@ -51357,14 +51024,6 @@
       "Terraria/PeddlersHat": {
         "stage": "start",
         "via": "npc:Terraria/TravellingMerchant"
-      },
-      "Terraria/DemonTorch": {
-        "stage": "start",
-        "via": "tile:Terraria/Torches"
-      },
-      "Terraria/GreenTorch": {
-        "stage": "start",
-        "via": "tile:Terraria/Torches"
       },
       "Terraria/GoodieBag": {
         "stage": "start",
@@ -54398,6 +54057,10 @@
         "stage": "start",
         "via": "recipe:Terraria/PinkGel+Terraria/Wood"
       },
+      "Terraria/DemonTorch": {
+        "stage": "start",
+        "via": "recipe:Terraria/Torch+Terraria/Obsidian"
+      },
       "Terraria/BlueTorch": {
         "stage": "start",
         "via": "recipe:Terraria/Torch+Terraria/Sapphire"
@@ -54405,6 +54068,10 @@
       "Terraria/RedTorch": {
         "stage": "start",
         "via": "recipe:Terraria/Torch+Terraria/Ruby"
+      },
+      "Terraria/GreenTorch": {
+        "stage": "start",
+        "via": "recipe:Terraria/Torch+Terraria/Emerald"
       },
       "Terraria/YellowTorch": {
         "stage": "start",
@@ -58034,62 +57701,6 @@
         "stage": "start",
         "via": "shimmer:Terraria/WhoopieCushion"
       },
-      "Terraria/DungeonShelf": {
-        "stage": "start",
-        "via": "tile:Terraria/Platforms"
-      },
-      "Terraria/GreenBrickPlatform": {
-        "stage": "start",
-        "via": "tile:Terraria/Platforms"
-      },
-      "Terraria/WoodShelf": {
-        "stage": "start",
-        "via": "tile:Terraria/Platforms"
-      },
-      "Terraria/CorruptionChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers"
-      },
-      "Terraria/GoldChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers"
-      },
-      "Terraria/JungleChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers"
-      },
-      "Terraria/WaterChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers"
-      },
-      "Terraria/GreenDungeonDresser": {
-        "stage": "start",
-        "via": "tile:Terraria/Dressers"
-      },
-      "Terraria/ObsidianDresser": {
-        "stage": "start",
-        "via": "tile:Terraria/Dressers"
-      },
-      "Terraria/GreenDungeonCandle": {
-        "stage": "start",
-        "via": "tile:Terraria/Candles"
-      },
-      "Terraria/ObsidianCandle": {
-        "stage": "start",
-        "via": "tile:Terraria/Candles"
-      },
-      "Terraria/DeadMansChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers2"
-      },
-      "Terraria/DungeonDesertChest": {
-        "stage": "start",
-        "via": "tile:Terraria/Containers2"
-      },
-      "Terraria/PressureTrack": {
-        "stage": "start",
-        "via": "tile:Terraria/MinecartTrack"
-      },
       "Terraria/CapricornLegs": {
         "stage": "start",
         "via": "container:Terraria/CapricornTail"
@@ -58126,10 +57737,6 @@
         "stage": "start",
         "via": "recipe:Terraria/ReefBlock"
       },
-      "Terraria/GreenBrick": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrickPlatform"
-      },
       "Terraria/AmethystStoneBlock": {
         "stage": "start",
         "via": "recipe:Terraria/Amethyst+Terraria/StoneBlock"
@@ -58157,22 +57764,6 @@
       "Terraria/AmberStoneBlock": {
         "stage": "start",
         "via": "recipe:Terraria/Amber+Terraria/StoneBlock"
-      },
-      "Terraria/CrackedGreenBrick": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick"
-      },
-      "Terraria/GreenBrickWall": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick"
-      },
-      "Terraria/GreenTiledWall": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick"
-      },
-      "Terraria/GreenSlabWall": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick"
       },
       "Terraria/StoneSlab": {
         "stage": "start",
@@ -58321,14 +57912,6 @@
       "Terraria/GlassWorkBench": {
         "stage": "start",
         "via": "recipe:Terraria/Glass"
-      },
-      "Terraria/GreenDungeonChest": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick+Terraria/IronBar"
-      },
-      "Terraria/ToiletDungeonGreen": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick"
       },
       "Terraria/PlaguebringerChestplate": {
         "stage": "start",
@@ -59202,22 +58785,6 @@
         "stage": "start",
         "via": "shimmer:CalamityMod/Navyplate"
       },
-      "Terraria/AncientGreenDungeonBrick": {
-        "stage": "start",
-        "via": "shimmer:Terraria/GreenBrick"
-      },
-      "Terraria/GreenBrickWallUnsafe": {
-        "stage": "start",
-        "via": "shimmer:Terraria/GreenBrickWall"
-      },
-      "Terraria/GreenSlabWallUnsafe": {
-        "stage": "start",
-        "via": "shimmer:Terraria/GreenSlabWall"
-      },
-      "Terraria/GreenTiledWallUnsafe": {
-        "stage": "start",
-        "via": "shimmer:Terraria/GreenTiledWall"
-      },
       "Terraria/WaterBucket": {
         "stage": "start",
         "via": "shimmer:Terraria/HoneyBucket"
@@ -59249,10 +58816,6 @@
       "Terraria/AmberStoneWallEcho": {
         "stage": "start",
         "via": "recipe:Terraria/AmberStoneBlock"
-      },
-      "Terraria/AncientGreenDungeonBrickWall": {
-        "stage": "start",
-        "via": "recipe:Terraria/AncientGreenDungeonBrick"
       },
       "Terraria/WoodenSink": {
         "stage": "start",
@@ -59325,10 +58888,6 @@
       "Terraria/PumpkinSink": {
         "stage": "start",
         "via": "recipe:Terraria/Pumpkin+Terraria/WaterBucket"
-      },
-      "Terraria/GreenDungeonSink": {
-        "stage": "start",
-        "via": "recipe:Terraria/GreenBrick+Terraria/WaterBucket"
       },
       "Terraria/MetalSink": {
         "stage": "start",
@@ -62070,10 +61629,6 @@
         "stage": "skeletron",
         "via": "fishing"
       },
-      "Terraria/LihzahrdPressurePlate": {
-        "stage": "skeletron",
-        "via": "tile:Terraria/PressurePlates"
-      },
       "Terraria/LockBox": {
         "stage": "skeletron",
         "via": "container:Terraria/DungeonFishingCrate"
@@ -62214,10 +61769,6 @@
         "stage": "skeletron",
         "via": "recipe:Terraria/Chest+Terraria/Wire"
       },
-      "Terraria/Fake_GoldChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/GoldChest+Terraria/Wire"
-      },
       "Terraria/Fake_EbonwoodChest": {
         "stage": "skeletron",
         "via": "recipe:Terraria/EbonwoodChest+Terraria/Wire"
@@ -62233,18 +61784,6 @@
       "Terraria/Fake_ShadewoodChest": {
         "stage": "skeletron",
         "via": "recipe:Terraria/ShadewoodChest+Terraria/Wire"
-      },
-      "Terraria/Fake_WaterChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/WaterChest+Terraria/Wire"
-      },
-      "Terraria/Fake_JungleChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/JungleChest+Terraria/Wire"
-      },
-      "Terraria/Fake_CorruptionChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/CorruptionChest+Terraria/Wire"
       },
       "Terraria/Fake_DynastyChest": {
         "stage": "skeletron",
@@ -62265,10 +61804,6 @@
       "Terraria/Fake_SlimeChest": {
         "stage": "skeletron",
         "via": "recipe:Terraria/SlimeChest+Terraria/Wire"
-      },
-      "Terraria/Fake_GreenDungeonChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/GreenDungeonChest+Terraria/Wire"
       },
       "Terraria/Fake_CactusChest": {
         "stage": "skeletron",
@@ -62306,10 +61841,6 @@
         "stage": "skeletron",
         "via": "recipe:Terraria/BambooChest+Terraria/Wire"
       },
-      "Terraria/Fake_DungeonDesertChest": {
-        "stage": "skeletron",
-        "via": "recipe:Terraria/DungeonDesertChest+Terraria/Wire"
-      },
       "Terraria/Fake_CoralChest": {
         "stage": "skeletron",
         "via": "recipe:Terraria/CoralChest+Terraria/Wire"
@@ -62317,6 +61848,10 @@
       "Terraria/Fake_AshWoodChest": {
         "stage": "skeletron",
         "via": "recipe:Terraria/AshWoodChest+Terraria/Wire"
+      },
+      "Terraria/PressureTrack": {
+        "stage": "skeletron",
+        "via": "recipe:Terraria/MinecartTrack+Terraria/GrayPressurePlate"
       },
       "Terraria/TeaKettle": {
         "stage": "skeletron",
@@ -62810,9 +62345,17 @@
         "stage": "wall-of-flesh",
         "via": "npc:CalamityMod/CalamityEye"
       },
+      "CalamityMod/EssenceofSunlight": {
+        "stage": "wall-of-flesh",
+        "via": "npc:CalamityMod/Sunskater"
+      },
+      "Terraria/TurtleShell": {
+        "stage": "wall-of-flesh",
+        "via": "npc:CalamityMod/Gnasher"
+      },
       "CalamityMod/MolluskHusk": {
         "stage": "wall-of-flesh",
-        "via": "npc:CalamityMod/GiantClam"
+        "via": "npc:CalamityMod/Clam"
       },
       "Terraria/CursedFlame": {
         "stage": "wall-of-flesh",
@@ -62873,10 +62416,6 @@
       "CalamityMod/EssenceofEleum": {
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/SnowmanGangsta"
-      },
-      "Terraria/TurtleShell": {
-        "stage": "wall-of-flesh",
-        "via": "npc:Terraria/GiantTortoise"
       },
       "Terraria/SpiderFang": {
         "stage": "wall-of-flesh",
@@ -63112,10 +62651,6 @@
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/RockGolem"
       },
-      "CalamityMod/EssenceofSunlight": {
-        "stage": "wall-of-flesh",
-        "via": "npc:CalamityMod/CloudElemental"
-      },
       "Terraria/CrystalShard": {
         "stage": "wall-of-flesh",
         "via": "npc:CalamityMod/CrawlerCrystal"
@@ -63145,6 +62680,10 @@
         "via": "npc:Terraria/WallofFlesh"
       },
       "Terraria/SummonerEmblem": {
+        "stage": "wall-of-flesh",
+        "via": "npc:Terraria/WallofFlesh"
+      },
+      "CalamityMod/HermitsBoxofOneHundredMedicines": {
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/WallofFlesh"
       },
@@ -65013,9 +64552,17 @@
         "stage": "wall-of-flesh",
         "via": "shimmer:Terraria/CobaltBrick"
       },
+      "Terraria/CorruptionChest": {
+        "stage": "wall-of-flesh",
+        "via": "shimmer:Terraria/CorruptionKey"
+      },
       "Terraria/CrimsonChest": {
         "stage": "wall-of-flesh",
         "via": "shimmer:Terraria/CrimsonKey"
+      },
+      "Terraria/DungeonDesertChest": {
+        "stage": "wall-of-flesh",
+        "via": "shimmer:Terraria/DungeonDesertKey"
       },
       "Terraria/FrozenChest": {
         "stage": "wall-of-flesh",
@@ -65024,6 +64571,10 @@
       "Terraria/HallowedChest": {
         "stage": "wall-of-flesh",
         "via": "shimmer:Terraria/HallowedKey"
+      },
+      "Terraria/JungleChest": {
+        "stage": "wall-of-flesh",
+        "via": "shimmer:Terraria/JungleKey"
       },
       "Terraria/ShimmerCloak": {
         "stage": "wall-of-flesh",
@@ -65049,6 +64600,14 @@
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/AncientCobaltBrick"
       },
+      "Terraria/Fake_JungleChest": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/JungleChest+Terraria/Wire"
+      },
+      "Terraria/Fake_CorruptionChest": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/CorruptionChest+Terraria/Wire"
+      },
       "Terraria/Fake_CrimsonChest": {
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/CrimsonChest+Terraria/Wire"
@@ -65060,6 +64619,10 @@
       "Terraria/Fake_FrozenChest": {
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/FrozenChest+Terraria/Wire"
+      },
+      "Terraria/Fake_DungeonDesertChest": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/DungeonDesertChest+Terraria/Wire"
       },
       "Terraria/AdamantiteForge": {
         "stage": "wall-of-flesh",
@@ -66153,9 +65716,17 @@
         "stage": "destroyer",
         "via": "recipe:Terraria/Wood"
       },
+      "Terraria/WoodShelf": {
+        "stage": "destroyer",
+        "via": "recipe:Terraria/Wood"
+      },
       "Terraria/BrassShelf": {
         "stage": "destroyer",
         "via": "recipe:Terraria/CopperBrick"
+      },
+      "Terraria/DungeonShelf": {
+        "stage": "destroyer",
+        "via": "recipe:Terraria/Wood"
       },
       "Terraria/MetalShelf": {
         "stage": "destroyer",
@@ -68478,10 +68049,6 @@
         "stage": "leviathan-anahita",
         "via": "recipe:CalamityMod/Driftwood+CalamityMod/AbyssGravel+CalamityMod/Lumenyl"
       },
-      "CalamityMod/AstralOre": {
-        "stage": "astrum-aureus",
-        "via": "npc:CalamityMod/AstralSlime"
-      },
       "CalamityMod/AstrumAureusBag": {
         "stage": "astrum-aureus",
         "via": "npc:CalamityMod/AstrumAureus"
@@ -68498,21 +68065,13 @@
         "stage": "astrum-aureus",
         "via": "npc:CalamityMod/AstrumAureus"
       },
-      "CalamityMod/AstralBlueDye": {
-        "stage": "astrum-aureus",
-        "via": "recipe:Terraria/BottledWater+CalamityMod/AstralOre"
-      },
-      "CalamityMod/AstralOrangeDye": {
-        "stage": "astrum-aureus",
-        "via": "recipe:Terraria/BottledWater+CalamityMod/AstralOre"
-      },
-      "CalamityMod/AstralSwirlDye": {
-        "stage": "astrum-aureus",
-        "via": "recipe:CalamityMod/AstralBlueDye+CalamityMod/AstralOrangeDye"
-      },
       "CalamityMod/LoreAstrumAureus": {
         "stage": "astrum-aureus",
         "via": "recipe:CalamityMod/AstrumAureusTrophy"
+      },
+      "CalamityMod/ScoriaOre": {
+        "stage": "golem",
+        "via": "npc:CalamityMod/DevilFish"
       },
       "Terraria/MartianConduitPlating": {
         "stage": "golem",
@@ -68737,10 +68296,6 @@
           "prerequisites": [],
           "currencyItems": null
         }
-      },
-      "CalamityMod/ScoriaOre": {
-        "stage": "golem",
-        "via": "manifest"
       },
       "Terraria/MartianPlatform": {
         "stage": "golem",
@@ -69721,29 +69276,9 @@
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/AncientCultistTrophy"
       },
-      "CalamityMod/AstralBar": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralOre+CalamityMod/StarblightSoot"
-      },
       "CalamityMod/ExoticPheromones": {
         "stage": "lunatic-cultist",
         "via": "recipe:CalamityMod/LifeAlloy+Terraria/FragmentSolar"
-      },
-      "CalamityMod/Starcore": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar+CalamityMod/AureusCell+CalamityMod/StarblightSoot"
-      },
-      "CalamityMod/AstralHamaxe": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
-      "CalamityMod/AstralPickaxe": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/AstralBar"
-      },
-      "CalamityMod/Cosmolight": {
-        "stage": "lunatic-cultist",
-        "via": "recipe:CalamityMod/Bakidon+Terraria/Sundial+CalamityMod/AstralBar+Terraria/FragmentSolar"
       },
       "CalamityMod/Respiteblock": {
         "stage": "lunatic-cultist",
@@ -69769,6 +69304,10 @@
         "stage": "lunatic-cultist",
         "via": "recipe:Terraria/SolarDye+Terraria/VortexDye+Terraria/NebulaDye+Terraria/StardustDye+CalamityMod/MeldDye"
       },
+      "CalamityMod/AstralOre": {
+        "stage": "astrum-deus",
+        "via": "npc:CalamityMod/AstralSlime"
+      },
       "CalamityMod/AstrumDeusBag": {
         "stage": "astrum-deus",
         "via": "npc:CalamityMod/AstrumDeusHead"
@@ -69792,6 +69331,42 @@
       "CalamityMod/LoreAstralInfection": {
         "stage": "astrum-deus",
         "via": "npc:CalamityMod/AstrumDeusHead"
+      },
+      "CalamityMod/AstralBlueDye": {
+        "stage": "astrum-deus",
+        "via": "recipe:Terraria/BottledWater+CalamityMod/AstralOre"
+      },
+      "CalamityMod/AstralOrangeDye": {
+        "stage": "astrum-deus",
+        "via": "recipe:Terraria/BottledWater+CalamityMod/AstralOre"
+      },
+      "CalamityMod/AstralSwirlDye": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBlueDye+CalamityMod/AstralOrangeDye"
+      },
+      "CalamityMod/AstralBar": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralOre+CalamityMod/StarblightSoot"
+      },
+      "CalamityMod/Starcore": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar+CalamityMod/AureusCell+CalamityMod/StarblightSoot"
+      },
+      "CalamityMod/AstralHamaxe": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/AstralPickaxe": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/AstralBar"
+      },
+      "CalamityMod/Cosmolight": {
+        "stage": "astrum-deus",
+        "via": "recipe:CalamityMod/Bakidon+Terraria/Sundial+CalamityMod/AstralBar+Terraria/FragmentSolar"
+      },
+      "CalamityMod/ExodiumCluster": {
+        "stage": "moon-lord",
+        "via": "npc:CalamityMod/ShockstormShuttle"
       },
       "CalamityMod/UnholyEssence": {
         "stage": "moon-lord",
@@ -70008,10 +69583,6 @@
           "prerequisites": [],
           "currencyItems": null
         }
-      },
-      "CalamityMod/ExodiumCluster": {
-        "stage": "moon-lord",
-        "via": "manifest"
       },
       "Terraria/GravityGlobe": {
         "stage": "moon-lord",
@@ -74449,14 +74020,28 @@
         "reason": "recommendation precedes proven availability"
       },
       {
-        "id": "CalamityMod/Hellkite",
-        "factualStage": "providence",
-        "recommendedStage": "astrum-aureus",
-        "wikiStage": "pre-golem",
+        "id": "CalamityMod/HideofAstrumDeus",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
         "reason": "recommendation precedes proven availability"
       },
       {
-        "id": "CalamityMod/HideofAstrumDeus",
+        "id": "CalamityMod/LunicCorpsHelmet",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/LunicCorpsVest",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/LunicCorpsBoots",
         "factualStage": "astrum-deus",
         "recommendedStage": "lunatic-cultist",
         "wikiStage": "pre-moonlord",
@@ -74470,7 +74055,42 @@
         "reason": "recommendation precedes proven availability"
       },
       {
+        "id": "CalamityMod/RadiantStar",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
         "id": "CalamityMod/RegulusRiot",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/AstralHelm",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/AstralBreastplate",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/AstralLeggings",
+        "factualStage": "astrum-deus",
+        "recommendedStage": "lunatic-cultist",
+        "wikiStage": "pre-moonlord",
+        "reason": "recommendation precedes proven availability"
+      },
+      {
+        "id": "CalamityMod/DeificAmulet",
         "factualStage": "astrum-deus",
         "recommendedStage": "lunatic-cultist",
         "wikiStage": "pre-moonlord",
@@ -75774,30 +75394,24 @@
     },
     "unassignedVanillaNpcSourceCount": 152,
     "manualAvailabilityPriority": {
-      "automaticItems": 5643,
+      "automaticItems": 5632,
       "automaticSources": 578,
-      "automaticStations": 868,
+      "automaticStations": 866,
       "suppressed": {
         "itemStages": [
           {
-            "value": "CalamityMod/BloodflareCore",
-            "manualStageId": "providence",
-            "automaticStageId": "providence",
-            "via": "npc:CalamityMod/RavagerBody"
-          },
-          {
-            "value": "CalamityMod/NecromanticGeode",
-            "manualStageId": "providence",
-            "automaticStageId": "providence",
-            "via": "container:CalamityMod/RavagerBag"
+            "value": "CalamityMod/ScoriaOre",
+            "manualStageId": "golem",
+            "automaticStageId": "golem",
+            "via": "npc:CalamityMod/DevilFish"
           }
         ],
         "sourceStages": [],
         "stationStages": []
       },
       "retained": {
-        "itemStages": 25,
-        "itemStageFloors": 12,
+        "itemStages": 24,
+        "itemStageFloors": 10,
         "sourceStages": 51,
         "stationStages": 2
       }

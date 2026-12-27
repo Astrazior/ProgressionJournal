@@ -948,43 +948,6 @@
       "reason": "The duplicate lambda rules only change drop chance before and after the world-evil boss; the weapons are obtainable from these pre-Hardmode Underworld enemies from the start."
     },
     {
-      "id": "acid-rain-lambda-drop",
-      "kind": "condition-stage",
-      "stageId": "eye-of-cthulhu",
-      "sources": [
-        "drop"
-      ],
-      "sourceIds": [
-        "CalamityMod/NuclearToad"
-      ],
-      "conditionTypes": [
-        "CalamityMod.DropHelper+LambdaDropRuleCondition"
-      ],
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/AcidRain",
-      "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-06-14",
-      "reason": "Nuclear Toad and its weapon drop are available in the first Acid Rain tier."
-    },
-    {
-      "id": "post-skeletron-abyss-lambda-drops",
-      "kind": "condition-stage",
-      "stageId": "skeletron",
-      "sources": [
-        "drop"
-      ],
-      "sourceIds": [
-        "CalamityMod/BoxJellyfish",
-        "CalamityMod/MirageJelly"
-      ],
-      "conditionTypes": [
-        "CalamityMod.DropHelper+LambdaDropRuleCondition"
-      ],
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/Abyss",
-      "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-06-14",
-      "reason": "The official Abyss enemy sources gate Abyss Shocker behind Skeletron."
-    },
-    {
       "id": "post-aureus-astral-lambda-drops",
       "kind": "condition-stage",
       "stageId": "astrum-aureus",
@@ -992,16 +955,9 @@
         "drop"
       ],
       "sourceIds": [
-        "CalamityMod/Aries",
-        "CalamityMod/Astraglomerate",
-        "CalamityMod/AstralSlime",
         "CalamityMod/AstralachneaGround",
         "CalamityMod/AstralachneaWall",
-        "CalamityMod/Atlas",
-        "CalamityMod/Hadarian",
-        "CalamityMod/Mantis",
-        "CalamityMod/Nova",
-        "CalamityMod/StellarCulex"
+        "CalamityMod/Nova"
       ],
       "conditionTypes": [
         "CalamityMod.DropHelper+LambdaDropRuleCondition"
@@ -1010,24 +966,6 @@
       "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
       "checkedAt": "2026-06-14",
       "reason": "The official Astral enemy loot definitions require Astrum Aureus to be defeated for these combat drops."
-    },
-    {
-      "id": "post-plantera-mantis-shrimp-drop",
-      "kind": "condition-stage",
-      "stageId": "plantera",
-      "sources": [
-        "drop"
-      ],
-      "sourceIds": [
-        "CalamityMod/MantisShrimp"
-      ],
-      "conditionTypes": [
-        "CalamityMod.DropHelper+LambdaDropRuleCondition"
-      ],
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/blob/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/NormalNPCs/MantisShrimp.cs",
-      "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-06-14",
-      "reason": "The official Mantis Shrimp loot definition requires Plantera for Mantis Claws."
     },
     {
       "id": "multipart-and-late-boss-lambda-drops",
@@ -1065,24 +1003,6 @@
       "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
       "checkedAt": "2026-06-14",
       "reason": "The official loot pool is emitted only by the last surviving Astrum Deus worm."
-    },
-    {
-      "id": "late-enemy-lambda-drops",
-      "kind": "condition-stage",
-      "stageId": "providence",
-      "sources": [
-        "drop"
-      ],
-      "sourceIds": [
-        "CalamityMod/RenegadeWarlock"
-      ],
-      "conditionTypes": [
-        "CalamityMod.DropHelper+LambdaDropRuleCondition"
-      ],
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/blob/31375a5a5e8085d6e234e42cc42e295407b404c6/NPCs/Crags/RenegadeWarlock.cs",
-      "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-06-14",
-      "reason": "The source enemy itself appears after Providence, which is later than the Plantera condition on its Hellkite drop."
     },
     {
       "id": "post-polterghast-eidolon-drop",
@@ -1213,7 +1133,7 @@
       "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/Items/TreasureBags",
       "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
       "checkedAt": "2026-06-14",
-      "reason": "Treasure bag drops inherit the encounter stage for difficulty or mode variants. Separate item floors cover the two Ravager rewards gated by downedProvidence."
+      "reason": "Difficulty and mode variants inherit the encounter stage. Explicit progression keys on individual drops can require a later stage."
     },
     {
       "id": "calamity-worldgen-and-lab-materials",
@@ -1374,19 +1294,6 @@
       "sourceVersion": "Calamity 2.2.1 / wiki.gg checked 2026-06-16",
       "checkedAt": "2026-06-16",
       "reason": "Necroplasm is dropped by post-Moon Lord enemies such as Phantom Spirits and Overloaded Soldiers; Polterghast is a later source, not the earliest source."
-    },
-    {
-      "id": "ravager-post-providence-rewards",
-      "kind": "item-floor",
-      "items": [
-        "CalamityMod/NecromanticGeode",
-        "CalamityMod/BloodflareCore"
-      ],
-      "stageId": "providence",
-      "sourceUrl": "https://calamitymod.wiki.gg/wiki/Necromantic_Geode",
-      "sourceVersion": "Calamity Mod 2.2.4 DLL, RavagerBag.ModifyItemLoot and RavagerBody.ModifyNPCLoot",
-      "checkedAt": "2026-12-27",
-      "reason": "RavagerBag checks downedProvidence for both rewards. The export gives the same unnamed lambda type for Fleshy Geode before Providence and these two rewards after her defeat. Gate only the latter so Bloodstone recipes inherit the correct stage."
     },
     {
       "id": "classless-weapons-as-shared-weapons",

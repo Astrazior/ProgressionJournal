@@ -11,7 +11,7 @@
   "readOnly": true,
   "sourceUrl": "https://calamitymod.wiki.gg/wiki/Bosses",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-12-27T18:05:13.226Z",
+  "generatedAtUtc": "2026-12-27T23:38:13.082Z",
   "requiredMods": [
     {
       "name": "CalamityMod",
@@ -1607,6 +1607,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "Bone",
+        "displayName": "Bone"
+      },
+      "sourceName": "Bone Block",
+      "sourceReference": "Terraria/BoneBlock",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Boomstick",
         "displayName": "Boomstick"
       },
@@ -1830,6 +1845,21 @@
           "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
         }
       ]
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "CopperCoin",
+        "displayName": "Copper Coin"
+      },
+      "sourceName": "Copper Coin",
+      "sourceReference": "Terraria/CopperCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -2787,6 +2817,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "PlatinumCoin",
+        "displayName": "Platinum Coin"
+      },
+      "sourceName": "Platinum Coin",
+      "sourceReference": "Terraria/PlatinumCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Plum",
         "displayName": "Plum"
       },
@@ -3016,6 +3061,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "SilverBullet",
+        "displayName": "Silver Bullet"
+      },
+      "sourceName": "Pots",
+      "sourceReference": "Terraria/Pots",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 10,
+      "stackMax": 20,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "SilverCoin",
         "displayName": "Silver Coin"
       },
@@ -3024,7 +3084,22 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 73,
+      "stackMax": 67,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "SilverCoin",
+        "displayName": "Silver Coin"
+      },
+      "sourceName": "Silver Coin",
+      "sourceReference": "Terraria/SilverCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
       "showDropRate": false,
       "conditions": []
     },
@@ -6216,12 +6291,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "providence",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "astrum-aureus",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Calamity Mod Wiki",
+          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Golem",
+            "ru-RU": "Голем"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -9606,7 +9694,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -12779,7 +12867,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -13082,7 +13170,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -17917,7 +18005,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -25537,25 +25625,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "rogue"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -37658,28 +37733,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee",
-            "ranged",
-            "magic",
-            "summoner",
-            "rogue"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -39179,24 +39238,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -41153,28 +41200,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee",
-            "ranged",
-            "magic",
-            "summoner",
-            "rogue"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -41374,7 +41405,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "start",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -44882,24 +44913,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -45765,28 +45784,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee",
-            "ranged",
-            "magic",
-            "summoner",
-            "rogue"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -50012,24 +50015,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -71849,28 +71840,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "lunatic-cultist",
+          "stageId": "astrum-deus",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee",
-            "ranged",
-            "magic",
-            "summoner",
-            "rogue"
-          ],
-          "sourceName": "Official Calamity Mod Wiki",
-          "sourceUrl": "https://calamitymod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
         {
           "stageId": "dragonfolly",
           "classes": [
@@ -91361,7 +91336,7 @@
         "summoner",
         "rogue"
       ],
-      "stageId": "lunatic-cultist",
+      "stageId": "astrum-deus",
       "itemGroups": [
         [
           {
