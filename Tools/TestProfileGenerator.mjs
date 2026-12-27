@@ -2535,6 +2535,15 @@ const mechanicalBossConditionCases = [
     }
   },
   {
+    itemId: "Test/StructuredAfterProgressionArgumentBlade",
+    expectedStageId: "twins",
+    condition: {
+      type: "ProgressionJournal.AfterProgression",
+      description: "Доступно после этапа: The Twins",
+      args: [{ literal: "The Twins" }]
+    }
+  },
+  {
     itemId: "Test/OldOnesArmyT2KeyBlade",
     expectedStageId: "twins",
     condition: {

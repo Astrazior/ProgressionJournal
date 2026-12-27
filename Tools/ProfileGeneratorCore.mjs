@@ -1976,10 +1976,15 @@ function hasMachineReadableShopConditions(shop, manifest) {
 
 function structuredConditionStageIndex(condition, manifest, stageIndexes) {
   if (condition.type !== "ProgressionJournal.AfterProgression") return -1;
-  const match = /^(?:available after|доступно после)\s*:\s*(.+)$/iu.exec(
+  const literalArguments = (condition.args ?? [])
+    .map(argument => argument?.literal)
+    .filter(value => typeof value === "string" && value.trim().length > 0);
+  const descriptionMatch = /^(?:available after|доступно после)\s*:\s*(.+)$/iu.exec(
     (condition.description ?? "").trim());
-  if (!match) return -1;
-  const expected = normalizeStageLabel(match[1]);
+  const stageLabel = literalArguments.length === 1
+    ? literalArguments[0]
+    : descriptionMatch?.[1] ?? "";
+  const expected = normalizeStageLabel(stageLabel);
   if (!expected) return -1;
   const matches = manifest.stages
     .filter(stage => [stage.id, ...Object.values(stage.name ?? {})]
