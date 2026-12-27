@@ -219,6 +219,49 @@ try {
     fishingStageLabelChange.acquisitionChanges[0].kind,
     "acquisition-metadata-changed");
 
+  const legacyConditionDirectory = path.join(temporaryRoot, "legacy-condition");
+  const emptyCombinationConditionDirectory =
+    path.join(temporaryRoot, "empty-combination-condition");
+  const legacyConditionAcquisitions = structuredClone(defaultAcquisitions());
+  legacyConditionAcquisitions.shops[0].conditions = [{
+    type: "Terraria.Condition",
+    description: "Available after a machine-readable condition."
+  }];
+  const emptyCombinationConditionAcquisitions =
+    structuredClone(legacyConditionAcquisitions);
+  emptyCombinationConditionAcquisitions.shops[0].conditions[0].combination = "";
+  writeState(legacyConditionDirectory, {
+    acquisitions: legacyConditionAcquisitions
+  });
+  writeState(emptyCombinationConditionDirectory, {
+    acquisitions: emptyCombinationConditionAcquisitions
+  });
+  const emptyCombinationMetadata = compareDirectories(
+    legacyConditionDirectory,
+    emptyCombinationConditionDirectory);
+  assert.equal(
+    emptyCombinationMetadata.blocked,
+    false,
+    "An omitted optional empty condition combination must not block a profile rebuild");
+
+  const andCombinationDirectory = path.join(temporaryRoot, "and-combination");
+  const orCombinationDirectory = path.join(temporaryRoot, "or-combination");
+  const andCombinationAcquisitions =
+    structuredClone(emptyCombinationConditionAcquisitions);
+  const orCombinationAcquisitions =
+    structuredClone(emptyCombinationConditionAcquisitions);
+  andCombinationAcquisitions.shops[0].conditions[0].combination = "and";
+  orCombinationAcquisitions.shops[0].conditions[0].combination = "or";
+  writeState(andCombinationDirectory, { acquisitions: andCombinationAcquisitions });
+  writeState(orCombinationDirectory, { acquisitions: orCombinationAcquisitions });
+  const changedCombination = compareDirectories(
+    andCombinationDirectory,
+    orCombinationDirectory);
+  assert.equal(
+    changedCombination.blocked,
+    true,
+    "A changed non-empty condition combination must remain a blocking acquisition change");
+
   const legacyEvidenceDirectory = path.join(temporaryRoot, "legacy-evidence");
   const enrichedEvidenceDirectory = path.join(temporaryRoot, "enriched-evidence");
   const legacyEvidence = structuredClone(defaultAcquisitions());

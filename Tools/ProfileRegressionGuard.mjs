@@ -85,6 +85,7 @@ function acquisitionCoreValue(value) {
     excluded.add("description");
     excluded.add("key");
     excluded.add("facts");
+    if (value.combination === "") excluded.add("combination");
   }
   if ("sourceType" in value && "source" in value && "item" in value) {
     excluded.add("rate");
