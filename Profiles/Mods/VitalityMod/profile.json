@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия Vitality Mod"
   },
   "author": "Progression Journal",
-  "profileVersion": "1.3.5.4",
+  "profileVersion": "1.3.6.3",
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-25T23:29:11.376Z",
+  "generatedAtUtc": "2026-12-27T06:52:26.236Z",
   "requiredMods": [
     {
       "name": "VitalityMod",
-      "version": "1.3.5.4"
+      "version": "1.3.6.3"
     }
   ],
   "classes": [
@@ -545,6 +545,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "AbigailsFlower",
+        "displayName": "Abigail's Flower"
+      },
+      "sourceName": "Abigails Flower",
+      "sourceReference": "Terraria/AbigailsFlower",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Aglet",
         "displayName": "Aglet"
       },
@@ -590,7 +605,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -607,7 +630,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -673,7 +704,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -690,7 +725,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -737,7 +780,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -769,7 +816,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -805,7 +860,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -969,7 +1032,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1046,7 +1117,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -1099,6 +1178,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -1136,7 +1216,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1153,7 +1241,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1325,21 +1421,6 @@
     {
       "item": {
         "mod": "Terraria",
-        "item": "GoldCoin",
-        "displayName": "Gold Coin"
-      },
-      "sourceName": "Pots",
-      "sourceReference": "Terraria/Pots",
-      "sourceItem": null,
-      "dropRate": 1,
-      "stackMin": 1,
-      "stackMax": 1,
-      "showDropRate": false,
-      "conditions": []
-    },
-    {
-      "item": {
-        "mod": "Terraria",
         "item": "Grapefruit",
         "displayName": "Grapefruit"
       },
@@ -1351,7 +1432,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1590,7 +1679,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1599,7 +1696,7 @@
         "item": "LesserHealingPotion",
         "displayName": "Lesser Healing Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1629,7 +1726,7 @@
         "item": "LesserManaPotion",
         "displayName": "Lesser Mana Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1670,7 +1767,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -1781,7 +1882,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1828,7 +1937,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1845,7 +1958,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -1892,7 +2009,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -1909,7 +2030,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1926,7 +2055,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1958,7 +2095,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1975,7 +2120,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2007,7 +2160,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2160,7 +2321,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 71,
+      "stackMax": 73,
       "showDropRate": false,
       "conditions": []
     },
@@ -2227,7 +2388,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2278,7 +2447,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -2378,7 +2555,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2395,7 +2576,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2566,7 +2751,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2598,7 +2787,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -2664,6 +2857,42 @@
     {
       "item": {
         "mod": "VitalityMod",
+        "item": "FryingPan",
+        "displayName": "Frying Pan"
+      },
+      "sourceName": {
+        "en-US": "Master Chef quest reward",
+        "ru-RU": "Награда за задание шеф-повара"
+      },
+      "sourceReference": "VitalityMod/MasterChef",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "VitalityMod",
+        "item": "GiantKnife",
+        "displayName": "Giant Knife"
+      },
+      "sourceName": {
+        "en-US": "Master Chef quest reward",
+        "ru-RU": "Награда за задание шеф-повара"
+      },
+      "sourceReference": "VitalityMod/MasterChef",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "VitalityMod",
         "item": "GlowingMothShiv",
         "displayName": "Glowing Moth Shiv"
       },
@@ -2682,12 +2911,30 @@
         "item": "Lettuce",
         "displayName": "Lettuce"
       },
-      "sourceName": "Lettuce Plant",
+      "sourceName": "Lettuce Stem",
       "sourceReference": "VitalityMod/LettucePlant",
       "sourceItem": null,
       "dropRate": 1,
-      "stackMin": 2,
+      "stackMin": 1,
       "stackMax": 2,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "VitalityMod",
+        "item": "PizzaCutter",
+        "displayName": "Pizza Cutter"
+      },
+      "sourceName": {
+        "en-US": "Master Chef quest reward for Pizza",
+        "ru-RU": "Награда шеф-повара за пиццу"
+      },
+      "sourceReference": "VitalityMod/MasterChef",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
       "showDropRate": false,
       "conditions": []
     },
@@ -2697,11 +2944,11 @@
         "item": "Potato",
         "displayName": "Potato"
       },
-      "sourceName": "Potato Plant",
+      "sourceName": "Cut Potato",
       "sourceReference": "VitalityMod/PotatoPlant",
       "sourceItem": null,
       "dropRate": 1,
-      "stackMin": 2,
+      "stackMin": 1,
       "stackMax": 2,
       "showDropRate": false,
       "conditions": []
@@ -2712,11 +2959,11 @@
         "item": "Strawberry",
         "displayName": "Strawberry"
       },
-      "sourceName": "Strawberry Plant",
+      "sourceName": "Strawberry Seeds",
       "sourceReference": "VitalityMod/StrawberryPlant",
       "sourceItem": null,
       "dropRate": 1,
-      "stackMin": 2,
+      "stackMin": 1,
       "stackMax": 2,
       "showDropRate": false,
       "conditions": []
@@ -2727,11 +2974,11 @@
         "item": "SugarBeet",
         "displayName": "Sugar Beet"
       },
-      "sourceName": "Sugar Beet Plant",
+      "sourceName": "Sugar Beet Seeds",
       "sourceReference": "VitalityMod/SugarBeetPlant",
       "sourceItem": null,
       "dropRate": 1,
-      "stackMin": 2,
+      "stackMin": 1,
       "stackMax": 2,
       "showDropRate": false,
       "conditions": []
@@ -2757,11 +3004,11 @@
         "item": "Tomato",
         "displayName": "Tomato"
       },
-      "sourceName": "Tomato Plant",
+      "sourceName": "Tomato Seeds",
       "sourceReference": "VitalityMod/TomatoPlant",
       "sourceItem": null,
       "dropRate": 1,
-      "stackMin": 2,
+      "stackMin": 1,
       "stackMax": 2,
       "showDropRate": false,
       "conditions": []
@@ -3272,48 +3519,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.jollylash",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Jollylash",
-            "displayName": "Jollylash"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": "FrostMoon",
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.soulboundballista",
       "category": "Weapon",
       "classes": [
@@ -3759,48 +3964,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.serpentwhip",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "SerpentWhip",
-            "displayName": "Serpent Whip"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.shroomiteclaymore",
       "category": "Weapon",
       "classes": [
@@ -3952,6 +4115,48 @@
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.jollylash",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Jollylash",
+            "displayName": "Jollylash"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "plantera",
+          "classes": [
+            "summoner"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Golem",
+            "ru-RU": "Голем"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": "FrostMoon",
       "customEventName": "",
       "eventIcon": ""
     },
@@ -5449,35 +5654,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.rayblaster",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "RayBlaster",
-            "displayName": "Ray Blaster"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "golem",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.spookystake",
       "category": "Weapon",
       "classes": [
@@ -6093,35 +6269,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.cursedbeamer",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "CursedBeamer",
-            "displayName": "Cursed Beamer"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.fluxseeker",
       "category": "Weapon",
       "classes": [
@@ -6450,35 +6597,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.spectralgrenade",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "SpectralGrenade",
-            "displayName": "Spectral Grenade"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "paladin-spirit",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.piercingstarlight",
       "category": "Weapon",
       "classes": [
@@ -6708,6 +6826,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.serpentwhip",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SerpentWhip",
+            "displayName": "Serpent Whip"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "plantera",
+          "classes": [
+            "summoner"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Golem",
+            "ru-RU": "Голем"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.sphinxonine",
       "category": "Weapon",
       "classes": [
@@ -6743,6 +6903,35 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.staffofjudgement",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "StaffofJudgement",
+            "displayName": "Staff of Judgement"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "paladin-spirit",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -6925,48 +7114,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.starstruck",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Starstruck",
-            "displayName": "Starstruck"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -7294,14 +7441,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -7629,6 +7773,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.afterlife",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Afterlife",
+            "displayName": "Afterlife"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "paladin-spirit",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.bouncygrenade",
       "category": "Weapon",
       "classes": [
@@ -7856,35 +8029,6 @@
             "mod": "Terraria",
             "item": "SpectreStaff",
             "displayName": "Spectre Staff"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.afterlife",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Afterlife",
-            "displayName": "Afterlife"
           }
         ]
       ],
@@ -8649,48 +8793,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.therelic",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "TheRelic",
-            "displayName": "The Relic"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.tomeoftheelements",
       "category": "Weapon",
       "classes": [
@@ -8726,6 +8828,35 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.unholystar",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "UnholyStar",
+            "displayName": "Unholy Star"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "anarchules-beetle",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -9107,20 +9238,46 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
           ]
         }
       ],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.clawizzer",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Clawizzer",
+            "displayName": "Clawizzer"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "anarchules-beetle",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
@@ -9230,25 +9387,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "dreadnaught",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -9501,48 +9645,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.wiretap",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Wiretap",
-            "displayName": "Wiretap"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron-prime",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "skeletron-prime",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Plantera",
-            "ru-RU": "Плантера"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.code2",
       "category": "Weapon",
       "classes": [
@@ -9578,6 +9680,35 @@
       "fishingSources": [],
       "isSupportWeapon": false,
       "isAnyMechanicalBossUnlock": true,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.theslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "TheSlingshot",
+            "displayName": "The Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -9957,7 +10088,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.chaosmarbleslinger",
+      "key": "new.vitalitymod.chaoscrossbow",
       "category": "Weapon",
       "classes": [
         "ranged"
@@ -9966,8 +10097,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "ChaosMarbleSlinger",
-            "displayName": "Chaos Marble Slinger"
+            "item": "ChaosCrossbow",
+            "displayName": "Chaos Crossbow"
           }
         ]
       ],
@@ -10095,48 +10226,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.foliagestaff",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "FoliageStaff",
-            "displayName": "Foliage Staff"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -10541,7 +10630,7 @@
           {
             "mod": "VitalityMod",
             "item": "SBMG",
-            "displayName": "SBMG"
+            "displayName": "S.B.M.G."
           }
         ]
       ],
@@ -10689,36 +10778,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.terraria.tempeststaff",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "TempestStaff",
-            "displayName": "Tempest Staff"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "duke-fishron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.terrawand",
+      "key": "new.vitalitymod.speleostaff",
       "category": "Weapon",
       "classes": [
         "magic"
@@ -10727,8 +10787,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "TerraWand",
-            "displayName": "Terra Wand"
+            "item": "SpeleoStaff",
+            "displayName": "Speleo Staff"
           }
         ]
       ],
@@ -10765,6 +10825,77 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.starstruck",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Starstruck",
+            "displayName": "Starstruck"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "chaosbringer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "plantera",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Golem",
+            "ru-RU": "Голем"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.terraria.tempeststaff",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "TempestStaff",
+            "displayName": "Tempest Staff"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "duke-fishron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -11613,6 +11744,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.titaniumslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "TitaniumSlingshot",
+            "displayName": "Titanium Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Mechanical bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.bananarang",
       "category": "Weapon",
       "classes": [
@@ -11687,7 +11860,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "dreadnaught",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -12016,6 +12189,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.therelic",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "TheRelic",
+            "displayName": "The Relic"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "summoner"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Mechanical bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.xenopopper",
       "category": "Weapon",
       "classes": [
@@ -12041,6 +12256,48 @@
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": "MartianMadness",
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.adamantiteslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "AdamantiteSlingshot",
+            "displayName": "Adamantite Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Mechanical bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
     },
@@ -12141,48 +12398,6 @@
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": "PumpkinMoon",
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.chaosstaff",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "ChaosStaff",
-            "displayName": "Chaos Staff"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "chaosbringer",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "skeletron-prime",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Plantera",
-            "ru-RU": "Плантера"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
     },
@@ -12663,14 +12878,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -12852,6 +13064,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.geraniumboomerang",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GeraniumBoomerang",
+            "displayName": "Geranium Boomerang"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "moonlight-dragonfly",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.zapinatorgray",
       "category": "Weapon",
       "classes": [
@@ -12939,7 +13193,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.titaniumslingshot",
+      "key": "new.vitalitymod.orichalcumslingshot",
       "category": "Weapon",
       "classes": [
         "ranged"
@@ -12948,8 +13202,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "TitaniumSlingshot",
-            "displayName": "Titanium Slingshot"
+            "item": "OrichalcumSlingshot",
+            "displayName": "Orichalcum Slingshot"
           }
         ]
       ],
@@ -12960,20 +13214,7 @@
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -13061,48 +13302,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.adamantiteslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "AdamantiteSlingshot",
-            "displayName": "Adamantite Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -13201,14 +13400,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -13408,38 +13604,38 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.hellshardstaff",
+      "key": "new.vitalitymod.foliagestaff",
       "category": "Weapon",
       "classes": [
-        "magic"
+        "summoner"
       ],
       "itemGroups": [
         [
           {
             "mod": "VitalityMod",
-            "item": "HellShardStaff",
-            "displayName": "Hell Shard Staff"
+            "item": "FoliageStaff",
+            "displayName": "Foliage Staff"
           }
         ]
       ],
       "evaluations": [
         {
-          "stageId": "dreadnaught",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
         {
-          "stageId": "skeletron-prime",
+          "stageId": "plantera",
           "classes": [
-            "magic"
+            "summoner"
           ],
           "sourceName": "Official Terraria Mods Wiki",
           "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
           "target": {
-            "en-US": "Plantera",
-            "ru-RU": "Плантера"
+            "en-US": "Golem",
+            "ru-RU": "Голем"
           }
         }
       ],
@@ -13583,14 +13779,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -13672,6 +13865,35 @@
             "mod": "Terraria",
             "item": "MedusaHead",
             "displayName": "Medusa Head"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.mythrilslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "MythrilSlingshot",
+            "displayName": "Mythril Slingshot"
           }
         ]
       ],
@@ -13964,48 +14186,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.spiderbow",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "SpiderBow",
-            "displayName": "Spider Bow"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.stardustdragonstaff",
       "category": "Weapon",
       "classes": [
@@ -14251,48 +14431,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.lavawingbow",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "LavawingBow",
-            "displayName": "Lavawing Bow"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "dreadnaught",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "skeletron-prime",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Plantera",
-            "ru-RU": "Плантера"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.mythrilrepeater",
       "category": "Weapon",
       "classes": [
@@ -14380,7 +14518,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.orichalcumslingshot",
+      "key": "new.vitalitymod.palladiumslingshot",
       "category": "Weapon",
       "classes": [
         "ranged"
@@ -14389,8 +14527,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "OrichalcumSlingshot",
-            "displayName": "Orichalcum Slingshot"
+            "item": "PalladiumSlingshot",
+            "displayName": "Palladium Slingshot"
           }
         ]
       ],
@@ -14426,6 +14564,35 @@
       "evaluations": [
         {
           "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.pizzacutter",
+      "category": "Weapon",
+      "classes": [
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "PizzaCutter",
+            "displayName": "Pizza Cutter"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -14513,14 +14680,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -14794,70 +14958,41 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.geraniumboomerang",
+      "key": "new.vitalitymod.chaosstaff",
       "category": "Weapon",
       "classes": [
-        "melee"
+        "summoner"
       ],
       "itemGroups": [
         [
           {
             "mod": "VitalityMod",
-            "item": "GeraniumBoomerang",
-            "displayName": "Geranium Boomerang"
+            "item": "ChaosStaff",
+            "displayName": "Chaos Staff"
           }
         ]
       ],
       "evaluations": [
         {
-          "stageId": "skeletron",
+          "stageId": "chaosbringer",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
       "wiki": [
         {
-          "stageId": "moonlight-dragonfly",
+          "stageId": "skeletron-prime",
           "classes": [
-            "melee"
+            "summoner"
           ],
           "sourceName": "Official Terraria Mods Wiki",
           "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
           "target": {
-            "en-US": "Wall of Flesh",
-            "ru-RU": "Стена плоти"
+            "en-US": "Plantera",
+            "ru-RU": "Плантера"
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.mythrilslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "MythrilSlingshot",
-            "displayName": "Mythril Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -15052,6 +15187,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.darkcaster",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DarkCaster",
+            "displayName": "Dark Caster"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.demonscythe",
       "category": "Weapon",
       "classes": [
@@ -15110,28 +15274,83 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.geraniumshortsword",
+      "key": "new.vitalitymod.hellshardstaff",
       "category": "Weapon",
       "classes": [
-        "melee"
+        "magic"
       ],
       "itemGroups": [
         [
           {
             "mod": "VitalityMod",
-            "item": "GeraniumShortsword",
-            "displayName": "Geranium Shortsword"
+            "item": "HellShardStaff",
+            "displayName": "Hell Shard Staff"
           }
         ]
       ],
       "evaluations": [
         {
-          "stageId": "skeletron",
+          "stageId": "dreadnaught",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "skeletron-prime",
+          "classes": [
+            "magic"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Plantera",
+            "ru-RU": "Плантера"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.lavawingbow",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "LavawingBow",
+            "displayName": "Lavawing Bow"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "dreadnaught",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "skeletron-prime",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Plantera",
+            "ru-RU": "Плантера"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -15529,35 +15748,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.anarchymarblecannon",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "AnarchyMarbleCannon",
-            "displayName": "Anarchy Marble Cannon"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "anarchules-beetle",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.sharptears",
       "category": "Weapon",
       "classes": [
@@ -15674,35 +15864,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.geraniumtrident",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "GeraniumTrident",
-            "displayName": "Geranium Trident"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.dd2lightningaurat3popper",
       "category": "Weapon",
       "classes": [
@@ -15767,35 +15928,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.palladiumslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "PalladiumSlingshot",
-            "displayName": "Palladium Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -16145,6 +16277,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.meteorshower",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "MeteorShower",
+            "displayName": "Meteor Shower"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.dd2phoenixbow",
       "category": "Weapon",
       "classes": [
@@ -16348,6 +16509,64 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.anarchybeetlestaff",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "AnarchyBeetleStaff",
+            "displayName": "Anarchy Beetle Staff"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "anarchules-beetle",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.antlionthrowingaxe",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "AntlionThrowingAxe",
+            "displayName": "Antlion Throwing Axe"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "grand-antlion",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.arcanegoldsword",
       "category": "Weapon",
       "classes": [
@@ -16535,12 +16754,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "moonlight-dragonfly",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -17075,35 +17307,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.powerline",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Powerline",
-            "displayName": "Powerline"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.reinforcedbostaff",
       "category": "Weapon",
       "classes": [
@@ -17259,35 +17462,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.unholystar",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "UnholyStar",
-            "displayName": "Unholy Star"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -17572,25 +17746,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "dreadnaught",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "magic"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -17930,7 +18091,49 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "moonlight-dragonfly",
+          "classes": [
+            "blood-hunter"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.powerline",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Powerline",
+            "displayName": "Powerline"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -18117,6 +18320,35 @@
       "evaluations": [
         {
           "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.geraniumbow",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GeraniumBow",
+            "displayName": "Geranium Bow"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -18865,6 +19097,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.geraniumshortsword",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GeraniumShortsword",
+            "displayName": "Geranium Shortsword"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.harpoon",
       "category": "Weapon",
       "classes": [
@@ -18940,35 +19201,6 @@
       "evaluations": [
         {
           "stageId": "gemstone-elemental",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.nightspeak",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "NightsPeak",
-            "displayName": "Night's Peak"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -19403,35 +19635,6 @@
             "mod": "Terraria",
             "item": "HiveFive",
             "displayName": "Hive-Five"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "queen-bee",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.honeydrop",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Honeydrop",
-            "displayName": "Honeydrop"
           }
         ]
       ],
@@ -19940,35 +20143,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.darkcaster",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "DarkCaster",
-            "displayName": "Dark Caster"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.diamondstaff",
       "category": "Weapon",
       "classes": [
@@ -20143,12 +20317,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "moonlight-dragonfly",
+          "classes": [
+            "blood-hunter"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -20448,35 +20635,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.geraniumwand",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "GeraniumWand",
-            "displayName": "Geranium Wand"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.hellwingbow",
       "category": "Weapon",
       "classes": [
@@ -20634,35 +20792,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.antlionthrowingaxe",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "AntlionThrowingAxe",
-            "displayName": "Antlion Throwing Axe"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "grand-antlion",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.bloodslicer",
       "category": "Weapon",
       "classes": [
@@ -20768,35 +20897,6 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.geraniumbow",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "GeraniumBow",
-            "displayName": "Geranium Bow"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -21141,7 +21241,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -21399,6 +21499,122 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.dragonwarriorbreastplate",
+      "category": "Armor",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DragonWarriorBreastplate",
+            "displayName": "Dragon Warrior Breastplate"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.dragonwarriorgreaves",
+      "category": "Armor",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DragonWarriorGreaves",
+            "displayName": "Dragon Warrior Greaves"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.dragonwarriormask",
+      "category": "Armor",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DragonWarriorMask",
+            "displayName": "Dragon Warrior Mask"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.duststormwand",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DuststormWand",
+            "displayName": "Duststorm Wand"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "grand-antlion",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.dyetradersscimitar",
       "category": "Weapon",
       "classes": [
@@ -21421,48 +21637,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.fiberglasswhip",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "FiberglassWhip",
-            "displayName": "Fiberglass Whip"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "start",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "First bosses",
-            "ru-RU": "Первые боссы"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -21770,6 +21944,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.rollingpin",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "RollingPin",
+            "displayName": "Rolling Pin"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.scrollofjewels",
       "category": "Ammunition",
       "classes": [
@@ -21857,168 +22060,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.templebreastplate",
-      "category": "Armor",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "TempleBreastplate",
-            "displayName": "Temple Breastplate"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        },
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.templehelmet",
-      "category": "Armor",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "TempleHelmet",
-            "displayName": "Temple Helmet"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        },
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.templeleggings",
-      "category": "Armor",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "TempleLeggings",
-            "displayName": "Temple Leggings"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        },
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.tentaclespike",
       "category": "Weapon",
       "classes": [
@@ -22070,48 +22111,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.thunderstriker",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "ThunderStriker",
-            "displayName": "Thunder Striker"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "storm-cloud",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "moonlight-dragonfly",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "Wall of Flesh",
-            "ru-RU": "Стена плоти"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -22294,6 +22293,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.bloombuster",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "BloomBuster",
+            "displayName": "Bloom Buster"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "magic"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.bonesword",
       "category": "Weapon",
       "classes": [
@@ -22340,35 +22381,6 @@
       "evaluations": [
         {
           "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.chaosarrow",
-      "category": "Ammunition",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "ChaosArrow",
-            "displayName": "Chaos Arrow"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "chaosbringer",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -22468,6 +22480,64 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.geraniumtrident",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GeraniumTrident",
+            "displayName": "Geranium Trident"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.geraniumwand",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GeraniumWand",
+            "displayName": "Geranium Wand"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.hellfork",
       "category": "Weapon",
       "classes": [
@@ -22542,7 +22612,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -22774,35 +22844,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.acidbubbler",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "AcidBubbler",
-            "displayName": "Acid Bubbler"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.jungleyoyo",
       "category": "Weapon",
       "classes": [
@@ -22883,48 +22924,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.bloombuster",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "BloomBuster",
-            "displayName": "Bloom Buster"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "start",
-          "classes": [
-            "magic"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
-          "target": {
-            "en-US": "First bosses",
-            "ru-RU": "Первые боссы"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -23740,6 +23739,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.honeydrop",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "Honeydrop",
+            "displayName": "Honeydrop"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.huntressjerkin",
       "category": "Armor",
       "classes": [
@@ -24135,6 +24163,48 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.thunderstriker",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "ThunderStriker",
+            "displayName": "Thunder Striker"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "storm-cloud",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "moonlight-dragonfly",
+          "classes": [
+            "summoner"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -25609,35 +25679,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.rollingpin",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "RollingPin",
-            "displayName": "Rolling Pin"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.vitalitymod.ropebullwhip",
       "category": "Weapon",
       "classes": [
@@ -25773,6 +25814,48 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.spiderbow",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SpiderBow",
+            "displayName": "Spider Bow"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.wiki.gg/wiki/Vitality_Mod/Class_Setups",
+          "target": {
+            "en-US": "Mechanical bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -26653,17 +26736,17 @@
       "eventIcon": ""
     },
     {
-      "key": "new.vitalitymod.pizzacutter",
+      "key": "new.vitalitymod.platinumslingshot",
       "category": "Weapon",
       "classes": [
-        "blood-hunter"
+        "ranged"
       ],
       "itemGroups": [
         [
           {
             "mod": "VitalityMod",
-            "item": "PizzaCutter",
-            "displayName": "Pizza Cutter"
+            "item": "PlatinumSlingshot",
+            "displayName": "Platinum Slingshot"
           }
         ]
       ],
@@ -27362,6 +27445,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.chaosarrow",
+      "category": "Ammunition",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "ChaosArrow",
+            "displayName": "Chaos Arrow"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "chaosbringer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.chlorophytegreaves",
       "category": "Armor",
       "classes": [
@@ -27498,6 +27610,35 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.goldslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "GoldSlingshot",
+            "displayName": "Gold Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -29093,6 +29234,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.acidbubbler",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "AcidBubbler",
+            "displayName": "Acid Bubbler"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.antlionstaff",
       "category": "Weapon",
       "classes": [
@@ -30494,6 +30664,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.cursedmarble",
+      "category": "Ammunition",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "CursedMarble",
+            "displayName": "Cursed Marble"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.eelectricalstaff",
       "category": "Weapon",
       "classes": [
@@ -30989,6 +31188,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.snowballslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SnowballSlingshot",
+            "displayName": "Snowball Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.spookyhelmet",
       "category": "Armor",
       "classes": [
@@ -31407,6 +31635,35 @@
             "mod": "Terraria",
             "item": "AncientBattleArmorPants",
             "displayName": "Forbidden Treads"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.ichormarble",
+      "category": "Ammunition",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "IchorMarble",
+            "displayName": "Ichor Marble"
           }
         ]
       ],
@@ -32012,6 +32269,35 @@
       "fishingSources": [],
       "isSupportWeapon": false,
       "isAnyMechanicalBossUnlock": true,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.borealwoodslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "BorealWoodSlingshot",
+            "displayName": "Boreal Wood Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -32649,6 +32935,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.palmwoodslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "PalmWoodSlingshot",
+            "displayName": "Palm Wood Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.vitalitymod.palmwoodstake",
       "category": "Weapon",
       "classes": [
@@ -32660,6 +32975,64 @@
             "mod": "VitalityMod",
             "item": "PalmWoodStake",
             "displayName": "Palm Wood Stake"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.poisonmarble",
+      "category": "Ammunition",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "PoisonMarble",
+            "displayName": "Poison Marble"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.richmahoganyslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "RichMahoganySlingshot",
+            "displayName": "Rich Mahogany Slingshot"
           }
         ]
       ],
@@ -33137,35 +33510,6 @@
       "evaluations": [
         {
           "stageId": "queen-slime",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.borealwoodslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "BorealWoodSlingshot",
-            "displayName": "Boreal Wood Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33744,64 +34088,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.palmwoodslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "PalmWoodSlingshot",
-            "displayName": "Palm Wood Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.richmahoganyslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "RichMahoganySlingshot",
-            "displayName": "Rich Mahogany Slingshot"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -34970,6 +35256,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.woodenslingshot",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "WoodenSlingshot",
+            "displayName": "Wooden Slingshot"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.adamantiteheadgear",
       "category": "Armor",
       "classes": [
@@ -35002,7 +35317,7 @@
       "key": "new.vitalitymod.antlionhood",
       "category": "Armor",
       "classes": [
-        "ranged"
+        "summoner"
       ],
       "itemGroups": [
         [
@@ -36069,35 +36384,6 @@
             "mod": "Terraria",
             "item": "AshWoodBow",
             "displayName": "Ash Wood Bow"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.vitalitymod.woodenslingshot",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "WoodenSlingshot",
-            "displayName": "Wooden Slingshot"
           }
         ]
       ],
@@ -40111,6 +40397,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.bouncycore",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "BouncyCore",
+            "displayName": "Bouncy Core"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.brainofconfusion",
       "category": "Accessory",
       "classes": [
@@ -41273,6 +41592,35 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.dungbeetle",
+      "category": "Accessory",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "DungBeetle",
+            "displayName": "Dung Beetle"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -43384,6 +43732,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.jadedragonwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "JadeDragonWings",
+            "displayName": "Jade Dragon Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.jetpack",
       "category": "Accessory",
       "classes": [
@@ -43432,6 +43813,39 @@
             "mod": "Terraria",
             "item": "LavaCharm",
             "displayName": "Lava Charm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.lavaproofdivinggear",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "LavaproofDivingGear",
+            "displayName": "Lavaproof Diving Gear"
           }
         ]
       ],
@@ -44228,7 +44642,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -46218,6 +46632,105 @@
       "eventIcon": ""
     },
     {
+      "key": "new.vitalitymod.slingshotmoddingkit",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SlingshotModdingKit",
+            "displayName": "Slingshot Modding Kit"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.slingshotpouch",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SlingshotPouch",
+            "displayName": "Slingshot Pouch"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.vitalitymod.snapband",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "SnapBand",
+            "displayName": "Snap Band"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "king-slime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.sniperscope",
       "category": "Accessory",
       "classes": [
@@ -46333,7 +46846,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "wall-of-flesh",
+          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -47684,8 +48197,43 @@
           },
           {
             "mod": "Terraria",
+            "item": "OrangeString",
+            "displayName": "Orange String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "YellowString",
+            "displayName": "Yellow String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "LimeString",
+            "displayName": "Lime String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "GreenString",
+            "displayName": "Green String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "TealString",
+            "displayName": "Teal String"
+          },
+          {
+            "mod": "Terraria",
             "item": "CyanString",
             "displayName": "Cyan String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "SkyBlueString",
+            "displayName": "Sky Blue String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "BlueString",
+            "displayName": "Blue String"
           },
           {
             "mod": "Terraria",
@@ -47706,6 +48254,11 @@
             "mod": "Terraria",
             "item": "BlackString",
             "displayName": "Black String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "RainbowString",
+            "displayName": "Rainbow String"
           }
         ]
       ],
@@ -48275,6 +48828,46 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lesserhealingpotion",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserHealingPotion",
+            "displayName": "Lesser Healing Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.lessermanapotion",
+      "category": "Basic",
+      "classes": [
+        "magic"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserManaPotion",
+            "displayName": "Lesser Mana Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.vitalitymod.potato",
       "category": "Food",
       "classes": [
@@ -48313,28 +48906,6 @@
             "mod": "Terraria",
             "item": "Burger",
             "displayName": "Burger"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.vitalitymod.suspiciouslookingkebab",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "blood-hunter"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "SuspiciousLookingKebab",
-            "displayName": "Suspicious Looking Kebab"
           }
         ]
       ],
@@ -49019,8 +49590,8 @@
       "fishingSources": []
     },
     {
-      "key": "new.terraria.lesserhealingpotion",
-      "category": "Basic",
+      "key": "new.terraria.lifecrystal",
+      "category": "Eternal",
       "classes": [
         "melee",
         "ranged",
@@ -49033,26 +49604,8 @@
         [
           {
             "mod": "Terraria",
-            "item": "LesserHealingPotion",
-            "displayName": "Lesser Healing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lessermanapotion",
-      "category": "Basic",
-      "classes": [
-        "magic"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserManaPotion",
-            "displayName": "Lesser Mana Potion"
+            "item": "LifeCrystal",
+            "displayName": "Life Crystal"
           }
         ]
       ],
@@ -49185,94 +49738,6 @@
             "mod": "Terraria",
             "item": "Sake",
             "displayName": "Sake"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.vitalitymod.spritecranberry",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "blood-hunter"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "SpriteCranberry",
-            "displayName": "Cranberry Soda"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.vitalitymod.tinysprinklyturtle",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "blood-hunter"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "TinySprinklyTurtle",
-            "displayName": "Tiny Sprinkly Turtle"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.vitalitymod.cheese",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "blood-hunter"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "VitalityMod",
-            "item": "Cheese",
-            "displayName": "Cheese"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lifecrystal",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "blood-hunter"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LifeCrystal",
-            "displayName": "Life Crystal"
           }
         ]
       ],
@@ -50716,7 +51181,7 @@
       "fishingSources": []
     },
     {
-      "key": "new.vitalitymod.cheeseomelette",
+      "key": "new.vitalitymod.cheese",
       "category": "Food",
       "classes": [
         "melee",
@@ -50730,8 +51195,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "CheeseOmelette",
-            "displayName": "Cheese Omelette"
+            "item": "Cheese",
+            "displayName": "Cheese"
           }
         ]
       ],
@@ -50760,7 +51225,7 @@
       "fishingSources": []
     },
     {
-      "key": "new.vitalitymod.omelette",
+      "key": "new.vitalitymod.fishsalad",
       "category": "Food",
       "classes": [
         "melee",
@@ -50774,8 +51239,30 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "Omelette",
-            "displayName": "Omelette"
+            "item": "FishSalad",
+            "displayName": "Fish Salad"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.vitalitymod.fowlsalad",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "FowlSalad",
+            "displayName": "Fowl Salad"
           }
         ]
       ],
@@ -51024,6 +51511,50 @@
       "fishingSources": []
     },
     {
+      "key": "new.vitalitymod.freshpasta",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "FreshPasta",
+            "displayName": "Fresh Pasta"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.vitalitymod.tinysprinklyturtle",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "TinySprinklyTurtle",
+            "displayName": "Tiny Sprinkly Turtle"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.vitalitymod.cherrycola",
       "category": "Food",
       "classes": [
@@ -51068,7 +51599,7 @@
       "fishingSources": []
     },
     {
-      "key": "new.vitalitymod.strawberrypie",
+      "key": "new.vitalitymod.chickensoup",
       "category": "Food",
       "classes": [
         "melee",
@@ -51082,8 +51613,8 @@
         [
           {
             "mod": "VitalityMod",
-            "item": "StrawberryPie",
-            "displayName": "Strawberry Pie"
+            "item": "ChickenSoup",
+            "displayName": "Chicken Soup"
           }
         ]
       ],
@@ -51622,6 +52153,50 @@
             "mod": "Terraria",
             "item": "FlaskofCursedFlames",
             "displayName": "Flask of Cursed Flames"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.vitalitymod.blueberrypie",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "wall-of-flesh",
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "BlueberryPie",
+            "displayName": "Blueberry Pie"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.vitalitymod.strawberrypie",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "blood-hunter"
+      ],
+      "stageId": "wall-of-flesh",
+      "itemGroups": [
+        [
+          {
+            "mod": "VitalityMod",
+            "item": "StrawberryPie",
+            "displayName": "Strawberry Pie"
           }
         ]
       ],

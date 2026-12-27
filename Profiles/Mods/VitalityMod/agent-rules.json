@@ -126,10 +126,10 @@
         "VitalityMod/MasterChef"
       ],
       "stageId": "start",
-      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2568847048",
-      "sourceVersion": "Vitality Mod 1.3.5.4 installed assembly",
-      "checkedAt": "2026-08-12",
-      "reason": "The installed town-NPC spawn check requires only that an active player carries a Mushroom (Terraria item 5)."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "The rescued Master Chef no longer runs a shop. BoundMasterChef.SpawnChance checks mushroom grass in a cave without a boss gate, and MasterChef.CanTownNPCSpawn reads savedMasterChef. The probe cannot perform the rescue."
     },
     {
       "id": "hardmode-magma-shark-source",
@@ -175,13 +175,16 @@
         "VitalityMod/LettucePlant",
         "VitalityMod/StrawberryPlant",
         "VitalityMod/SugarBeetPlant",
-        "VitalityMod/TomatoPlant"
+        "VitalityMod/TomatoPlant",
+        "VitalityMod/WheatPlant",
+        "VitalityMod/PotatoPlant",
+        "VitalityMod/SugarCaneTile"
       ],
       "stageId": "start",
-      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2568847048",
-      "sourceVersion": "Vitality Mod 1.3.5.4 installed assembly",
-      "checkedAt": "2026-08-12",
-      "reason": "Lettuce stems are sold by the pre-boss Master Chef; the other seeds are dropped from ordinary pre-boss surface plants, and each mature crop returns its seed."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "VitalityTile.RandomUpdate grows these crops on surface terrain without a boss gate. The tile drops are registered but the snapshot cannot infer natural growth from this custom update."
     },
     {
       "id": "shimmer-fishing-crate-sources",
@@ -273,20 +276,17 @@
       "id": "pre-boss-unexported-recipe-roots",
       "kind": "item-stage",
       "items": [
-        "VitalityMod/BloomBouquet",
-        "VitalityMod/Bread",
         "VitalityMod/CherryCola",
         "VitalityMod/ChocolateMilk",
         "VitalityMod/Goldflower",
         "VitalityMod/Pricklewand",
-        "VitalityMod/SkyBlossom",
-        "VitalityMod/StrawberryPie"
+        "VitalityMod/SkyBlossom"
       ],
       "stageId": "start",
-      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2568847048",
-      "sourceVersion": "Vitality Mod 1.3.5.4 installed assembly",
-      "checkedAt": "2026-08-12",
-      "reason": "Their exported recipes use only pre-boss ingredients and stations. The missing recipe roots are ordinary flowers, pre-Hardmode fishing or tree-shake food, and Vitality seeds or Cocoa Beans dropped by pre-boss surface plants and trees."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "The remaining recipes depend on pre-boss flowers, fishing or tree drops that the sampled world did not supply. Bread and Bloom Bouquet resolve from recipes. Strawberry Pie requires Souls of Light."
     },
     {
       "id": "eye-scope-recipe-stage",
@@ -482,10 +482,6 @@
         "VitalityMod/KryptonMossSkeleton",
         "VitalityMod/LavaMossSkeleton",
         "VitalityMod/NeonMossSkeleton",
-        "VitalityMod/OganessonMossMoth",
-        "VitalityMod/OganessonMossSkeleton",
-        "VitalityMod/RadonMossMoth",
-        "VitalityMod/RadonMossSkeleton",
         "VitalityMod/RottenAntlion",
         "VitalityMod/SheddedAntlion",
         "VitalityMod/XenonMossSkeleton"
@@ -523,6 +519,89 @@
       "sourceVersion": "Vitality Mod 1.3.5.4 installed assembly",
       "checkedAt": "2026-08-12",
       "reason": "The installed SpawnChance implementation requires Main.hardMode and NPC.downedGolemBoss."
+    },
+    {
+      "id": "miner-zombie-night-walls",
+      "kind": "source-stage",
+      "stageId": "start",
+      "source": "VitalityMod/MinerZombie",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "MinerZombie.SpawnChance checks wall 2 or 196-199 and OverworldNight. The probe does not build these wall variants."
+    },
+    {
+      "id": "feathered-serpent-dragon-bait",
+      "kind": "source-stage",
+      "stageId": "plantera",
+      "source": "VitalityMod/FeatheredSerpent",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "DragonBait drops from Lihzahrds and Flying Snakes after Plantera. Its CanUseItem requires the Jungle Temple and UseItem spawns the Feathered Serpent. The ordinary spawn probe cannot use the bait."
+    },
+    {
+      "id": "caught-forest-chickens",
+      "kind": "item-stage",
+      "stageId": "start",
+      "items": [
+        "VitalityMod/ChickenItem",
+        "VitalityMod/BlackChickenItem",
+        "VitalityMod/BrownChickenItem"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "Chicken.SpawnChance permits daytime forest spawns before any boss. Chicken.SetDefaults assigns each variant its catchItem. The snapshot records drops but not bug-net catches."
+    },
+    {
+      "id": "blue-berries-dye-plant",
+      "kind": "item-stage",
+      "stageId": "start",
+      "item": "Terraria/BlueBerries",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "Terraria.WorldGen.plantDye places tile 227 before bosses. The snapshot records Blue Berries as a DyePlants drop but does not identify when that plant grows. Blueberry Pie still needs Souls of Light."
+    },
+    {
+      "id": "chef-daily-quest-rewards",
+      "kind": "world-source",
+      "stageId": "start",
+      "items": [
+        "VitalityMod/FryingPan",
+        "VitalityMod/GiantKnife",
+        "VitalityMod/KitchenCounter",
+        "VitalityMod/CropSeedBag"
+      ],
+      "sourceName": {
+        "en-US": "Master Chef quest reward",
+        "ru-RU": "Награда за задание шеф-повара"
+      },
+      "sourceReference": "VitalityMod/MasterChef",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "VitalityQuestPlayer.GetMasterChefReward_MainReward can roll Frying Pan and Giant Knife, and gives Kitchen Counter on the tenth quest. GetMasterChefReward_Extras can give Crop Seed Bags. Quests 0-21 need no boss. These rewards have no shop or registered drop table."
+    },
+    {
+      "id": "chef-pizza-quest",
+      "kind": "world-source",
+      "stageId": "skeletron",
+      "items": [
+        "VitalityMod/PizzaCutter"
+      ],
+      "sourceName": {
+        "en-US": "Master Chef quest reward for Pizza",
+        "ru-RU": "Награда шеф-повара за пиццу"
+      },
+      "sourceReference": "VitalityMod/MasterChef",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/2568847048",
+      "sourceVersion": "Vitality Mod 1.3.6.3 installed assembly",
+      "checkedAt": "2026-12-27",
+      "reason": "VitalityQuests stores Pizza (4029) at quest index 41. RandomizeMasterChefQuest requires downedBoss3 for indices 38-44. GetMasterChefReward_MainReward grants Pizza Cutter for 4029 outside the tenth quest. Quest rewards are not shop entries."
     }
   ],
   "ignoredItems": [],
