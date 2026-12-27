@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия Calamity Fables"
   },
   "author": "Progression Journal",
-  "profileVersion": "0.1.23",
+  "profileVersion": "0.1.25",
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-24T12:19:09.839Z",
+  "generatedAtUtc": "2026-12-27T03:45:44.880Z",
   "requiredMods": [
     {
       "name": "CalamityFables",
-      "version": "0.1.23"
+      "version": "0.1.25"
     }
   ],
   "classes": [
@@ -443,7 +443,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -460,7 +468,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -526,7 +542,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -543,7 +563,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -590,7 +618,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -622,7 +654,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -658,7 +698,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -822,7 +870,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -899,7 +955,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -952,6 +1016,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -989,7 +1054,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1006,7 +1079,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1178,21 +1259,6 @@
     {
       "item": {
         "mod": "Terraria",
-        "item": "GoldCoin",
-        "displayName": "Gold Coin"
-      },
-      "sourceName": "Pots",
-      "sourceReference": "Terraria/Pots",
-      "sourceItem": null,
-      "dropRate": 1,
-      "stackMin": 1,
-      "stackMax": 1,
-      "showDropRate": false,
-      "conditions": []
-    },
-    {
-      "item": {
-        "mod": "Terraria",
         "item": "Grapefruit",
         "displayName": "Grapefruit"
       },
@@ -1204,7 +1270,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1443,7 +1517,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1452,7 +1534,7 @@
         "item": "LesserHealingPotion",
         "displayName": "Lesser Healing Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1482,7 +1564,7 @@
         "item": "LesserManaPotion",
         "displayName": "Lesser Mana Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1523,7 +1605,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -1634,7 +1720,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1681,7 +1775,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1698,7 +1796,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -1745,7 +1847,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -1762,7 +1868,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1779,7 +1893,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1811,7 +1933,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1828,7 +1958,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -1860,7 +1998,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2013,7 +2159,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 71,
+      "stackMax": 73,
       "showDropRate": false,
       "conditions": []
     },
@@ -2080,7 +2226,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2131,7 +2285,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -2231,7 +2393,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2248,7 +2414,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2419,7 +2589,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2451,7 +2625,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -4547,14 +4725,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -5706,14 +5881,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -7890,14 +8062,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -8186,14 +8355,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -26438,6 +26604,38 @@
       "eventIcon": ""
     },
     {
+      "key": "new.calamityfables.intestinalscarf",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "CalamityFables",
+            "item": "IntestinalScarf",
+            "displayName": "Intestinal Scarf"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "desert-scourge",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.jetpack",
       "category": "Accessory",
       "classes": [
@@ -26586,6 +26784,38 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.calamityfables.luminousmixture",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "CalamityFables",
+            "item": "LuminousMixture",
+            "displayName": "Luminous Mixture"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "crabulon",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -27874,6 +28104,38 @@
       "eventIcon": ""
     },
     {
+      "key": "new.calamityfables.roverdrive",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "CalamityFables",
+            "item": "RoverDrive",
+            "displayName": "Rover Drive"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.royalgel",
       "category": "Accessory",
       "classes": [
@@ -27958,6 +28220,38 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.calamityfables.serratedfibercloak",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "CalamityFables",
+            "item": "SerratedFiberCloak",
+            "displayName": "Serrated Fiber Cloak"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "crabulon",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -29041,6 +29335,11 @@
             "mod": "Terraria",
             "item": "BlackString",
             "displayName": "Black String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "RainbowString",
+            "displayName": "Rainbow String"
           }
         ]
       ],
@@ -29079,6 +29378,38 @@
       "evaluations": [
         {
           "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.calamityfables.wulfrumacrobaticspack",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "CalamityFables",
+            "item": "WulfrumAcrobaticsPack",
+            "displayName": "Wulfrum Acrobatics Pack"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -29590,6 +29921,45 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lesserhealingpotion",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserHealingPotion",
+            "displayName": "Lesser Healing Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.lessermanapotion",
+      "category": "Basic",
+      "classes": [
+        "magic"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserManaPotion",
+            "displayName": "Lesser Mana Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.burger",
       "category": "Food",
       "classes": [
@@ -30052,8 +30422,8 @@
       "fishingSources": []
     },
     {
-      "key": "new.terraria.lesserhealingpotion",
-      "category": "Basic",
+      "key": "new.terraria.lifecrystal",
+      "category": "Eternal",
       "classes": [
         "melee",
         "ranged",
@@ -30065,26 +30435,8 @@
         [
           {
             "mod": "Terraria",
-            "item": "LesserHealingPotion",
-            "displayName": "Lesser Healing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lessermanapotion",
-      "category": "Basic",
-      "classes": [
-        "magic"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserManaPotion",
-            "displayName": "Lesser Mana Potion"
+            "item": "LifeCrystal",
+            "displayName": "Life Crystal"
           }
         ]
       ],
@@ -30211,27 +30563,6 @@
             "mod": "Terraria",
             "item": "Sake",
             "displayName": "Sake"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lifecrystal",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LifeCrystal",
-            "displayName": "Life Crystal"
           }
         ]
       ],
