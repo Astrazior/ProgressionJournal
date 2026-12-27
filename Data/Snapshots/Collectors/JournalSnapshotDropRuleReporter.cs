@@ -1,5 +1,6 @@
 using ProgressionJournal.Commands;
 using ProgressionJournal.Data.Resolvers;
+using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
@@ -7,7 +8,43 @@ namespace ProgressionJournal.Data.Snapshots.Collectors;
 
 internal static class JournalSnapshotDropRuleReporter
 {
+    public static List<SnapshotDrop> CollectAcrossScenarios(
+        Action<ItemDropDatabase, JournalWorldProbeScenario, List<SnapshotDrop>> collect)
+    {
+        using var worldState = new JournalWorldStateIsolation();
+        using var progression = new JournalRuntimeProgressionScenarios();
+        return JournalWorldStateIsolation.ComprehensiveScenarios
+            .SelectMany(CollectScenario)
+            .DistinctBy(BuildIdentity)
+            .ToList();
+
+        List<SnapshotDrop> CollectScenario(JournalWorldProbeScenario scenario)
+        {
+            progression.Reset();
+            progression.ResetModNpcKillCountIsolation();
+            JournalWorldStateIsolation.ApplyScenario(scenario);
+
+            // Some loot hooks read Main.ItemDropsDB instead of the database passed to them.
+            // Register and report against the same disposable set of rules.
+            var original = Main.ItemDropsDB;
+            var database = new ItemDropDatabase();
+            try
+            {
+                Main.ItemDropsDB = database;
+                database.Populate();
+                List<SnapshotDrop> result = [];
+                collect(database, scenario, result);
+                return result;
+            }
+            finally
+            {
+                Main.ItemDropsDB = original;
+            }
+        }
+    }
+
     public static List<SnapshotDrop> Collect(
+        JournalWorldProbeScenario scenario,
         List<IItemDropRule>? rules,
         string sourceType,
         string source,
@@ -41,56 +78,49 @@ internal static class JournalSnapshotDropRuleReporter
             return key.Length == 0 ? condition : condition with { Key = key };
         }
 
-        using var worldState = new JournalWorldStateIsolation();
         List<SnapshotDrop> result = [];
-        foreach (var scenario in JournalWorldStateIsolation.ComprehensiveScenarios)
+        JournalWorldStateIsolation.ApplyScenario(scenario);
+        List<DropRateInfo> reported = [];
+        foreach (var rule in rules)
         {
-            JournalWorldStateIsolation.ApplyScenario(scenario);
-            List<DropRateInfo> reported = [];
-            foreach (var rule in rules)
+            try
             {
-                try
+                var feed = new DropRateInfoChainFeed(1f);
+                if (rule is not LeadingConditionRule leading
+                    || !leading.ChainedRules.Any(static chain => chain is Chains.TryIfDoesntFillConditions)
+                    || !TryGetStage(leading.condition, out var stageId))
                 {
-                    var feed = new DropRateInfoChainFeed(1f);
-                    if (rule is not LeadingConditionRule leading
-                        || !leading.ChainedRules.Any(static chain => chain is Chains.TryIfDoesntFillConditions)
-                        || !TryGetStage(leading.condition, out var stageId))
+                    rule.ReportDroprates(reported, feed);
+                    continue;
+                }
+
+                // LeadingConditionRule reports the positive condition on both branches.
+                // Keep each chain's own visibility and probability, but distinguish failure.
+                feed.AddCondition(leading.condition);
+                foreach (var chain in leading.ChainedRules)
+                {
+                    if (chain is not Chains.TryIfDoesntFillConditions)
                     {
-                        rule.ReportDroprates(reported, feed);
+                        chain.ReportDroprates(1f, reported, feed);
                         continue;
                     }
 
-                    // LeadingConditionRule reports the positive condition on both branches.
-                    // Keep each chain's own visibility and probability, but distinguish failure.
-                    feed.AddCondition(leading.condition);
-                    foreach (var chain in leading.ChainedRules)
-                    {
-                        if (chain is not Chains.TryIfDoesntFillConditions)
-                        {
-                            chain.ReportDroprates(1f, reported, feed);
-                            continue;
-                        }
-
-                        List<DropRateInfo> failed = [];
-                        chain.ReportDroprates(1f, failed, new DropRateInfoChainFeed(1f));
-                        AppendDrops(failed, stageId);
-                    }
-                }
-                catch (Exception exception)
-                {
-                    logDebug(
-                        $"Failed to inspect drop rates for snapshot source '{source}' "
-                        + $"in world scenario '{scenario.Name}'.",
-                        exception);
+                    List<DropRateInfo> failed = [];
+                    chain.ReportDroprates(1f, failed, new DropRateInfoChainFeed(1f));
+                    AppendDrops(failed, stageId);
                 }
             }
-
-            AppendDrops(reported, null);
+            catch (Exception exception)
+            {
+                logDebug(
+                    $"Failed to inspect drop rates for snapshot source '{source}' "
+                    + $"in world scenario '{scenario.Name}'.",
+                    exception);
+            }
         }
 
-        return result
-            .DistinctBy(BuildIdentity)
-            .ToList();
+        AppendDrops(reported, null);
+        return result;
 
         bool TryGetStage(IItemDropRuleCondition condition, out string stageId)
         {
@@ -136,7 +166,7 @@ internal static class JournalSnapshotDropRuleReporter
                 return string.Empty;
             }
 
-            var vanilla = owner == typeof(Terraria.NPC) || owner == typeof(Terraria.Main);
+            var vanilla = owner == typeof(NPC) || owner == typeof(Main);
             var modName = vanilla ? null : ModLoader.Mods.FirstOrDefault(mod => mod.Code == owner.Assembly)?.Name;
             if (!vanilla && modName is null)
             {

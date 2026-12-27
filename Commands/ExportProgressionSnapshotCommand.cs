@@ -222,6 +222,8 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
 
             return -1;
         }
+        using var exportWorld = new JournalWorldStateIsolation();
+        JournalWorldStateIsolation.ApplyNeutralBaseline();
         var npcAvailability = JournalSnapshotNpcAvailabilityCollector.Collect(
             npcIds,
             GetNpcReference,
@@ -231,19 +233,15 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
         var npcs = npcIds.Select(CreateNpc).ToList();
         var recipes = CreateRecipes(itemIds, includedMods);
         var startingItems = CreateStartingItems(itemIds);
-        List<SnapshotDrop> drops = [];
-        drops.AddRange(JournalSnapshotNpcDropCollector.Collect(
-            itemIds,
-            npcIds,
-            GetItemReference,
-            GetNpcReference,
-            CreateCondition,
-            LogDebug));
-        drops.AddRange(JournalSnapshotItemContainerCollector.Collect(
-            itemIds,
-            GetItemReference,
-            CreateCondition,
-            LogDebug));
+        var drops = JournalSnapshotDropRuleReporter.CollectAcrossScenarios((database, scenario, result) =>
+        {
+            JournalSnapshotNpcDropCollector.Collect(
+                database, scenario, result, itemIds, npcIds, GetItemReference, GetNpcReference, CreateCondition, LogDebug);
+            JournalSnapshotItemContainerCollector.Collect(
+                database, scenario, result, itemIds, GetItemReference, CreateCondition, LogDebug);
+        });
+        JournalSnapshotNpcDropCollector.AppendAdditionalDrops(drops, itemIds, npcIds, GetItemReference, GetNpcReference);
+        JournalSnapshotItemContainerCollector.AppendAdditionalDrops(drops, itemIds, GetItemReference);
         drops.AddRange(JournalSnapshotWorldContainerCollector.Collect(itemIds));
         drops.AddRange(JournalSnapshotTileDropCollector.Collect(
             itemIds,

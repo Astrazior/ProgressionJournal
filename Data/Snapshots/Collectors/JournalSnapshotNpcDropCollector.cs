@@ -1,6 +1,5 @@
 using System.Reflection;
 using ProgressionJournal.Commands;
-using Terraria;
 using Terraria.GameContent.ItemDropRules;
 
 namespace ProgressionJournal.Data.Snapshots.Collectors;
@@ -11,7 +10,10 @@ internal static class JournalSnapshotNpcDropCollector
         "_globalEntries",
         BindingFlags.Instance | BindingFlags.NonPublic);
 
-    public static List<SnapshotDrop> Collect(
+    public static void Collect(
+        ItemDropDatabase database,
+        JournalWorldProbeScenario scenario,
+        List<SnapshotDrop> result,
         HashSet<int> includedItems,
         HashSet<int> includedNpcs,
         Func<int, string> getItemReference,
@@ -19,11 +21,11 @@ internal static class JournalSnapshotNpcDropCollector
         Func<object?, SnapshotCondition> createCondition,
         Action<string, Exception> logDebug)
     {
-        List<SnapshotDrop> result = [];
         foreach (var npcId in includedNpcs)
         {
             result.AddRange(JournalSnapshotDropRuleReporter.Collect(
-                Main.ItemDropsDB.GetRulesForNPCID(npcId, includeGlobalDrops: false),
+                scenario,
+                database.GetRulesForNPCID(npcId, includeGlobalDrops: false),
                 "npc",
                 getNpcReference(npcId),
                 includedItems,
@@ -33,13 +35,23 @@ internal static class JournalSnapshotNpcDropCollector
         }
 
         result.AddRange(JournalSnapshotDropRuleReporter.Collect(
-            GlobalNpcDropRulesField?.GetValue(Main.ItemDropsDB) as List<IItemDropRule>,
+            scenario,
+            GlobalNpcDropRulesField?.GetValue(database) as List<IItemDropRule>,
             "global",
             "Terraria/GlobalNPCDrops",
             includedItems,
             getItemReference,
             createCondition,
             logDebug));
+    }
+
+    public static void AppendAdditionalDrops(
+        List<SnapshotDrop> result,
+        HashSet<int> includedItems,
+        HashSet<int> includedNpcs,
+        Func<int, string> getItemReference,
+        Func<int, string> getNpcReference)
+    {
         result.AddRange(JournalLegacyDirectDropAnalyzer.GetAllNpcDrops()
             .Where(drop => includedNpcs.Contains(drop.SourceNpcType)
                 && includedItems.Contains(drop.TargetItemId))
@@ -107,7 +119,6 @@ internal static class JournalSnapshotNpcDropCollector
                 ],
                 drop.SourceName,
                 HideDropRate: !drop.ShowDropRate)));
-        return result;
     }
 
     private static bool ContainsEquivalentDrop(

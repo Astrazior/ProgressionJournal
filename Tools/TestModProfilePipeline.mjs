@@ -716,6 +716,21 @@ assert(dropRuleReporterSource.includes(
   "JournalWorldStateIsolation.ComprehensiveScenarios")
   && dropRuleReporterSource.includes(".DistinctBy(BuildIdentity)"),
 "Drop reporting must union machine data across isolated world variants");
+const registrationStart = dropRuleReporterSource.indexOf("List<SnapshotDrop> CollectScenario(");
+const registration = dropRuleReporterSource.slice(registrationStart);
+const registrationSteps = [
+  "progression.Reset();",
+  "JournalWorldStateIsolation.ApplyScenario(scenario);",
+  "new ItemDropDatabase()",
+  "Main.ItemDropsDB = database;",
+  "database.Populate();",
+  "collect(database, scenario, result);",
+  "finally",
+  "Main.ItemDropsDB = original;"
+].map(step => registration.indexOf(step));
+assert(registrationStart >= 0 && registrationSteps.every((index, i) =>
+  index >= 0 && (i === 0 || index > registrationSteps[i - 1])),
+"Every scenario must register its own loot before reporting any source");
 assert(fishingResolverSource.includes("JournalWorldStateIsolation.ApplyNeutralBaseline()")
   && fishingResolverSource.includes("WorldGen.crimson = world.Crimson;")
   && fishingResolverSource.includes("WorldGen.crimson = true;"),

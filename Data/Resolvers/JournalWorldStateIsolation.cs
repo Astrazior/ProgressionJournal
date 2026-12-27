@@ -35,6 +35,7 @@ internal sealed class JournalWorldStateIsolation : IDisposable
     private readonly int _waterStyle = Main.waterStyle;
     private readonly int _netMode = Main.netMode;
     private readonly UnifiedRandom _random = Main.rand;
+    private readonly UnifiedRandom _worldRandom = WorldGen.genRand;
     private readonly bool _sandstorm = Sandstorm.Happening;
     private readonly float _sandstormSeverity = Sandstorm.Severity;
     private readonly bool _dd2Ongoing = DD2Event.Ongoing;
@@ -85,6 +86,7 @@ internal sealed class JournalWorldStateIsolation : IDisposable
     {
         Main.netMode = NetmodeID.SinglePlayer;
         Main.rand = new UnifiedRandom(0);
+        WorldGen._genRand = new UnifiedRandom(0);
         Main.GameMode = GameModeID.Normal;
         Main.hardMode = false;
         Main.dayTime = true;
@@ -180,6 +182,7 @@ internal sealed class JournalWorldStateIsolation : IDisposable
         Main.waterStyle = _waterStyle;
         Main.netMode = _netMode;
         Main.rand = _random;
+        WorldGen._genRand = _worldRandom;
         Sandstorm.Happening = _sandstorm;
         Sandstorm.Severity = _sandstormSeverity;
         DD2Event.Ongoing = _dd2Ongoing;
