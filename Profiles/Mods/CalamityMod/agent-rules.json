@@ -1213,7 +1213,7 @@
       "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6/Items/TreasureBags",
       "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
       "checkedAt": "2026-06-14",
-      "reason": "These lambdas select difficulty, mode or encounter variants inside treasure bags; each bag's source stage remains authoritative."
+      "reason": "Treasure bag drops inherit the encounter stage for difficulty or mode variants. Separate item floors cover the two Ravager rewards gated by downedProvidence."
     },
     {
       "id": "calamity-worldgen-and-lab-materials",
@@ -1376,14 +1376,17 @@
       "reason": "Necroplasm is dropped by post-Moon Lord enemies such as Phantom Spirits and Overloaded Soldiers; Polterghast is a later source, not the earliest source."
     },
     {
-      "id": "bloodstone-core-post-providence-material",
-      "kind": "item-stage",
-      "item": "CalamityMod/BloodstoneCore",
+      "id": "ravager-post-providence-rewards",
+      "kind": "item-floor",
+      "items": [
+        "CalamityMod/NecromanticGeode",
+        "CalamityMod/BloodflareCore"
+      ],
       "stageId": "providence",
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/blob/31375a5a5e8085d6e234e42cc42e295407b404c6/Items/Materials/BloodstoneCore.cs",
-      "sourceVersion": "2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-06-16",
-      "reason": "Bloodstone Core requires Bloodstone, Blood Orb and Necroplasm. Necroplasm is post-Moon Lord, while Bloodstone is already gated after Providence, so Bloodstone Core and simple Bloodstone Core recipes become available after Providence."
+      "sourceUrl": "https://calamitymod.wiki.gg/wiki/Necromantic_Geode",
+      "sourceVersion": "Calamity Mod 2.2.4 DLL, RavagerBag.ModifyItemLoot and RavagerBody.ModifyNPCLoot",
+      "checkedAt": "2026-12-27",
+      "reason": "RavagerBag checks downedProvidence for both rewards. The export gives the same unnamed lambda type for Fleshy Geode before Providence and these two rewards after her defeat. Gate only the latter so Bloodstone recipes inherit the correct stage."
     },
     {
       "id": "classless-weapons-as-shared-weapons",
@@ -1566,22 +1569,22 @@
       "reason": "The official source gates Horrible Hog behind Eye of Cthulhu progression during Blood Moon, and Horrible Hog drops Laudanum."
     },
     {
-      "id": "sky-glaze-post-eye-drop",
+      "id": "shady-dreadnautilus-stock",
       "kind": "condition-stage",
-      "stageId": "eye-of-cthulhu",
+      "stageId": "wall-of-flesh",
       "sources": [
-        "drop"
+        "shop"
       ],
       "sourceIds": [
-        "Terraria/Harpy"
+        "CalamityMod/ShadySalesman"
       ],
-      "conditionDescriptions": [
-        "Drops: After defeating the Eye of Cthulhu"
+      "conditionKeys": [
+        "Mods.CalamityMod.Condition.Drops.DownedDreadnautilus"
       ],
-      "sourceUrl": "https://github.com/CalamityTeam/CalamityModPublic/tree/31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "sourceVersion": "Calamity Mod 2.2.1 commit 31375a5a5e8085d6e234e42cc42e295407b404c6",
-      "checkedAt": "2026-07-27",
-      "reason": "The Harpy drop condition for Sky Glaze explicitly requires Eye of Cthulhu."
+      "sourceUrl": "https://calamitymod.wiki.gg/wiki/The_Pact",
+      "sourceVersion": "Calamity Mod 2.2.4 DLL, ShadySalesman.AddShops and snapshot v12",
+      "checkedAt": "2026-12-27",
+      "reason": "The Pact requires a Blood Moon and a defeated Dreadnautilus. The shop probe did not observe this combination. The mod-specific defeat key has no dedicated stage, and Dreadnautilus can first be fished in Hardmode."
     },
     {
       "id": "katana-default-world-sources",

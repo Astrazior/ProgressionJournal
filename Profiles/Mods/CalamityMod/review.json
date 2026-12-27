@@ -2,7 +2,7 @@
   "format": "ProgressionJournalManualReview",
   "version": 1,
   "profileId": "builtin.calamity",
-  "generatedAtUtc": "2026-08-24T12:19:24.893Z",
+  "generatedAtUtc": "2026-12-27T18:05:13.226Z",
   "summary": {
     "total": 10,
     "byKind": {
@@ -11,322 +11,7 @@
   },
   "issues": [
     {
-      "id": "unresolved-condition.460067764866",
-      "kind": "unresolved-condition",
-      "sourceKind": "shop",
-      "conditions": [
-        {
-          "type": "Terraria.Condition",
-          "description": "While holding a Flare Gun upgrade",
-          "key": "Mods.CalamityMod.Condition.HasFlareGun",
-          "facts": []
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "Terraria/SpelunkerFlare",
-          "source": "Terraria/SkeletonMerchant"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "shop"
-            ],
-            "sourceIds": [
-              "Terraria/SkeletonMerchant"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "Mods.CalamityMod.Condition.HasFlareGun"
-            ],
-            "conditionDescriptions": [
-              "While holding a Flare Gun upgrade"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.56ba030a73c6",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
-          "description": "Drops: In a Remix world",
-          "key": "Bestiary_ItemDropConditions.SimpleCondition",
-          "facts": []
-        }
-      ],
-      "affectedCount": 2,
-      "affected": [
-        {
-          "item": "Terraria/Keybrand",
-          "source": "Terraria/KingSlime"
-        },
-        {
-          "item": "Terraria/Keybrand",
-          "source": "Terraria/KingSlimeBossBag"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "Terraria/KingSlime",
-              "Terraria/KingSlimeBossBag"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "Bestiary_ItemDropConditions.SimpleCondition"
-            ],
-            "conditionDescriptions": [
-              "Drops: In a Remix world"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.6a7f9c5059e4",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
-          "description": "Drops: Not in a Remix world",
-          "key": "Bestiary_ItemDropConditions.SimpleCondition",
-          "facts": []
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "Terraria/Katana",
-          "source": "Terraria/KingSlimeBossBag"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "Terraria/KingSlimeBossBag"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [
-              "Bestiary_ItemDropConditions.SimpleCondition"
-            ],
-            "conditionDescriptions": [
-              "Drops: Not in a Remix world"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.82af4d791ccc",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.QualitySlopGluttonyBlenderInteractionCondition",
-          "description": "Use or attack the placed Gluttony Blender while holding a food item. The food is consumed, and Quality Slop or Disgusting Slop drops after 2 seconds.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "CalamityMod/QualitySlop",
-          "source": "CalamityMod/GluttonyBlender"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "CalamityMod/GluttonyBlender"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "Use or attack the placed Gluttony Blender while holding a food item. The food is consumed, and Quality Slop or Disgusting Slop drops after 2 seconds."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.8cbe2353d653",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.DeliciousMeatDivineSwineAvailabilityCondition",
-          "description": "The creature naturally appears in Space or at high altitudes. It can also be created by using Purification Powder on a Piggy or Gold Piggy.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "CalamityMod/DeliciousMeat",
-          "source": "CalamityMod/DivineSwine"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "CalamityMod/DivineSwine"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "The creature naturally appears in Space or at high altitudes. It can also be created by using Purification Powder on a Piggy or Gold Piggy."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.99ec8a134778",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.DeliciousMeatDivineSwineOfferingCondition",
-          "description": "Interact with the creature while carrying 1 Platinum Coin. The coin is consumed, and the creature transforms into this item.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "CalamityMod/DeliciousMeat",
-          "source": "CalamityMod/DivineSwine"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "CalamityMod/DivineSwine"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "Interact with the creature while carrying 1 Platinum Coin. The coin is consumed, and the creature transforms into this item."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.cdbeabf9952e",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.GluttonyBlenderAvailabilityCondition",
-          "description": "The Shady Salesman always sells the Gluttony Blender for 10 Gold Coins.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "CalamityMod/QualitySlop",
-          "source": "CalamityMod/GluttonyBlender"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "CalamityMod/GluttonyBlender"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "The Shady Salesman always sells the Gluttony Blender for 10 Gold Coins."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.d82b0c6f784b",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.MurasamaSecurityChestCondition",
-          "description": "Murasama is found only in the Security Chest in the Underworld Bio-center Arsenal Lab.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "CalamityMod/Murasama",
-          "source": "CalamityMod/SecurityChest"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "CalamityMod/SecurityChest"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "Murasama is found only in the Security Chest in the Underworld Bio-center Arsenal Lab."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.e512bdfcabd4",
+      "id": "unresolved-condition.15f424048925",
       "kind": "unresolved-condition",
       "sourceKind": "drop",
       "conditions": [
@@ -334,7 +19,8 @@
           "type": "Mods.ProgressionJournal.UI.QualitySlopGluttonyBlenderChanceCondition",
           "description": "Quality Slop chance: food buff duration in minutes × 0.5% for Well Fed, × 0.75% for Plenty Satisfied, or × 1% for Exquisitely Stuffed.",
           "key": "",
-          "facts": null
+          "facts": null,
+          "combination": ""
         }
       ],
       "affectedCount": 1,
@@ -364,7 +50,7 @@
       }
     },
     {
-      "id": "unresolved-condition.eec5019ce806",
+      "id": "unresolved-condition.7f4f94d2a2c0",
       "kind": "unresolved-condition",
       "sourceKind": "drop",
       "conditions": [
@@ -372,7 +58,8 @@
           "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
           "description": "Drops: In a Zenith world",
           "key": "Bestiary_ItemDropConditions.SimpleCondition",
-          "facts": []
+          "facts": [],
+          "combination": ""
         }
       ],
       "affectedCount": 53,
@@ -495,6 +182,331 @@
             ],
             "conditionDescriptions": [
               "Drops: In a Zenith world"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.7f68ab836945",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.DeliciousMeatDivineSwineAvailabilityCondition",
+          "description": "The creature naturally appears in Space or at high altitudes. It can also be created by using Purification Powder on a Piggy or Gold Piggy.",
+          "key": "",
+          "facts": null,
+          "combination": "",
+          "args": []
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "CalamityMod/DeliciousMeat",
+          "source": "CalamityMod/DivineSwine"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "CalamityMod/DivineSwine"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "The creature naturally appears in Space or at high altitudes. It can also be created by using Purification Powder on a Piggy or Gold Piggy."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.842d8adefa0b",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
+          "description": "Drops: Not in a Remix world",
+          "key": "Bestiary_ItemDropConditions.SimpleCondition",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "Terraria/Katana",
+          "source": "Terraria/KingSlimeBossBag"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "Terraria/KingSlimeBossBag"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "Bestiary_ItemDropConditions.SimpleCondition"
+            ],
+            "conditionDescriptions": [
+              "Drops: Not in a Remix world"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a893b50bcadb",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.MurasamaSecurityChestCondition",
+          "description": "Murasama is found only in the Security Chest in the Underworld Bio-center Arsenal Lab.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "CalamityMod/Murasama",
+          "source": "CalamityMod/SecurityChest"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "CalamityMod/SecurityChest"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "Murasama is found only in the Security Chest in the Underworld Bio-center Arsenal Lab."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a8ff4bb49d84",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.DeliciousMeatDivineSwineOfferingCondition",
+          "description": "Interact with the creature while carrying 1 Platinum Coin. The coin is consumed, and the creature transforms into this item.",
+          "key": "",
+          "facts": null,
+          "combination": "",
+          "args": []
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "CalamityMod/DeliciousMeat",
+          "source": "CalamityMod/DivineSwine"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "CalamityMod/DivineSwine"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "Interact with the creature while carrying 1 Platinum Coin. The coin is consumed, and the creature transforms into this item."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a93374c242c5",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.GluttonyBlenderAvailabilityCondition",
+          "description": "The Shady Salesman always sells the Gluttony Blender for 10 Gold Coins.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "CalamityMod/QualitySlop",
+          "source": "CalamityMod/GluttonyBlender"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "CalamityMod/GluttonyBlender"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "The Shady Salesman always sells the Gluttony Blender for 10 Gold Coins."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.bc535eea100e",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Terraria.GameContent.ItemDropRules.SimpleItemDropRuleCondition",
+          "description": "Drops: In a Remix world",
+          "key": "Bestiary_ItemDropConditions.SimpleCondition",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 2,
+      "affected": [
+        {
+          "item": "Terraria/Keybrand",
+          "source": "Terraria/KingSlime"
+        },
+        {
+          "item": "Terraria/Keybrand",
+          "source": "Terraria/KingSlimeBossBag"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "Terraria/KingSlime",
+              "Terraria/KingSlimeBossBag"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "Bestiary_ItemDropConditions.SimpleCondition"
+            ],
+            "conditionDescriptions": [
+              "Drops: In a Remix world"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.e4972b15d8cc",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.QualitySlopGluttonyBlenderInteractionCondition",
+          "description": "Use or attack the placed Gluttony Blender while holding a food item. The food is consumed, and Quality Slop or Disgusting Slop drops after 2 seconds.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "CalamityMod/QualitySlop",
+          "source": "CalamityMod/GluttonyBlender"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "CalamityMod/GluttonyBlender"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "Use or attack the placed Gluttony Blender while holding a food item. The food is consumed, and Quality Slop or Disgusting Slop drops after 2 seconds."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.efea4a9f047c",
+      "kind": "unresolved-condition",
+      "sourceKind": "shop",
+      "conditions": [
+        {
+          "type": "Terraria.Condition",
+          "description": "While holding a Flare Gun upgrade",
+          "key": "Mods.CalamityMod.Condition.HasFlareGun",
+          "facts": [],
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "Terraria/SpelunkerFlare",
+          "source": "Terraria/SkeletonMerchant"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "shop"
+            ],
+            "sourceIds": [
+              "Terraria/SkeletonMerchant"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [
+              "Mods.CalamityMod.Condition.HasFlareGun"
+            ],
+            "conditionDescriptions": [
+              "While holding a Flare Gun upgrade"
             ]
           }
         ]
