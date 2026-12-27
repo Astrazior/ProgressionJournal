@@ -716,6 +716,9 @@ assert(dropRuleReporterSource.includes(
   "JournalWorldStateIsolation.ComprehensiveScenarios")
   && dropRuleReporterSource.includes(".DistinctBy(BuildIdentity)"),
 "Drop reporting must union machine data across isolated world variants");
+assert(dropRuleReporterSource.includes("collect(Main.ItemDropsDB, scenarios[0], completed);")
+  && dropRuleReporterSource.includes("!registered.Contains((drop.SourceType, drop.Source, drop.Item))"),
+"Late registrations must only supplement missing drops, never override scenario-specific evidence");
 const registrationStart = dropRuleReporterSource.indexOf("List<SnapshotDrop> CollectScenario(");
 const registration = dropRuleReporterSource.slice(registrationStart);
 const registrationSteps = [

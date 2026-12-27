@@ -13,10 +13,22 @@ internal static class JournalSnapshotDropRuleReporter
     {
         using var worldState = new JournalWorldStateIsolation();
         using var progression = new JournalRuntimeProgressionScenarios();
-        return JournalWorldStateIsolation.ComprehensiveScenarios
-            .SelectMany(CollectScenario)
-            .DistinctBy(BuildIdentity)
-            .ToList();
+        var scenarios = JournalWorldStateIsolation.ComprehensiveScenarios;
+        var drops = scenarios.SelectMany(CollectScenario).DistinctBy(BuildIdentity).ToList();
+
+        // Recipe setup can register more loot after Populate. Read the completed database
+        // once under the neutral scenario, without replaying mod setup or mixing its odds
+        // into source/item pairs already covered by isolated registrations.
+        var registered = drops.Select(static drop => (drop.SourceType, drop.Source, drop.Item)).ToHashSet();
+        progression.Reset();
+        progression.ResetModNpcKillCountIsolation();
+        JournalWorldStateIsolation.ApplyScenario(scenarios[0]);
+        List<SnapshotDrop> completed = [];
+        collect(Main.ItemDropsDB, scenarios[0], completed);
+        drops.AddRange(completed
+            .Where(drop => !registered.Contains((drop.SourceType, drop.Source, drop.Item)))
+            .DistinctBy(BuildIdentity));
+        return drops;
 
         List<SnapshotDrop> CollectScenario(JournalWorldProbeScenario scenario)
         {
