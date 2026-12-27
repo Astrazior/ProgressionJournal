@@ -6,13 +6,13 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 using Terraria.Utilities;
 
 namespace ProgressionJournal.Data.Snapshots.Collectors;
 
 internal static class JournalSnapshotTileDropCollector
 {
-    private const int MaximumFrameSamplesPerTile = 24;
     private const int RandomProbeAttempts = 24;
     private const int SpecialVanillaProbeAttempts = 64;
     private const int PotProbeAttempts = 2048;
@@ -21,10 +21,6 @@ internal static class JournalSnapshotTileDropCollector
     private static readonly MethodInfo? VanillaTileDropMethod = typeof(WorldGen).GetMethod(
         "KillTile_GetItemDrops",
         BindingFlags.Static | BindingFlags.NonPublic);
-
-    private static readonly FieldInfo? WorldRandomField = typeof(WorldGen).GetField(
-        "_genRand",
-        BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
     private static readonly SpawnThingsFromPotDelegate? SpawnThingsFromPot = CreatePotDropDelegate();
 
@@ -48,8 +44,6 @@ internal static class JournalSnapshotTileDropCollector
         Dictionary<(int TileType, int ItemType, string SourceName), SnapshotDrop> result = [];
         List<SnapshotDrop> legacyWorldPlacementDrops = [];
         using var worldIsolation = new JournalWorldStateIsolation();
-        var originalRandom = Main.rand;
-        var originalWorldRandom = WorldGen.genRand;
         var originalDestroyObject = WorldGen.destroyObject;
         var originalNoTileActions = WorldGen.noTileActions;
         var originalShadowOrbSmashed = WorldGen.shadowOrbSmashed;
@@ -57,18 +51,8 @@ internal static class JournalSnapshotTileDropCollector
 
         try
         {
-            foreach (var sample in CollectWorldSamples())
-            {
-                ProbeSample(
-                    sample,
-                    includedItems,
-                    getItemReference,
-                    getTileReference,
-                    result,
-                    logDebug);
-            }
-
-            ProbeUnobservedModTiles(
+            JournalWorldStateIsolation.ApplyNeutralBaseline();
+            ProbeRegisteredTiles(
                 includedItems,
                 getItemReference,
                 getTileReference,
@@ -91,8 +75,6 @@ internal static class JournalSnapshotTileDropCollector
         }
         finally
         {
-            Main.rand = originalRandom;
-            WorldRandomField?.SetValue(null, originalWorldRandom);
             WorldGen.destroyObject = originalDestroyObject;
             WorldGen.noTileActions = originalNoTileActions;
             WorldGen.shadowOrbSmashed = originalShadowOrbSmashed;
@@ -206,8 +188,7 @@ internal static class JournalSnapshotTileDropCollector
         foreach (var drop in JournalLegacyDirectDropAnalyzer.GetAllTileDrops()
                      .Where(drop => includedItems.Contains(drop.TargetItemId)))
         {
-            var sourceName = ResolveTileName(drop.SourceTileType);
-            var key = (drop.SourceTileType, drop.TargetItemId, sourceName);
+            var key = (drop.SourceTileType, drop.TargetItemId, string.Empty);
             if (result.ContainsKey(key))
             {
                 continue;
@@ -221,45 +202,46 @@ internal static class JournalSnapshotTileDropCollector
                 drop.StackMin,
                 drop.StackMax,
                 [],
-                sourceName,
+                ResolveTileName(drop.SourceTileType),
                 HideDropRate: true);
         }
     }
 
-    private static TileProbeSample[] CollectWorldSamples()
+    private static IEnumerable<(short X, short Y)> GetRegisteredFrames(int tileType, IEnumerable<int> styles)
     {
-        var frameSamplesByTile = new Dictionary<int, HashSet<(short FrameX, short FrameY)>>();
-        List<TileProbeSample> samples = [];
-
-        for (var x = 1; x < Main.maxTilesX - 1; x++)
+        yield return (0, 0);
+        foreach (var style in styles)
         {
-            for (var y = 1; y < Main.maxTilesY - 1; y++)
+            var data = TileObjectData.GetTileData(tileType, style);
+            if (data is null)
             {
-                var tile = Main.tile[x, y];
-                if (!tile.HasTile)
-                {
-                    continue;
-                }
+                continue;
+            }
 
-                var tileType = tile.TileType;
-                if (!frameSamplesByTile.TryGetValue(tileType, out var frames))
+            // Match TileObject.Place, including wrapped multi-row placement styles.
+            var wrap = data.StyleWrapLimit;
+            var skip = data.StyleLineSkip;
+            var variants = data.SpecificRandomStyles is { Length: > 0 } specific
+                ? specific
+                : Enumerable.Range(0, Math.Max(1, data.RandomStyleRange));
+            foreach (var variant in variants)
+            {
+                var index = data.CalculatePlacementStyle(style, 0, variant);
+                var column = wrap > 0 ? index % wrap : index;
+                var row = wrap > 0 ? index / wrap * skip : 0;
+                var frameX = (data.StyleHorizontal ? column : row) * data.CoordinateFullWidth;
+                var frameY = (data.StyleHorizontal ? row : column) * data.CoordinateFullHeight;
+                if (frameX is >= 0 and <= short.MaxValue && frameY is >= 0 and <= short.MaxValue)
                 {
-                    frames = [];
-                    frameSamplesByTile[tileType] = frames;
+                    yield return ((short)frameX, (short)frameY);
                 }
-
-                var frame = (tile.TileFrameX, tile.TileFrameY);
-                if (frames.Count >= MaximumFrameSamplesPerTile || !frames.Add(frame))
-                {
-                    continue;
-                }
-
-                samples.Add(new TileProbeSample(x, y, tileType));
             }
         }
-
-        return samples.ToArray();
     }
+
+    // System.HashCode is salted per process. Repeating an export must replay the same rolls.
+    private static int ProbeSeed(int type, int frameX, int frameY = 0, int attempt = 0) =>
+        unchecked(((type * 397 ^ frameX) * 397 ^ frameY) * 397 ^ attempt);
 
     private static void ProbeSample(
         TileProbeSample sample,
@@ -277,7 +259,9 @@ internal static class JournalSnapshotTileDropCollector
 
         for (var attempt = 0; attempt < RandomProbeAttempts; attempt++)
         {
-            Main.rand = new UnifiedRandom(HashCode.Combine(sample.TileType, tile.TileFrameX, tile.TileFrameY, attempt));
+            var seed = ProbeSeed(sample.TileType, tile.TileFrameX, tile.TileFrameY, attempt);
+            Main.rand = new UnifiedRandom(seed);
+            WorldGen._genRand = new UnifiedRandom(seed ^ 0x44524F50);
             if (sample.TileType < TileID.Count)
             {
                 ProbeVanillaTile(
@@ -375,65 +359,71 @@ internal static class JournalSnapshotTileDropCollector
         }
     }
 
-    private static void ProbeUnobservedModTiles(
+    private static void ProbeRegisteredTiles(
         HashSet<int> includedItems,
         Func<int, string> getItemReference,
         Func<int, string> getTileReference,
         IDictionary<(int TileType, int ItemType, string SourceName), SnapshotDrop> result,
         Action<string, Exception> logDebug)
     {
-        var x = Math.Clamp(Main.spawnTileX, 1, Main.maxTilesX - 2);
-        var y = Math.Clamp(Main.spawnTileY, 1, Main.maxTilesY - 2);
-        var originalTile = JournalTileSnapshot.Capture(Main.tile[x, y]);
-
+        var styles = ContentSamples.ItemsByType.Values
+            .Where(item => item.createTile >= TileID.Dirt && item.placeStyle >= 0 && includedItems.Contains(item.type))
+            .ToLookup(static item => item.createTile, static item => item.placeStyle);
+        var x = Math.Clamp(Main.spawnTileX, 10, Main.maxTilesX - 12);
+        var y = Math.Clamp(Main.spawnTileY, 10, Main.maxTilesY - 12);
+        var originals = CaptureTiles(x - 3, y - 3, width: 8, height: 8);
         try
         {
-            for (var tileType = TileID.Count; tileType < TileLoader.TileCount; tileType++)
+            for (var type = 0; type < TileLoader.TileCount; type++)
             {
-                if (TileLoader.GetTile(tileType) is not { } modTile)
+                var registered = styles[type].Append(0).Distinct().Order().ToArray();
+                if (type >= TileID.Count)
                 {
-                    continue;
-                }
-
-                for (var style = 0; style < 32; style++)
-                {
-                    var itemType = TileLoader.GetItemDropFromTypeAndStyle(tileType, style);
-                    if (itemType > ItemID.None && includedItems.Contains(itemType))
+                    if (TileLoader.GetTile(type) is not { } modTile)
                     {
-                        AddDrop(tileType, itemType, 1, getItemReference, getTileReference, result);
+                        continue;
+                    }
+
+                    foreach (var style in Enumerable.Range(0, 32).Union(registered))
+                    {
+                        var itemType = TileLoader.GetItemDropFromTypeAndStyle(type, style);
+                        if (itemType > ItemID.None && includedItems.Contains(itemType))
+                        {
+                            AddDrop(type, itemType, 1, getItemReference, getTileReference, result);
+                        }
+                    }
+
+                    if (modTile.GetType().GetMethod(nameof(ModTile.GetItemDrops))?.DeclaringType == typeof(ModTile))
+                    {
+                        continue;
                     }
                 }
 
-                if (modTile.GetType().GetMethod(nameof(ModTile.GetItemDrops))?.DeclaringType == typeof(ModTile))
+                var frames = GetRegisteredFrames(type, registered);
+                if (type >= TileID.Count)
                 {
-                    continue;
+                    // Retain the existing probes for custom tiles with no declared style metadata.
+                    frames = frames.Concat(from fx in Enumerable.Range(0, 5)
+                                           from fy in Enumerable.Range(0, 5)
+                                           select ((short)(fx * 18), (short)(fy * 18)));
                 }
 
-                for (short frameX = 0; frameX <= 72; frameX += 18)
+                foreach (var (frameX, frameY) in frames.Distinct())
                 {
-                    for (short frameY = 0; frameY <= 72; frameY += 18)
-                    {
-                        var tile = Main.tile[x, y];
-                        JournalTileSnapshot.Clear(tile);
-                        tile.HasTile = true;
-                        tile.TileType = (ushort)tileType;
-                        tile.TileFrameX = frameX;
-                        tile.TileFrameY = frameY;
-
-                        ProbeSample(
-                            new TileProbeSample(x, y, tileType),
-                            includedItems,
-                            getItemReference,
-                            getTileReference,
-                            result,
-                            logDebug);
-                    }
+                    var tile = Main.tile[x, y];
+                    JournalTileSnapshot.Clear(tile);
+                    tile.HasTile = true;
+                    tile.TileType = (ushort)type;
+                    tile.TileFrameX = frameX;
+                    tile.TileFrameY = frameY;
+                    ProbeSample(new TileProbeSample(x, y, type), includedItems,
+                        getItemReference, getTileReference, result, logDebug);
                 }
             }
         }
         finally
         {
-            originalTile.Restore(Main.tile[x, y]);
+            RestoreTiles(originals);
         }
     }
 
@@ -512,8 +502,8 @@ internal static class JournalSnapshotTileDropCollector
         Func<int, string> getTileReference,
         IDictionary<(int TileType, int ItemType, string SourceName), SnapshotDrop> result)
     {
-        Main.rand = new UnifiedRandom(HashCode.Combine(tileType, frameOffsetX));
-        SetWorldRandom(new UnifiedRandom(HashCode.Combine(frameOffsetX, tileType, 1)));
+        Main.rand = new UnifiedRandom(ProbeSeed(tileType, frameOffsetX));
+        WorldGen._genRand = new UnifiedRandom(ProbeSeed(frameOffsetX, tileType, 1));
 
         for (var attempt = 0; attempt < SpecialVanillaProbeAttempts; attempt++)
         {
@@ -578,7 +568,7 @@ internal static class JournalSnapshotTileDropCollector
             Math.Clamp(Main.UnderworldLayer + 20, 10, Main.maxTilesY - 10)
         ];
         Main.rand = new UnifiedRandom(0x504F5453);
-        SetWorldRandom(new UnifiedRandom(0x44524F50));
+        WorldGen._genRand = new UnifiedRandom(0x44524F50);
 
         foreach (var hardmode in new[] { false, true })
         {
@@ -663,11 +653,6 @@ internal static class JournalSnapshotTileDropCollector
         }
     }
 
-    private static void SetWorldRandom(UnifiedRandom random)
-    {
-        WorldRandomField?.SetValue(null, random);
-    }
-
     private static SpawnThingsFromPotDelegate? CreatePotDropDelegate()
     {
         var method = typeof(WorldGen).GetMethod(
@@ -689,8 +674,7 @@ internal static class JournalSnapshotTileDropCollector
         IDictionary<(int TileType, int ItemType, string SourceName), SnapshotDrop> result,
         string? sourceName = null)
     {
-        sourceName ??= ResolveTileName(tileType);
-        var key = (tileType, itemType, sourceName);
+        var key = (tileType, itemType, sourceName ?? string.Empty);
         var stackSize = Math.Max(1, stack);
         if (result.TryGetValue(key, out var existing))
         {
@@ -710,7 +694,7 @@ internal static class JournalSnapshotTileDropCollector
             stackSize,
             stackSize,
             [],
-            sourceName,
+            sourceName ?? ResolveTileName(tileType),
             HideDropRate: true);
     }
 
