@@ -44,6 +44,8 @@ internal static class JournalSnapshotTileDropCollector
         Dictionary<(int TileType, int ItemType, string SourceName), SnapshotDrop> result = [];
         List<SnapshotDrop> legacyWorldPlacementDrops = [];
         using var worldIsolation = new JournalWorldStateIsolation();
+        var index = Main.myPlayer;
+        var player = Main.player[index];
         var originalDestroyObject = WorldGen.destroyObject;
         var originalNoTileActions = WorldGen.noTileActions;
         var originalShadowOrbSmashed = WorldGen.shadowOrbSmashed;
@@ -52,6 +54,13 @@ internal static class JournalSnapshotTileDropCollector
         try
         {
             JournalWorldStateIsolation.ApplyNeutralBaseline();
+            // Vanilla plants and pots inspect the nearest player's inventory and biome.
+            Main.player[index] = new Player
+            {
+                whoAmI = index,
+                active = true,
+                Center = new Microsoft.Xna.Framework.Vector2(Main.spawnTileX * 16, Main.spawnTileY * 16)
+            };
             ProbeRegisteredTiles(
                 includedItems,
                 getItemReference,
@@ -75,6 +84,7 @@ internal static class JournalSnapshotTileDropCollector
         }
         finally
         {
+            Main.player[index] = player;
             WorldGen.destroyObject = originalDestroyObject;
             WorldGen.noTileActions = originalNoTileActions;
             WorldGen.shadowOrbSmashed = originalShadowOrbSmashed;
@@ -239,6 +249,49 @@ internal static class JournalSnapshotTileDropCollector
         }
     }
 
+    // Natural variants are not all placeable. These are the frame ranges read by
+    // WorldGen.KillTile_GetItemDrops, not a table of the items they produce.
+    private static IEnumerable<(short X, short Y)> GetVanillaFrames(int type)
+    {
+        var columns = type switch
+        {
+            TileID.Books => 6,
+            TileID.ExposedGems or TileID.MatureHerbs or TileID.BloomingHerbs => 7,
+            TileID.Plants or TileID.CorruptPlants or TileID.HallowedPlants => 9,
+            TileID.JunglePlants => 10,
+            TileID.CrimsonPlants => 16,
+            _ => 0
+        };
+        for (var column = 1; column < columns; column++)
+        {
+            yield return ((short)(column * 18), 0);
+        }
+
+        if (type is TileID.Traps or TileID.Cattail)
+        {
+            for (var row = 1; row <= 5; row++)
+            {
+                yield return (0, (short)(row * 18));
+            }
+        }
+        else if (type == TileID.MinecartTrack)
+        {
+            // Minecart.GetTrackItem indexes the 36 track frames directly.
+            for (short frame = 1; frame < 36; frame++)
+            {
+                yield return (frame, 0);
+            }
+        }
+        else if (type == TileID.PalmTree)
+        {
+            yield return (88, 0);
+        }
+        else if (TileID.Sets.IsATreeTrunk[type])
+        {
+            yield return (22, 198);
+        }
+    }
+
     // System.HashCode is salted per process. Repeating an export must replay the same rolls.
     private static int ProbeSeed(int type, int frameX, int frameY = 0, int attempt = 0) =>
         unchecked(((type * 397 ^ frameX) * 397 ^ frameY) * 397 ^ attempt);
@@ -257,7 +310,10 @@ internal static class JournalSnapshotTileDropCollector
             return;
         }
 
-        for (var attempt = 0; attempt < RandomProbeAttempts; attempt++)
+        // Some plants have only a 1 in 100 chance to drop a seed.
+        var attempts = sample.TileType is TileID.AshPlants or TileID.JunglePlants or TileID.JunglePlants2
+            or TileID.MushroomPlants ? 256 : RandomProbeAttempts;
+        for (var attempt = 0; attempt < attempts; attempt++)
         {
             var seed = ProbeSeed(sample.TileType, tile.TileFrameX, tile.TileFrameY, attempt);
             Main.rand = new UnifiedRandom(seed);
@@ -400,7 +456,25 @@ internal static class JournalSnapshotTileDropCollector
                 }
 
                 var frames = GetRegisteredFrames(type, registered);
-                if (type >= TileID.Count)
+                var ground = Main.tile[x, y + 1];
+                JournalTileSnapshot.Clear(ground);
+                if (type < TileID.Count)
+                {
+                    frames = frames.Concat(GetVanillaFrames(type));
+                    if (TileID.Sets.IsATreeTrunk[type] || type == TileID.PalmTree)
+                    {
+                        // Stop the tree's ground search inside the saved probe area.
+                        ground.HasTile = true;
+                        ground.TileType = type switch
+                        {
+                            TileID.TreeAsh => TileID.AshGrass,
+                            TileID.PalmTree => TileID.Sand,
+                            _ when TileID.Sets.CountsAsGemTree[type] => TileID.Stone,
+                            _ => TileID.Grass
+                        };
+                    }
+                }
+                else
                 {
                     // Retain the existing probes for custom tiles with no declared style metadata.
                     frames = frames.Concat(from fx in Enumerable.Range(0, 5)
@@ -570,27 +644,39 @@ internal static class JournalSnapshotTileDropCollector
         Main.rand = new UnifiedRandom(0x504F5453);
         WorldGen._genRand = new UnifiedRandom(0x44524F50);
 
-        foreach (var hardmode in new[] { false, true })
+        foreach (var depth in depths)
         {
-            Main.hardMode = hardmode;
-            foreach (var depth in depths)
+            Main.LocalPlayer.Center = new Microsoft.Xna.Framework.Vector2(x * 16, depth * 16);
+            var tile = Main.tile[x, depth];
+            var original = JournalTileSnapshot.Capture(tile);
+            try
             {
-                for (var style = 0; style < VanillaPotStyleCount; style++)
+                JournalTileSnapshot.Clear(tile);
+                foreach (var hardmode in new[] { false, true })
                 {
-                    for (var attempt = 0; attempt < PotProbeAttempts; attempt++)
+                    Main.hardMode = hardmode;
+                    for (var style = 0; style < VanillaPotStyleCount; style++)
                     {
-                        SpawnThingsFromPot(x, depth, x, depth, style);
-                        AppendCapturedDrops(
-                            TileID.Pots,
-                            sourceName,
-                            includedItems,
-                            getItemReference,
-                            getTileReference,
-                            result);
+                        for (var attempt = 0; attempt < PotProbeAttempts; attempt++)
+                        {
+                            // Cycle the environments within the same number of rolls.
+                            JournalWorldStateIsolation.SetOreTiers((attempt & 1) != 0);
+                            tile.LiquidAmount = (attempt & 2) != 0 ? byte.MaxValue : (byte)0;
+                            tile.WallType = (attempt & 4) != 0 ? WallID.BlueDungeonUnsafe : (ushort)0;
+                            SpawnThingsFromPot(x, depth, x, depth, style);
+                            AppendCapturedDrops(TileID.Pots, sourceName, includedItems,
+                                getItemReference, getTileReference, result);
+                        }
                     }
                 }
             }
+            finally
+            {
+                original.Restore(tile);
+            }
         }
+
+        JournalWorldStateIsolation.ApplyNeutralBaseline();
     }
 
     private static void AppendCapturedDrops(
