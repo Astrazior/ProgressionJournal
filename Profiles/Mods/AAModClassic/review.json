@@ -2,7 +2,7 @@
   "format": "ProgressionJournalManualReview",
   "version": 1,
   "profileId": "builtin.aamodclassic",
-  "generatedAtUtc": "2026-08-24T12:19:02.014Z",
+  "generatedAtUtc": "2026-12-27T03:25:11.741Z",
   "summary": {
     "total": 6,
     "byKind": {
@@ -11,169 +11,7 @@
   },
   "issues": [
     {
-      "id": "unresolved-condition.2949300f1e4e",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.AAModClassicSoulStoneCondition",
-          "description": "Drop the Goblin Tinkerer Doll into lava while a living Goblin Tinkerer is nearby. The NPC is killed and the Soul Stone appears.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "AAModClassic/SoulStone",
-          "source": "AAModClassic/GoblinTinkererDoll"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "AAModClassic/GoblinTinkererDoll"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "Drop the Goblin Tinkerer Doll into lava while a living Goblin Tinkerer is nearby. The NPC is killed and the Soul Stone appears."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.6aaa7a0cc55d",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.AAModClassicBigEWingsCondition",
-          "description": "The Shiny Check must fail: 4095 in 4096 normally, or 2047 in 2048 while carrying the Shiny Charm.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "AAModClassic/BigEWings",
-          "source": "AAModClassic/BigEBag"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "AAModClassic/BigEBag"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "The Shiny Check must fail: 4095 in 4096 normally, or 2047 in 2048 while carrying the Shiny Charm."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.94ccd78bb910",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.AAModClassicAshProofVestCondition",
-          "description": "While wearing this vest in the Inferno at night before defeating Akuma, it has a 1-in-3600 chance each tick to transform into the next vest.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 3,
-      "affected": [
-        {
-          "item": "AAModClassic/AshProofVest2",
-          "source": "AAModClassic/AshProofVest3"
-        },
-        {
-          "item": "AAModClassic/AshProofVest0",
-          "source": "AAModClassic/AshProofVest1"
-        },
-        {
-          "item": "AAModClassic/AshProofVest1",
-          "source": "AAModClassic/AshProofVest2"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "AAModClassic/AshProofVest3",
-              "AAModClassic/AshProofVest1",
-              "AAModClassic/AshProofVest2"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "While wearing this vest in the Inferno at night before defeating Akuma, it has a 1-in-3600 chance each tick to transform into the next vest."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.b2379cefa855",
-      "kind": "unresolved-condition",
-      "sourceKind": "drop",
-      "conditions": [
-        {
-          "type": "Mods.ProgressionJournal.UI.AAModClassicBigEWingsSCondition",
-          "description": "The Shiny Check must succeed: 1 in 4096 normally, or 1 in 2048 while carrying the Shiny Charm.",
-          "key": "",
-          "facts": null
-        }
-      ],
-      "affectedCount": 1,
-      "affected": [
-        {
-          "item": "AAModClassic/BigEWingsS",
-          "source": "AAModClassic/BigEBag"
-        }
-      ],
-      "resolution": {
-        "conditionStages": [
-          {
-            "stageId": "<stage-id>",
-            "sources": [
-              "drop"
-            ],
-            "sourceIds": [
-              "AAModClassic/BigEBag"
-            ],
-            "conditionTypes": [],
-            "conditionKeys": [],
-            "conditionDescriptions": [
-              "The Shiny Check must succeed: 1 in 4096 normally, or 1 in 2048 while carrying the Shiny Charm."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "unresolved-condition.c286acd5dcbb",
+      "id": "unresolved-condition.37a1943ed0ca",
       "kind": "unresolved-condition",
       "sourceKind": "drop",
       "conditions": [
@@ -181,7 +19,8 @@
           "type": "Mods.ProgressionJournal.UI.AAModClassicDeveloperPageCondition",
           "description": "A rare developer reward from opening this Treasure Bag.",
           "key": "",
-          "facts": null
+          "facts": null,
+          "combination": ""
         }
       ],
       "affectedCount": 14,
@@ -276,7 +115,85 @@
       }
     },
     {
-      "id": "unresolved-condition.f714affeb1f0",
+      "id": "unresolved-condition.5b645c497359",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.AAModClassicBigEWingsSCondition",
+          "description": "The Shiny Check must succeed: 1 in 4096 normally, or 1 in 2048 while carrying the Shiny Charm.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "AAModClassic/BigEWingsS",
+          "source": "AAModClassic/BigEBag"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "AAModClassic/BigEBag"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "The Shiny Check must succeed: 1 in 4096 normally, or 1 in 2048 while carrying the Shiny Charm."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.83daa3f32fa0",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.AAModClassicSoulStoneCondition",
+          "description": "Drop the Goblin Tinkerer Doll into lava while a living Goblin Tinkerer is nearby. The NPC is killed and the Soul Stone appears.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "AAModClassic/SoulStone",
+          "source": "AAModClassic/GoblinTinkererDoll"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "AAModClassic/GoblinTinkererDoll"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "Drop the Goblin Tinkerer Doll into lava while a living Goblin Tinkerer is nearby. The NPC is killed and the Soul Stone appears."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.a712f2a646a6",
       "kind": "unresolved-condition",
       "sourceKind": "drop",
       "conditions": [
@@ -284,7 +201,8 @@
           "type": "Mods.ProgressionJournal.UI.AAModClassicDeveloperBagCondition",
           "description": "Obtained by opening this developer bag.",
           "key": "",
-          "facts": null
+          "facts": null,
+          "combination": ""
         }
       ],
       "affectedCount": 8,
@@ -342,6 +260,94 @@
             "conditionKeys": [],
             "conditionDescriptions": [
               "Obtained by opening this developer bag."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.d15cec7f6e3a",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.AAModClassicAshProofVestCondition",
+          "description": "While wearing this vest in the Inferno at night before defeating Akuma, it has a 1-in-3600 chance each tick to transform into the next vest.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 3,
+      "affected": [
+        {
+          "item": "AAModClassic/AshProofVest2",
+          "source": "AAModClassic/AshProofVest3"
+        },
+        {
+          "item": "AAModClassic/AshProofVest0",
+          "source": "AAModClassic/AshProofVest1"
+        },
+        {
+          "item": "AAModClassic/AshProofVest1",
+          "source": "AAModClassic/AshProofVest2"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "AAModClassic/AshProofVest3",
+              "AAModClassic/AshProofVest1",
+              "AAModClassic/AshProofVest2"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "While wearing this vest in the Inferno at night before defeating Akuma, it has a 1-in-3600 chance each tick to transform into the next vest."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-condition.dbe2d212c3d5",
+      "kind": "unresolved-condition",
+      "sourceKind": "drop",
+      "conditions": [
+        {
+          "type": "Mods.ProgressionJournal.UI.AAModClassicBigEWingsCondition",
+          "description": "The Shiny Check must fail: 4095 in 4096 normally, or 2047 in 2048 while carrying the Shiny Charm.",
+          "key": "",
+          "facts": null,
+          "combination": ""
+        }
+      ],
+      "affectedCount": 1,
+      "affected": [
+        {
+          "item": "AAModClassic/BigEWings",
+          "source": "AAModClassic/BigEBag"
+        }
+      ],
+      "resolution": {
+        "conditionStages": [
+          {
+            "stageId": "<stage-id>",
+            "sources": [
+              "drop"
+            ],
+            "sourceIds": [
+              "AAModClassic/BigEBag"
+            ],
+            "conditionTypes": [],
+            "conditionKeys": [],
+            "conditionDescriptions": [
+              "The Shiny Check must fail: 4095 in 4096 normally, or 2047 in 2048 while carrying the Shiny Charm."
             ]
           }
         ]

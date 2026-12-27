@@ -11,11 +11,11 @@
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-24T12:19:02.014Z",
+  "generatedAtUtc": "2026-12-27T03:25:11.741Z",
   "requiredMods": [
     {
       "name": "AAModClassic",
-      "version": "1.0.19"
+      "version": "1.0.29"
     }
   ],
   "classes": [
@@ -913,7 +913,31 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Grows naturally on surface grass in Hardmode; break the plant to obtain the carrot"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicCarrotPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on surface grass in Hardmode; break the plant to obtain the carrot"
+        }
+      ]
+    },
+    {
+      "item": {
+        "mod": "AAModClassic",
+        "item": "Carrot",
+        "displayName": "Carrot"
+      },
+      "sourceName": "Carrot_Tile",
+      "sourceReference": "AAModClassic/Carrot_Tile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": [
+        {
+          "key": "ProgressionJournal.Stage.wall-of-flesh",
+          "fallback": "Available after: Wall of Flesh"
+        }
       ]
     },
     {
@@ -968,7 +992,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -985,7 +1013,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1002,7 +1034,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1019,7 +1055,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1036,7 +1076,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1053,7 +1097,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1070,7 +1118,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1087,7 +1139,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1104,7 +1160,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1121,7 +1181,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicLuckyPotionPotCondition",
+          "args": [],
+          "fallback": "Can rarely drop from pots while Stripeman's Lucky Shirt is equipped; the potion depends on the pot's location"
+        }
       ]
     },
     {
@@ -1210,7 +1274,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Give him The Life and Epic Adventures of Anubis the Wonder Dog after defeating Anubis"
+        {
+          "key": "Mods.ProgressionJournal.UI.AAModClassicAnubisBookExchangeCondition",
+          "args": [],
+          "fallback": "Give him The Life and Epic Adventures of Anubis the Wonder Dog after defeating Anubis"
+        }
       ]
     },
     {
@@ -1261,7 +1329,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1278,7 +1354,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1344,7 +1428,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1361,7 +1449,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -1408,7 +1504,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1440,7 +1540,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1476,7 +1584,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -1640,7 +1756,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1717,7 +1841,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -1770,6 +1902,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -1807,7 +1940,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1824,7 +1965,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1996,21 +2145,6 @@
     {
       "item": {
         "mod": "Terraria",
-        "item": "GoldCoin",
-        "displayName": "Gold Coin"
-      },
-      "sourceName": "Pots",
-      "sourceReference": "Terraria/Pots",
-      "sourceItem": null,
-      "dropRate": 1,
-      "stackMin": 1,
-      "stackMax": 1,
-      "showDropRate": false,
-      "conditions": []
-    },
-    {
-      "item": {
-        "mod": "Terraria",
         "item": "Grapefruit",
         "displayName": "Grapefruit"
       },
@@ -2022,7 +2156,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2261,7 +2403,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2270,7 +2420,7 @@
         "item": "LesserHealingPotion",
         "displayName": "Lesser Healing Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -2300,7 +2450,7 @@
         "item": "LesserManaPotion",
         "displayName": "Lesser Mana Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -2341,7 +2491,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -2452,7 +2606,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2499,7 +2661,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2516,7 +2682,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -2563,7 +2733,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2580,7 +2754,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2597,7 +2779,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2629,7 +2819,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -2646,7 +2844,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2678,7 +2884,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2831,7 +3045,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 71,
+      "stackMax": 73,
       "showDropRate": false,
       "conditions": []
     },
@@ -2898,7 +3112,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2949,7 +3171,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -3049,7 +3279,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -3066,7 +3300,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -3237,7 +3475,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -3269,7 +3511,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -4104,6 +4350,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.theavenger",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "TheAvenger",
+            "displayName": "The Avenger"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "champion-rajah-rabbit",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "shen-doragon",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Endgame",
+            "ru-RU": "Финал"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.trueterrarose",
       "category": "Weapon",
       "classes": [
@@ -4734,6 +5022,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.daycrusher",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Daycrusher",
+            "displayName": "Daycrusher"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "akuma",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "zero",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "The Superancients",
+            "ru-RU": "Супердревние"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.eventhorizon",
       "category": "Weapon",
       "classes": [
@@ -5181,6 +5511,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.perfectchaoschain",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "PerfectChaosChain",
+            "displayName": "Perfect Chaos Chain"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "shen-doragon",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "shen-doragon",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Endgame",
+            "ru-RU": "Финал"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.independence",
       "category": "Weapon",
       "classes": [
@@ -5445,6 +5817,48 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.aamodclassic.emperorflairon",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "EmperorFlairon",
+            "displayName": "Emperor Flairon"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "shen-doragon",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "shen-doragon",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Endgame",
+            "ru-RU": "Финал"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -5767,6 +6181,48 @@
           "target": {
             "en-US": "The Ancients",
             "ru-RU": "Древние"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.aamodclassic.asteroid",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Asteroid",
+            "displayName": "Asteroid"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "shen-doragon",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "shen-doragon",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Endgame",
+            "ru-RU": "Финал"
           }
         }
       ],
@@ -6691,48 +7147,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.aamodclassic.theavenger",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "TheAvenger",
-            "displayName": "The Avenger"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "champion-rajah-rabbit",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "shen-doragon",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Endgame",
-            "ru-RU": "Финал"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.aamodclassic.totaldestruction",
       "category": "Weapon",
       "classes": [
@@ -7406,48 +7820,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.daycrusher",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Daycrusher",
-            "displayName": "Daycrusher"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "akuma",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "zero",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "The Superancients",
-            "ru-RU": "Супердревние"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -8229,48 +8601,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.aamodclassic.perfectchaoschain",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "PerfectChaosChain",
-            "displayName": "Perfect Chaos Chain"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "shen-doragon",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "shen-doragon",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Endgame",
-            "ru-RU": "Финал"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.sniperrifle",
       "category": "Weapon",
       "classes": [
@@ -8622,48 +8952,6 @@
           "target": {
             "en-US": "Celestial Events",
             "ru-RU": "Небесные события"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.emperorflairon",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "EmperorFlairon",
-            "displayName": "Emperor Flairon"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "shen-doragon",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "shen-doragon",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Endgame",
-            "ru-RU": "Финал"
           }
         }
       ],
@@ -9119,6 +9407,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.flairdra",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Flairdra",
+            "displayName": "Flairdra"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "yamata",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "zero",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "The Superancients",
+            "ru-RU": "Супердревние"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.orestaff",
       "category": "Weapon",
       "classes": [
@@ -9209,48 +9539,6 @@
       ],
       "fishingSources": [],
       "isSupportWeapon": true,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.asteroid",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Asteroid",
-            "displayName": "Asteroid"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "shen-doragon",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "shen-doragon",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Endgame",
-            "ru-RU": "Финал"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -12233,6 +12521,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.chaoschain",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "ChaosChain",
+            "displayName": "Chaos Chain"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "plantera",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Golem",
+            "ru-RU": "Голем"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.cottoncane",
       "category": "Weapon",
       "classes": [
@@ -12633,6 +12963,72 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.aamodclassic.thepunisher",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "ThePunisher",
+            "displayName": "The Punisher"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "rajah-rabbit",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "duke-fishron",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Celestial Events",
+            "ru-RU": "Небесные события"
+          }
+        },
+        {
+          "stageId": "lunatic-cultist",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Moon Lord",
+            "ru-RU": "Лунный лорд"
+          }
+        },
+        {
+          "stageId": "moon-lord",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Anubis, Forsaken Judge",
+            "ru-RU": "Анубис, Покинутый судья"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -13273,48 +13669,6 @@
           "target": {
             "en-US": "Plantera",
             "ru-RU": "Плантера"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.flairdra",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Flairdra",
-            "displayName": "Flairdra"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "yamata",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "zero",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "The Superancients",
-            "ru-RU": "Супердревние"
           }
         }
       ],
@@ -14543,6 +14897,48 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.aamodclassic.ryusei",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Ryusei",
+            "displayName": "Ryusei"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "skeletron-prime",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Plantera",
+            "ru-RU": "Плантера"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -17544,6 +17940,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.illuminantflail",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "IlluminantFlail",
+            "displayName": "Illuminant Flail"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Mechanical bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.infinityslayerchestplate",
       "category": "Armor",
       "classes": [
@@ -19526,6 +19964,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.yogan",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Yogan",
+            "displayName": "Yogan"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "subzero-serpent",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.shadowflamebow",
       "category": "Weapon",
       "classes": [
@@ -19748,48 +20215,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.chaoschain",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "ChaosChain",
-            "displayName": "Chaos Chain"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "plantera",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Golem",
-            "ru-RU": "Голем"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -20089,72 +20514,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.thepunisher",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "ThePunisher",
-            "displayName": "The Punisher"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "rajah-rabbit",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "duke-fishron",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Celestial Events",
-            "ru-RU": "Небесные события"
-          }
-        },
-        {
-          "stageId": "lunatic-cultist",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Moon Lord",
-            "ru-RU": "Лунный лорд"
-          }
-        },
-        {
-          "stageId": "moon-lord",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Anubis, Forsaken Judge",
-            "ru-RU": "Анубис, Покинутый судья"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -23477,48 +23836,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.aamodclassic.ryusei",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Ryusei",
-            "displayName": "Ryusei"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron-prime",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "skeletron-prime",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Plantera",
-            "ru-RU": "Плантера"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.sanguinestaff",
       "category": "Weapon",
       "classes": [
@@ -25863,6 +26180,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.toadtongue",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "ToadTongue",
+            "displayName": "Toad Tongue"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "truffle-toad",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "queen-bee",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Skeletron",
+            "ru-RU": "Скелетрон"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.toxifang",
       "category": "Weapon",
       "classes": [
@@ -27585,48 +27944,6 @@
         }
       ],
       "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.illuminantflail",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "IlluminantFlail",
-            "displayName": "Illuminant Flail"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Mechanical bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -29512,35 +29829,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.yogan",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Yogan",
-            "displayName": "Yogan"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "subzero-serpent",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -33008,6 +33296,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.mushmace",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Mushmace",
+            "displayName": "Mushmace"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "mushroom-monarch",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.orichalcummask",
       "category": "Armor",
       "classes": [
@@ -33609,6 +33926,35 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.aamodclassic.glacierbreaker",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "GlacierBreaker",
+            "displayName": "Glacier Breaker"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "subzero-serpent",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -35538,6 +35884,60 @@
       "eventIcon": ""
     },
     {
+      "key": "new.aamodclassic.pyrosphere",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Pyrosphere",
+            "displayName": "Pyrosphere"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "First bosses",
+            "ru-RU": "Первые боссы"
+          }
+        },
+        {
+          "stageId": "queen-bee",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Terraria Mods Wiki",
+          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
+          "target": {
+            "en-US": "Skeletron",
+            "ru-RU": "Скелетрон"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.aamodclassic.reaperarrow",
       "category": "Ammunition",
       "classes": [
@@ -36821,48 +37221,6 @@
           "target": {
             "en-US": "Mechanical bosses",
             "ru-RU": "Механические боссы"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.toadtongue",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "ToadTongue",
-            "displayName": "Toad Tongue"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "truffle-toad",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "queen-bee",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Skeletron",
-            "ru-RU": "Скелетрон"
           }
         }
       ],
@@ -42573,35 +42931,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.aamodclassic.glacierbreaker",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "GlacierBreaker",
-            "displayName": "Glacier Breaker"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "subzero-serpent",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.hallowedhelmet",
       "category": "Armor",
       "classes": [
@@ -42740,35 +43069,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.mushmace",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Mushmace",
-            "displayName": "Mushmace"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "mushroom-monarch",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -44069,60 +44369,6 @@
           "target": {
             "en-US": "Mechanical bosses",
             "ru-RU": "Механические боссы"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.aamodclassic.pyrosphere",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Pyrosphere",
-            "displayName": "Pyrosphere"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "start",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "First bosses",
-            "ru-RU": "Первые боссы"
-          }
-        },
-        {
-          "stageId": "queen-bee",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Terraria Mods Wiki",
-          "sourceUrl": "https://terrariamods.fandom.com/wiki/Ancients_Awakened/Class_Setups",
-          "target": {
-            "en-US": "Skeletron",
-            "ru-RU": "Скелетрон"
           }
         }
       ],
@@ -64325,6 +64571,11 @@
             "mod": "Terraria",
             "item": "BlackString",
             "displayName": "Black String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "RainbowString",
+            "displayName": "Rainbow String"
           }
         ]
       ],
@@ -65208,6 +65459,45 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lesserhealingpotion",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserHealingPotion",
+            "displayName": "Lesser Healing Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.lessermanapotion",
+      "category": "Basic",
+      "classes": [
+        "magic"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserManaPotion",
+            "displayName": "Lesser Mana Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.burger",
       "category": "Food",
       "classes": [
@@ -65586,8 +65876,8 @@
       "fishingSources": []
     },
     {
-      "key": "new.terraria.lesserhealingpotion",
-      "category": "Basic",
+      "key": "new.terraria.lifecrystal",
+      "category": "Eternal",
       "classes": [
         "melee",
         "ranged",
@@ -65599,26 +65889,8 @@
         [
           {
             "mod": "Terraria",
-            "item": "LesserHealingPotion",
-            "displayName": "Lesser Healing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lessermanapotion",
-      "category": "Basic",
-      "classes": [
-        "magic"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserManaPotion",
-            "displayName": "Lesser Mana Potion"
+            "item": "LifeCrystal",
+            "displayName": "Life Crystal"
           }
         ]
       ],
@@ -65742,27 +66014,6 @@
             "mod": "Terraria",
             "item": "Sake",
             "displayName": "Sake"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lifecrystal",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LifeCrystal",
-            "displayName": "Life Crystal"
           }
         ]
       ],
@@ -67942,6 +68193,27 @@
       "fishingSources": []
     },
     {
+      "key": "new.aamodclassic.carrot",
+      "category": "Potion",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner"
+      ],
+      "stageId": "wall-of-flesh",
+      "itemGroups": [
+        [
+          {
+            "mod": "AAModClassic",
+            "item": "Carrot",
+            "displayName": "Carrot"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.sharpeningstation",
       "category": "Station",
       "classes": [
@@ -68213,27 +68485,6 @@
             "mod": "Terraria",
             "item": "Starfruit",
             "displayName": "Star Fruit"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.aamodclassic.carrot",
-      "category": "Potion",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner"
-      ],
-      "stageId": "wall-of-flesh",
-      "itemGroups": [
-        [
-          {
-            "mod": "AAModClassic",
-            "item": "Carrot",
-            "displayName": "Carrot"
           }
         ]
       ],
