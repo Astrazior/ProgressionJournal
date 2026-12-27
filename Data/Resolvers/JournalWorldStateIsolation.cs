@@ -19,6 +19,9 @@ internal sealed class JournalWorldStateIsolation : IDisposable
     private readonly bool _bloodMoon = Main.bloodMoon;
     private readonly int _moonPhase = Main.moonPhase;
     private readonly bool _crimson = WorldGen.crimson;
+    private readonly (int Copper, int Iron, int Silver, int Gold) _ores = (
+        WorldGen.SavedOreTiers.Copper, WorldGen.SavedOreTiers.Iron,
+        WorldGen.SavedOreTiers.Silver, WorldGen.SavedOreTiers.Gold);
     private readonly bool _eclipse = Main.eclipse;
     private readonly bool _raining = Main.raining;
     private readonly bool _slimeRain = Main.slimeRain;
@@ -46,6 +49,7 @@ internal sealed class JournalWorldStateIsolation : IDisposable
     [
         new("Normal Corruption", GameModeID.Normal),
         new("Normal Crimson", GameModeID.Normal, Crimson: true),
+        new("Alternate ores", GameModeID.Normal, AlternateOres: true),
         new("Expert", GameModeID.Expert),
         new("Master", GameModeID.Master),
         new("Hardmode", GameModeID.Normal, Hardmode: true),
@@ -118,16 +122,26 @@ internal sealed class JournalWorldStateIsolation : IDisposable
     public static void ApplyNeutralWorldIdentity()
     {
         WorldGen.crimson = false;
+        SetOreTiers(alternate: false);
         foreach (var member in IdentityMembers)
         {
             member.Set(false);
         }
     }
 
+    public static void SetOreTiers(bool alternate)
+    {
+        WorldGen.SavedOreTiers.Copper = alternate ? TileID.Tin : TileID.Copper;
+        WorldGen.SavedOreTiers.Iron = alternate ? TileID.Lead : TileID.Iron;
+        WorldGen.SavedOreTiers.Silver = alternate ? TileID.Tungsten : TileID.Silver;
+        WorldGen.SavedOreTiers.Gold = alternate ? TileID.Platinum : TileID.Gold;
+    }
+
     public static void ApplyScenario(JournalWorldProbeScenario scenario)
     {
         ApplyNeutralBaseline();
         Main.GameMode = scenario.GameMode;
+        SetOreTiers(scenario.AlternateOres);
         Main.hardMode = scenario.Hardmode;
         Main.dayTime = scenario.DayTime;
         Main.time = scenario.Time;
@@ -166,6 +180,8 @@ internal sealed class JournalWorldStateIsolation : IDisposable
         Main.bloodMoon = _bloodMoon;
         Main.moonPhase = _moonPhase;
         WorldGen.crimson = _crimson;
+        (WorldGen.SavedOreTiers.Copper, WorldGen.SavedOreTiers.Iron,
+            WorldGen.SavedOreTiers.Silver, WorldGen.SavedOreTiers.Gold) = _ores;
         Main.eclipse = _eclipse;
         Main.raining = _raining;
         Main.slimeRain = _slimeRain;
@@ -256,4 +272,5 @@ internal readonly record struct JournalWorldProbeScenario(
     double Time = 0d,
     bool BloodMoon = false,
     int MoonPhase = 1,
-    string[]? EnabledIdentityFlags = null);
+    string[]? EnabledIdentityFlags = null,
+    bool AlternateOres = false);

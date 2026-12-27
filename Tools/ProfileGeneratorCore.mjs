@@ -47,6 +47,7 @@ const PROGRESSION_NEUTRAL_CONDITION_KEYS = new Set([
   "Conditions.WaningGibbousMoon",
   "Conditions.NoAteLoaf",
   "Conditions.WorldGenSilver",
+  "Conditions.WorldGenTungsten",
   "Conditions.WorldNotRemix"
 ]);
 const PROGRESSION_NEUTRAL_DROP_CONDITION_NAMES = new Set([

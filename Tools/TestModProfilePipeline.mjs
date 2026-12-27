@@ -741,6 +741,10 @@ assert(townNpcResolverSource.includes("JournalWorldStateIsolation.ApplyNeutralWo
   && townNpcResolverSource.includes("Main.time = 0d;")
   && townNpcResolverSource.includes("SetIdentityFlag(\"noTrapsWorld\", true)"),
 "Town NPC and shop probes must cover isolated world identities and time windows");
+assert(worldStateIsolationSource.includes("SetOreTiers(alternate: false)")
+  && worldStateIsolationSource.includes("WorldGen.SavedOreTiers.Gold) = _ores;")
+  && townNpcResolverSource.includes("JournalWorldStateIsolation.SetOreTiers(alternate: true)"),
+"Shop probes must test both ore sets and restore the actual world tiers");
 const npcSpawnResolverSource = fs.readFileSync(
   path.join(root, "Data", "Resolvers", "JournalNpcSpawnAvailabilityResolver.cs"),
   "utf8").replaceAll("\r\n", "\n");

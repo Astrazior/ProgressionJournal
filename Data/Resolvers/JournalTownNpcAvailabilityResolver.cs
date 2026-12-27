@@ -1023,6 +1023,13 @@ internal static class JournalTownNpcAvailabilityResolver
                 Main.dayTime = false;
                 Main.bloodMoon = true;
             },
+            static _ => JournalWorldStateIsolation.SetOreTiers(alternate: true),
+            static _ =>
+            {
+                JournalWorldStateIsolation.SetOreTiers(alternate: true);
+                Main.dayTime = false;
+                Main.bloodMoon = true;
+            },
             static _ => Main.eclipse = true,
             static _ => Main.raining = true,
             static _ => Main.xMas = true,
