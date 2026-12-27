@@ -227,9 +227,11 @@ public static class JournalProfileUnlockRegistry
             conditionResolved = resolvedKeys == keys.Length;
             return conditionResolved && allTrue;
         }
-        catch
+        catch (Exception exception)
         {
-            // Unknown or changed mod internals leave the stage available with a warning.
+            ProgressionJournal.Instance?.Logger.Debug(
+                $"Failed to resolve progression flag '{condition.Key}' for mod '{condition.Mod}'.",
+                exception);
         }
 
         return true;
@@ -242,7 +244,7 @@ public static class JournalProfileUnlockRegistry
             | System.Reflection.BindingFlags.NonPublic
             | System.Reflection.BindingFlags.Static;
 
-        foreach (var type in mod.Code.GetTypes())
+        foreach (var type in Terraria.ModLoader.Core.AssemblyManager.GetLoadableTypes(mod.Code))
         {
             var bracketIndex = key.IndexOf('[');
             if (bracketIndex > 0
