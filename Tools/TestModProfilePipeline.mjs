@@ -793,6 +793,8 @@ assert(npcSpawnResolverSource.includes("ObserveVanillaInvasionMembers(catalog, c
 assert(snapshotExporterClassificationSource.includes("\"AAModClassic/ZeroAwakenedBox\"")
   && snapshotExporterClassificationSource.includes("\"AAModClassic/ZeroBox\"")
   && snapshotExporterClassificationSource.includes("\"AAModClassic/BrokenCode\"")
+  && snapshotExporterClassificationSource.includes("ingredients.TrueForAll(recipe.Ingredients.Contains)")
+  && snapshotExporterClassificationSource.includes("recipe.Conditions.Add(expertMode)")
   && snapshotExporterClassificationSource.includes(
     "\"Terraria.GameContent.ItemDropRules.Conditions+IsExpert\""),
 "AA's load-time Expert-only Zero Awakened Box recipe must remain in snapshots with exact difficulty evidence");

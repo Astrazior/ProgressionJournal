@@ -958,7 +958,7 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
     }
 
     private static void AppendExactRecipes(
-        ICollection<SnapshotRecipe> recipes,
+        List<SnapshotRecipe> recipes,
         HashSet<int> includedItems)
     {
         if (!ModContent.TryFind<ModItem>(
@@ -968,28 +968,45 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
             || !ModContent.TryFind<ModItem>("AAModClassic/BrokenCode", out var brokenCode)
             || !includedItems.Contains(result.Type)
             || !includedItems.Contains(zeroBox.Type)
-            || !includedItems.Contains(brokenCode.Type)
-            || recipes.Any(recipe =>
-                recipe.Result.Equals(result.FullName, StringComparison.OrdinalIgnoreCase)))
+            || !includedItems.Contains(brokenCode.Type))
         {
             return;
         }
 
-        recipes.Add(new SnapshotRecipe(
-            result.FullName,
-            1,
-            [
-                new SnapshotStack(GetItemReference(ItemID.MusicBox), 1),
-                new SnapshotStack(zeroBox.FullName, 1),
-                new SnapshotStack(brokenCode.FullName, 1)
-            ],
-            [GetTileReference(TileID.Sawmill)],
-            [
-                new SnapshotCondition(
-                    "Terraria.GameContent.ItemDropRules.Conditions+IsExpert",
-                    Language.GetTextValue(
-                        "Mods.ProgressionJournal.UI.SelectedItemExpertModeCondition"))
-            ]));
+        // AA checks Main.expertMode before registration, so the registered recipe lacks this condition.
+        var expertMode = new SnapshotCondition(
+            "Terraria.GameContent.ItemDropRules.Conditions+IsExpert",
+            Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemExpertModeCondition"));
+        var sawmill = GetTileReference(TileID.Sawmill);
+        List<SnapshotStack> ingredients =
+        [
+            new(GetItemReference(ItemID.MusicBox), 1),
+            new(zeroBox.FullName, 1),
+            new(brokenCode.FullName, 1)
+        ];
+
+        var existing = recipes
+            .Where(recipe => recipe.Result.Equals(result.FullName, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+        if (existing.Length == 0)
+        {
+            recipes.Add(new SnapshotRecipe(result.FullName, 1, ingredients, [sawmill], [expertMode]));
+            return;
+        }
+
+        foreach (var recipe in existing)
+        {
+            if (recipe is not { ResultStack: 1, Stations: [var station] }
+                || station != sawmill
+                || recipe.Ingredients.Count != ingredients.Count
+                || !ingredients.TrueForAll(recipe.Ingredients.Contains)
+                || recipe.Conditions.Any(condition => condition.Type == expertMode.Type))
+            {
+                continue;
+            }
+
+            recipe.Conditions.Add(expertMode);
+        }
     }
 
     private static List<SnapshotShimmerTransform> CreateShimmerTransforms(HashSet<int> includedItems)
