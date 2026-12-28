@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия Thorium"
   },
   "author": "Progression Journal",
-  "profileVersion": "1",
+  "profileVersion": "1.7.3.0",
   "readOnly": true,
   "sourceUrl": "https://thoriummod.wiki.gg/wiki/Bosses",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-24T12:19:53.806Z",
+  "generatedAtUtc": "2026-12-28T07:29:45.221Z",
   "requiredMods": [
     {
       "name": "ThoriumMod",
-      "version": "1.7.2.8"
+      "version": "1.7.3.0"
     }
   ],
   "classes": [
@@ -615,6 +615,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "AbigailsFlower",
+        "displayName": "Abigail's Flower"
+      },
+      "sourceName": "Abigails Flower",
+      "sourceReference": "Terraria/AbigailsFlower",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Aglet",
         "displayName": "Aglet"
       },
@@ -660,7 +675,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -677,7 +700,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -743,7 +774,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -760,7 +795,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -807,7 +850,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -839,7 +886,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -875,7 +930,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -906,6 +969,21 @@
       "stackMin": 1,
       "stackMax": 1,
       "showDropRate": true,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "Bone",
+        "displayName": "Bone"
+      },
+      "sourceName": "Bone Block",
+      "sourceReference": "Terraria/BoneBlock",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
       "conditions": []
     },
     {
@@ -1039,7 +1117,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1116,8 +1202,31 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "CopperCoin",
+        "displayName": "Copper Coin"
+      },
+      "sourceName": "Copper Coin",
+      "sourceReference": "Terraria/CopperCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -1169,6 +1278,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -1206,7 +1316,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1223,7 +1341,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1410,21 +1536,6 @@
     {
       "item": {
         "mod": "Terraria",
-        "item": "GoldCoin",
-        "displayName": "Gold Coin"
-      },
-      "sourceName": "Pots",
-      "sourceReference": "Terraria/Pots",
-      "sourceItem": null,
-      "dropRate": 1,
-      "stackMin": 1,
-      "stackMax": 1,
-      "showDropRate": false,
-      "conditions": []
-    },
-    {
-      "item": {
-        "mod": "Terraria",
         "item": "Grapefruit",
         "displayName": "Grapefruit"
       },
@@ -1436,7 +1547,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1690,7 +1809,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1699,7 +1826,7 @@
         "item": "LesserHealingPotion",
         "displayName": "Lesser Healing Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1729,7 +1856,7 @@
         "item": "LesserManaPotion",
         "displayName": "Lesser Mana Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -1770,7 +1897,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -1896,7 +2027,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -1943,7 +2082,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1960,7 +2103,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -2007,7 +2154,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2024,7 +2175,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2041,7 +2200,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2062,6 +2229,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "PlatinumCoin",
+        "displayName": "Platinum Coin"
+      },
+      "sourceName": "Platinum Coin",
+      "sourceReference": "Terraria/PlatinumCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Plum",
         "displayName": "Plum"
       },
@@ -2073,7 +2255,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -2090,7 +2280,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2122,7 +2320,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2282,6 +2488,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "SilverBullet",
+        "displayName": "Silver Bullet"
+      },
+      "sourceName": "Pots",
+      "sourceReference": "Terraria/Pots",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 10,
+      "stackMax": 20,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "SilverCoin",
         "displayName": "Silver Coin"
       },
@@ -2305,7 +2526,22 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 71,
+      "stackMax": 67,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "SilverCoin",
+        "displayName": "Silver Coin"
+      },
+      "sourceName": "Silver Coin",
+      "sourceReference": "Terraria/SilverCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
       "showDropRate": false,
       "conditions": []
     },
@@ -2387,7 +2623,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2438,7 +2682,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -2538,7 +2790,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2555,7 +2811,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2726,7 +2986,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2758,7 +3022,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -2820,7 +3088,11 @@
       "stackMax": 1,
       "showDropRate": true,
       "conditions": [
-        "Break the aloe-shaped Plant Detritus found in the Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumAloePlantCondition",
+          "args": [],
+          "fallback": "Break the aloe-shaped Plant Detritus found in the Jungle"
+        }
       ]
     },
     {
@@ -2837,7 +3109,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Yew trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumYewTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Yew trees."
+        }
       ]
     },
     {
@@ -2854,8 +3134,46 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Snowy trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSnowyTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Snowy trees."
+        }
       ]
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
+        "item": "DarkHeart",
+        "displayName": "Dark Heart"
+      },
+      "sourceName": "Crimson Heart",
+      "sourceReference": "Terraria/ShadowOrbs",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
+        "item": "DarkHeart",
+        "displayName": "Dark Heart"
+      },
+      "sourceName": "Shadow Orb",
+      "sourceReference": "Terraria/ShadowOrbs",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -2871,8 +3189,29 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Thorium places this item into a generated chest of this type; it is not present in every chest."
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumWorldgenChestReplacementCondition",
+          "args": [],
+          "fallback": "Thorium places this item into a generated chest of this type; it is not present in every chest."
+        }
       ]
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
+        "item": "FamilyHeirloom",
+        "displayName": "Family Heirloom"
+      },
+      "sourceName": {
+        "key": "Mods.ProgressionJournal.UI.StartingInventorySource"
+      },
+      "sourceReference": "ProgressionJournal/StartingInventory",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -2888,7 +3227,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2905,7 +3248,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2922,7 +3269,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Dead trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumDeadTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Dead trees."
+        }
       ]
     },
     {
@@ -2947,6 +3302,21 @@
     {
       "item": {
         "mod": "ThoriumMod",
+        "item": "HeartRateMonitor",
+        "displayName": "Heart Rate Monitor"
+      },
+      "sourceName": "Traveling Merchant",
+      "sourceReference": "Terraria/TravellingMerchant",
+      "sourceItem": null,
+      "dropRate": 0.25,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": true,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
         "item": "Kumquat",
         "displayName": "Kumquat"
       },
@@ -2958,7 +3328,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Sakura trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSakuraTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Sakura trees."
+        }
       ]
     },
     {
@@ -2975,7 +3353,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on surface grass away from the edges of the world"
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumLivingLeafBushCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on surface grass away from the edges of the world"
+        }
       ]
     },
     {
@@ -2992,7 +3374,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Yew trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumYewTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Yew trees."
+        }
       ]
     },
     {
@@ -3010,7 +3400,11 @@
       "showDropRate": false,
       "conditions": [
         "Hardmode",
-        "Rarely grows beneath Hallowed Grass"
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumManaBerryPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows beneath Hallowed Grass"
+        }
       ]
     },
     {
@@ -3027,7 +3421,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Spooky trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSpookyTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Spooky trees."
+        }
       ]
     },
     {
@@ -3044,7 +3446,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Sakura trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSakuraTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Sakura trees."
+        }
       ]
     },
     {
@@ -3095,7 +3505,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Snowy trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSnowyTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Snowy trees."
+        }
       ]
     },
     {
@@ -3120,6 +3538,25 @@
     {
       "item": {
         "mod": "ThoriumMod",
+        "item": "SeedofHope",
+        "displayName": "Seed of Hope"
+      },
+      "sourceName": "Living Wood Chest",
+      "sourceReference": "Terraria/LivingWoodChest",
+      "sourceItem": {
+        "mod": "Terraria",
+        "item": "LivingWoodChest",
+        "displayName": "Living Wood Chest"
+      },
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
         "item": "Soursop",
         "displayName": "Soursop"
       },
@@ -3131,8 +3568,46 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Spooky trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumSpookyTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Spooky trees."
+        }
       ]
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
+        "item": "SpiritsGrace",
+        "displayName": "Spirit's Grace"
+      },
+      "sourceName": "Marked Grave Tile",
+      "sourceReference": "ThoriumMod/MarkedGraveTile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "ThoriumMod",
+        "item": "SpiritsGrace",
+        "displayName": "Spirit's Grace"
+      },
+      "sourceName": "Marked Grave Tile True",
+      "sourceReference": "ThoriumMod/MarkedGraveTileTrue",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -3148,7 +3623,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while shaking this tree type: Dead trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.ModdedFruitTreeShakingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.ThoriumDeadTreeSource"
+            }
+          ],
+          "fallback": "Can drop while shaking this tree type: Dead trees."
+        }
       ]
     },
     {
@@ -3165,7 +3648,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Break naturally generated glowing vegetation in the Aquatic Depths"
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumWaterChestnutPlantCondition",
+          "args": [],
+          "fallback": "Break naturally generated glowing vegetation in the Aquatic Depths"
+        }
       ]
     },
     {
@@ -3182,7 +3669,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Thorium places this item into a generated chest of this type; it is not present in every chest."
+        {
+          "key": "Mods.ProgressionJournal.UI.ThoriumWorldgenChestReplacementCondition",
+          "args": [],
+          "fallback": "Thorium places this item into a generated chest of this type; it is not present in every chest."
+        }
       ]
     }
   ],
@@ -10713,6 +11204,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.midasgavel",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "MidasGavel",
+            "displayName": "Midas' Gavel"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.plasmavial",
       "category": "Weapon",
       "classes": [
@@ -11026,12 +11546,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "bard"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -11322,6 +11855,48 @@
         }
       ],
       "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.glacier",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "Glacier",
+            "displayName": "Glacier"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "borean-strider",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "borean-strider",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Mechanical Bosses",
+            "ru-RU": "Механические боссы"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -14346,48 +14921,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.glacier",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "Glacier",
-            "displayName": "Glacier"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "borean-strider",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "borean-strider",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Mechanical Bosses",
-            "ru-RU": "Механические боссы"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.hallowedrepeater",
       "category": "Weapon",
       "classes": [
@@ -14907,7 +15440,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -15578,25 +16111,12 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "skeletron-prime",
-          "classes": [
-            "magic"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Coznix",
-            "ru-RU": "Козникс"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -15728,35 +16248,6 @@
       "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": true,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.midasgavel",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "MidasGavel",
-            "displayName": "Midas' Gavel"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -16507,6 +16998,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.durasteelblade",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DurasteelBlade",
+            "displayName": "Durasteel Blade"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.executioner",
       "category": "Weapon",
       "classes": [
@@ -16611,6 +17144,35 @@
       "evaluations": [
         {
           "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.magicthorhammer",
+      "category": "Weapon",
+      "classes": [
+        "magic"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "MagicThorHammer",
+            "displayName": "Thor's Hammer: Magic"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -16793,7 +17355,7 @@
       "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
-      "eventCategory": null,
+      "eventCategory": "BloodMoon",
       "customEventName": "",
       "eventIcon": ""
     },
@@ -17359,7 +17921,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -18336,6 +18898,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.riflespear",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "RifleSpear",
+            "displayName": "Rifle Spear"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.rocketfist",
       "category": "Weapon",
       "classes": [
@@ -18475,6 +19066,48 @@
           "stageId": "forgotten-one",
           "classes": [
             "healer"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Lunatic Cultist",
+            "ru-RU": "Лунатик-культист"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.theblackcane",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "TheBlackCane",
+            "displayName": "The Black Cane"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "forgotten-one",
+          "classes": [
+            "summoner"
           ],
           "sourceName": "Official Thorium Mod Wiki",
           "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
@@ -19419,7 +20052,7 @@
       "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
-      "eventCategory": null,
+      "eventCategory": "BloodMoon",
       "customEventName": "",
       "eventIcon": ""
     },
@@ -20530,48 +21163,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.durasteelblade",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "DurasteelBlade",
-            "displayName": "Durasteel Blade"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Borean Strider",
-            "ru-RU": "Бореанский странник"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.thoriummod.hallowedscythe",
       "category": "Weapon",
       "classes": [
@@ -20617,7 +21208,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -20895,6 +21486,35 @@
           ]
         }
       ],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.saba",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "Saba",
+            "displayName": "Saba"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
@@ -21436,6 +22056,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.edarksteelbroadsword",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "eDarksteelBroadSword",
+            "displayName": "Darksteel Broadsword"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "star-scouter",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Wall of Flesh",
+            "ru-RU": "Стена плоти"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.dragontooth",
       "category": "Weapon",
       "classes": [
@@ -21494,12 +22156,25 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "bard"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -21655,35 +22330,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.riflespear",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "RifleSpear",
-            "displayName": "Rifle Spear"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -22294,48 +22940,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.theblackcane",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "TheBlackCane",
-            "displayName": "The Black Cane"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "eye-of-cthulhu",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "forgotten-one",
-          "classes": [
-            "summoner"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Lunatic Cultist",
-            "ru-RU": "Лунатик-культист"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.thoriummod.tranquilizergun",
       "category": "Weapon",
       "classes": [
@@ -22926,35 +23530,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.saba",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "Saba",
-            "displayName": "Saba"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -23905,35 +24480,6 @@
       "evaluations": [
         {
           "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.magicthorhammer",
-      "category": "Weapon",
-      "classes": [
-        "magic"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "MagicThorHammer",
-            "displayName": "Thor's Hammer: Magic"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -25575,7 +26121,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -26295,48 +26841,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.edarksteelbroadsword",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "eDarksteelBroadSword",
-            "displayName": "Darksteel Broadsword"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "star-scouter",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Wall of Flesh",
-            "ru-RU": "Стена плоти"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.dartpistol",
       "category": "Weapon",
       "classes": [
@@ -26707,35 +27211,6 @@
           }
         }
       ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.rangedthorhammer",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "RangedThorHammer",
-            "displayName": "Thor's Hammer: Ranged"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "world-evil",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -27146,6 +27621,35 @@
       "evaluations": [
         {
           "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.bellerose",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "Bellerose",
+            "displayName": "Bellerose"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -28359,35 +28863,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.bellerose",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "Bellerose",
-            "displayName": "Bellerose"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.fireworkslauncher",
       "category": "Weapon",
       "classes": [
@@ -28486,35 +28961,6 @@
             "mod": "Terraria",
             "item": "CrystalVileShard",
             "displayName": "Crystal Vile Shard"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.draconicmagmastaff",
-      "category": "Weapon",
-      "classes": [
-        "summoner"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "DraconicMagmaStaff",
-            "displayName": "Draconic Magma Staff"
           }
         ]
       ],
@@ -29251,48 +29697,6 @@
       "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": true,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.fallenpaladincuirass",
-      "category": "Armor",
-      "classes": [
-        "healer"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "FallenPaladinCuirass",
-            "displayName": "Fallen Paladin's Cuirass"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "forgotten-one",
-          "classes": [
-            "healer"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Lunatic Cultist",
-            "ru-RU": "Лунатик-культист"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -31228,6 +31632,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.ssdevastator",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SSDevastator",
+            "displayName": "S. S. Devastator"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "ranged"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.scorn",
       "category": "Weapon",
       "classes": [
@@ -31411,7 +31857,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -31482,6 +31928,48 @@
           "target": {
             "en-US": "Endgame",
             "ru-RU": "Финал"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.whirlpoolsaber",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "WhirlpoolSaber",
+            "displayName": "Whirlpool Saber"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "buried-champion",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Skeletron",
+            "ru-RU": "Скелетрон"
           }
         }
       ],
@@ -32483,7 +32971,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.fallenpaladingreaves",
+      "key": "new.thoriummod.fallenpaladincuirass",
       "category": "Armor",
       "classes": [
         "healer"
@@ -32492,8 +32980,8 @@
         [
           {
             "mod": "ThoriumMod",
-            "item": "FallenPaladinGreaves",
-            "displayName": "Fallen Paladin's Greaves"
+            "item": "FallenPaladinCuirass",
+            "displayName": "Fallen Paladin's Cuirass"
           }
         ]
       ],
@@ -33347,7 +33835,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33389,7 +33877,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33431,7 +33919,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33473,7 +33961,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -35154,48 +35642,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.fallenpaladinfaceguard",
-      "category": "Armor",
-      "classes": [
-        "healer"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "FallenPaladinFaceguard",
-            "displayName": "Fallen Paladin's Faceguard"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "plantera",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "forgotten-one",
-          "classes": [
-            "healer"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Lunatic Cultist",
-            "ru-RU": "Лунатик-культист"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.thoriummod.goblinwarspear",
       "category": "Weapon",
       "classes": [
@@ -35945,48 +36391,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.ssdevastator",
-      "category": "Weapon",
-      "classes": [
-        "ranged"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "SSDevastator",
-            "displayName": "S. S. Devastator"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "wall-of-flesh",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "ranged"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Borean Strider",
-            "ru-RU": "Бореанский странник"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.sapphirestaff",
       "category": "Weapon",
       "classes": [
@@ -36598,6 +37002,35 @@
       "evaluations": [
         {
           "stageId": "destroyer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.rangedthorhammer",
+      "category": "Weapon",
+      "classes": [
+        "ranged"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "RangedThorHammer",
+            "displayName": "Thor's Hammer: Ranged"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -37968,7 +38401,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -38102,6 +38535,48 @@
       ],
       "fishingSources": [],
       "isSupportWeapon": true,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.fallenpaladingreaves",
+      "category": "Armor",
+      "classes": [
+        "healer"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FallenPaladinGreaves",
+            "displayName": "Fallen Paladin's Greaves"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "forgotten-one",
+          "classes": [
+            "healer"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Lunatic Cultist",
+            "ru-RU": "Лунатик-культист"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -39331,48 +39806,6 @@
           "target": {
             "en-US": "Grand Thunder Bird",
             "ru-RU": "Великая громовая птица"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
-      "key": "new.thoriummod.whirlpoolsaber",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "WhirlpoolSaber",
-            "displayName": "Whirlpool Saber"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "skeletron",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "buried-champion",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Skeletron",
-            "ru-RU": "Скелетрон"
           }
         }
       ],
@@ -41247,6 +41680,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.draconicmagmastaff",
+      "category": "Weapon",
+      "classes": [
+        "summoner"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DraconicMagmaStaff",
+            "displayName": "Draconic Magma Staff"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.dynastyguzheng",
       "category": "Weapon",
       "classes": [
@@ -42233,6 +42695,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.thundertalon",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ThunderTalon",
+            "displayName": "Thunder Talon"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "grand-thunder-bird",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "World Evil",
+            "ru-RU": "Зло мира"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.trident",
       "category": "Weapon",
       "classes": [
@@ -42774,12 +43278,31 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower",
+            "healer",
+            "bard"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -43764,6 +44287,48 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.coralslasher",
+      "category": "Weapon",
+      "classes": [
+        "melee"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "CoralSlasher",
+            "displayName": "Coral Slasher"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "start",
+          "classes": [
+            "melee"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Grand Thunder Bird",
+            "ru-RU": "Великая громовая птица"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.crimsonrod",
       "category": "Weapon",
       "classes": [
@@ -43813,7 +44378,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -44003,6 +44568,48 @@
           "target": {
             "en-US": "Wall of Flesh",
             "ru-RU": "Стена плоти"
+          }
+        }
+      ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.fallenpaladinfaceguard",
+      "category": "Armor",
+      "classes": [
+        "healer"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FallenPaladinFaceguard",
+            "displayName": "Fallen Paladin's Faceguard"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [
+        {
+          "stageId": "forgotten-one",
+          "classes": [
+            "healer"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Lunatic Cultist",
+            "ru-RU": "Лунатик-культист"
           }
         }
       ],
@@ -45301,48 +45908,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.thundertalon",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "ThunderTalon",
-            "displayName": "Thunder Talon"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "grand-thunder-bird",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "eye-of-cthulhu",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "World Evil",
-            "ru-RU": "Зло мира"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.terraria.tikipants",
       "category": "Armor",
       "classes": [
@@ -45594,48 +46159,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.coralslasher",
-      "category": "Weapon",
-      "classes": [
-        "melee"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "CoralSlasher",
-            "displayName": "Coral Slasher"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [
-        {
-          "stageId": "start",
-          "classes": [
-            "melee"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Grand Thunder Bird",
-            "ru-RU": "Великая громовая птица"
-          }
-        }
-      ],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.thoriummod.cyberpunkheadset",
       "category": "Armor",
       "classes": [
@@ -45729,12 +46252,31 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower",
+            "healer",
+            "bard"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -48886,12 +49428,31 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [],
+      "wiki": [
+        {
+          "stageId": "wall-of-flesh",
+          "classes": [
+            "melee",
+            "ranged",
+            "magic",
+            "summoner",
+            "thrower",
+            "healer",
+            "bard"
+          ],
+          "sourceName": "Official Thorium Mod Wiki",
+          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
+          "target": {
+            "en-US": "Borean Strider",
+            "ru-RU": "Бореанский странник"
+          }
+        }
+      ],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -54823,35 +55384,6 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.woodenbaton",
-      "category": "Weapon",
-      "classes": [
-        "healer"
-      ],
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "WoodenBaton",
-            "displayName": "Wooden Baton"
-          }
-        ]
-      ],
-      "evaluations": [
-        {
-          "stageId": "start",
-          "tier": "FromGuide",
-          "scope": "StageOnly"
-        }
-      ],
-      "wiki": [],
-      "fishingSources": [],
-      "isSupportWeapon": false,
-      "eventCategory": null,
-      "customEventName": "",
-      "eventIcon": ""
-    },
-    {
       "key": "new.thoriummod.yewwoodbreastguard",
       "category": "Armor",
       "classes": [
@@ -56187,6 +56719,35 @@
             "mod": "Terraria",
             "item": "WizardHat",
             "displayName": "Wizard Hat"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.woodenbaton",
+      "category": "Weapon",
+      "classes": [
+        "healer"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "WoodenBaton",
+            "displayName": "Wooden Baton"
           }
         ]
       ],
@@ -59238,6 +59799,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.airwalkers",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "AirWalkers",
+            "displayName": "Air Walkers"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.aloeleaf",
       "category": "Accessory",
       "classes": [
@@ -59858,6 +60454,157 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.artificersfocus",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ArtificersFocus",
+            "displayName": "Artificer's Focus"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.artificersrocketeers",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ArtificersRocketeers",
+            "displayName": "Artificer's Rocketeers"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.artificersshield",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ArtificersShield",
+            "displayName": "Artificer's Shield"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.ascensionstatuette",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "AscensionStatuette",
+            "displayName": "Ascension Statuette"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "destroyer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        },
+        {
+          "stageId": "twins",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        },
+        {
+          "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "isAnyMechanicalBossUnlock": true,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.astrobeetlehusk",
       "category": "Accessory",
       "classes": [
@@ -60019,6 +60766,41 @@
       "evaluations": [
         {
           "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.ballnchain",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "BallnChain",
+            "displayName": "Ball n' Chain"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -60404,6 +61186,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.beebooties",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "BeeBooties",
+            "displayName": "Bee Booties"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-bee",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.beecloak",
       "category": "Accessory",
       "classes": [
@@ -60721,6 +61538,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.blastshield",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "BlastShield",
+            "displayName": "Blast Shield"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "golem",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.blindfold",
       "category": "Accessory",
       "classes": [
@@ -60773,6 +61625,41 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.blizzardpouch",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "BlizzardPouch",
+            "displayName": "Blizzard Pouch"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -61433,6 +62320,76 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.capeofthesurvivor",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "CapeoftheSurvivor",
+            "displayName": "Cape of the Survivor"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lich",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.celestialcarrier",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "CelestialCarrier",
+            "displayName": "Celestial Carrier"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.celestialcuffs",
       "category": "Accessory",
       "classes": [
@@ -61743,6 +62700,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.championwing",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ChampionWing",
+            "displayName": "Champion's Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "buried-champion",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -62257,6 +63249,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.crashboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "CrashBoots",
+            "displayName": "Crash Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.crawdadclaw",
       "category": "Accessory",
       "classes": [
@@ -62626,7 +63653,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -62865,6 +63892,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.darkheart",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DarkHeart",
+            "displayName": "Dark Heart"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.darkintent",
       "category": "Accessory",
       "classes": [
@@ -63008,6 +64070,41 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.demonbloodwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DemonBloodWings",
+            "displayName": "Demon Blood Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -63454,6 +64551,76 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.dragonwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DragonWings",
+            "displayName": "Dragon's Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.dreadwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DreadWings",
+            "displayName": "Dread Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.dreamcatcher",
       "category": "Support",
       "classes": [
@@ -63547,31 +64714,82 @@
       ],
       "evaluations": [
         {
+          "stageId": "borean-strider",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.driftboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DriftBoots",
+            "displayName": "Drift Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.drowneddoubloon",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "DrownedDoubloon",
+            "displayName": "Drowned Doubloon"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
           "stageId": "eye-of-cthulhu",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
       ],
-      "wiki": [
-        {
-          "stageId": "wall-of-flesh",
-          "classes": [
-            "melee",
-            "ranged",
-            "magic",
-            "summoner",
-            "thrower",
-            "healer",
-            "bard"
-          ],
-          "sourceName": "Official Thorium Mod Wiki",
-          "sourceUrl": "https://thoriummod.wiki.gg/wiki/Guide:Class_setups",
-          "target": {
-            "en-US": "Borean Strider",
-            "ru-RU": "Бореанский странник"
-          }
-        }
-      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -63876,6 +65094,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.eyeofthestorm",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "EyeoftheStorm",
+            "displayName": "Eye of the Storm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "granite-energy-storm",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.fabergeegg",
       "category": "Accessory",
       "classes": [
@@ -64017,6 +65270,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.familyheirloom",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FamilyHeirloom",
+            "displayName": "Family Heirloom"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.fanletter2",
       "category": "Accessory",
       "classes": [
@@ -64134,6 +65422,41 @@
             "mod": "Terraria",
             "item": "FastClock",
             "displayName": "Fast Clock"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.fearmonger",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FearMonger",
+            "displayName": "Fear Monger"
           }
         ]
       ],
@@ -64403,7 +65726,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "eye-of-cthulhu",
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -64499,6 +65822,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.fleshwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FleshWings",
+            "displayName": "Flesh Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.flurryboots",
       "category": "Accessory",
       "classes": [
@@ -64551,6 +65909,76 @@
             "mod": "Terraria",
             "item": "FlyingCarpet",
             "displayName": "Flying Carpet"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.forgottencrossnecklace",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ForgottenCrossNecklace",
+            "displayName": "Forgotten Cross Necklace"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lich",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.fragrantcorsage",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FragrantCorsage",
+            "displayName": "Fragrant Corsage"
           }
         ]
       ],
@@ -64708,6 +66136,41 @@
             "mod": "Terraria",
             "item": "FrogWebbing",
             "displayName": "Frog Webbing"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.frostburnpouch",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "FrostburnPouch",
+            "displayName": "Frostburn Pouch"
           }
         ]
       ],
@@ -64931,6 +66394,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.gardenerssheath",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GardenersSheath",
+            "displayName": "Gardener's Sheath"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.gauze",
       "category": "Support",
       "classes": [
@@ -65002,6 +66500,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.ghastlycarapace",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GhastlyCarapace",
+            "displayName": "Ghastly Carapace"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.giantshellspine",
       "category": "Accessory",
       "classes": [
@@ -65056,6 +66589,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.glitteringchalice",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GlitteringChalice",
+            "displayName": "Glittering Chalice"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.glitteringscepter",
       "category": "Support",
       "classes": [
@@ -65072,7 +66640,42 @@
       ],
       "evaluations": [
         {
-          "stageId": "plantera",
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.goblinwarshield",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GoblinWarshield",
+            "displayName": "Goblin War Shield"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -65209,6 +66812,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.greedygoblet",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GreedyGoblet",
+            "displayName": "Greedy Goblet"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -65418,6 +67056,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.guidetoovercominggrief",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GuidetoOvercomingGrief",
+            "displayName": "Guide to Overcoming Grief"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.guitarpick",
       "category": "Accessory",
       "classes": [
@@ -65495,6 +67168,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.gutwrenchersgauntlet",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "GutWrenchersGauntlet",
+            "displayName": "Gut Wrencher's Gauntlet"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "golem",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -65614,6 +67322,146 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.healthyboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HealthyBoots",
+            "displayName": "Healthy Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.heartofstone",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HeartOfStone",
+            "displayName": "Heart of Stone"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.heartofthejungle",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HeartOfTheJungle",
+            "displayName": "Heart of the Jungle"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.heartratemonitor",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HeartRateMonitor",
+            "displayName": "Heart Rate Monitor"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -65887,6 +67735,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.hightechsonardevice",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HightechSonarDevice",
+            "displayName": "High-tech Sonar Device"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "eye-of-cthulhu",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.hivebackpack",
       "category": "Accessory",
       "classes": [
@@ -65906,6 +67789,41 @@
       "evaluations": [
         {
           "stageId": "queen-bee",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.hollowring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HollowRing",
+            "displayName": "Hollow's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -66155,6 +68073,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.hoverboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HoverBoots",
+            "displayName": "Hover Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.hoverboard",
       "category": "Accessory",
       "classes": [
@@ -66254,6 +68207,76 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.iceboundstriderhide",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "IceBoundStriderHide",
+            "displayName": "Ice Bound Strider Hide"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "borean-strider",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.incandescentalacrity",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "IncandescentAlacrity",
+            "displayName": "Incandescent Alacrity"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.incubatedegg",
       "category": "Accessory",
       "classes": [
@@ -66289,6 +68312,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.infernolordsfocus",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "InfernoLordsFocus",
+            "displayName": "Inferno Lord's Focus"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "primordials",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -66573,6 +68631,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.jetboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "JetBoots",
+            "displayName": "Jet Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "star-scouter",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.jetpack",
       "category": "Accessory",
       "classes": [
@@ -66590,6 +68683,41 @@
             "mod": "Terraria",
             "item": "Jetpack",
             "displayName": "Jetpack"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "destroyer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.jetstreamsheath",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "JetstreamSheath",
+            "displayName": "Jetstream Sheath"
           }
         ]
       ],
@@ -67155,6 +69283,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.lifequartzshield",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "LifeQuartzShield",
+            "displayName": "Life Quartz Shield"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.lifesgift",
       "category": "Support",
       "classes": [
@@ -67274,6 +69437,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.lihzahrdtail",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "LihzahrdTail",
+            "displayName": "Lihzahrd's Tail"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-bee",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.livingwoodsap",
       "category": "Accessory",
       "classes": [
@@ -67333,6 +69531,41 @@
             "mod": "Terraria",
             "item": "LuckyHorseshoe",
             "displayName": "Lucky Horseshoe"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.luckyrabbitsfoot",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "LuckyRabbitsFoot",
+            "displayName": "Lucky Rabbit's Foot"
           }
         ]
       ],
@@ -67669,6 +69902,41 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.manainjectionkit",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ManaInjectionKit",
+            "displayName": "Mana Injection Kit"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -68112,6 +70380,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.metabolicpills",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "MetabolicPills",
+            "displayName": "Metabolic Pills"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -68960,6 +71263,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.musicianshandbook",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "MusiciansHandbook",
+            "displayName": "Musician's Handbook"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.naturesgift",
       "category": "Accessory",
       "classes": [
@@ -69688,6 +72026,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.ogresandal",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "OgreSandal",
+            "displayName": "Ogre Sandals"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "destroyer",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": "OldOnesArmy",
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.olympictorch",
       "category": "Accessory",
       "classes": [
@@ -70362,6 +72735,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.pocketfusiongenerator",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "PocketFusionGenerator",
+            "displayName": "Pocket Fusion Generator"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.pocketguardian",
       "category": "Support",
       "classes": [
@@ -70714,7 +73122,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.musicplayerdamagereduction",
+      "key": "new.thoriummod.musicplayerdamageresistance",
       "category": "Accessory",
       "classes": [
         "bard"
@@ -70723,7 +73131,7 @@
         [
           {
             "mod": "ThoriumMod",
-            "item": "MusicPlayerDamageReduction",
+            "item": "MusicPlayerDamageResistance",
             "displayName": "Punk Track Player"
           }
         ]
@@ -70949,6 +73357,41 @@
       "evaluations": [
         {
           "stageId": "coznix",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.rebirthstatuette",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "RebirthStatuette",
+            "displayName": "Rebirth Statuette"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -71315,7 +73758,7 @@
       "eventIcon": ""
     },
     {
-      "key": "new.thoriummod.tuneplayerdamagereduction",
+      "key": "new.thoriummod.tuneplayerdamageresistance",
       "category": "Accessory",
       "classes": [
         "bard"
@@ -71324,7 +73767,7 @@
         [
           {
             "mod": "ThoriumMod",
-            "item": "TunePlayerDamageReduction",
+            "item": "TunePlayerDamageResistance",
             "displayName": "Rock Music Player"
           }
         ]
@@ -71589,6 +74032,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.sacredheart",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SacredHeart",
+            "displayName": "Sacred Heart"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.sailfishboots",
       "category": "Accessory",
       "classes": [
@@ -71678,6 +74156,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.sandshroudpouch",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SandshroudPouch",
+            "displayName": "Sandshroud Pouch"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.sandstorminabottle",
       "category": "Accessory",
       "classes": [
@@ -71701,6 +74214,41 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.sandweaverstiara",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SandweaversTiara",
+            "displayName": "Sandweaver's Tiara"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "coznix",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -71867,6 +74415,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.seabreezependant",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SeaBreezePendant",
+            "displayName": "Sea Breeze Pendant"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-jellyfish",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.seaturtlesbulwark",
       "category": "Accessory",
       "classes": [
@@ -71914,6 +74497,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.seedofhope",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SeedofHope",
+            "displayName": "Seed of Hope"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -72421,6 +75039,41 @@
       "eventIcon": "Terraria/LunarTowerSolar"
     },
     {
+      "key": "new.thoriummod.shootingstarturbotuba",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ShootingStarTurboTuba",
+            "displayName": "Shooting Star Turbo Tuba"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.silverbulwark",
       "category": "Accessory",
       "classes": [
@@ -72503,6 +75156,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.slagstompers",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SlagStompers",
+            "displayName": "Slag Stompers"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -73023,6 +75711,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.spiritsgrace",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SpiritsGrace",
+            "displayName": "Spirit's Grace"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "buried-champion",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.spookywings",
       "category": "Accessory",
       "classes": [
@@ -73436,6 +76159,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.steeltoedboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SteelToedBoots",
+            "displayName": "Steel Toed Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.stingernecklace",
       "category": "Accessory",
       "classes": [
@@ -73506,6 +76264,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.subspacewings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SubspaceWings",
+            "displayName": "Subspace Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -73666,6 +76459,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.sweetvengeance",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "SweetVengeance",
+            "displayName": "Sweet Vengeance"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -74776,6 +77604,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.thenuclearoption",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "TheNuclearOption",
+            "displayName": "The Nuclear Option"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.theomegacore",
       "category": "Accessory",
       "classes": [
@@ -75257,6 +78120,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.titanwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "TitanWings",
+            "displayName": "Titan Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "skeletron-prime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.topazring",
       "category": "Accessory",
       "classes": [
@@ -75292,6 +78190,41 @@
           }
         }
       ],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.travelersboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "TravelersBoots",
+            "displayName": "Traveler's Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
       "fishingSources": [],
       "isSupportWeapon": false,
       "eventCategory": null,
@@ -75398,6 +78331,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.turboboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "TurboBoots",
+            "displayName": "Turbo Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.turnundead",
       "category": "Accessory",
       "classes": [
@@ -75477,6 +78445,41 @@
       ],
       "fishingSources": [],
       "isSupportWeapon": true,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.updownballoon",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "UpDownBalloon",
+            "displayName": "Up-Down Balloon"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
       "eventCategory": null,
       "customEventName": "",
       "eventIcon": ""
@@ -75932,6 +78935,41 @@
       "eventIcon": ""
     },
     {
+      "key": "new.thoriummod.weightedwinglets",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "WeightedWinglets",
+            "displayName": "Weighted Winglets"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.thoriummod.whisperingdagger",
       "category": "Support",
       "classes": [
@@ -75949,6 +78987,41 @@
       "evaluations": [
         {
           "stageId": "coznix",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.thoriummod.whitedwarfthrusters",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "WhiteDwarfThrusters",
+            "displayName": "White Dwarf Thrusters"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "moon-lord",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -76037,6 +79110,11 @@
             "mod": "Terraria",
             "item": "BlackString",
             "displayName": "Black String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "RainbowString",
+            "displayName": "Rainbow String"
           }
         ]
       ],
@@ -76800,6 +79878,48 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lesserhealingpotion",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserHealingPotion",
+            "displayName": "Lesser Healing Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.lessermanapotion",
+      "category": "Basic",
+      "classes": [
+        "magic"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserManaPotion",
+            "displayName": "Lesser Mana Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.burger",
       "category": "Food",
       "classes": [
@@ -77280,192 +80400,6 @@
       "fishingSources": []
     },
     {
-      "key": "new.terraria.lesserhealingpotion",
-      "category": "Basic",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserHealingPotion",
-            "displayName": "Lesser Healing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lessermanapotion",
-      "category": "Basic",
-      "classes": [
-        "magic"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserManaPotion",
-            "displayName": "Lesser Mana Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.marshmallow",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "Marshmallow",
-            "displayName": "Marshmallow"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.strangebrew",
-      "category": "Basic",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "StrangeBrew",
-            "displayName": "Strange Brew"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.artisanloaf",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "ArtisanLoaf",
-            "displayName": "Artisan Loaf"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.pho",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "Pho",
-            "displayName": "Pho"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.padthai",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "PadThai",
-            "displayName": "Pad Thai"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.sake",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "Sake",
-            "displayName": "Sake"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
       "key": "new.terraria.lifecrystal",
       "category": "Eternal",
       "classes": [
@@ -77724,6 +80658,150 @@
             "mod": "ThoriumMod",
             "item": "Persimmon",
             "displayName": "Persimmon"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.marshmallow",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "Marshmallow",
+            "displayName": "Marshmallow"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.strangebrew",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "StrangeBrew",
+            "displayName": "Strange Brew"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.artisanloaf",
+      "category": "Eternal",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "ArtisanLoaf",
+            "displayName": "Artisan Loaf"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.pho",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "Pho",
+            "displayName": "Pho"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.padthai",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "PadThai",
+            "displayName": "Pad Thai"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.sake",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "Sake",
+            "displayName": "Sake"
           }
         ]
       ],
@@ -80105,54 +83183,6 @@
       "fishingSources": []
     },
     {
-      "key": "new.thoriummod.chitea",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "king-slime",
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "ChiTea",
-            "displayName": "Chi Tea"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.thoriummod.hotchocolate",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "king-slime",
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "HotChocolate",
-            "displayName": "Hot Chocolate"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
       "key": "new.thoriummod.grilledshroom",
       "category": "Food",
       "classes": [
@@ -80393,30 +83423,6 @@
       "fishingSources": []
     },
     {
-      "key": "new.thoriummod.etheriangrog",
-      "category": "Food",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "king-slime",
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "EtherianGrog",
-            "displayName": "Etherian Grog"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
       "key": "new.thoriummod.stuffedlifefruit",
       "category": "Food",
       "classes": [
@@ -80459,6 +83465,78 @@
             "mod": "ThoriumMod",
             "item": "ManaDelight",
             "displayName": "Mana Delight"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.thoriummod.etheriangrog",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "king-slime",
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "EtherianGrog",
+            "displayName": "Etherian Grog"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.thoriummod.chitea",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "king-slime",
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ChiTea",
+            "displayName": "Chi Tea"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.thoriummod.hotchocolate",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "king-slime",
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "HotChocolate",
+            "displayName": "Hot Chocolate"
           }
         ]
       ],
@@ -81157,6 +84235,30 @@
       "fishingSources": []
     },
     {
+      "key": "new.thoriummod.manaberry",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "bard",
+        "healer",
+        "thrower"
+      ],
+      "stageId": "wall-of-flesh",
+      "itemGroups": [
+        [
+          {
+            "mod": "ThoriumMod",
+            "item": "ManaBerry",
+            "displayName": "Mana Berry"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.sharpeningstation",
       "category": "Station",
       "classes": [
@@ -81230,30 +84332,6 @@
             "mod": "Terraria",
             "item": "CrystalBall",
             "displayName": "Crystal Ball"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.thoriummod.manaberry",
-      "category": "Basic",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "bard",
-        "healer",
-        "thrower"
-      ],
-      "stageId": "wall-of-flesh",
-      "itemGroups": [
-        [
-          {
-            "mod": "ThoriumMod",
-            "item": "ManaBerry",
-            "displayName": "Mana Berry"
           }
         ]
       ],

@@ -392,10 +392,7 @@
       "kind": "item-stage",
       "items": [
         "ThoriumMod/AloeLeaf",
-        "ThoriumMod/FamilyHeirloom",
-        "ThoriumMod/HeartRateMonitor",
         "ThoriumMod/LivingWoodSap",
-        "ThoriumMod/SeedofHope",
         "ThoriumMod/WaterChestnut"
       ],
       "stageId": "start",
@@ -710,7 +707,17 @@
       "reason": "Cook recipes are unlocked by supplying ingredients after the Cook arrives; this custom counter is not a later boss milestone."
     },
     {
-      "id": "tracker-contract-conditions",
+      "id": "tracker-contract-medals",
+      "kind": "item-stage",
+      "item": "ThoriumMod/VanquisherMedal",
+      "stageId": "start",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "ThoriumGlobalNPC.OnKill (06004361) awards medals for eligible contract kills outside loot tables. Pinky and Gilded targets have no boss gate. Purchases still require the Tracker and the corresponding completed contract."
+    },
+    {
+      "id": "tracker-contracts-eye-of-cthulhu",
       "kind": "condition-stage",
       "stageId": "eye-of-cthulhu",
       "sources": [
@@ -719,24 +726,145 @@
       "sourceIds": [
         "ThoriumMod/Tracker"
       ],
-      "conditionTypes": [],
       "conditionDescriptions": [
-        "Completed the Arc of the Lost Raider Tracker contract",
-        "Completed the Destroy All Monsters Tracker contract",
-        "Completed the Enchanted Engagement Tracker contract",
-        "Completed the Gonna Need a Bigger Lamp Tracker contract",
-        "Completed the Haggard Hagglers Tracker contract",
-        "Completed the Ice Breaker Tracker contract",
         "Completed the Learning the Ropes Tracker contract",
-        "Completed the Not so Itsy Bitsy Tracker contract",
         "Completed the Pay Day Tracker contract",
         "Completed the Pinky, the World Ender Tracker contract",
+        "Completed the Damsel of Distress Tracker contract",
+        "Completed the Casting a Shadow Tracker contract",
+        "Completed the Arc of the Lost Raider Tracker contract"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). Danger, Gilded, Pinky, Nymph, Tim and Doctor Bones are available before Hardmode. The Tracker first moves in after the Eye of Cthulhu."
+    },
+    {
+      "id": "tracker-contracts-world-evil",
+      "kind": "condition-stage",
+      "stageId": "world-evil",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "ThoriumMod/Tracker"
+      ],
+      "conditionDescriptions": [
+        "Completed the Haggard Hagglers Tracker contract"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). The Hag contract accepts any matching hag. BlueHag.SpawnChance (06004508) checks downedBoss2."
+    },
+    {
+      "id": "tracker-contracts-skeletron",
+      "kind": "condition-stage",
+      "stageId": "skeletron",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "ThoriumMod/Tracker"
+      ],
+      "conditionDescriptions": [
+        "Completed the Beast in the Maze Tracker contract"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). The Minotaur contract requires RagingMinotaur, a Dungeon enemy (SpawnChance 06004264)."
+    },
+    {
+      "id": "tracker-contracts-wall-of-flesh",
+      "kind": "condition-stage",
+      "stageId": "wall-of-flesh",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "ThoriumMod/Tracker"
+      ],
+      "conditionDescriptions": [
+        "Completed the Fool's Gold Tracker contract",
+        "Completed the Enchanted Engagement Tracker contract",
+        "Completed the Boared to Death Tracker contract",
+        "Completed the Line in the Sand Tracker contract",
+        "Completed the Ice Breaker Tracker contract",
+        "Completed the Off Cloud Nine Tracker contract",
+        "Completed the Rune Prune Tracker contract",
+        "Completed the Drunken Sailor's Query Tracker contract",
+        "Completed the Gonna Need a Bigger Lamp Tracker contract"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). The Mimic, Cursed, Pigron, Sand, Ice, Wyvern, Rune, Pirate Ship and Moth contracts require ContractCriterion.InHardmode. Their targets are available before Plantera."
+    },
+    {
+      "id": "tracker-contracts-borean-strider",
+      "kind": "condition-stage",
+      "stageId": "borean-strider",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "ThoriumMod/Tracker"
+      ],
+      "conditionDescriptions": [
+        "Completed the Not so Itsy Bitsy Tracker contract"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). RecluseContract (06008079) requires Brown Recluse or its wall form. BrownRecluseBase.SpawnChance (06003F35) checks Hardmode and downedBoreanStrider."
+    },
+    {
+      "id": "tracker-contracts-plantera",
+      "kind": "condition-stage",
+      "stageId": "plantera",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "ThoriumMod/Tracker"
+      ],
+      "conditionDescriptions": [
+        "Completed the Destroy All Monsters Tracker contract",
         "Completed the Tracker's End Tracker contract"
       ],
-      "sourceUrl": "https://thoriummod.wiki.gg/wiki/Tracker",
-      "sourceVersion": "Thorium Mod 1.7.2.5",
-      "checkedAt": "2026-06-14",
-      "reason": "Tracker contracts are side objectives available through the Tracker after Eye of Cthulhu, not separate boss stages."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Tracker.AddShops (06004395) uses MonsterContract rewards and IsAvailable (06008054). Mothron (477) and Bone Lee (287) are post-Plantera targets. The last contract also checks the other contracts."
+    },
+    {
+      "id": "traveling-merchant-heart-rate-monitor",
+      "kind": "world-source",
+      "item": "ThoriumMod/HeartRateMonitor",
+      "stageId": "start",
+      "sourceName": "Traveling Merchant",
+      "sourceReference": "Terraria/TravellingMerchant",
+      "dropRate": 0.25,
+      "showDropRate": true,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "ThoriumGlobalNPC.SetupTravelShop (06004364, IL_001d through IL_0034) rolls NextBool(4) for this stock entry without a boss condition. The dynamic roll is absent from the shop snapshot."
+    },
+    {
+      "id": "living-wood-seed-of-hope",
+      "kind": "world-source",
+      "item": "ThoriumMod/SeedofHope",
+      "stageId": "start",
+      "sourceName": "Living Wood Chest",
+      "sourceReference": "Terraria/LivingWoodChest",
+      "sourceItem": "Terraria/LivingWoodChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416",
+      "sourceVersion": "Thorium Mod 1.7.3.0, Workshop 2026.10, ThoriumMod.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "WorldGenerationSystem.GenerateExtraLoot (06000670, IL_0315 through IL_0344) passes Living Wood chests (ChestStyle 12) and Seed of Hope to ReplaceRareItemsInChests. The snapshot lacks this world-generation replacement."
     },
     {
       "id": "thrombosis-hybrid-classification",
@@ -870,16 +998,6 @@
       "sourceVersion": "Thorium Mod 1.7.2.6 / wiki checked 2026-06-16",
       "checkedAt": "2026-06-16",
       "reason": "Mjölnir is a post-Primordials true damage weapon without a single normal damage class, so it is treated as a shared weapon option for all profile classes."
-    },
-    {
-      "id": "mjolnir-post-primordials-stage",
-      "kind": "item-stage",
-      "item": "ThoriumMod/Mjolnir",
-      "stageId": "primordials",
-      "sourceUrl": "https://thoriummod.wiki.gg/wiki/Mj%C3%B6lnir",
-      "sourceVersion": "Thorium Mod 1.7.2.6 / wiki checked 2026-06-16",
-      "checkedAt": "2026-06-16",
-      "reason": "The official wiki identifies Mjölnir as obtainable in Expert Mode after defeating The Primordials."
     },
     {
       "id": "class-buff-furniture-manual-classification",
