@@ -16,9 +16,25 @@ internal static class JournalStaticNpcSpawnConditionResolver
         nameof(SpawnCondition.Sky),
         BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
+    private static readonly HashSet<int> HardmodeSkyNpcs = [];
+
+    internal static void Prepare()
+    {
+        HardmodeSkyNpcs.Clear();
+        foreach (var npc in ModContent.GetContent<ModNPC>())
+        {
+            if (IsSimpleHardmodeSky(npc.Type))
+            {
+                HardmodeSkyNpcs.Add(npc.Type);
+            }
+        }
+    }
+
+    internal static void Clear() => HardmodeSkyNpcs.Clear();
+
     public static IEnumerable<string> GetConditions(int npcType)
     {
-        if (!IsSimpleHardmodeSky(npcType))
+        if (!HardmodeSkyNpcs.Contains(npcType))
         {
             return [];
         }
@@ -43,7 +59,8 @@ internal static class JournalStaticNpcSpawnConditionResolver
             || sample.ModNPC is not { } modNpc
             || modNpc.GetType().GetMethod(
                 nameof(ModNPC.SpawnChance),
-                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) is not { } spawnChanceMethod)
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
+                [typeof(NPCSpawnInfo)]) is not { } spawnChanceMethod)
         {
             return false;
         }

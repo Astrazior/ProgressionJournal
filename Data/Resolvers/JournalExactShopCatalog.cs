@@ -7,6 +7,8 @@ namespace ProgressionJournal.Data.Resolvers;
 
 public static class JournalExactShopCatalog
 {
+    internal static void Prepare() => _ = Entries.Value;
+
     private static readonly Lazy<Entry[]> Entries = new(CreateEntries);
 
     public static IReadOnlyList<JournalExactShopSource> GetSources(int targetItemId)

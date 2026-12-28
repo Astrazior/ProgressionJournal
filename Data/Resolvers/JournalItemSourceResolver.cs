@@ -83,6 +83,91 @@ public static class JournalItemSourceResolver
     private static readonly Regex InternalNameWordBoundaryRegex = new("(?<=[a-z])(?=[A-Z])", RegexOptions.Compiled);
 #pragma warning restore SYSLIB1045
 
+    private readonly record struct ReportedDrop(DropRateInfo Rate, int? NpcType, int? ContainerType);
+    private static readonly Dictionary<int, List<ReportedDrop>> ReportedDrops = [];
+    private static readonly Dictionary<int, List<Recipe>> Recipes = [];
+    private static readonly Dictionary<int, List<Item>> ShimmerInputs = [];
+    private static readonly Dictionary<int, List<(int NpcType, AbstractNPCShop.Entry Entry)>> Shops = [];
+
+    // Recipes and the drop database are populated after PostSetupContent.
+    // Store source records, not rendered text, so a language or profile change
+    // can refresh labels without repeating another mod's drop rules.
+    internal static void Prepare()
+    {
+        Clear();
+        JournalStaticNpcSpawnConditionResolver.Prepare();
+        JournalContainerLootCatalog.Prepare();
+        JournalExactDropCatalog.Prepare();
+        JournalExactShopCatalog.Prepare();
+
+        for (var index = 0; index < Recipe.numRecipes; index++)
+        {
+            if (Main.recipe[index] is not { Disabled: false } recipe) continue;
+            Add(Recipes, recipe.createItem.type, recipe);
+        }
+
+        var stationItems = ContentSamples.ItemsByType.Values
+            .Where(static item => item is { IsAir: false, createTile: >= 0 })
+            .ToLookup(static item => item.createTile);
+        foreach (var tile in Recipes.Values.SelectMany(static recipes => recipes)
+                     .SelectMany(static recipe => recipe.requiredTile).Distinct())
+        {
+            var requiredStyle = Recipe.GetRequiredTileStyle(tile);
+            StationItemCache[tile] = stationItems[tile].FirstOrDefault(item => item.placeStyle == requiredStyle)
+                ?? stationItems[tile].FirstOrDefault();
+        }
+
+        foreach (var shop in NPCShopDatabase.AllShops)
+        {
+            foreach (var entry in shop.ActiveEntries)
+            {
+                if (entry.Item is { IsAir: false } item)
+                {
+                    Add(Shops, item.type, (shop.NpcType, entry));
+                }
+            }
+        }
+
+        for (var npcType = 0; npcType < NPCLoader.NPCCount; npcType++)
+        {
+            IndexDropRules(Main.ItemDropsDB.GetRulesForNPCID(npcType, includeGlobalDrops: false), npcType, null);
+        }
+
+        IndexDropRules(GlobalNpcDropRulesField?.GetValue(Main.ItemDropsDB) as List<IItemDropRule>, null, null);
+        for (var itemType = 1; itemType < ItemLoader.ItemCount; itemType++)
+        {
+            IndexDropRules(Main.ItemDropsDB.GetRulesForItemID(itemType), null, itemType);
+            var outputType = ItemID.Sets.ShimmerTransformToItem[itemType];
+            if (outputType > ItemID.None && ContentSamples.ItemsByType[itemType] is { IsAir: false } input)
+            {
+                Add(ShimmerInputs, outputType, input);
+            }
+        }
+    }
+
+    internal static void Clear()
+    {
+        ClearCache();
+        ReportedDrops.Clear();
+        Recipes.Clear();
+        ShimmerInputs.Clear();
+        Shops.Clear();
+        StationItemCache.Clear();
+        RevengeanceExclusiveCache.Clear();
+        LocalizedTextMemberCache.Clear();
+        JournalStaticNpcSpawnConditionResolver.Clear();
+    }
+
+    private static void Add<T>(Dictionary<int, List<T>> table, int itemId, T value)
+    {
+        if (!table.TryGetValue(itemId, out var list))
+        {
+            table[itemId] = list = [];
+        }
+
+        list.Add(value);
+    }
+
     public static JournalItemAcquisitionInfo GetInfo(int itemId)
     {
         var profileId = JournalProfileRegistry.IsLoaded ? JournalProfileRegistry.Active.Id : string.Empty;
@@ -124,14 +209,9 @@ public static class JournalItemSourceResolver
     {
         var recipes = new List<JournalRecipeSource>();
 
-        for (var recipeIndex = 0; recipeIndex < Recipe.numRecipes; recipeIndex++)
+        if (!Recipes.TryGetValue(itemId, out var matches)) return recipes;
+        foreach (var recipe in matches)
         {
-            var recipe = Main.recipe[recipeIndex];
-            if (recipe is null || recipe.Disabled || recipe.createItem.type != itemId)
-            {
-                continue;
-            }
-
             var ingredients = recipe.requiredItem
                 .Where(static ingredient => ingredient is not null && !ingredient.IsAir)
                 .Select(static ingredient => ingredient.Clone())
@@ -153,51 +233,29 @@ public static class JournalItemSourceResolver
 
     private static JournalShimmerSource[] BuildShimmerSources(int itemId)
     {
-        var inputItems = Enumerable.Range(1, ItemLoader.ItemCount - 1)
-            .Where(inputItemId => ItemID.Sets.ShimmerTransformToItem[inputItemId] == itemId)
-            .Select(inputItemId => ContentSamples.ItemsByType[inputItemId])
-            .Where(static item => item is not null && !item.IsAir)
-            .ToArray();
-        return inputItems.Length == 0 ? [] : [new JournalShimmerSource(inputItems)];
+        return ShimmerInputs.TryGetValue(itemId, out var inputs)
+            ? [new JournalShimmerSource(inputs)]
+            : [];
     }
 
     private static JournalDropSource[] BuildDrops(int itemId)
     {
         var drops = new List<JournalDropSource>();
-
-        for (var npcType = 0; npcType < NPCLoader.NPCCount; npcType++)
+        if (ReportedDrops.TryGetValue(itemId, out var matches))
         {
-            AppendDropSources(
-                drops,
-                Main.ItemDropsDB.GetRulesForNPCID(npcType, includeGlobalDrops: false),
-                itemId,
-                GetNpcName(npcType),
-                sourceNpcType: npcType,
-                sourceItemId: null);
-        }
-
-        AppendDropSources(
-            drops,
-            GlobalNpcDropRulesField?.GetValue(Main.ItemDropsDB) as List<IItemDropRule>,
-            itemId,
-            Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemFromAnyEnemy"),
-            sourceNpcType: null,
-            sourceItemId: null);
-
-        for (var sourceItemType = 1; sourceItemType < ItemLoader.ItemCount; sourceItemType++)
-        {
-            if (sourceItemType == itemId)
-            {
-                continue;
-            }
-
-            AppendDropSources(
-                drops,
-                Main.ItemDropsDB.GetRulesForItemID(sourceItemType),
-                itemId,
-                Lang.GetItemNameValue(sourceItemType),
-                sourceNpcType: null,
-                sourceItemId: sourceItemType);
+            drops.AddRange(matches.Select(source => new JournalDropSource(
+                source.NpcType is { } npcType ? GetNpcName(npcType)
+                    : source.ContainerType is { } container ? Lang.GetItemNameValue(container)
+                    : Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemFromAnyEnemy"),
+                source.NpcType,
+                source.ContainerType,
+                source.Rate.dropRate,
+                source.Rate.stackMin,
+                source.Rate.stackMax,
+                AppendNpcSpawnConditions(
+                    source.NpcType,
+                    EnumerateConditions(source.Rate.conditions)
+                        .Select(condition => GetDropConditionDescription(condition, itemId))))));
         }
 
         AppendLegacyDirectNpcSources(drops, itemId);
@@ -489,14 +547,11 @@ public static class JournalItemSourceResolver
 
     private static JournalShopSource[] BuildShops(int itemId)
     {
-        var sources = NPCShopDatabase.AllShops
-            .SelectMany(
-                static shop => shop.ActiveEntries.Select(entry => new { shop, entry }))
-            .Where(pair => pair.entry.Item is not null && !pair.entry.Item.IsAir && pair.entry.Item.type == itemId)
+        var sources = (Shops.GetValueOrDefault(itemId) ?? [])
             .Select(pair => new JournalShopSource(
-                pair.shop.NpcType,
-                GetNpcName(pair.shop.NpcType),
-                EnumerateConditions(pair.entry.Conditions)
+                pair.NpcType,
+                GetNpcName(pair.NpcType),
+                EnumerateConditions(pair.Entry.Conditions)
                     .Select(GetConditionDescription)))
             .Concat(JournalExactShopCatalog.GetSources(itemId)
                 .Select(static source => new JournalShopSource(
@@ -515,13 +570,7 @@ public static class JournalItemSourceResolver
             .ToArray();
     }
 
-    private static void AppendDropSources(
-        List<JournalDropSource> drops,
-        List<IItemDropRule>? rules,
-        int targetItemId,
-        string sourceName,
-        int? sourceNpcType,
-        int? sourceItemId)
+    private static void IndexDropRules(List<IItemDropRule>? rules, int? sourceNpcType, int? sourceItemId)
     {
         if (rules is null || rules.Count == 0)
         {
@@ -539,24 +588,26 @@ public static class JournalItemSourceResolver
             catch (Exception exception)
             {
                 LogDebug(
-                    $"Failed to inspect drop rates for '{sourceName}' while resolving item {targetItemId}.",
+                    $"Failed to index drop rates for NPC {sourceNpcType}, container {sourceItemId}.",
                     exception);
             }
         }
 
-        drops.AddRange(reportedDrops
-            .Where(drop => drop.itemId == targetItemId)
-            .Select(drop => new JournalDropSource(
-                sourceName,
-                sourceNpcType,
-                sourceItemId,
-                drop.dropRate,
-                drop.stackMin,
-                drop.stackMax,
-                AppendNpcSpawnConditions(
-                    sourceNpcType,
-                    EnumerateConditions(drop.conditions)
-                        .Select(condition => GetDropConditionDescription(condition, targetItemId))))));
+        foreach (var drop in reportedDrops)
+        {
+            if (drop.itemId == sourceItemId || drop.itemId <= ItemID.None || drop.itemId >= ItemLoader.ItemCount)
+            {
+                continue;
+            }
+
+            if (drop.conditions?.Any(static condition =>
+                    condition?.GetType().FullName == "CalamityMod.DropHelper+LambdaDropRuleCondition") == true)
+            {
+                IsRevengeanceExclusive(drop.itemId);
+            }
+
+            Add(ReportedDrops, drop.itemId, new ReportedDrop(drop, sourceNpcType, sourceItemId));
+        }
     }
 
     private static IEnumerable<string> AppendNpcSpawnConditions(
@@ -577,7 +628,7 @@ public static class JournalItemSourceResolver
         }
 
         if (condition?.GetType().FullName == "CalamityMod.DropHelper+LambdaDropRuleCondition"
-            && IsRevengeanceExclusive(targetItemId))
+            && RevengeanceExclusiveCache.GetValueOrDefault(targetItemId))
         {
             return Language.GetTextValue(
                 "Mods.ProgressionJournal.ExternalConditionTypes.CalamityMod.Revengeance");
@@ -622,27 +673,6 @@ public static class JournalItemSourceResolver
         return result;
     }
 
-    private static Item? ResolveStationItem(int tileId)
-    {
-        if (StationItemCache.TryGetValue(tileId, out var cached))
-        {
-            return cached?.Clone();
-        }
-
-        var requiredStyle = Recipe.GetRequiredTileStyle(tileId);
-        var stationSamples = ContentSamples.ItemsByType.Values
-            .Where(sample => sample is not null && !sample.IsAir && sample.createTile == tileId)
-            .ToArray();
-        var exactMatch = stationSamples.FirstOrDefault(sample => sample.placeStyle == requiredStyle)?.Clone();
-        var fallbackMatch = exactMatch is null
-            ? stationSamples.FirstOrDefault()?.Clone()
-            : null;
-
-        var resolved = exactMatch ?? fallbackMatch;
-        StationItemCache[tileId] = resolved?.Clone();
-        return resolved;
-    }
-
     private static string GetStationName(int tileId)
     {
         switch (tileId)
@@ -653,7 +683,7 @@ public static class JournalItemSourceResolver
                 return Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemBottleStation");
         }
 
-        var stationItemName = ResolveStationItem(tileId)?.HoverName;
+        var stationItemName = StationItemCache.GetValueOrDefault(tileId)?.HoverName;
         if (!string.IsNullOrWhiteSpace(stationItemName))
         {
             return stationItemName;

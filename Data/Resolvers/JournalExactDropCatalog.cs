@@ -9,6 +9,8 @@ namespace ProgressionJournal.Data.Resolvers;
 
 public static class JournalExactDropCatalog
 {
+    internal static void Prepare() => _ = GetEntries();
+
     private static readonly object EntriesLock = new();
     private static Entry[]? _entries;
     private static string _entriesCultureName = string.Empty;

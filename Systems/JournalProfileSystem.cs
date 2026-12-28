@@ -32,6 +32,14 @@ public sealed class JournalProfileSystem : ModSystem
         JournalArmorSetOverviewResolver.Prepare();
     }
 
+    public override void PostSetupRecipes()
+    {
+        if (!Main.dedServ)
+        {
+            JournalItemSourceResolver.Prepare();
+        }
+    }
+
     private static void RegisterRedemptionQuests()
     {
         if (!ModLoader.TryGetMod("Redemption", out var mod))
@@ -65,6 +73,7 @@ public sealed class JournalProfileSystem : ModSystem
 
     public override void Unload()
     {
+        JournalItemSourceResolver.Clear();
         JournalProfileIconResolver.Clear();
         JournalStageIconCatalog.Clear();
         JournalBuildStorage.Clear();

@@ -327,6 +327,20 @@ const armorSetOverviewResolverSource = fs.readFileSync(
 const journalProfileSystemSource = fs.readFileSync(
   path.join(root, "Systems", "JournalProfileSystem.cs"),
   "utf8");
+const journalWindowSource = fs.readFileSync(path.join(root, "Systems", "JournalSystem.cs"), "utf8");
+assert(!journalWindowSource.includes("JournalBuildStorage.Reload(")
+  && journalProfileSystemSource.includes("JournalBuildStorage.Reload();")
+  && journalProfileSystemSource.includes("JournalProfileIconResolver.Prepare(profiles);"),
+"Opening the journal must reuse saved builds and profile icons loaded at setup");
+assert(journalProfileSystemSource.includes("override void PostSetupRecipes()")
+  && journalProfileSystemSource.includes("JournalItemSourceResolver.Prepare();"),
+"Runtime source indexes must be prepared once recipes exist");
+const itemSelectionSource = itemSourceResolverSource.slice(
+  itemSourceResolverSource.indexOf("public static JournalItemAcquisitionInfo GetInfo("),
+  itemSourceResolverSource.indexOf("private static void IndexDropRules("));
+assert(itemSelectionSource.includes("ReportedDrops.TryGetValue")
+  && !/Main\.ItemDropsDB|NPCShopDatabase\.AllShops|Recipe\.numRecipes|ItemLoader\.ItemCount/.test(itemSelectionSource),
+"Selecting an item must not scan the game's drop, shop, recipe or shimmer tables");
 const vanillaArmorRepositorySource = fs.readFileSync(
   path.join(root, "Data", "Repositories", "JournalRepository.Armor.cs"),
   "utf8");

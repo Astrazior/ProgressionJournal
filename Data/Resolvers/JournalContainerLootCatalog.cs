@@ -5,6 +5,8 @@ namespace ProgressionJournal.Data.Resolvers;
 
 public static class JournalContainerLootCatalog
 {
+    internal static void Prepare() => _ = Entries.Value;
+
     private static readonly Lazy<IReadOnlyList<Entry>> Entries = new(CreateEntries);
     private static readonly Lazy<IReadOnlyList<JournalContainerLootCatalogProblem>> Problems = new(CreateProblems);
 
