@@ -1383,28 +1383,6 @@
       "reason": "SpiritTemplar.HasCruxButton and CruxButton (06005ABE, 06005AC0) require eymenVar >= 7 in the Templar quest between Golden Gateway and Hikarite Ambush. Dialogue is not exported."
     },
     {
-      "id": "shadow-glare-catch",
-      "kind": "item-stage",
-      "item": "Redemption/ShadowGlare",
-      "stageId": "void-ventriloquist",
-      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
-      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
-      "checkedAt": "2026-12-28",
-      "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
-    },
-    {
-      "id": "shadow-glare-fishing",
-      "kind": "fishing-source",
-      "item": "Redemption/ShadowGlare",
-      "conditions": [
-        "Soulless Caverns after Void Ventriloquist or the Warden"
-      ],
-      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
-      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
-      "checkedAt": "2026-12-28",
-      "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
-    },
-    {
       "id": "gateway-tents",
       "kind": "source-stage",
       "sources": [

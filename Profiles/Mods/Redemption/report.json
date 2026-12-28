@@ -3,10 +3,10 @@
   "version": 1,
   "targetMod": "Redemption",
   "profileId": "mod.redemption",
-  "generatedAtUtc": "2026-12-28T01:12:50.976Z",
+  "generatedAtUtc": "2026-12-28T20:43:44.684Z",
   "snapshot": {
     "version": 12,
-    "generatedAtUtc": "2026-12-28T00:30:52.3071270Z",
+    "generatedAtUtc": "2026-12-28T20:21:08.0986198Z",
     "targetMod": "Redemption",
     "mods": [
       {
@@ -23,7 +23,7 @@
       },
       {
         "name": "Redemption",
-        "version": "0.8.0.5080"
+        "version": "0.8.0.5090"
       },
       {
         "name": "StructureHelper",
@@ -35,14 +35,14 @@
       }
     ],
     "accumulatedProbeEvidence": {
-      "compatible": true,
+      "compatible": false,
       "npcAvailability": 0,
       "shops": 0,
       "fishing": 0
     }
   },
   "agentRules": {
-    "rules": 140,
+    "rules": 138,
     "ignoredItems": 2,
     "ignoredIssues": 2,
     "evidence": [
@@ -600,20 +600,6 @@
         "reason": "SpiritTemplar.HasCruxButton and CruxButton (06005ABE, 06005AC0) require eymenVar >= 7 in the Templar quest between Golden Gateway and Hikarite Ambush. Dialogue is not exported."
       },
       {
-        "id": "shadow-glare-catch",
-        "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
-        "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
-        "checkedAt": "2026-12-28",
-        "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
-      },
-      {
-        "id": "shadow-glare-fishing",
-        "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
-        "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
-        "checkedAt": "2026-12-28",
-        "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
-      },
-      {
         "id": "gateway-tents",
         "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
         "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
@@ -1057,7 +1043,7 @@
     ],
     "availabilityMigration": {
       "confirmed": 71,
-      "pending": 227,
+      "pending": 226,
       "mismatched": 6,
       "confirmedRules": [
         {
@@ -2736,11 +2722,6 @@
           "expectedStageId": "golden-gateway"
         },
         {
-          "id": "shadow-glare-fishing",
-          "kind": "fishing",
-          "target": "Redemption/ShadowGlare"
-        },
-        {
           "id": "gateway-tents",
           "kind": "npc-source",
           "target": "Redemption/DemonShopkeeper",
@@ -2928,7 +2909,7 @@
         }
       ],
       "stageComparison": {
-        "compared": 1619,
+        "compared": 1620,
         "moved": 0
       }
     }
@@ -2949,7 +2930,7 @@
       "observedSpawnCount": 268,
       "townCount": 57,
       "observedTownCount": 12,
-      "fishingCount": 161,
+      "fishingCount": 162,
       "shimmerTransformCount": 462,
       "dropSourceCount": 539,
       "shopSourceCount": 35,
@@ -2969,7 +2950,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Redemption/BloatedDiggerHead",
@@ -3018,7 +2999,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 7
+          "earliestStageIndex": 9
         },
         {
           "source": "Redemption/HazmatZombie",
@@ -3042,7 +3023,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Redemption/NuclearSlime",
@@ -3058,7 +3039,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Redemption/RadioactiveSlime",
@@ -3090,7 +3071,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 11
+          "earliestStageIndex": 13
         },
         {
           "source": "Redemption/Zephos",
@@ -3098,7 +3079,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/AnglerFish",
@@ -3106,7 +3087,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/AngryBones",
@@ -3114,7 +3095,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/AngryBonesBig",
@@ -3122,7 +3103,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/AngryBonesBigHelmet",
@@ -3130,7 +3111,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/AngryBonesBigMuscle",
@@ -3138,7 +3119,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/AngryTrapper",
@@ -3146,7 +3127,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/ArmoredSkeleton",
@@ -3154,7 +3135,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/ArmoredViking",
@@ -3162,7 +3143,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/ArmsDealer",
@@ -3186,7 +3167,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/BlackRecluse",
@@ -3194,7 +3175,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/BloodCrawler",
@@ -3210,7 +3191,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/BloodJelly",
@@ -3218,7 +3199,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/BloodZombie",
@@ -3234,7 +3215,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/BlueArmoredBonesMace",
@@ -3242,7 +3223,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/BlueArmoredBonesNoPants",
@@ -3250,7 +3231,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/BlueArmoredBonesSword",
@@ -3258,7 +3239,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/BlueJellyfish",
@@ -3282,7 +3263,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/BoneSerpentHead",
@@ -3298,7 +3279,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/Butcher",
@@ -3306,7 +3287,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/CataractEye",
@@ -3330,7 +3311,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Clothier",
@@ -3339,7 +3320,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/Clown",
@@ -3347,7 +3328,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/CochinealBeetle",
@@ -3371,7 +3352,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/CorruptSlime",
@@ -3379,7 +3360,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Crab",
@@ -3411,7 +3392,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/Crimera",
@@ -3427,7 +3408,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/CrimsonAxe",
@@ -3435,7 +3416,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/CursedHammer",
@@ -3443,7 +3424,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/CursedSkull",
@@ -3451,7 +3432,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/CyanBeetle",
@@ -3459,7 +3440,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 9
+          "earliestStageIndex": 11
         },
         {
           "source": "Terraria/Cyborg",
@@ -3467,7 +3448,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/DarkCaster",
@@ -3475,7 +3456,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/DD2Betsy",
@@ -3483,7 +3464,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/DD2DarkMageT1",
@@ -3491,7 +3472,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 9
+          "earliestStageIndex": 11
         },
         {
           "source": "Terraria/DD2DarkMageT3",
@@ -3499,7 +3480,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/DD2OgreT2",
@@ -3507,7 +3488,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/DD2OgreT3",
@@ -3515,7 +3496,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/DeadlySphere",
@@ -3523,7 +3504,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Demon",
@@ -3547,7 +3528,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/DevourerHead",
@@ -3579,7 +3560,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Dryad",
@@ -3587,7 +3568,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 6
+          "earliestStageIndex": 8
         },
         {
           "source": "Terraria/DungeonSlime",
@@ -3595,7 +3576,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/EaterofSouls",
@@ -3611,7 +3592,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/FaceMonster",
@@ -3643,7 +3624,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/FlyingFish",
@@ -3659,7 +3640,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Frankenstein",
@@ -3667,7 +3648,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/Fritz",
@@ -3675,7 +3656,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/Ghost",
@@ -3691,7 +3672,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/GiantShelly",
@@ -3715,7 +3696,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/GiantWormHead",
@@ -3731,7 +3712,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/GoblinArcher",
@@ -3763,7 +3744,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/GoblinThief",
@@ -3803,7 +3784,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/GreekSkeleton",
@@ -3859,7 +3840,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/HellArmoredBonesMace",
@@ -3867,7 +3848,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/HellArmoredBonesSpikeShield",
@@ -3875,7 +3856,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/HellArmoredBonesSword",
@@ -3883,7 +3864,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Hellbat",
@@ -3899,7 +3880,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/HoppinJack",
@@ -3907,7 +3888,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Hornet",
@@ -3971,7 +3952,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/IceSlime",
@@ -3987,7 +3968,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/IchorSticker",
@@ -3995,7 +3976,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/IcyMerman",
@@ -4003,7 +3984,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/IlluminantBat",
@@ -4011,7 +3992,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/IlluminantSlime",
@@ -4019,7 +4000,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/JungleBat",
@@ -4051,7 +4032,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/LostGirl",
@@ -4075,7 +4056,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/MartianOfficer",
@@ -4083,7 +4064,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/MartianWalker",
@@ -4091,7 +4072,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/Medusa",
@@ -4099,7 +4080,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Merchant",
@@ -4115,7 +4096,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 9
+          "earliestStageIndex": 11
         },
         {
           "source": "Terraria/Mimic",
@@ -4123,7 +4104,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/MisassembledSkeleton",
@@ -4139,7 +4120,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/MossHornet",
@@ -4147,7 +4128,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/MotherSlime",
@@ -4163,7 +4144,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Mummy",
@@ -4171,7 +4152,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Nailhead",
@@ -4179,7 +4160,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/PantlessSkeleton",
@@ -4219,7 +4200,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/PirateCorsair",
@@ -4227,7 +4208,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/PirateCrossbower",
@@ -4235,7 +4216,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/PirateDeadeye",
@@ -4243,7 +4224,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/PirateDeckhand",
@@ -4251,7 +4232,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Pixie",
@@ -4259,7 +4240,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/PossessedArmor",
@@ -4267,7 +4248,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Psycho",
@@ -4275,7 +4256,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/PurpleEye",
@@ -4291,7 +4272,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/Reaper",
@@ -4299,7 +4280,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 20
+          "earliestStageIndex": 25
         },
         {
           "source": "Terraria/RedDevil",
@@ -4307,7 +4288,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/RockGolem",
@@ -4315,7 +4296,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/RustyArmoredBonesAxe",
@@ -4323,7 +4304,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/RustyArmoredBonesFlail",
@@ -4331,7 +4312,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/RustyArmoredBonesSword",
@@ -4339,7 +4320,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Salamander",
@@ -4419,7 +4400,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Scarecrow6",
@@ -4427,7 +4408,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/Scarecrow9",
@@ -4435,7 +4416,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/ScutlixRider",
@@ -4443,7 +4424,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 25
+          "earliestStageIndex": 30
         },
         {
           "source": "Terraria/SeekerHead",
@@ -4451,7 +4432,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/ShadowFlameApparition",
@@ -4459,7 +4440,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Shark",
@@ -4483,7 +4464,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/SkeletonCommando",
@@ -4491,7 +4472,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/SkeletonMerchant",
@@ -4507,7 +4488,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 13
+          "earliestStageIndex": 15
         },
         {
           "source": "Terraria/SlimedZombie",
@@ -4523,7 +4504,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Snatcher",
@@ -4539,7 +4520,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/SnowFlinx",
@@ -4555,7 +4536,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/SpikedIceSlime",
@@ -4595,7 +4576,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 9
+          "earliestStageIndex": 11
         },
         {
           "source": "Terraria/Steampunker",
@@ -4604,7 +4585,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/SwampThing",
@@ -4612,7 +4593,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/SwampZombie",
@@ -4628,7 +4609,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/TheBride",
@@ -4636,7 +4617,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 9
+          "earliestStageIndex": 11
         },
         {
           "source": "Terraria/TheGroom",
@@ -4652,7 +4633,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/TorchZombie",
@@ -4676,7 +4657,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/TwiggyZombie",
@@ -4716,7 +4697,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Vampire",
@@ -4724,7 +4705,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 18
+          "earliestStageIndex": 23
         },
         {
           "source": "Terraria/VoodooDemon",
@@ -4748,7 +4729,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Werewolf",
@@ -4756,7 +4737,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/WitchDoctor",
@@ -4764,7 +4745,7 @@
             "shop"
           ],
           "availabilityKind": "town",
-          "earliestStageIndex": 12
+          "earliestStageIndex": 14
         },
         {
           "source": "Terraria/Wraith",
@@ -4772,7 +4753,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 16
+          "earliestStageIndex": 19
         },
         {
           "source": "Terraria/Zombie",
@@ -4788,7 +4769,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         },
         {
           "source": "Terraria/ZombieElfGirl",
@@ -4796,7 +4777,7 @@
             "drop"
           ],
           "availabilityKind": "spawn",
-          "earliestStageIndex": 23
+          "earliestStageIndex": 28
         }
       ],
       "declared": [
@@ -7473,7 +7454,7 @@
   "ready": true,
   "generation": {
     "profileId": "mod.redemption",
-    "generatedAtUtc": "2026-12-28T01:12:40.389Z",
+    "generatedAtUtc": "2026-12-28T20:43:34.295Z",
     "unknownReferences": [],
     "unresolvedConditions": [
       {
@@ -10935,18 +10916,6 @@
       {
         "sourceKind": "shop",
         "source": "Redemption/Zephos",
-        "item": "Redemption/KnightfallBox",
-        "condition": {
-          "type": "Terraria.Condition",
-          "description": "After the Final Prototype is defeated",
-          "key": "Mods.Redemption.Conditions.DownedOmega4",
-          "facts": [],
-          "combination": ""
-        }
-      },
-      {
-        "sourceKind": "shop",
-        "source": "Redemption/Zephos",
         "item": "Redemption/MoRTomorrowPainting",
         "condition": {
           "type": "Terraria.Condition",
@@ -13380,11 +13349,6 @@
       {
         "stage": "start",
         "id": "Redemption/EpidotrianSkull",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/PinkPricklyPear",
         "reason": "not combat equipment"
       },
       {
@@ -16200,6 +16164,11 @@
       {
         "stage": "start",
         "id": "Terraria/TinBrick",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/LightningBuginaBottle",
         "reason": "not combat equipment"
       },
       {
@@ -19264,6 +19233,11 @@
       },
       {
         "stage": "start",
+        "id": "Terraria/FishBowl",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/BlueJellyfishJar",
         "reason": "not combat equipment"
       },
@@ -19274,7 +19248,27 @@
       },
       {
         "stage": "start",
+        "id": "Terraria/PinkFairyJar",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/GreenFairyJar",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/BlueFairyJar",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/Terrarium",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/SquirrelCage",
         "reason": "not combat equipment"
       },
       {
@@ -19299,12 +19293,62 @@
       },
       {
         "stage": "start",
+        "id": "Terraria/MagmaSnailCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/AmethystSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/TopazSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/SapphireSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/EmeraldSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/RubySquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/DiamondSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/AmberSquirrelCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/GoldButterflyCage",
         "reason": "not combat equipment"
       },
       {
         "stage": "start",
+        "id": "Terraria/GoldWormCage",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/CageEnchantedNightcrawler",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/CageBuggy",
         "reason": "not combat equipment"
       },
       {
@@ -20224,11 +20268,6 @@
       },
       {
         "stage": "start",
-        "id": "Terraria/GoldWorm",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
         "id": "Terraria/LavaBomb",
         "reason": "not combat equipment"
       },
@@ -20714,12 +20753,27 @@
       },
       {
         "stage": "start",
+        "id": "Terraria/FishStatue",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/WormStatue",
         "reason": "not combat equipment"
       },
       {
         "stage": "start",
+        "id": "Terraria/SquirrelStatue",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
         "id": "Terraria/FrogStatue",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "start",
+        "id": "Terraria/BuggyStatue",
         "reason": "not combat equipment"
       },
       {
@@ -20730,11 +20784,6 @@
       {
         "stage": "start",
         "id": "Terraria/StinkbugCage",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "start",
-        "id": "Terraria/GoldWormCage",
         "reason": "not combat equipment"
       },
       {
@@ -24209,16 +24258,6 @@
       },
       {
         "stage": "wall-of-flesh",
-        "id": "Terraria/DjinnLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "wall-of-flesh",
-        "id": "Terraria/DjinnsCurse",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "wall-of-flesh",
         "id": "Terraria/AncientCloth",
         "reason": "not combat equipment"
       },
@@ -24380,6 +24419,16 @@
       {
         "stage": "wall-of-flesh",
         "id": "Terraria/BloodHamaxe",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/DjinnLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/DjinnsCurse",
         "reason": "not combat equipment"
       },
       {
@@ -25679,6 +25728,11 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "Terraria/VenomDartTrap",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "Terraria/MechanicalEye",
         "reason": "not combat equipment"
       },
@@ -25909,6 +25963,11 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "Terraria/PearlstoneBlock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "Terraria/Pearlwood",
         "reason": "not combat equipment"
       },
@@ -25919,7 +25978,52 @@
       },
       {
         "stage": "wall-of-flesh",
+        "id": "Terraria/HallowedTorch",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/HallowedCampfire",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
         "id": "Terraria/PearlwoodPlatform",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/PearlstoneBrick",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/PearlstoneBrickWall",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/PearlstoneEcho",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Hallow1Echo",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Hallow2Echo",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Hallow3Echo",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "wall-of-flesh",
+        "id": "Terraria/Hallow4Echo",
         "reason": "not combat equipment"
       },
       {
@@ -26114,7 +26218,17 @@
       },
       {
         "stage": "twins",
+        "id": "Terraria/FireFeather",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
         "id": "Terraria/Buddies",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/IvyGuitar",
         "reason": "not combat equipment"
       },
       {
@@ -26174,6 +26288,11 @@
       },
       {
         "stage": "twins",
+        "id": "Terraria/HallowedBar",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
         "id": "Terraria/SoulofSight",
         "reason": "not combat equipment"
       },
@@ -26204,12 +26323,692 @@
       },
       {
         "stage": "twins",
+        "id": "Terraria/Clentaminator",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkHat",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkShirt",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkPants",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/StaticHook",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_AND",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_OR",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_XOR",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_NAND",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_NOR",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGate_NXOR",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGateLamp_On",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGateLamp_Off",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LogicGateLamp_Faulty",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ConveyorBeltLeft",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ConveyorBeltRight",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BlendOMatic",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkBoiler",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshCloningVaat",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionStation",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneWelder",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyDispenser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/IceMachine",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/PurpleSolution",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BlueSolution",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/GreenSolution",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkMinecart",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/SteampunkGoggles",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
         "id": "Terraria/MechanicalWheelPiece",
         "reason": "not combat equipment"
       },
       {
         "stage": "twins",
+        "id": "Terraria/WoodShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BrassShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/DungeonShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/MetalShelf",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
         "id": "Terraria/SoulBottleSight",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AsphaltBlock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionWorkbench",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionDoor",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionChair",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionTable",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionSink",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionLantern",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionCandle",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionCandelabra",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionBed",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionDresser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionBookcase",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionClock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionSofa",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionPiano",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionBathtub",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/LesionChandelier",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ToiletLesion",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/Fake_LesionChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyChair",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyDoor",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneySink",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyTable",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyWorkBench",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyBed",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyPiano",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyBathtub",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyClock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyBookcase",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyLantern",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyCandle",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyChandelier",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyCandelabra",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyCup",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneyDresser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/HoneySofa",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ToiletHoney",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenSink",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenTable",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenSofa",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenWorkBench",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenBookcase",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenPiano",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenBed",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenBathtub",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/IceChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenClock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenDoor",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenDresser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenLantern",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenCandle",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenChandelier",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenCandelabra",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FrozenChair",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ToiletFrozen",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshClock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshDoor",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshDresser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshChair",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshWorkBench",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshSink",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshTable",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshPiano",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshBookcase",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshBed",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshBathtub",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshLantern",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshCandle",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshChandelier",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshCandelabra",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/FleshSofa",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ToiletFlesh",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneBlockWall",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneDoor",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneClock",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneChair",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneWorkBench",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneSink",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneTable",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneBookcase",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneBed",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneBathtub",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneChandelier",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneCandelabra",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneLamp",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneLantern",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BonePiano",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneDresser",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/ToiletBone",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/BoneSofa",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedMask",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedHelmet",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedHeadgear",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedHood",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedPlateMail",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/AncientHallowedGreaves",
         "reason": "not combat equipment"
       },
       {
@@ -26233,18 +27032,28 @@
         "reason": "not combat equipment"
       },
       {
-        "stage": "destroyer",
-        "id": "Terraria/HallowedBar",
+        "stage": "twins",
+        "id": "Redemption/RenounceDarkness",
         "reason": "not combat equipment"
       },
       {
-        "stage": "destroyer",
-        "id": "Terraria/FireFeather",
+        "stage": "twins",
+        "id": "Terraria/Fake_IceChest",
         "reason": "not combat equipment"
       },
       {
-        "stage": "destroyer",
-        "id": "Terraria/IvyGuitar",
+        "stage": "twins",
+        "id": "Terraria/Fake_HoneyChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/Fake_BoneChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "twins",
+        "id": "Terraria/Fake_FleshChest",
         "reason": "not combat equipment"
       },
       {
@@ -26279,717 +27088,12 @@
       },
       {
         "stage": "destroyer",
-        "id": "Terraria/Clentaminator",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkHat",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkShirt",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkPants",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/StaticHook",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_AND",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_OR",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_XOR",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_NAND",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_NOR",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGate_NXOR",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGateLamp_On",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGateLamp_Off",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LogicGateLamp_Faulty",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ConveyorBeltLeft",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ConveyorBeltRight",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BlendOMatic",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkBoiler",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshCloningVaat",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionStation",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneWelder",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyDispenser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/IceMachine",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/PurpleSolution",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BlueSolution",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/GreenSolution",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkMinecart",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/SteampunkGoggles",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
         "id": "Terraria/MechanicalWagonPiece",
         "reason": "not combat equipment"
       },
       {
         "stage": "destroyer",
-        "id": "Terraria/WoodShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BrassShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/DungeonShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/MetalShelf",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
         "id": "Terraria/SoulBottleMight",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AsphaltBlock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionWorkbench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionDoor",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionChair",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionTable",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionSink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionLantern",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionCandelabra",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionBed",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionBookcase",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionClock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionSofa",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionPiano",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionBathtub",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/LesionChandelier",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ToiletLesion",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/Fake_LesionChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyChair",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyDoor",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneySink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyTable",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyWorkBench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyBed",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyPiano",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyBathtub",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyClock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyBookcase",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyLantern",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyChandelier",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyCandelabra",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyCup",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneyDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/HoneySofa",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ToiletHoney",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenSink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenTable",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenSofa",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenWorkBench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenBookcase",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenPiano",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenBed",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenBathtub",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/IceChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenClock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenDoor",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenLantern",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenChandelier",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenCandelabra",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FrozenChair",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ToiletFrozen",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshClock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshDoor",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshChair",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshWorkBench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshSink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshTable",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshPiano",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshBookcase",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshBed",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshBathtub",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshLantern",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshCandle",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshChandelier",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshCandelabra",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/FleshSofa",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ToiletFlesh",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneBlockWall",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneDoor",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneClock",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneChair",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneWorkBench",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneSink",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneTable",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneBookcase",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneBed",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneBathtub",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneChandelier",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneCandelabra",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneLamp",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneLantern",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BonePiano",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneDresser",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/ToiletBone",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/BoneSofa",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedMask",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedHelmet",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedHeadgear",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedHood",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedPlateMail",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/AncientHallowedGreaves",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Redemption/RenounceDarkness",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/Fake_IceChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/Fake_HoneyChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/Fake_BoneChest",
-        "reason": "not combat equipment"
-      },
-      {
-        "stage": "destroyer",
-        "id": "Terraria/Fake_FleshChest",
         "reason": "not combat equipment"
       },
       {
@@ -28610,6 +28714,11 @@
       {
         "stage": "plantera",
         "id": "Terraria/Fake_SpookyChest",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "plantera",
+        "id": "Terraria/LihzahrdFurnace",
         "reason": "not combat equipment"
       },
       {
@@ -30588,6 +30697,36 @@
         "reason": "not combat equipment"
       },
       {
+        "stage": "soulless-keeper",
+        "id": "Redemption/DreamRose",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "soulless-keeper",
+        "id": "Redemption/DreamDye",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "soulless-keeper",
+        "id": "Redemption/DreamroseTophat",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "soulless-keeper",
+        "id": "Redemption/DreamroseTricorn",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "soulless-keeper",
+        "id": "Redemption/LostLoversBox",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "soulless-keeper",
+        "id": "Redemption/LoversShrineBox",
+        "reason": "not combat equipment"
+      },
+      {
         "stage": "ancient-deity-duo",
         "id": "Redemption/UkkoBag",
         "reason": "not combat equipment"
@@ -31729,6 +31868,11 @@
       },
       {
         "stage": "omega-prototype-4",
+        "id": "Redemption/KnightfallBox",
+        "reason": "not combat equipment"
+      },
+      {
+        "stage": "omega-prototype-4",
         "id": "Redemption/BionicAugment",
         "reason": "not combat equipment"
       },
@@ -32195,14 +32339,6 @@
         "stage": "start",
         "via": "npc:Terraria/ZombieMerman"
       },
-      "Terraria/RainHat": {
-        "stage": "start",
-        "via": "npc:Terraria/ZombieRaincoat"
-      },
-      "Terraria/RainCoat": {
-        "stage": "start",
-        "via": "npc:Terraria/ZombieRaincoat"
-      },
       "Redemption/PocketOpus": {
         "stage": "start",
         "via": "tile:Redemption/PocketOpusTile"
@@ -32210,6 +32346,14 @@
       "Redemption/BewitchedFoxglove": {
         "stage": "start",
         "via": "tile:Redemption/BewitchedFoxgloveTile"
+      },
+      "Terraria/RainHat": {
+        "stage": "start",
+        "via": "npc:Terraria/ZombieRaincoat"
+      },
+      "Terraria/RainCoat": {
+        "stage": "start",
+        "via": "npc:Terraria/ZombieRaincoat"
       },
       "Terraria/WizardHat": {
         "stage": "start",
@@ -33096,9 +33240,13 @@
         "stage": "start",
         "via": "recipe:Terraria/Bird"
       },
+      "Terraria/GrilledSquirrel": {
+        "stage": "start",
+        "via": "recipe:Terraria/Squirrel"
+      },
       "Terraria/GoldenDelight": {
         "stage": "start",
-        "via": "recipe:Terraria/GoldButterfly"
+        "via": "recipe:Terraria/GoldWorm"
       },
       "Terraria/CookedFish": {
         "stage": "start",
@@ -34112,6 +34260,10 @@
         "stage": "start",
         "via": "shimmer:Terraria/BlueFlare"
       },
+      "Terraria/GummyWorm": {
+        "stage": "start",
+        "via": "shimmer:Terraria/GoldWorm"
+      },
       "Terraria/AegisCrystal": {
         "stage": "start",
         "via": "shimmer:Terraria/LifeCrystal"
@@ -34183,10 +34335,6 @@
       "Redemption/GaiaBoots": {
         "stage": "start",
         "via": "recipe:Terraria/FairyBoots+Terraria/AmphibianBoots+Terraria/SandBoots+Redemption/SpiderBoots"
-      },
-      "Terraria/GummyWorm": {
-        "stage": "start",
-        "via": "shimmer:Terraria/GoldWorm"
       },
       "Redemption/GoldChickenEgg": {
         "stage": "start",
@@ -36723,6 +36871,10 @@
         "stage": "queen-slime",
         "via": "container:Terraria/QueenSlimeBossBag"
       },
+      "Terraria/UnholyTrident": {
+        "stage": "twins",
+        "via": "npc:Terraria/RedDevil"
+      },
       "Terraria/NeptunesShell": {
         "stage": "twins",
         "via": "npc:Terraria/CreatureFromTheDeep"
@@ -36955,6 +37107,118 @@
         },
         "isAnyMechanicalBossUnlock": true
       },
+      "Terraria/DD2FlameburstTowerT2Popper": {
+        "stage": "twins",
+        "via": "shop:Terraria/DD2Bartender",
+        "evidence": {
+          "kind": "shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "In hardmode",
+              "key": "Conditions.InHardmode",
+              "facts": [],
+              "combination": ""
+            },
+            {
+              "type": "Terraria.Condition",
+              "description": "After defeating any mechanical boss",
+              "key": "Conditions.DownedMechBossAny",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": [
+            "Terraria/DefenderMedal"
+          ]
+        },
+        "isAnyMechanicalBossUnlock": true
+      },
+      "Terraria/DD2BallistraTowerT2Popper": {
+        "stage": "twins",
+        "via": "shop:Terraria/DD2Bartender",
+        "evidence": {
+          "kind": "shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "In hardmode",
+              "key": "Conditions.InHardmode",
+              "facts": [],
+              "combination": ""
+            },
+            {
+              "type": "Terraria.Condition",
+              "description": "After defeating any mechanical boss",
+              "key": "Conditions.DownedMechBossAny",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": [
+            "Terraria/DefenderMedal"
+          ]
+        },
+        "isAnyMechanicalBossUnlock": true
+      },
+      "Terraria/DD2ExplosiveTrapT2Popper": {
+        "stage": "twins",
+        "via": "shop:Terraria/DD2Bartender",
+        "evidence": {
+          "kind": "shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "In hardmode",
+              "key": "Conditions.InHardmode",
+              "facts": [],
+              "combination": ""
+            },
+            {
+              "type": "Terraria.Condition",
+              "description": "After defeating any mechanical boss",
+              "key": "Conditions.DownedMechBossAny",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": [
+            "Terraria/DefenderMedal"
+          ]
+        },
+        "isAnyMechanicalBossUnlock": true
+      },
+      "Terraria/DD2LightningAuraT2Popper": {
+        "stage": "twins",
+        "via": "shop:Terraria/DD2Bartender",
+        "evidence": {
+          "kind": "shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "In hardmode",
+              "key": "Conditions.InHardmode",
+              "facts": [],
+              "combination": ""
+            },
+            {
+              "type": "Terraria.Condition",
+              "description": "After defeating any mechanical boss",
+              "key": "Conditions.DownedMechBossAny",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": [
+            "Terraria/DefenderMedal"
+          ]
+        },
+        "isAnyMechanicalBossUnlock": true
+      },
       "Terraria/HuntressWig": {
         "stage": "twins",
         "via": "shop:Terraria/DD2Bartender",
@@ -37160,6 +37424,83 @@
         },
         "isAnyMechanicalBossUnlock": true
       },
+      "Terraria/Jetpack": {
+        "stage": "twins",
+        "via": "shop:Terraria/Steampunker",
+        "evidence": {
+          "kind": "observed-shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "In hardmode",
+              "key": "Conditions.InHardmode",
+              "facts": [],
+              "combination": ""
+            },
+            {
+              "type": "Terraria.Condition",
+              "description": "During a new, waxing crescent, first quarter or waxing gibbous moon",
+              "key": "Conditions.MoonPhasesHalf1",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": null
+        }
+      },
+      "Terraria/HallowedMask": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedHelmet": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedHeadgear": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedHood": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedPlateMail": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedGreaves": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowedRepeater": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/Excalibur": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/Gungnir": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/HallowJoustingLance": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/SwordWhip": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/SuperStarCannon": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar+Terraria/StarCannon"
+      },
+      "Terraria/OpticStaff": {
+        "stage": "twins",
+        "via": "recipe:Terraria/BlackLens+Terraria/Lens+Terraria/HallowedBar+Terraria/SoulofSight"
+      },
       "Terraria/MagicalHarp": {
         "stage": "twins",
         "via": "recipe:Terraria/Harp+Terraria/CrystalShard+Terraria/SoulofNight+Terraria/SoulofSight"
@@ -37172,6 +37513,10 @@
         "stage": "twins",
         "via": "recipe:Redemption/Xenomite+Terraria/SoulofFlight",
         "isAnyMechanicalBossUnlock": true
+      },
+      "Terraria/FlameWings": {
+        "stage": "twins",
+        "via": "recipe:Terraria/SoulofFlight+Terraria/FireFeather"
       },
       "Terraria/BeeWings": {
         "stage": "twins",
@@ -37186,6 +37531,10 @@
         "stage": "twins",
         "via": "recipe:Terraria/EoCShield+Redemption/Xenomite",
         "isAnyMechanicalBossUnlock": true
+      },
+      "Redemption/SacredCross": {
+        "stage": "twins",
+        "via": "recipe:Terraria/CrossNecklace+Terraria/SoulofLight+Redemption/LostSoul+Terraria/HallowedBar"
       },
       "Redemption/PlagueSurgeonHood": {
         "stage": "twins",
@@ -37231,199 +37580,22 @@
         "via": "recipe:Redemption/ContagionSpreader+Redemption/Xenomite+Redemption/ToxicBile",
         "isAnyMechanicalBossUnlock": true
       },
+      "Redemption/HammerOfProving": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar+Terraria/GoldBar+Terraria/Ruby"
+      },
       "Redemption/InfectiousGlaive": {
         "stage": "twins",
         "via": "recipe:Redemption/XenoXyston+Redemption/Xenomite+Redemption/ToxicBile",
         "isAnyMechanicalBossUnlock": true
       },
-      "Terraria/UnholyTrident": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/RedDevil"
-      },
-      "Terraria/DD2FlameburstTowerT2Popper": {
-        "stage": "destroyer",
-        "via": "shop:Terraria/DD2Bartender",
-        "evidence": {
-          "kind": "shop",
-          "conditions": [
-            {
-              "type": "Terraria.Condition",
-              "description": "In hardmode",
-              "key": "Conditions.InHardmode",
-              "facts": [],
-              "combination": ""
-            },
-            {
-              "type": "Terraria.Condition",
-              "description": "After defeating any mechanical boss",
-              "key": "Conditions.DownedMechBossAny",
-              "facts": [],
-              "combination": ""
-            }
-          ],
-          "prerequisites": [],
-          "currencyItems": [
-            "Terraria/DefenderMedal"
-          ]
-        },
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Terraria/DD2BallistraTowerT2Popper": {
-        "stage": "destroyer",
-        "via": "shop:Terraria/DD2Bartender",
-        "evidence": {
-          "kind": "shop",
-          "conditions": [
-            {
-              "type": "Terraria.Condition",
-              "description": "In hardmode",
-              "key": "Conditions.InHardmode",
-              "facts": [],
-              "combination": ""
-            },
-            {
-              "type": "Terraria.Condition",
-              "description": "After defeating any mechanical boss",
-              "key": "Conditions.DownedMechBossAny",
-              "facts": [],
-              "combination": ""
-            }
-          ],
-          "prerequisites": [],
-          "currencyItems": [
-            "Terraria/DefenderMedal"
-          ]
-        },
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Terraria/DD2ExplosiveTrapT2Popper": {
-        "stage": "destroyer",
-        "via": "shop:Terraria/DD2Bartender",
-        "evidence": {
-          "kind": "shop",
-          "conditions": [
-            {
-              "type": "Terraria.Condition",
-              "description": "In hardmode",
-              "key": "Conditions.InHardmode",
-              "facts": [],
-              "combination": ""
-            },
-            {
-              "type": "Terraria.Condition",
-              "description": "After defeating any mechanical boss",
-              "key": "Conditions.DownedMechBossAny",
-              "facts": [],
-              "combination": ""
-            }
-          ],
-          "prerequisites": [],
-          "currencyItems": [
-            "Terraria/DefenderMedal"
-          ]
-        },
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Terraria/DD2LightningAuraT2Popper": {
-        "stage": "destroyer",
-        "via": "shop:Terraria/DD2Bartender",
-        "evidence": {
-          "kind": "shop",
-          "conditions": [
-            {
-              "type": "Terraria.Condition",
-              "description": "In hardmode",
-              "key": "Conditions.InHardmode",
-              "facts": [],
-              "combination": ""
-            },
-            {
-              "type": "Terraria.Condition",
-              "description": "After defeating any mechanical boss",
-              "key": "Conditions.DownedMechBossAny",
-              "facts": [],
-              "combination": ""
-            }
-          ],
-          "prerequisites": [],
-          "currencyItems": [
-            "Terraria/DefenderMedal"
-          ]
-        },
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Terraria/Jetpack": {
-        "stage": "destroyer",
-        "via": "shop:Terraria/Steampunker",
-        "evidence": {
-          "kind": "observed-shop",
-          "conditions": [
-            {
-              "type": "Terraria.Condition",
-              "description": "In hardmode",
-              "key": "Conditions.InHardmode",
-              "facts": [],
-              "combination": ""
-            },
-            {
-              "type": "Terraria.Condition",
-              "description": "During a new, waxing crescent, first quarter or waxing gibbous moon",
-              "key": "Conditions.MoonPhasesHalf1",
-              "facts": [],
-              "combination": ""
-            }
-          ],
-          "prerequisites": [],
-          "currencyItems": null
-        }
-      },
-      "Terraria/HallowedMask": {
-        "stage": "destroyer",
+      "Redemption/Mistilteinn": {
+        "stage": "twins",
         "via": "recipe:Terraria/HallowedBar"
       },
-      "Terraria/HallowedHelmet": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowedHeadgear": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowedHood": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowedPlateMail": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowedGreaves": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowedRepeater": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/Excalibur": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/Gungnir": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/HallowJoustingLance": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/SwordWhip": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/SuperStarCannon": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar+Terraria/StarCannon"
+      "Redemption/RenderCard": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar+Redemption/LostSoul"
       },
       "Terraria/Megashark": {
         "stage": "destroyer",
@@ -37433,33 +37605,9 @@
         "stage": "destroyer",
         "via": "recipe:Terraria/HallowedBar+Terraria/SoulofLight+Terraria/SoulofMight"
       },
-      "Terraria/OpticStaff": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/BlackLens+Terraria/Lens+Terraria/HallowedBar+Terraria/SoulofSight"
-      },
-      "Terraria/FlameWings": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/SoulofFlight+Terraria/FireFeather"
-      },
-      "Redemption/SacredCross": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/CrossNecklace+Terraria/SoulofLight+Redemption/LostSoul+Terraria/HallowedBar"
-      },
-      "Redemption/HammerOfProving": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar+Terraria/GoldBar+Terraria/Ruby"
-      },
       "Redemption/FlakCannon": {
         "stage": "destroyer",
         "via": "recipe:Terraria/HellstoneBar+Terraria/HallowedBar+Terraria/ExplosivePowder+Terraria/SoulofMight+Terraria/IllegalGunParts"
-      },
-      "Redemption/Mistilteinn": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Redemption/RenderCard": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar+Redemption/LostSoul"
       },
       "Terraria/WaffleIron": {
         "stage": "skeletron-prime",
@@ -37976,6 +38124,10 @@
         "stage": "plantera",
         "via": "npc:Terraria/SantaNK1"
       },
+      "Terraria/ShadowJoustingLance": {
+        "stage": "plantera",
+        "via": "npc:Terraria/GiantCursedSkull"
+      },
       "Terraria/RifleScope": {
         "stage": "plantera",
         "via": "npc:Terraria/SkeletonSniper"
@@ -37983,10 +38135,6 @@
       "Terraria/SniperRifle": {
         "stage": "plantera",
         "via": "npc:Terraria/SkeletonSniper"
-      },
-      "Terraria/ShadowJoustingLance": {
-        "stage": "plantera",
-        "via": "npc:Terraria/GiantCursedSkull"
       },
       "Terraria/PiranhaGun": {
         "stage": "plantera",
@@ -39732,7 +39880,7 @@
       },
       "Redemption/ShadowGlare": {
         "stage": "void-ventriloquist",
-        "via": "manifest"
+        "via": "fishing"
       },
       "Redemption/LightOfTheAbyss": {
         "stage": "warden",
@@ -40730,6 +40878,98 @@
         "stage": "start",
         "via": "initial"
       },
+      "Terraria/AnglerHat": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/AnglerVest": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/AnglerPants": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/Buggy": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/FairyCritterBlue": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/FairyCritterGreen": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/FairyCritterPink": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/Goldfish": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GoldWorm": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/LightningBug": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/MagmaSnail": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/Squirrel": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelAmethyst": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelTopaz": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelSapphire": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelEmerald": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelRuby": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelDiamond": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/GemSquirrelAmber": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/DartTrap": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/PinkPricklyPear": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/VileMushroom": {
+        "stage": "start",
+        "via": "initial"
+      },
+      "Terraria/ViciousMushroom": {
+        "stage": "start",
+        "via": "initial"
+      },
       "Terraria/Frog": {
         "stage": "start",
         "via": "initial"
@@ -41093,10 +41333,6 @@
       "Redemption/EpidotrianSkull": {
         "stage": "start",
         "via": "npc:Redemption/DancingSkeleton"
-      },
-      "Terraria/PinkPricklyPear": {
-        "stage": "start",
-        "via": "npc:Redemption/DevilsTongue"
       },
       "Redemption/Trumpet": {
         "stage": "start",
@@ -45054,6 +45290,10 @@
         "stage": "start",
         "via": "recipe:Terraria/StoneBlock+Terraria/TinOre"
       },
+      "Terraria/LightningBuginaBottle": {
+        "stage": "start",
+        "via": "recipe:Terraria/Bottle+Terraria/LightningBug"
+      },
       "Terraria/ChineseLantern": {
         "stage": "start",
         "via": "recipe:Terraria/Silk+Terraria/Torch"
@@ -47502,6 +47742,10 @@
         "stage": "start",
         "via": "recipe:Terraria/IronBar+Terraria/Wood+Terraria/RottenChunk"
       },
+      "Terraria/FishBowl": {
+        "stage": "start",
+        "via": "recipe:Terraria/Goldfish+Terraria/BottledWater"
+      },
       "Terraria/BlueJellyfishJar": {
         "stage": "start",
         "via": "recipe:Terraria/BlueJellyfish+Terraria/BottledWater"
@@ -47510,9 +47754,25 @@
         "stage": "start",
         "via": "recipe:Terraria/PinkJellyfish+Terraria/BottledWater"
       },
+      "Terraria/PinkFairyJar": {
+        "stage": "start",
+        "via": "recipe:Terraria/Bottle+Terraria/FairyCritterPink"
+      },
+      "Terraria/GreenFairyJar": {
+        "stage": "start",
+        "via": "recipe:Terraria/Bottle+Terraria/FairyCritterGreen"
+      },
+      "Terraria/BlueFairyJar": {
+        "stage": "start",
+        "via": "recipe:Terraria/Bottle+Terraria/FairyCritterBlue"
+      },
       "Terraria/Terrarium": {
         "stage": "start",
         "via": "recipe:Terraria/Glass"
+      },
+      "Terraria/SquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/Squirrel"
       },
       "Terraria/BirdCage": {
         "stage": "start",
@@ -47530,13 +47790,53 @@
         "stage": "start",
         "via": "recipe:Terraria/Terrarium+Terraria/LadyBug"
       },
+      "Terraria/MagmaSnailCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/MagmaSnail"
+      },
+      "Terraria/AmethystSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelAmethyst"
+      },
+      "Terraria/TopazSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelTopaz"
+      },
+      "Terraria/SapphireSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelSapphire"
+      },
+      "Terraria/EmeraldSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelEmerald"
+      },
+      "Terraria/RubySquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelRuby"
+      },
+      "Terraria/DiamondSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelDiamond"
+      },
+      "Terraria/AmberSquirrelCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelAmber"
+      },
       "Terraria/GoldButterflyCage": {
         "stage": "start",
         "via": "recipe:Terraria/GoldButterfly+Terraria/Bottle"
       },
+      "Terraria/GoldWormCage": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/GoldWorm"
+      },
       "Terraria/CageEnchantedNightcrawler": {
         "stage": "start",
         "via": "recipe:Terraria/Terrarium+Terraria/EnchantedNightcrawler"
+      },
+      "Terraria/CageBuggy": {
+        "stage": "start",
+        "via": "recipe:Terraria/Terrarium+Terraria/Buggy"
       },
       "Terraria/DeepRedPaint": {
         "stage": "start",
@@ -48270,10 +48570,6 @@
         "stage": "start",
         "via": "container:Terraria/CapricornTail"
       },
-      "Terraria/GoldWorm": {
-        "stage": "start",
-        "via": "container:Terraria/CanOfWorms"
-      },
       "Terraria/LavaBomb": {
         "stage": "start",
         "via": "recipe:Terraria/DryBomb"
@@ -48662,13 +48958,25 @@
         "stage": "start",
         "via": "recipe:Terraria/StoneBlock"
       },
+      "Terraria/FishStatue": {
+        "stage": "start",
+        "via": "recipe:Terraria/StoneBlock+Terraria/Goldfish"
+      },
       "Terraria/WormStatue": {
         "stage": "start",
         "via": "recipe:Terraria/StoneBlock+Terraria/Worm"
       },
+      "Terraria/SquirrelStatue": {
+        "stage": "start",
+        "via": "recipe:Terraria/StoneBlock+Terraria/Squirrel"
+      },
       "Terraria/FrogStatue": {
         "stage": "start",
         "via": "recipe:Terraria/StoneBlock+Terraria/Frog"
+      },
+      "Terraria/BuggyStatue": {
+        "stage": "start",
+        "via": "recipe:Terraria/StoneBlock+Terraria/Buggy"
       },
       "Terraria/BirdStatue": {
         "stage": "start",
@@ -48677,10 +48985,6 @@
       "Terraria/StinkbugCage": {
         "stage": "start",
         "via": "recipe:Terraria/Terrarium+Terraria/Stinkbug"
-      },
-      "Terraria/GoldWormCage": {
-        "stage": "start",
-        "via": "recipe:Terraria/Terrarium+Terraria/GoldWorm"
       },
       "Terraria/ObsidianHorseshoe": {
         "stage": "start",
@@ -52720,14 +53024,6 @@
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/DesertBeast"
       },
-      "Terraria/DjinnLamp": {
-        "stage": "wall-of-flesh",
-        "via": "npc:Terraria/DesertDjinn"
-      },
-      "Terraria/DjinnsCurse": {
-        "stage": "wall-of-flesh",
-        "via": "npc:Terraria/DesertDjinn"
-      },
       "Terraria/AncientCloth": {
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/DesertGhoul"
@@ -52859,6 +53155,14 @@
       "Terraria/BloodHamaxe": {
         "stage": "wall-of-flesh",
         "via": "npc:Terraria/BloodEelHead"
+      },
+      "Terraria/DjinnLamp": {
+        "stage": "wall-of-flesh",
+        "via": "npc:Terraria/DesertDjinn"
+      },
+      "Terraria/DjinnsCurse": {
+        "stage": "wall-of-flesh",
+        "via": "npc:Terraria/DesertDjinn"
       },
       "Terraria/BloodMoonMonolith": {
         "stage": "wall-of-flesh",
@@ -54995,6 +55299,10 @@
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/SoulofNight+Terraria/IronBar+Terraria/Wire"
       },
+      "Terraria/VenomDartTrap": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/DartTrap+Terraria/SpiderFang"
+      },
       "Terraria/MechanicalEye": {
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/Lens+Terraria/IronBar+Terraria/SoulofLight"
@@ -55179,6 +55487,10 @@
         "stage": "wall-of-flesh",
         "via": "manifest"
       },
+      "Terraria/PearlstoneBlock": {
+        "stage": "wall-of-flesh",
+        "via": "manifest"
+      },
       "Terraria/Pearlwood": {
         "stage": "wall-of-flesh",
         "via": "manifest"
@@ -55187,9 +55499,45 @@
         "stage": "wall-of-flesh",
         "via": "manifest"
       },
+      "Terraria/HallowedTorch": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/Torch+Terraria/PearlstoneBlock"
+      },
+      "Terraria/HallowedCampfire": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/Wood+Terraria/HallowedTorch"
+      },
       "Terraria/PearlwoodPlatform": {
         "stage": "wall-of-flesh",
         "via": "recipe:Terraria/Pearlwood"
+      },
+      "Terraria/PearlstoneBrick": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
+      },
+      "Terraria/PearlstoneBrickWall": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBrick"
+      },
+      "Terraria/PearlstoneEcho": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
+      },
+      "Terraria/Hallow1Echo": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
+      },
+      "Terraria/Hallow2Echo": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
+      },
+      "Terraria/Hallow3Echo": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
+      },
+      "Terraria/Hallow4Echo": {
+        "stage": "wall-of-flesh",
+        "via": "recipe:Terraria/PearlstoneBlock"
       },
       "Terraria/PearlwoodWall": {
         "stage": "wall-of-flesh",
@@ -55345,9 +55693,17 @@
         "via": "npc:Terraria/MossHornet",
         "isAnyMechanicalBossUnlock": true
       },
+      "Terraria/FireFeather": {
+        "stage": "twins",
+        "via": "npc:Terraria/RedDevil"
+      },
       "Terraria/Buddies": {
         "stage": "twins",
         "via": "npc:Terraria/Frankenstein"
+      },
+      "Terraria/IvyGuitar": {
+        "stage": "twins",
+        "via": "npc:Terraria/Steampunker"
       },
       "Terraria/EyeSpring": {
         "stage": "twins",
@@ -55390,6 +55746,10 @@
         "via": "npc:Terraria/Retinazer"
       },
       "Terraria/TwinMask": {
+        "stage": "twins",
+        "via": "npc:Terraria/Retinazer"
+      },
+      "Terraria/HallowedBar": {
         "stage": "twins",
         "via": "npc:Terraria/Retinazer"
       },
@@ -55454,70 +55814,8 @@
         },
         "isAnyMechanicalBossUnlock": true
       },
-      "Terraria/MechanicalWheelPiece": {
-        "stage": "twins",
-        "via": "container:Terraria/TwinsBossBag"
-      },
-      "Terraria/SoulBottleSight": {
-        "stage": "twins",
-        "via": "recipe:Terraria/Bottle+Terraria/SoulofSight"
-      },
-      "Terraria/FairyBell": {
-        "stage": "twins",
-        "via": "recipe:Terraria/Bell+Terraria/PixieDust+Terraria/SoulofLight+Terraria/SoulofSight"
-      },
-      "Terraria/LogicSensor_Above": {
-        "stage": "twins",
-        "via": "recipe:Terraria/SoulofSight+Terraria/IronBar+Terraria/Wire"
-      },
-      "Redemption/EnergyStation": {
-        "stage": "twins",
-        "via": "recipe:Redemption/Xenomite+Redemption/Plating+Redemption/Capacitor+Redemption/EnergyCell",
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Redemption/WastelandBox": {
-        "stage": "twins",
-        "via": "recipe:Terraria/MusicBox+Redemption/Xenomite",
-        "isAnyMechanicalBossUnlock": true
-      },
-      "Terraria/HallowedBar": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/Retinazer"
-      },
-      "Terraria/FireFeather": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/RedDevil"
-      },
-      "Terraria/IvyGuitar": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/Steampunker"
-      },
-      "Terraria/DestroyerTrophy": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
-      "Terraria/DestroyerBossBag": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
-      "Terraria/DestroyerMasterTrophy": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
-      "Terraria/DestroyerPetItem": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
-      "Terraria/DestroyerMask": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
-      "Terraria/SoulofMight": {
-        "stage": "destroyer",
-        "via": "npc:Terraria/TheDestroyer"
-      },
       "Terraria/Clentaminator": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55535,7 +55833,7 @@
         }
       },
       "Terraria/SteampunkHat": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55553,7 +55851,7 @@
         }
       },
       "Terraria/SteampunkShirt": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55571,7 +55869,7 @@
         }
       },
       "Terraria/SteampunkPants": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55589,7 +55887,7 @@
         }
       },
       "Terraria/StaticHook": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55607,7 +55905,7 @@
         }
       },
       "Terraria/LogicGate_AND": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55617,7 +55915,7 @@
         }
       },
       "Terraria/LogicGate_OR": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55627,7 +55925,7 @@
         }
       },
       "Terraria/LogicGate_XOR": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55637,7 +55935,7 @@
         }
       },
       "Terraria/LogicGate_NAND": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55647,7 +55945,7 @@
         }
       },
       "Terraria/LogicGate_NOR": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55657,7 +55955,7 @@
         }
       },
       "Terraria/LogicGate_NXOR": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55667,7 +55965,7 @@
         }
       },
       "Terraria/LogicGateLamp_On": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55677,7 +55975,7 @@
         }
       },
       "Terraria/LogicGateLamp_Off": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55687,7 +55985,7 @@
         }
       },
       "Terraria/LogicGateLamp_Faulty": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55697,7 +55995,7 @@
         }
       },
       "Terraria/ConveyorBeltLeft": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55707,7 +56005,7 @@
         }
       },
       "Terraria/ConveyorBeltRight": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55717,7 +56015,7 @@
         }
       },
       "Terraria/BlendOMatic": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55735,7 +56033,7 @@
         }
       },
       "Terraria/SteampunkBoiler": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55767,7 +56065,7 @@
         }
       },
       "Terraria/FleshCloningVaat": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55785,7 +56083,7 @@
         }
       },
       "Terraria/LesionStation": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55803,7 +56101,7 @@
         }
       },
       "Terraria/BoneWelder": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55821,7 +56119,7 @@
         }
       },
       "Terraria/HoneyDispenser": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55839,7 +56137,7 @@
         }
       },
       "Terraria/IceMachine": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55857,7 +56155,7 @@
         }
       },
       "Terraria/PurpleSolution": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55889,7 +56187,7 @@
         }
       },
       "Terraria/BlueSolution": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55921,7 +56219,7 @@
         }
       },
       "Terraria/GreenSolution": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55953,7 +56251,7 @@
         }
       },
       "Terraria/SteampunkMinecart": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55971,7 +56269,7 @@
         }
       },
       "Terraria/SteampunkGoggles": {
-        "stage": "destroyer",
+        "stage": "twins",
         "via": "shop:Terraria/Steampunker",
         "evidence": {
           "kind": "observed-shop",
@@ -55988,465 +56286,515 @@
           "currencyItems": null
         }
       },
+      "Terraria/MechanicalWheelPiece": {
+        "stage": "twins",
+        "via": "container:Terraria/TwinsBossBag"
+      },
+      "Terraria/WoodShelf": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Wood"
+      },
+      "Terraria/BrassShelf": {
+        "stage": "twins",
+        "via": "recipe:Terraria/CopperBrick"
+      },
+      "Terraria/DungeonShelf": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Wood"
+      },
+      "Terraria/MetalShelf": {
+        "stage": "twins",
+        "via": "recipe:Terraria/TinBrick"
+      },
+      "Terraria/SoulBottleSight": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bottle+Terraria/SoulofSight"
+      },
+      "Terraria/AsphaltBlock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/StoneBlock+Terraria/Gel"
+      },
+      "Terraria/LesionWorkbench": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionDoor": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionChair": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/IronBar"
+      },
+      "Terraria/LesionTable": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionSink": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/WaterBucket"
+      },
+      "Terraria/LesionLantern": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
+      },
+      "Terraria/LesionCandle": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
+      },
+      "Terraria/LesionLamp": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
+      },
+      "Terraria/LesionCandelabra": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
+      },
+      "Terraria/LesionBed": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Silk"
+      },
+      "Terraria/LesionDresser": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionBookcase": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Book"
+      },
+      "Terraria/LesionClock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/LesionBlock"
+      },
+      "Terraria/LesionSofa": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Silk"
+      },
+      "Terraria/LesionPiano": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/LesionBlock+Terraria/Book"
+      },
+      "Terraria/LesionBathtub": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/LesionChandelier": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock+Terraria/Torch+Terraria/Chain"
+      },
+      "Terraria/ToiletLesion": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionBlock"
+      },
+      "Terraria/Fake_LesionChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/LesionChest+Terraria/Wire"
+      },
+      "Terraria/HoneyChair": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyDoor": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneySink": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/WaterBucket"
+      },
+      "Terraria/HoneyTable": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyWorkBench": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyBed": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Silk"
+      },
+      "Terraria/HoneyPiano": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/HoneyBlock+Terraria/Book"
+      },
+      "Terraria/HoneyBathtub": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/IronBar"
+      },
+      "Terraria/HoneyClock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyBookcase": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Book"
+      },
+      "Terraria/HoneyLantern": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
+      },
+      "Terraria/HoneyCandle": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
+      },
+      "Terraria/HoneyChandelier": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch+Terraria/Chain"
+      },
+      "Terraria/HoneyCandelabra": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
+      },
+      "Terraria/HoneyLamp": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Torch+Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyCup": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneyDresser": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/HoneySofa": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock+Terraria/Silk"
+      },
+      "Terraria/ToiletHoney": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyBlock"
+      },
+      "Terraria/FrozenSink": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/WaterBucket"
+      },
+      "Terraria/FrozenTable": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/FrozenSofa": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/Silk"
+      },
+      "Terraria/FrozenWorkBench": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/FrozenBookcase": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/Book"
+      },
+      "Terraria/FrozenPiano": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/IceBlock+Terraria/Book"
+      },
+      "Terraria/FrozenBed": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/Silk"
+      },
+      "Terraria/FrozenBathtub": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/IceChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/IronBar"
+      },
+      "Terraria/FrozenClock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/IceBlock"
+      },
+      "Terraria/FrozenDoor": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/FrozenDresser": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/FrozenLantern": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
+      },
+      "Terraria/FrozenCandle": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
+      },
+      "Terraria/FrozenChandelier": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch+Terraria/Chain"
+      },
+      "Terraria/FrozenLamp": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceTorch+Terraria/IceBlock"
+      },
+      "Terraria/FrozenCandelabra": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
+      },
+      "Terraria/FrozenChair": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/ToiletFrozen": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceBlock"
+      },
+      "Terraria/FleshClock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/FleshBlock"
+      },
+      "Terraria/FleshDoor": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshDresser": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshChair": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/IronBar"
+      },
+      "Terraria/FleshWorkBench": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshSink": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/WaterBucket"
+      },
+      "Terraria/FleshTable": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshPiano": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/FleshBlock+Terraria/Book"
+      },
+      "Terraria/FleshBookcase": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Book"
+      },
+      "Terraria/FleshBed": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Silk"
+      },
+      "Terraria/FleshBathtub": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/FleshLantern": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
+      },
+      "Terraria/FleshCandle": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
+      },
+      "Terraria/FleshChandelier": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Torch+Terraria/Chain"
+      },
+      "Terraria/FleshLamp": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Torch+Terraria/FleshBlock"
+      },
+      "Terraria/FleshCandelabra": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
+      },
+      "Terraria/FleshSofa": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock+Terraria/Silk"
+      },
+      "Terraria/ToiletFlesh": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshBlock"
+      },
+      "Terraria/BoneBlockWall": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneDoor": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/IronBar"
+      },
+      "Terraria/BoneClock": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/Bone"
+      },
+      "Terraria/BoneChair": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneWorkBench": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneSink": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/WaterBucket"
+      },
+      "Terraria/BoneTable": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneBookcase": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Book"
+      },
+      "Terraria/BoneBed": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Silk"
+      },
+      "Terraria/BoneBathtub": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneChandelier": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Torch+Terraria/Chain"
+      },
+      "Terraria/BoneCandelabra": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Torch"
+      },
+      "Terraria/BoneLamp": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Torch+Terraria/Bone"
+      },
+      "Terraria/BoneLantern": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Torch"
+      },
+      "Terraria/BonePiano": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Book"
+      },
+      "Terraria/BoneDresser": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/ToiletBone": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone"
+      },
+      "Terraria/BoneSofa": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bone+Terraria/Silk"
+      },
+      "Terraria/AncientHallowedMask": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/AncientHallowedHelmet": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/AncientHallowedHeadgear": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/AncientHallowedHood": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/AncientHallowedPlateMail": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/AncientHallowedGreaves": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HallowedBar"
+      },
+      "Terraria/FairyBell": {
+        "stage": "twins",
+        "via": "recipe:Terraria/Bell+Terraria/PixieDust+Terraria/SoulofLight+Terraria/SoulofSight"
+      },
+      "Terraria/LogicSensor_Above": {
+        "stage": "twins",
+        "via": "recipe:Terraria/SoulofSight+Terraria/IronBar+Terraria/Wire"
+      },
+      "Redemption/EnergyStation": {
+        "stage": "twins",
+        "via": "recipe:Redemption/Xenomite+Redemption/Plating+Redemption/Capacitor+Redemption/EnergyCell",
+        "isAnyMechanicalBossUnlock": true
+      },
+      "Redemption/WastelandBox": {
+        "stage": "twins",
+        "via": "recipe:Terraria/MusicBox+Redemption/Xenomite",
+        "isAnyMechanicalBossUnlock": true
+      },
+      "Redemption/RenounceDarkness": {
+        "stage": "twins",
+        "via": "recipe:Terraria/SpellTome+Terraria/SoulofLight+Terraria/DarkShard+Terraria/HallowedBar"
+      },
+      "Terraria/Fake_IceChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/IceChest+Terraria/Wire"
+      },
+      "Terraria/Fake_HoneyChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/HoneyChest+Terraria/Wire"
+      },
+      "Terraria/Fake_BoneChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/BoneChest+Terraria/Wire"
+      },
+      "Terraria/Fake_FleshChest": {
+        "stage": "twins",
+        "via": "recipe:Terraria/FleshChest+Terraria/Wire"
+      },
+      "Terraria/DestroyerTrophy": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
+      "Terraria/DestroyerBossBag": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
+      "Terraria/DestroyerMasterTrophy": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
+      "Terraria/DestroyerPetItem": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
+      "Terraria/DestroyerMask": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
+      "Terraria/SoulofMight": {
+        "stage": "destroyer",
+        "via": "npc:Terraria/TheDestroyer"
+      },
       "Terraria/MechanicalWagonPiece": {
         "stage": "destroyer",
         "via": "container:Terraria/DestroyerBossBag"
       },
-      "Terraria/WoodShelf": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Wood"
-      },
-      "Terraria/BrassShelf": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/CopperBrick"
-      },
-      "Terraria/DungeonShelf": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Wood"
-      },
-      "Terraria/MetalShelf": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/TinBrick"
-      },
       "Terraria/SoulBottleMight": {
         "stage": "destroyer",
         "via": "recipe:Terraria/Bottle+Terraria/SoulofMight"
-      },
-      "Terraria/AsphaltBlock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/StoneBlock+Terraria/Gel"
-      },
-      "Terraria/LesionWorkbench": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionDoor": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionChair": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/IronBar"
-      },
-      "Terraria/LesionTable": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionSink": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/WaterBucket"
-      },
-      "Terraria/LesionLantern": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
-      },
-      "Terraria/LesionCandle": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
-      },
-      "Terraria/LesionLamp": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
-      },
-      "Terraria/LesionCandelabra": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Torch"
-      },
-      "Terraria/LesionBed": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Silk"
-      },
-      "Terraria/LesionDresser": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionBookcase": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Book"
-      },
-      "Terraria/LesionClock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/LesionBlock"
-      },
-      "Terraria/LesionSofa": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Silk"
-      },
-      "Terraria/LesionPiano": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/LesionBlock+Terraria/Book"
-      },
-      "Terraria/LesionBathtub": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/LesionChandelier": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock+Terraria/Torch+Terraria/Chain"
-      },
-      "Terraria/ToiletLesion": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionBlock"
-      },
-      "Terraria/Fake_LesionChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/LesionChest+Terraria/Wire"
-      },
-      "Terraria/HoneyChair": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyDoor": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneySink": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/WaterBucket"
-      },
-      "Terraria/HoneyTable": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyWorkBench": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyBed": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Silk"
-      },
-      "Terraria/HoneyPiano": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/HoneyBlock+Terraria/Book"
-      },
-      "Terraria/HoneyBathtub": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/IronBar"
-      },
-      "Terraria/HoneyClock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyBookcase": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Book"
-      },
-      "Terraria/HoneyLantern": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
-      },
-      "Terraria/HoneyCandle": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
-      },
-      "Terraria/HoneyChandelier": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch+Terraria/Chain"
-      },
-      "Terraria/HoneyCandelabra": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Torch"
-      },
-      "Terraria/HoneyLamp": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Torch+Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyCup": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneyDresser": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/HoneySofa": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock+Terraria/Silk"
-      },
-      "Terraria/ToiletHoney": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyBlock"
-      },
-      "Terraria/FrozenSink": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/WaterBucket"
-      },
-      "Terraria/FrozenTable": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/FrozenSofa": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/Silk"
-      },
-      "Terraria/FrozenWorkBench": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/FrozenBookcase": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/Book"
-      },
-      "Terraria/FrozenPiano": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/IceBlock+Terraria/Book"
-      },
-      "Terraria/FrozenBed": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/Silk"
-      },
-      "Terraria/FrozenBathtub": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/IceChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/IronBar"
-      },
-      "Terraria/FrozenClock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/IceBlock"
-      },
-      "Terraria/FrozenDoor": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/FrozenDresser": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/FrozenLantern": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
-      },
-      "Terraria/FrozenCandle": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
-      },
-      "Terraria/FrozenChandelier": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch+Terraria/Chain"
-      },
-      "Terraria/FrozenLamp": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceTorch+Terraria/IceBlock"
-      },
-      "Terraria/FrozenCandelabra": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock+Terraria/IceTorch"
-      },
-      "Terraria/FrozenChair": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/ToiletFrozen": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceBlock"
-      },
-      "Terraria/FleshClock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/FleshBlock"
-      },
-      "Terraria/FleshDoor": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshDresser": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshChair": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/IronBar"
-      },
-      "Terraria/FleshWorkBench": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshSink": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/WaterBucket"
-      },
-      "Terraria/FleshTable": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshPiano": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/FleshBlock+Terraria/Book"
-      },
-      "Terraria/FleshBookcase": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Book"
-      },
-      "Terraria/FleshBed": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Silk"
-      },
-      "Terraria/FleshBathtub": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/FleshLantern": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
-      },
-      "Terraria/FleshCandle": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
-      },
-      "Terraria/FleshChandelier": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Torch+Terraria/Chain"
-      },
-      "Terraria/FleshLamp": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Torch+Terraria/FleshBlock"
-      },
-      "Terraria/FleshCandelabra": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Torch"
-      },
-      "Terraria/FleshSofa": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock+Terraria/Silk"
-      },
-      "Terraria/ToiletFlesh": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshBlock"
-      },
-      "Terraria/BoneBlockWall": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneDoor": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/IronBar"
-      },
-      "Terraria/BoneClock": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/Bone"
-      },
-      "Terraria/BoneChair": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneWorkBench": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneSink": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/WaterBucket"
-      },
-      "Terraria/BoneTable": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneBookcase": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Book"
-      },
-      "Terraria/BoneBed": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Silk"
-      },
-      "Terraria/BoneBathtub": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneChandelier": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Torch+Terraria/Chain"
-      },
-      "Terraria/BoneCandelabra": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Torch"
-      },
-      "Terraria/BoneLamp": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Torch+Terraria/Bone"
-      },
-      "Terraria/BoneLantern": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Torch"
-      },
-      "Terraria/BonePiano": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Book"
-      },
-      "Terraria/BoneDresser": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/ToiletBone": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone"
-      },
-      "Terraria/BoneSofa": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/Bone+Terraria/Silk"
-      },
-      "Terraria/AncientHallowedMask": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/AncientHallowedHelmet": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/AncientHallowedHeadgear": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/AncientHallowedHood": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/AncientHallowedPlateMail": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Terraria/AncientHallowedGreaves": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HallowedBar"
-      },
-      "Redemption/RenounceDarkness": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/SpellTome+Terraria/SoulofLight+Terraria/DarkShard+Terraria/HallowedBar"
-      },
-      "Terraria/Fake_IceChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/IceChest+Terraria/Wire"
-      },
-      "Terraria/Fake_HoneyChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/HoneyChest+Terraria/Wire"
-      },
-      "Terraria/Fake_BoneChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/BoneChest+Terraria/Wire"
-      },
-      "Terraria/Fake_FleshChest": {
-        "stage": "destroyer",
-        "via": "recipe:Terraria/FleshChest+Terraria/Wire"
       },
       "Terraria/Requiem": {
         "stage": "skeletron-prime",
@@ -58534,6 +58882,10 @@
         "stage": "plantera",
         "via": "recipe:Terraria/SpookyChest+Terraria/Wire"
       },
+      "Terraria/LihzahrdFurnace": {
+        "stage": "plantera",
+        "via": "manifest"
+      },
       "Redemption/UnholyHiltFragment": {
         "stage": "plantera",
         "via": "manifest"
@@ -60394,6 +60746,30 @@
         "stage": "warden",
         "via": "recipe:Redemption/VesselFragment"
       },
+      "Redemption/DreamRose": {
+        "stage": "soulless-keeper",
+        "via": "world:Redemption/DreamRoseTile"
+      },
+      "Redemption/DreamDye": {
+        "stage": "soulless-keeper",
+        "via": "recipe:Redemption/DreamRose"
+      },
+      "Redemption/DreamroseTophat": {
+        "stage": "soulless-keeper",
+        "via": "recipe:Redemption/VesselFragment+Redemption/Shadesoul+Redemption/DreamRose"
+      },
+      "Redemption/DreamroseTricorn": {
+        "stage": "soulless-keeper",
+        "via": "recipe:Redemption/VesselFragment+Redemption/Shadesoul+Redemption/DreamRose"
+      },
+      "Redemption/LostLoversBox": {
+        "stage": "soulless-keeper",
+        "via": "recipe:Terraria/MusicBox+Redemption/DreamRose"
+      },
+      "Redemption/LoversShrineBox": {
+        "stage": "soulless-keeper",
+        "via": "recipe:Terraria/MusicBox+Redemption/DreamRose"
+      },
       "Redemption/UkkoBag": {
         "stage": "ancient-deity-duo",
         "via": "npc:Redemption/Ukko"
@@ -61562,6 +61938,24 @@
         "stage": "omega-prototype-4",
         "via": "npc:Redemption/OS"
       },
+      "Redemption/KnightfallBox": {
+        "stage": "omega-prototype-4",
+        "via": "shop:Redemption/Zephos",
+        "evidence": {
+          "kind": "observed-shop",
+          "conditions": [
+            {
+              "type": "Terraria.Condition",
+              "description": "After the Final Prototype is defeated",
+              "key": "Mods.Redemption.Conditions.DownedOmega4",
+              "facts": [],
+              "combination": ""
+            }
+          ],
+          "prerequisites": [],
+          "currencyItems": null
+        }
+      },
       "Redemption/BionicAugment": {
         "stage": "omega-prototype-4",
         "via": "container:Redemption/OmegaSlayerBag"
@@ -62244,221 +62638,8 @@
         "reason": "recommendation precedes proven availability"
       }
     ],
-    "snapshotStageCorrections": [
-      {
-        "snapshotStageIndex": 16,
-        "resolvedStageId": "wall-of-flesh",
-        "resolvedStageIndex": 19,
-        "records": 153,
-        "examples": [
-          "shop[8] Terraria/Merchant/Terraria/HealingPotion",
-          "shop[10] Terraria/Merchant/Terraria/ManaPotion",
-          "shop[20] Terraria/Merchant/Terraria/DiscoBall"
-        ]
-      },
-      {
-        "snapshotStageIndex": 13,
-        "resolvedStageId": "skeletron",
-        "resolvedStageIndex": 15,
-        "records": 55,
-        "examples": [
-          "shop[19] Terraria/Merchant/Terraria/Safe",
-          "shop[43] Terraria/ArmsDealer/Terraria/QuadBarrelShotgun",
-          "shop[93] Terraria/Dryad/Terraria/WaterleafPlanterBox"
-        ]
-      },
-      {
-        "snapshotStageIndex": 9,
-        "resolvedStageId": "world-evil",
-        "resolvedStageIndex": 11,
-        "records": 15,
-        "examples": [
-          "shop[26] Terraria/Merchant/Terraria/DrumSet",
-          "shop[27] Terraria/Merchant/Terraria/DrumStick",
-          "shop[40] Terraria/ArmsDealer/Terraria/UnholyArrow"
-        ]
-      },
-      {
-        "snapshotStageIndex": 6,
-        "resolvedStageId": "eye-of-cthulhu",
-        "resolvedStageIndex": 8,
-        "records": 30,
-        "examples": [
-          "shop[67] Terraria/Dryad/Terraria/VilePowder",
-          "shop[68] Terraria/Dryad/Terraria/CorruptSeeds",
-          "shop[69] Terraria/Dryad/Terraria/CorruptGrassEcho"
-        ]
-      },
-      {
-        "snapshotStageIndex": 12,
-        "resolvedStageId": "queen-bee",
-        "resolvedStageIndex": 14,
-        "records": 21,
-        "examples": [
-          "shop[89] Terraria/Dryad/Terraria/MoonglowPlanterBox",
-          "shop[570] Terraria/WitchDoctor/Terraria/ImbuingStation",
-          "shop[571] Terraria/WitchDoctor/Terraria/Blowgun"
-        ]
-      },
-      {
-        "snapshotStageIndex": 30,
-        "resolvedStageId": "lunatic-cultist",
-        "resolvedStageIndex": 35,
-        "records": 8,
-        "examples": [
-          "shop[165] Terraria/Clothier/Terraria/WhiteLunaticHood",
-          "shop[166] Terraria/Clothier/Terraria/WhiteLunaticRobe",
-          "shop[167] Terraria/Clothier/Terraria/BlueLunaticHood"
-        ]
-      },
-      {
-        "snapshotStageIndex": 18,
-        "resolvedStageId": "twins",
-        "resolvedStageIndex": 23,
-        "records": 52,
-        "examples": [
-          "shop[334] Terraria/Truffle/Terraria/MushroomSpear",
-          "shop[335] Terraria/Truffle/Terraria/Hammush",
-          "shop[349] Terraria/Steampunker/Terraria/Clentaminator"
-        ]
-      },
-      {
-        "snapshotStageIndex": 23,
-        "resolvedStageId": "plantera",
-        "resolvedStageIndex": 28,
-        "records": 50,
-        "examples": [
-          "shop[337] Terraria/Truffle/Terraria/Autohammer",
-          "shop[460] Terraria/Cyborg/Terraria/RocketI",
-          "shop[461] Terraria/Cyborg/Terraria/RocketII"
-        ]
-      },
-      {
-        "snapshotStageIndex": 25,
-        "resolvedStageId": "golem",
-        "resolvedStageIndex": 30,
-        "records": 26,
-        "examples": [
-          "shop[354] Terraria/Steampunker/Terraria/SteampunkWings",
-          "shop[1202] Redemption/Zephos/Redemption/RagnosMusicBox",
-          "shop[1206] Redemption/Zephos/Redemption/OphosNotes"
-        ]
-      },
-      {
-        "snapshotStageIndex": 31,
-        "resolvedStageId": "moon-lord",
-        "resolvedStageIndex": 36,
-        "records": 5,
-        "examples": [
-          "shop[380] Terraria/Steampunker/Terraria/SandSolution",
-          "shop[381] Terraria/Steampunker/Terraria/SnowSolution",
-          "shop[382] Terraria/Steampunker/Terraria/DirtSolution"
-        ]
-      },
-      {
-        "snapshotStageIndex": 7,
-        "resolvedStageId": "keeper",
-        "resolvedStageIndex": 9,
-        "records": 17,
-        "examples": [
-          "shop[1080] Redemption/Fallen/Redemption/BronzeWand",
-          "shop[1083] Redemption/Fallen/Redemption/Mistfall",
-          "shop[1086] Redemption/Fallen/Redemption/SpiritMonocle"
-        ]
-      },
-      {
-        "snapshotStageIndex": 20,
-        "resolvedStageId": "skeletron-prime",
-        "resolvedStageIndex": 25,
-        "records": 8,
-        "examples": [
-          "shop[1089] Redemption/Fallen/Redemption/BloodthirstyDagger",
-          "shop[1163] Redemption/TBot/Redemption/IOLocator",
-          "shop[1164] Redemption/TBot/Redemption/MiniWarhead"
-        ]
-      },
-      {
-        "snapshotStageIndex": 35,
-        "resolvedStageId": "ancient-deity-duo",
-        "resolvedStageIndex": 43,
-        "records": 1,
-        "examples": [
-          "shop[1099] Redemption/Fallen/Redemption/ViisaanKantele"
-        ]
-      },
-      {
-        "snapshotStageIndex": 8,
-        "resolvedStageId": "skull-digger",
-        "resolvedStageIndex": 10,
-        "records": 1,
-        "examples": [
-          "shop[1103] Redemption/Fallen/Redemption/SkullDiggerPainting"
-        ]
-      },
-      {
-        "snapshotStageIndex": 11,
-        "resolvedStageId": "seed-of-infection",
-        "resolvedStageIndex": 13,
-        "records": 8,
-        "examples": [
-          "shop[1151] Redemption/TBot/Redemption/Stethoscope",
-          "shop[1152] Redemption/TBot/Redemption/FireExtinguisher",
-          "shop[1153] Redemption/TBot/Redemption/SoulSucker"
-        ]
-      },
-      {
-        "snapshotStageIndex": 21,
-        "resolvedStageId": "abandoned-laboratory",
-        "resolvedStageIndex": 26,
-        "records": 1,
-        "examples": [
-          "shop[1175] Redemption/TBot/Redemption/ZoneAccessPanel3"
-        ]
-      },
-      {
-        "snapshotStageIndex": 32,
-        "resolvedStageId": "abandoned-laboratory-revisit",
-        "resolvedStageIndex": 37,
-        "records": 1,
-        "examples": [
-          "shop[1177] Redemption/TBot/Redemption/BustedZoneAccessPanel"
-        ]
-      },
-      {
-        "snapshotStageIndex": 34,
-        "resolvedStageId": "patient-zero",
-        "resolvedStageIndex": 39,
-        "records": 1,
-        "examples": [
-          "shop[1178] Redemption/TBot/Redemption/ZoneAccessPanel6"
-        ]
-      },
-      {
-        "snapshotStageIndex": 22,
-        "resolvedStageId": "king-slayer-iii",
-        "resolvedStageIndex": 27,
-        "records": 1,
-        "examples": [
-          "shop[1212] Redemption/Zephos/Redemption/KSPainting"
-        ]
-      }
-    ],
+    "snapshotStageCorrections": [],
     "sourceAvailabilityCorrections": [
-      {
-        "source": "Terraria/RedDevil",
-        "observedStageId": "twins",
-        "effectiveStageId": "destroyer"
-      },
-      {
-        "source": "Terraria/Vampire",
-        "observedStageId": "twins",
-        "effectiveStageId": "destroyer"
-      },
-      {
-        "source": "Terraria/Steampunker",
-        "observedStageId": "twins",
-        "effectiveStageId": "destroyer"
-      },
       {
         "source": "Terraria/ZombieMushroom",
         "observedStageId": "start",
@@ -63324,6 +63505,15 @@
         ]
       },
       {
+        "source": "Terraria/RedDevil",
+        "sourceKind": "drop",
+        "items": [
+          "Terraria/FlowerofFire",
+          "Terraria/Hotdog",
+          "Terraria/UnholyTrident"
+        ]
+      },
+      {
         "source": "Terraria/RustyArmoredBonesAxe",
         "sourceKind": "drop",
         "items": [
@@ -63584,6 +63774,13 @@
         ]
       },
       {
+        "source": "Terraria/Vampire",
+        "sourceKind": "drop",
+        "items": [
+          "Redemption/EldritchRoot"
+        ]
+      },
+      {
         "source": "Terraria/VoodooDemon",
         "sourceKind": "drop",
         "items": [
@@ -63627,17 +63824,17 @@
           {
             "mod": "Redemption",
             "sourceVersion": "0.8.0.4501",
-            "snapshotVersion": "0.8.0.5080",
+            "snapshotVersion": "0.8.0.5090",
             "compatible": true
           }
         ]
       }
     },
-    "unassignedVanillaNpcSourceCount": 138,
+    "unassignedVanillaNpcSourceCount": 140,
     "manualAvailabilityPriority": {
-      "automaticItems": 4517,
-      "automaticSources": 510,
-      "automaticStations": 652,
+      "automaticItems": 4570,
+      "automaticSources": 513,
+      "automaticStations": 674,
       "suppressed": {
         "itemStages": [],
         "sourceStages": [
@@ -63660,6 +63857,12 @@
             "via": "runtime"
           },
           {
+            "value": "Terraria/DesertDjinn",
+            "manualStageId": "wall-of-flesh",
+            "automaticStageId": "wall-of-flesh",
+            "via": "runtime"
+          },
+          {
             "value": "Terraria/Eyezor",
             "manualStageId": "plantera",
             "automaticStageId": "twins",
@@ -63678,6 +63881,12 @@
             "via": "runtime"
           },
           {
+            "value": "Terraria/SkeletonSniper",
+            "manualStageId": "plantera",
+            "automaticStageId": "plantera",
+            "via": "runtime"
+          },
+          {
             "value": "Terraria/SleepyEye",
             "manualStageId": "start",
             "automaticStageId": "skeletron",
@@ -63688,14 +63897,20 @@
             "manualStageId": "start",
             "automaticStageId": "world-evil",
             "via": "runtime"
+          },
+          {
+            "value": "Terraria/ZombieRaincoat",
+            "manualStageId": "start",
+            "automaticStageId": "start",
+            "via": "runtime"
           }
         ],
         "stationStages": []
       },
       "retained": {
-        "itemStages": 123,
+        "itemStages": 122,
         "itemStageFloors": 0,
-        "sourceStages": 218,
+        "sourceStages": 215,
         "stationStages": 4
       }
     },

@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия Mod of Redemption"
   },
   "author": "Progression Journal",
-  "profileVersion": "0.8.0.5080",
+  "profileVersion": "0.8.0.5090",
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-12-28T01:12:44.077Z",
+  "generatedAtUtc": "2026-12-28T20:43:37.996Z",
   "requiredMods": [
     {
       "name": "Redemption",
-      "version": "0.8.0.5080"
+      "version": "0.8.0.5090"
     },
     {
       "name": "BetterDialogue",
@@ -11133,7 +11133,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -11375,7 +11375,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -11698,7 +11698,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -12773,7 +12773,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -14100,7 +14100,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -14612,7 +14612,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -15379,7 +15379,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -16338,7 +16338,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -17205,7 +17205,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -19965,7 +19965,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -24194,7 +24194,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -24383,7 +24383,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -30540,7 +30540,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33890,7 +33890,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -35844,7 +35844,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -39807,7 +39807,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -43233,7 +43233,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -47150,7 +47150,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -48719,7 +48719,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -51467,7 +51467,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "destroyer",
+          "stageId": "twins",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -51674,7 +51674,39 @@
       "fishingSources": [
         {
           "conditions": [
-            "Soulless Caverns after Void Ventriloquist or the Warden"
+            {
+              "key": "Mods.ProgressionJournal.UI.FishingLiquidCondition",
+              "args": [
+                {
+                  "join": [
+                    {
+                      "key": "Mods.ProgressionJournal.UI.FishingLiquidWater"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "Mods.ProgressionJournal.UI.FishingBiomeCondition",
+              "args": [
+                {
+                  "join": [
+                    {
+                      "key": "Mods.Redemption.Biomes.SoullessBiome.DisplayName"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
+              "args": [
+                {
+                  "en-US": "Void Ventriloquist",
+                  "ru-RU": "Чревовещатель Бездны"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -55994,6 +56026,28 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.grilledsquirrel",
+      "category": "Food",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "ritualist"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "GrilledSquirrel",
+            "displayName": "Grilled Squirrel"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.goldendelight",
       "category": "Food",
       "classes": [
@@ -57004,6 +57058,28 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.gummyworm",
+      "category": "Eternal",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "ritualist"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "GummyWorm",
+            "displayName": "Gummy Worm"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.aegiscrystal",
       "category": "Eternal",
       "classes": [
@@ -57130,28 +57206,6 @@
             "mod": "Terraria",
             "item": "FishingPotion",
             "displayName": "Fishing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.gummyworm",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "ritualist"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "GummyWorm",
-            "displayName": "Gummy Worm"
           }
         ]
       ],

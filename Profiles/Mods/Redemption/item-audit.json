@@ -3,22 +3,22 @@
   "version": 2,
   "targetMod": "Redemption",
   "profileId": "mod.redemption",
-  "generatedAtUtc": "2026-12-28T01:12:50.999Z",
-  "snapshotGeneratedAtUtc": "2026-12-28T00:30:52.3071270Z",
+  "generatedAtUtc": "2026-12-28T20:43:44.714Z",
+  "snapshotGeneratedAtUtc": "2026-12-28T20:21:08.0986198Z",
   "summary": {
     "snapshotItems": 7582,
     "contentItems": 2127,
     "profileEntries": 1354,
-    "profileBuffEntries": 202,
-    "profileItemReferences": 1619,
+    "profileBuffEntries": 203,
+    "profileItemReferences": 1620,
     "equipmentReferences": 1417,
-    "buffReferences": 202,
+    "buffReferences": 203,
     "profileSourceGaps": 0,
-    "excluded": 3727,
-    "acquiredNonProfile": 129,
+    "excluded": 3762,
+    "acquiredNonProfile": 152,
     "unresolvedAvailability": 0,
     "unavailableCombat": 0,
-    "noAcquisitionPath": 2107
+    "noAcquisitionPath": 2048
   },
   "items": [
     {
@@ -7115,10 +7115,10 @@
       "name": "Dream Dye",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "recipe:Redemption/DreamRose",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -7126,10 +7126,10 @@
       "name": "Dream Rose",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "world:Redemption/DreamRoseTile",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -7137,10 +7137,10 @@
       "name": "Dreamrose Tophat",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "recipe:Redemption/VesselFragment+Redemption/Shadesoul+Redemption/DreamRose",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -7148,10 +7148,10 @@
       "name": "Dreamrose Tricorn",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "recipe:Redemption/VesselFragment+Redemption/Shadesoul+Redemption/DreamRose",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -10753,7 +10753,7 @@
       "mod": "Redemption",
       "contentItem": true,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar+Terraria/GoldBar+Terraria/Ruby",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -12685,11 +12685,24 @@
       "name": "Music Box (Knightfall)",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
-      "evidence": null
+      "status": "excluded",
+      "stage": "omega-prototype-4",
+      "via": "shop:Redemption/Zephos",
+      "reason": "not combat equipment",
+      "evidence": {
+        "kind": "observed-shop",
+        "conditions": [
+          {
+            "type": "Terraria.Condition",
+            "description": "After the Final Prototype is defeated",
+            "key": "Mods.Redemption.Conditions.DownedOmega4",
+            "facts": [],
+            "combination": ""
+          }
+        ],
+        "prerequisites": [],
+        "currencyItems": null
+      }
     },
     {
       "id": "Redemption/KS3Relic",
@@ -13801,10 +13814,10 @@
       "name": "Music Box (Lost Lovers)",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "recipe:Terraria/MusicBox+Redemption/DreamRose",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -13834,10 +13847,10 @@
       "name": "Music Box (Lost Lover's Shrine)",
       "mod": "Redemption",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "soulless-keeper",
+      "via": "recipe:Terraria/MusicBox+Redemption/DreamRose",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -14215,7 +14228,7 @@
       "mod": "Redemption",
       "contentItem": true,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -17572,7 +17585,7 @@
       "mod": "Redemption",
       "contentItem": true,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar+Redemption/LostSoul",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -17583,7 +17596,7 @@
       "mod": "Redemption",
       "contentItem": true,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/SpellTome+Terraria/SoulofLight+Terraria/DarkShard+Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -17858,7 +17871,7 @@
       "mod": "Redemption",
       "contentItem": true,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/CrossNecklace+Terraria/SoulofLight+Redemption/LostSoul+Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -18916,7 +18929,7 @@
       "contentItem": true,
       "status": "equipment",
       "stage": "void-ventriloquist",
-      "via": "manifest",
+      "via": "fishing",
       "reason": "Included in the generated profile.",
       "evidence": null
     },
@@ -25619,10 +25632,10 @@
       "name": "Amber Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelAmber",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -25784,10 +25797,10 @@
       "name": "Amethyst Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelAmethyst",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -26139,7 +26152,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26150,7 +26163,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26161,7 +26174,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26172,7 +26185,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26183,7 +26196,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26194,7 +26207,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -26473,10 +26486,10 @@
       "name": "Angler Hat",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -26484,10 +26497,10 @@
       "name": "Angler Pants",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -26506,10 +26519,10 @@
       "name": "Angler Vest",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -27674,7 +27687,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/StoneBlock+Terraria/Gel",
       "reason": "not combat equipment",
       "evidence": null
@@ -29590,7 +29603,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -30537,10 +30550,10 @@
       "name": "Blue Fairy Jar",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Bottle+Terraria/FairyCritterBlue",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -30933,7 +30946,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -31132,7 +31145,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31143,7 +31156,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -31165,7 +31178,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31176,7 +31189,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -31198,7 +31211,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -31209,7 +31222,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31220,7 +31233,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Torch+Terraria/Chain",
       "reason": "not combat equipment",
       "evidence": null
@@ -31231,7 +31244,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/IronBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -31242,7 +31255,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31264,7 +31277,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31275,7 +31288,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31352,7 +31365,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Torch+Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31363,7 +31376,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -31385,7 +31398,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -31440,7 +31453,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/WaterBucket",
       "reason": "not combat equipment",
       "evidence": null
@@ -31462,7 +31475,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -31484,7 +31497,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -31528,7 +31541,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -31574,7 +31587,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -32444,7 +32457,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/CopperBrick",
       "reason": "not combat equipment",
       "evidence": null
@@ -32942,10 +32955,10 @@
       "name": "Buggy",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -32953,10 +32966,10 @@
       "name": "Buggy Statue",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/StoneBlock+Terraria/Buggy",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -33567,10 +33580,10 @@
       "name": "Buggy Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/Buggy",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -34968,7 +34981,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -35848,7 +35861,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -35864,7 +35877,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -38558,10 +38571,10 @@
       "name": "Dart Trap",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -40185,10 +40198,10 @@
       "name": "Diamond Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelDiamond",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -41248,7 +41261,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Wood",
       "reason": "not combat equipment",
       "evidence": null
@@ -42357,10 +42370,10 @@
       "name": "Emerald Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelEmerald",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -42724,7 +42737,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -43052,10 +43065,10 @@
       "name": "Blue Fairy",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -43063,10 +43076,10 @@
       "name": "Green Fairy",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -43074,10 +43087,10 @@
       "name": "Pink Fairy",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -43240,7 +43253,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/BoneChest+Terraria/Wire",
       "reason": "not combat equipment",
       "evidence": null
@@ -43372,7 +43385,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshChest+Terraria/Wire",
       "reason": "not combat equipment",
       "evidence": null
@@ -43471,7 +43484,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyChest+Terraria/Wire",
       "reason": "not combat equipment",
       "evidence": null
@@ -43482,7 +43495,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceChest+Terraria/Wire",
       "reason": "not combat equipment",
       "evidence": null
@@ -43515,7 +43528,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionChest+Terraria/Wire",
       "reason": "not combat equipment",
       "evidence": null
@@ -44249,7 +44262,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "npc:Terraria/RedDevil",
       "reason": "not combat equipment",
       "evidence": null
@@ -44436,10 +44449,10 @@
       "name": "Fish Bowl",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Goldfish+Terraria/BottledWater",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44689,10 +44702,10 @@
       "name": "Fish Statue",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/StoneBlock+Terraria/Goldfish",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44800,7 +44813,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/SoulofFlight+Terraria/FireFeather",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -44974,7 +44987,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -44985,7 +44998,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -45018,7 +45031,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -45029,7 +45042,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -45040,7 +45053,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -45062,7 +45075,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45073,7 +45086,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Torch+Terraria/Chain",
       "reason": "not combat equipment",
       "evidence": null
@@ -45084,7 +45097,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/IronBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -45095,7 +45108,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45106,7 +45119,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -45130,7 +45143,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45141,7 +45154,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45174,7 +45187,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Torch+Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45185,7 +45198,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -45207,7 +45220,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/FleshBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -45229,7 +45242,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/WaterBucket",
       "reason": "not combat equipment",
       "evidence": null
@@ -45240,7 +45253,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -45251,7 +45264,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -45262,7 +45275,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46381,7 +46394,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46392,7 +46405,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -46403,7 +46416,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -46425,7 +46438,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/IceTorch",
       "reason": "not combat equipment",
       "evidence": null
@@ -46436,7 +46449,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/IceTorch",
       "reason": "not combat equipment",
       "evidence": null
@@ -46447,7 +46460,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46458,7 +46471,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/IceTorch+Terraria/Chain",
       "reason": "not combat equipment",
       "evidence": null
@@ -46480,7 +46493,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46513,7 +46526,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46524,7 +46537,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46557,7 +46570,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceTorch+Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46568,7 +46581,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/IceTorch",
       "reason": "not combat equipment",
       "evidence": null
@@ -46579,7 +46592,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/IceBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -46612,7 +46625,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/WaterBucket",
       "reason": "not combat equipment",
       "evidence": null
@@ -46634,7 +46647,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -46645,7 +46658,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -46678,7 +46691,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -47196,10 +47209,10 @@
       "name": "Amber Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47207,10 +47220,10 @@
       "name": "Amethyst Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47218,10 +47231,10 @@
       "name": "Diamond Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47229,10 +47242,10 @@
       "name": "Emerald Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47240,10 +47253,10 @@
       "name": "Ruby Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47251,10 +47264,10 @@
       "name": "Sapphire Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -47262,10 +47275,10 @@
       "name": "Topaz Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -48638,7 +48651,7 @@
       "contentItem": false,
       "status": "buff",
       "stage": "start",
-      "via": "recipe:Terraria/GoldButterfly",
+      "via": "recipe:Terraria/GoldWorm",
       "reason": "Included in the generated profile.",
       "evidence": null
     },
@@ -48801,10 +48814,10 @@
       "name": "Goldfish",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -49098,10 +49111,10 @@
       "name": "Gold Worm",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "excluded",
+      "status": "acquired-non-profile",
       "stage": "start",
-      "via": "container:Terraria/CanOfWorms",
-      "reason": "not combat equipment",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -51253,10 +51266,10 @@
       "name": "Green Fairy Jar",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Bottle+Terraria/FairyCritterGreen",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -51528,7 +51541,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -51691,10 +51704,10 @@
       "name": "Grilled Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "buff",
+      "stage": "start",
+      "via": "recipe:Terraria/Squirrel",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -51835,7 +51848,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -51936,10 +51949,10 @@
       "name": "Hallowed Prism Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -51947,10 +51960,10 @@
       "name": "Hallowed Cavern Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -51958,10 +51971,10 @@
       "name": "Hallowed Shard Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -51969,10 +51982,10 @@
       "name": "Hallowed Crystalline Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -51992,7 +52005,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "npc:Terraria/Retinazer",
       "reason": "not combat equipment",
       "evidence": null
@@ -52002,10 +52015,10 @@
       "name": "Hallowed Campfire",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/Wood+Terraria/HallowedTorch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -52071,7 +52084,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52082,7 +52095,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52093,7 +52106,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52104,7 +52117,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52137,7 +52150,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52148,7 +52161,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52159,7 +52172,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -52193,10 +52206,10 @@
       "name": "Hallowed Torch",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/Torch+Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -52243,7 +52256,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -53227,7 +53240,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53238,7 +53251,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -53271,7 +53284,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -53293,7 +53306,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -53304,7 +53317,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -53315,7 +53328,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53326,7 +53339,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Torch+Terraria/Chain",
       "reason": "not combat equipment",
       "evidence": null
@@ -53337,7 +53350,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/IronBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -53348,7 +53361,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53370,7 +53383,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53381,7 +53394,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -53405,7 +53418,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53416,7 +53429,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53471,7 +53484,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Torch+Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53482,7 +53495,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -53493,7 +53506,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/HoneyBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -53526,7 +53539,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/WaterBucket",
       "reason": "not combat equipment",
       "evidence": null
@@ -53537,7 +53550,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -53548,7 +53561,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -53559,7 +53572,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -54026,7 +54039,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock+Terraria/IronBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -54108,7 +54121,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -54856,7 +54869,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "npc:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": null
@@ -55010,7 +55023,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "Included in the generated profile.",
       "evidence": {
@@ -57145,7 +57158,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57156,7 +57169,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -57189,7 +57202,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -57200,7 +57213,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -57211,7 +57224,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -57222,7 +57235,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57233,7 +57246,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Torch+Terraria/Chain",
       "reason": "not combat equipment",
       "evidence": null
@@ -57244,7 +57257,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/IronBar",
       "reason": "not combat equipment",
       "evidence": null
@@ -57255,7 +57268,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57266,7 +57279,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57277,7 +57290,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57288,7 +57301,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -57299,7 +57312,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
       "reason": "not combat equipment",
       "evidence": null
@@ -57310,7 +57323,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone+Terraria/LesionBlock+Terraria/Book",
       "reason": "not combat equipment",
       "evidence": null
@@ -57332,7 +57345,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/WaterBucket",
       "reason": "not combat equipment",
       "evidence": null
@@ -57343,7 +57356,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock+Terraria/Silk",
       "reason": "not combat equipment",
       "evidence": null
@@ -57354,7 +57367,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -57378,7 +57391,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57389,7 +57402,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -57660,10 +57673,10 @@
       "name": "Lightning Bug",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -57671,10 +57684,10 @@
       "name": "Lightning Bug in a Bottle",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Bottle+Terraria/LightningBug",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -57904,10 +57917,10 @@
       "name": "Lihzahrd Furnace",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "plantera",
+      "via": "manifest",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -58630,7 +58643,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58646,7 +58659,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58662,7 +58675,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58678,7 +58691,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58694,7 +58707,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58710,7 +58723,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58726,7 +58739,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58742,7 +58755,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -58758,7 +58771,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -59502,10 +59515,10 @@
       "name": "Magma Snail",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -59513,10 +59526,10 @@
       "name": "Magma Snail Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/MagmaSnail",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -60867,7 +60880,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/TinBrick",
       "reason": "not combat equipment",
       "evidence": null
@@ -65798,7 +65811,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/BlackLens+Terraria/Lens+Terraria/HallowedBar+Terraria/SoulofSight",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -67366,10 +67379,10 @@
       "name": "Pearlstone Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "manifest",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -67377,10 +67390,10 @@
       "name": "Pearlstone Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -67388,10 +67401,10 @@
       "name": "Pearlstone Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -67399,10 +67412,10 @@
       "name": "Pearlstone Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -68465,10 +68478,10 @@
       "name": "Pink Fairy Jar",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Bottle+Terraria/FairyCritterPink",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -68564,10 +68577,10 @@
       "name": "Pink Prickly Pear",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "excluded",
+      "status": "acquired-non-profile",
       "stage": "start",
-      "via": "npc:Redemption/DevilsTongue",
-      "reason": "not combat equipment",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -71246,7 +71259,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -74058,10 +74071,10 @@
       "name": "Ruby Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelRuby",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -74990,10 +75003,10 @@
       "name": "Sapphire Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelSapphire",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -80672,10 +80685,10 @@
       "name": "Squirrel",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -80683,10 +80696,10 @@
       "name": "Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/Squirrel",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -80754,10 +80767,10 @@
       "name": "Squirrel Statue",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/StoneBlock+Terraria/Squirrel",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -81564,7 +81577,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81621,7 +81634,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81774,7 +81787,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81798,7 +81811,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81844,7 +81857,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81868,7 +81881,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -81914,7 +81927,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "shop:Terraria/Steampunker",
       "reason": "not combat equipment",
       "evidence": {
@@ -82746,7 +82759,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar+Terraria/StarCannon",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -82899,7 +82912,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HallowedBar",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -84959,7 +84972,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Bone",
       "reason": "not combat equipment",
       "evidence": null
@@ -85069,7 +85082,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/FleshBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -85080,7 +85093,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/IceBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -85113,7 +85126,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/HoneyBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -85124,7 +85137,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/LesionBlock",
       "reason": "not combat equipment",
       "evidence": null
@@ -85469,10 +85482,10 @@
       "name": "Topaz Squirrel Cage",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Terrarium+Terraria/GemSquirrelTopaz",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -86706,7 +86719,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "equipment",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "npc:Terraria/RedDevil",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -87055,10 +87068,10 @@
       "name": "Venom Dart Trap",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/DartTrap+Terraria/SpiderFang",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -87123,10 +87136,10 @@
       "name": "Vicious Mushroom",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -87215,10 +87228,10 @@
       "name": "Vile Mushroom",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -89582,7 +89595,7 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "destroyer",
+      "stage": "twins",
       "via": "recipe:Terraria/Wood",
       "reason": "not combat equipment",
       "evidence": null
