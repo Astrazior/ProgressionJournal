@@ -218,7 +218,6 @@ public sealed class JournalSystem : ModSystem
         _editingBuild = null;
         _exportingBuild = null;
         SharedBuildPreview = null;
-        JournalBuildStorage.Reload();
         CoerceSelectedStage();
         _journalInterface?.SetState(_journalState);
         RefreshView();
@@ -413,7 +412,6 @@ public sealed class JournalSystem : ModSystem
         ActiveArmorSet = null;
         _editingBuild = null;
         _exportingBuild = null;
-        JournalBuildStorage.Reload();
         RefreshView();
     }
 

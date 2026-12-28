@@ -27,19 +27,11 @@ public static class JournalBuildStorage
         WriteIndented = false
     };
 
-    private static IReadOnlyList<JournalSavedBuild>? _cachedBuilds;
+    private static IReadOnlyList<JournalSavedBuild> _cachedBuilds = [];
 
     public static IReadOnlyList<JournalSavedBuild> GetBuilds(string profileId, string stageId, string classId)
     {
-        EnsureLoaded();
-
-        var builds = _cachedBuilds;
-        if (builds is null)
-        {
-            return [];
-        }
-
-        return builds
+        return _cachedBuilds
             .Where(build => string.Equals(build.ProfileId, profileId, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(build.StageId, stageId, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(build.ClassId, classId, StringComparison.OrdinalIgnoreCase))
@@ -59,7 +51,14 @@ public static class JournalBuildStorage
 
     public static void Reload()
     {
-        _cachedBuilds = LoadBuilds();
+        try
+        {
+            _cachedBuilds = LoadBuilds();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            LogWarning("Could not refresh saved journal builds.", exception);
+        }
     }
 
     public static bool SaveBuild(
@@ -409,9 +408,9 @@ public static class JournalBuildStorage
         }
     }
 
-    private static void EnsureLoaded()
+    internal static void Clear()
     {
-        _cachedBuilds ??= LoadBuilds();
+        _cachedBuilds = [];
     }
 
     private static List<JournalSavedBuild> LoadBuilds()

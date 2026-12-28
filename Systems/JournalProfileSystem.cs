@@ -14,6 +14,7 @@ public sealed class JournalProfileSystem : ModSystem
 
         RegisterRedemptionQuests();
         JournalProfileRegistry.Load(JournalRepository.GetAllVanillaEntries());
+        JournalBuildStorage.Reload();
         JournalLegacyDirectDropAnalyzer.PrepareRuntimeCatalog();
         JournalArmorSetOverviewResolver.Prepare();
     }
@@ -51,6 +52,7 @@ public sealed class JournalProfileSystem : ModSystem
 
     public override void Unload()
     {
+        JournalBuildStorage.Clear();
         JournalProfileRegistry.Unload();
     }
 }
