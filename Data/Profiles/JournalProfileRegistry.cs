@@ -24,6 +24,7 @@ public static class JournalProfileRegistry
         Profiles.Clear();
         Register(JournalProfileStorage.CreateVanillaProfile(vanillaEntries));
         LoadBundledProfiles();
+        JournalProfileUnlockRegistry.PrepareModFlags(Profiles.Values.Where(IsAvailable));
 
         var activeId = JournalProfileStorage.LoadActiveProfileId();
         _active = TryGet(activeId, out var selected) && IsAvailable(selected)

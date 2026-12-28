@@ -1,3 +1,4 @@
+using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,7 +8,7 @@ public static class JournalProfileUnlockRegistry
 {
     private static readonly Dictionary<string, Func<bool>> ExternalConditions =
         new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, Func<bool>?> ModFlagResolvers =
+    private static readonly Dictionary<string, Func<bool>> ModFlagResolvers =
         new(StringComparer.OrdinalIgnoreCase);
 
     public static void Register(string key, Func<bool> condition)
@@ -194,28 +195,20 @@ public static class JournalProfileUnlockRegistry
         conditionResolved = false;
         if (string.IsNullOrWhiteSpace(condition.Mod)
             || string.IsNullOrWhiteSpace(condition.Key)
-            || !ModLoader.TryGetMod(condition.Mod, out var mod))
+            || !ModLoader.HasMod(condition.Mod))
         {
             return true;
         }
 
         try
         {
-            var keys = condition.Key.Split(
-                ',',
-                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var keys = SplitKeys(condition.Key);
             var resolvedKeys = 0;
             var allTrue = true;
             foreach (var key in keys)
             {
                 var resolverKey = $"{condition.Mod}/{key}";
                 if (!ModFlagResolvers.TryGetValue(resolverKey, out var resolver))
-                {
-                    resolver = FindModFlagResolver(mod, key);
-                    ModFlagResolvers[resolverKey] = resolver;
-                }
-
-                if (resolver is null)
                 {
                     return true;
                 }
@@ -237,58 +230,110 @@ public static class JournalProfileUnlockRegistry
         return true;
     }
 
-    private static Func<bool>? FindModFlagResolver(Mod mod, string key)
+    internal static void PrepareModFlags(IEnumerable<JournalProfile> profiles)
     {
-        const System.Reflection.BindingFlags flags =
-            System.Reflection.BindingFlags.Public
-            | System.Reflection.BindingFlags.NonPublic
-            | System.Reflection.BindingFlags.Static;
+        ModFlagResolvers.Clear();
+        var groups = profiles.SelectMany(static profile => profile.Stages)
+            .SelectMany(static stage => EnumerateModFlags(stage.Unlock))
+            .GroupBy(static condition => condition.Mod, StringComparer.OrdinalIgnoreCase);
+        foreach (var group in groups)
+        {
+            if (!ModLoader.TryGetMod(group.Key, out var mod)) continue;
 
+            var keys = group.SelectMany(static condition => SplitKeys(condition.Key))
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                BindModFlags(mod, keys);
+            }
+            catch (Exception exception)
+            {
+                ProgressionJournal.Instance?.Logger.Debug(
+                    $"Could not prepare progression flags for '{mod.Name}'.", exception);
+            }
+        }
+    }
+
+    private static IEnumerable<JournalUnlockConditionDocument> EnumerateModFlags(
+        JournalUnlockConditionDocument condition)
+    {
+        if (condition.Conditions.Count == 0)
+        {
+            if (string.Equals(condition.Type.Trim(), "mod-flag", StringComparison.OrdinalIgnoreCase))
+            {
+                yield return condition;
+            }
+
+            yield break;
+        }
+
+        foreach (var nested in condition.Conditions.SelectMany(EnumerateModFlags))
+        {
+            yield return nested;
+        }
+    }
+
+    private static string[] SplitKeys(string keys) =>
+        keys.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    private static void BindModFlags(Mod mod, IEnumerable<string> keys)
+    {
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+        var pending = keys.GroupBy(static key => key.Split('[')[0], StringComparer.Ordinal)
+            .ToDictionary(static group => group.Key, static group => group.ToArray(), StringComparer.Ordinal);
+
+        // Bind accessors once per loaded mod. Read the actual flags from the current
+        // world only when evaluating an unlock, including after a world switch.
         foreach (var type in Terraria.ModLoader.Core.AssemblyManager.GetLoadableTypes(mod.Code))
         {
-            var bracketIndex = key.IndexOf('[');
-            if (bracketIndex > 0
-                && key.EndsWith(']')
-                && int.TryParse(key[(bracketIndex + 1)..^1], out var arrayIndex))
+            if (pending.Count == 0) break;
+
+            try
             {
-                var memberName = key[..bracketIndex];
-                var arrayProperty = type.GetProperty(memberName, flags);
-                if (arrayProperty?.PropertyType == typeof(bool[])
-                    && arrayProperty.GetMethod is { IsStatic: true })
+                foreach (var property in type.GetProperties(flags))
                 {
-                    return () =>
+                    if (pending.ContainsKey(property.Name) && property.GetMethod is { IsStatic: true })
                     {
-                        var values = arrayProperty.GetValue(null) as bool[];
-                        return values is not null && arrayIndex >= 0 && arrayIndex < values.Length && values[arrayIndex];
-                    };
+                        Bind(property.Name, property.PropertyType, () => property.GetValue(null));
+                    }
                 }
 
-                var arrayField = type.GetField(memberName, flags);
-                if (arrayField?.FieldType == typeof(bool[]) && arrayField.IsStatic)
+                foreach (var field in type.GetFields(flags))
                 {
-                    return () =>
+                    if (pending.ContainsKey(field.Name))
                     {
-                        var values = arrayField.GetValue(null) as bool[];
-                        return values is not null && arrayIndex >= 0 && arrayIndex < values.Length && values[arrayIndex];
-                    };
+                        Bind(field.Name, field.FieldType, () => field.GetValue(null));
+                    }
                 }
             }
-
-            var property = type.GetProperty(key, flags);
-            if (property?.PropertyType == typeof(bool)
-                && property.GetMethod is not null
-                && property.GetMethod.IsStatic)
+            catch (Exception exception)
             {
-                return () => (bool)(property.GetValue(null) ?? false);
-            }
-
-            var field = type.GetField(key, flags);
-            if (field?.FieldType == typeof(bool) && field.IsStatic)
-            {
-                return () => (bool)(field.GetValue(null) ?? false);
+                ProgressionJournal.Instance?.Logger.Debug(
+                    $"Could not inspect progression flags on '{type.FullName}' in '{mod.Name}'.", exception);
             }
         }
 
-        return null;
+        void Bind(string name, Type valueType, Func<object?> read)
+        {
+            foreach (var key in pending[name])
+            {
+                var resolverKey = $"{mod.Name}/{key}";
+                if (valueType == typeof(bool) && key == name)
+                {
+                    ModFlagResolvers.TryAdd(resolverKey, () => read() is true);
+                }
+                else if (valueType == typeof(bool[]) && key.Length > name.Length + 2
+                    && key.EndsWith(']') && int.TryParse(key.AsSpan(name.Length + 1, key.Length - name.Length - 2), out var index))
+                {
+                    ModFlagResolvers.TryAdd(resolverKey, () =>
+                        read() is bool[] values && index >= 0 && index < values.Length && values[index]);
+                }
+            }
+
+            if (pending[name].All(key => ModFlagResolvers.ContainsKey($"{mod.Name}/{key}")))
+            {
+                pending.Remove(name);
+            }
+        }
     }
 }

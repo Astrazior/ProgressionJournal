@@ -2805,6 +2805,15 @@ const registry = fs.readFileSync(
 assert(registry.includes('path.StartsWith("Profiles/Mods/"'));
 assert(registry.includes('path.EndsWith("/profile.json"'));
 assert(!registry.includes("Profiles/Builtin/"));
+const unlockRegistry = fs.readFileSync(
+  path.join(root, "Data", "Profiles", "JournalProfileUnlockRegistry.cs"), "utf8");
+const flagEvaluation = unlockRegistry.slice(
+  unlockRegistry.indexOf("private static bool TryResolveModFlag("),
+  unlockRegistry.indexOf("internal static void PrepareModFlags("));
+assert(registry.includes("JournalProfileUnlockRegistry.PrepareModFlags(Profiles.Values.Where(IsAvailable))")
+  && flagEvaluation.includes("ModFlagResolvers.TryGetValue")
+  && !/GetLoadableTypes|BindModFlags|FindModFlagResolver/.test(flagEvaluation),
+"Stage buttons must read prebound mod flags without scanning assemblies when the journal opens");
 const exporter = fs.readFileSync(
   path.join(root, "Commands", "ExportProgressionSnapshotCommand.cs"),
   "utf8");
