@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using Microsoft.Xna.Framework;
+using ProgressionJournal.Data.Snapshots;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.Events;
@@ -479,10 +480,14 @@ internal static class JournalNpcSpawnAvailabilityResolver
             var variants = Enumerable.Range(0, progression.Count)
                 .Select(progression.GetSpawnVariantIndices)
                 .ToArray();
-            foreach (var context in CreateContexts(catalog))
+            var contexts = CreateContexts(catalog);
+            var total = contexts.Sum(context => variants[context.StageIndex].Length);
+            var completed = 0;
+            foreach (var context in contexts)
             {
                 foreach (var variantIndex in variants[context.StageIndex])
                 {
+                    JournalSnapshotProgress.Report("NPC spawn scenarios", completed++, total);
                     var worldScenarios = context is { EventIndex: 0, PlayerSafe: false }
                         ? JournalWorldStateIsolation.IdentityScenarios
                         : JournalWorldStateIsolation.IdentityScenarios[..1];
@@ -542,6 +547,8 @@ internal static class JournalNpcSpawnAvailabilityResolver
                     }
                 }
             }
+
+            JournalSnapshotProgress.Report("NPC spawn scenarios", completed, total);
         }
         finally
         {

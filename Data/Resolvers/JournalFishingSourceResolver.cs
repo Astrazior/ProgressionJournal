@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using Microsoft.Xna.Framework;
+using ProgressionJournal.Data.Snapshots;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -349,8 +350,11 @@ internal static class JournalFishingSourceResolver
                 owner = player.whoAmI
             };
 
-            foreach (var (context, randomSeedCount) in CreateProbeContexts(catalog))
+            var contexts = CreateProbeContexts(catalog);
+            var completed = 0;
+            foreach (var (context, randomSeedCount) in contexts)
             {
+                JournalSnapshotProgress.Report("Fishing scenarios", completed++, contexts.Count);
                 progression.Reset();
                 ApplyWorld(Worlds[context.WorldIndex]);
                 progression.Apply(context.ProgressionIndex, context.ProgressionVariantIndex);
@@ -363,6 +367,8 @@ internal static class JournalFishingSourceResolver
                     context,
                     randomSeedCount);
             }
+
+            JournalSnapshotProgress.Report("Fishing scenarios", completed, contexts.Count);
         }
         catch (Exception exception)
         {

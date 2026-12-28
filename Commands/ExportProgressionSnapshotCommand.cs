@@ -2,6 +2,7 @@ using System.Collections;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ProgressionJournal.Data.Snapshots;
 using ProgressionJournal.Data.Snapshots.Collectors;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
@@ -182,6 +183,8 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
         string profileId,
         Action<string> reply)
     {
+        using var progress = new JournalSnapshotProgress(targetMod.Name);
+        JournalSnapshotProgress.Report("Preparing snapshot");
         using var profileScope = JournalRuntimeProgressionScenarios.UseProfile(targetProfile);
         var dependencyMods = ResolveTransitiveDependencies(targetMod);
         var contentMods = dependencyMods
@@ -224,15 +227,18 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
         }
         using var exportWorld = new JournalWorldStateIsolation();
         JournalWorldStateIsolation.ApplyNeutralBaseline();
+        JournalSnapshotProgress.Report("NPC availability");
         var npcAvailability = JournalSnapshotNpcAvailabilityCollector.Collect(
             npcIds,
             GetNpcReference,
             GetStageId);
         var npcSpawnProbe = JournalNpcSpawnAvailabilityResolver.GetDiagnostics();
+        JournalSnapshotProgress.Report("Items and recipes");
         var items = itemIds.Select(CreateItem).ToList();
         var npcs = npcIds.Select(CreateNpc).ToList();
         var recipes = CreateRecipes(itemIds, includedMods);
         var startingItems = CreateStartingItems(itemIds);
+        JournalSnapshotProgress.Report("Drops and containers");
         var drops = JournalSnapshotDropRuleReporter.CollectAcrossScenarios((database, scenario, result) =>
         {
             JournalSnapshotNpcDropCollector.Collect(
@@ -243,11 +249,13 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
         JournalSnapshotNpcDropCollector.AppendAdditionalDrops(drops, itemIds, npcIds, GetItemReference, GetNpcReference);
         JournalSnapshotItemContainerCollector.AppendAdditionalDrops(drops, itemIds, GetItemReference);
         drops.AddRange(JournalSnapshotWorldContainerCollector.Collect(itemIds));
+        JournalSnapshotProgress.Report("Tile drops");
         drops.AddRange(JournalSnapshotTileDropCollector.Collect(
             itemIds,
             GetItemReference,
             GetTileReference,
             LogDebug));
+        JournalSnapshotProgress.Report("Shops and fishing");
         var snapshot = new ProgressionSnapshot
         {
             GeneratedAtUtc = DateTime.UtcNow.ToString("O"),
@@ -346,6 +354,7 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
                 targetMod.Name);
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "snapshot.json");
+        JournalSnapshotProgress.Report("Saving snapshot");
         WriteAtomically(path, JsonSerializer.Serialize(snapshot, SnapshotJsonOptions));
         CreateSupportTemplateIfMissing(
             directory,
@@ -353,6 +362,7 @@ public sealed class ExportProgressionSnapshotCommand : ModCommand
             dependencyMods,
             targetProfile,
             profileId);
+        JournalSnapshotProgress.Report("Snapshot saved");
         reply(
             $"Progression Journal snapshot exported: {path}. "
             + $"Profile: {snapshot.ProfileId}. "

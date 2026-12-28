@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using ProgressionJournal.Data.Snapshots;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Creative;
@@ -250,6 +251,7 @@ internal static class JournalTownNpcAvailabilityResolver
 
             for (var stageIndex = 0; stageIndex < progression.Count; stageIndex++)
             {
+                JournalSnapshotProgress.Report("Town NPCs", stageIndex, progression.Count);
                 foreach (var gameMode in ProbeGameModes)
                 {
                     RunTownScenario(
@@ -325,6 +327,7 @@ internal static class JournalTownNpcAvailabilityResolver
                 }
             }
 
+            JournalSnapshotProgress.Report("Town NPCs", progression.Count, progression.Count);
             ObserveTransientTownNpcSystems(
                 progression,
                 player,
@@ -434,6 +437,7 @@ internal static class JournalTownNpcAvailabilityResolver
         var knownTownNpcTypes = townNpcTypes.ToHashSet();
         for (var stageIndex = 0; stageIndex < progression.Count; stageIndex++)
         {
+            JournalSnapshotProgress.Report("Visiting NPCs", stageIndex, progression.Count);
             foreach (var gameMode in ProbeGameModes)
             {
                 foreach (var system in systems)
@@ -517,6 +521,8 @@ internal static class JournalTownNpcAvailabilityResolver
                 }
             }
         }
+
+        JournalSnapshotProgress.Report("Visiting NPCs", progression.Count, progression.Count);
     }
 
     private static void PrepareTransientTown(
@@ -805,6 +811,7 @@ internal static class JournalTownNpcAvailabilityResolver
                  variantIndex < progression.GetVariantCount(stageIndex);
                  variantIndex++)
             {
+                JournalSnapshotProgress.Report("Shop scenarios", stageIndex, progression.Count);
                 progression.Reset();
                 progression.ResetModNpcKillCountIsolation();
                 progression.Apply(stageIndex, variantIndex);
@@ -845,6 +852,7 @@ internal static class JournalTownNpcAvailabilityResolver
             }
         }
 
+        JournalSnapshotProgress.Report("Shop scenarios", progression.Count, progression.Count);
         return result;
     }
 
