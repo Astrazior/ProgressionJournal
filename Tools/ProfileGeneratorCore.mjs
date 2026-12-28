@@ -1010,7 +1010,12 @@ function createWorldGenSources(snapshot, profileEntries, profileBuffs, itemById,
       };
     })
     .filter(Boolean);
-  sources.push(...manualSources
+  const startingSources = (snapshot.startingItems ?? []).map(item => ({
+    item,
+    sourceName: { key: "Mods.ProgressionJournal.UI.StartingInventorySource" },
+    sourceReference: "ProgressionJournal/StartingInventory"
+  }));
+  sources.push(...[...manualSources, ...startingSources]
     .filter(source => profileItems.has(source.item))
     .map(source => {
       const item = itemById.get(source.item);
@@ -1034,12 +1039,12 @@ function createWorldGenSources(snapshot, profileEntries, profileBuffs, itemById,
 
   return uniqueBy(
     sources,
-    source => `${source.item.mod}/${source.item.item}\n${source.sourceName}\n`
+    source => `${source.item.mod}/${source.item.item}\n${profileConditionIdentity(source.sourceName)}\n`
       + `${source.sourceItem?.mod ?? ""}/${source.sourceItem?.item ?? ""}\n`
       + `${source.conditions.map(profileConditionIdentity).join("\n")}`)
     .sort((left, right) =>
       `${left.item.mod}/${left.item.item}`.localeCompare(`${right.item.mod}/${right.item.item}`)
-      || left.sourceName.localeCompare(right.sourceName));
+      || profileConditionIdentity(left.sourceName).localeCompare(profileConditionIdentity(right.sourceName)));
 }
 
 function toProfileCondition(condition) {
@@ -1124,6 +1129,7 @@ function collectProfileItemSourceGaps({
   const sourcedItems = new Set([
     ...getVanillaKnownSourceItems(),
     ...(snapshot.knownSourceItems ?? []),
+    ...(snapshot.startingItems ?? []),
     ...(snapshot.recipes ?? []).map(recipe => recipe.result),
     ...(snapshot.shimmerTransforms ?? []).map(transform => transform.output),
     ...(snapshot.drops ?? []).map(drop => drop.item),

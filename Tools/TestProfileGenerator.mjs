@@ -1399,6 +1399,10 @@ assert.deepEqual(
   profile.entries.find(entry => entry.itemGroups[0][0].item === "StartingBlade")?.evaluations,
   [{ stageId: "start", tier: "FromGuide", scope: "StageOnly" }]);
 assert.equal(report.paths["Test/StartingBlade"].via, "starting-item");
+assert(!report.profileItemSourceGaps.some(entry => entry.item === "Test/StartingBlade"));
+const startingSource = profile.worldGenSources.find(source => source.item.item === "StartingBlade");
+assert.equal(startingSource?.sourceName.key, "Mods.ProgressionJournal.UI.StartingInventorySource");
+assert.equal(startingSource?.showDropRate, false);
 assert.deepEqual(
   profile.entries.find(entry =>
     entry.itemGroups[0][0].item === "VanillaSummonerAccessory")?.classes,
