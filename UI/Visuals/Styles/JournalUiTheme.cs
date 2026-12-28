@@ -8,12 +8,12 @@ public static partial class JournalUiTheme
     // Switch between InlineRule, AccentTag, and SideRail to compare category treatments in-game.
     public const JournalCategoryHeaderStyle CategoryHeaderStyle = JournalCategoryHeaderStyle.InlineRule;
 
-    // DragonLens FancyBoxes base colors from the saved layout.
-    public static readonly Color RootBackground = new(58, 70, 85); // #3A4655
+    // The panel gradient darkens these tints to roughly #161D27 and #19212C at mid-height.
+    public static readonly Color RootBackground = new(32, 42, 57);
+    public static readonly Color PanelBackground = new(36, 47, 63);
     internal static readonly Color ButtonBackground = new(49, 71, 93); // #31475D
 
     public static readonly Color RootBorder = new(159, 162, 169);
-    public static readonly Color PanelBackground = Color.Lerp(RootBackground, new Color(30, 28, 32), 0.38f);
     public static readonly Color PanelBorder = new(133, 139, 147);
     public static readonly Color RootTitleText = new(241, 240, 237);
     public static readonly Color ContentDescriptionText = new(206, 207, 211);
