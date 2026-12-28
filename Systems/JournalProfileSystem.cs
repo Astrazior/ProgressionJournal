@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -15,6 +17,17 @@ public sealed class JournalProfileSystem : ModSystem
         RegisterRedemptionQuests();
         JournalProfileRegistry.Load(JournalRepository.GetAllVanillaEntries());
         JournalBuildStorage.Reload();
+        foreach (var path in Mod.GetFileNames().Where(static path =>
+                     path.StartsWith("Assets/UI/", StringComparison.OrdinalIgnoreCase)
+                     && (path.EndsWith(".rawimg", StringComparison.OrdinalIgnoreCase)
+                         || path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))))
+        {
+            Mod.Assets.Request<Texture2D>(Path.ChangeExtension(path, null), AssetRequestMode.AsyncLoad);
+        }
+
+        var profiles = JournalProfileRegistry.All;
+        JournalProfileIconResolver.Prepare(profiles);
+        JournalStageIconCatalog.Prepare(profiles);
         JournalLegacyDirectDropAnalyzer.PrepareRuntimeCatalog();
         JournalArmorSetOverviewResolver.Prepare();
     }
@@ -52,6 +65,8 @@ public sealed class JournalProfileSystem : ModSystem
 
     public override void Unload()
     {
+        JournalProfileIconResolver.Clear();
+        JournalStageIconCatalog.Clear();
         JournalBuildStorage.Clear();
         JournalProfileRegistry.Unload();
     }

@@ -14,11 +14,33 @@ public static class JournalProfileIconResolver
     private const string VanillaAchievementId = "PURIFY_ENTIRE_WORLD";
     private const int AchievementIconSize = 64;
 
+    private static readonly Dictionary<string, JournalProfileIcon> Icons = new(StringComparer.OrdinalIgnoreCase);
+    private static Asset<Texture2D>? _achievements;
+
+    internal static void Prepare(IReadOnlyList<JournalProfile> profiles)
+    {
+        Clear();
+        _achievements = Main.Assets.Request<Texture2D>(AchievementsTexturePath, AssetRequestMode.AsyncLoad);
+        foreach (var profile in profiles)
+        {
+            if (profile.Id != JournalProfileIds.Vanilla)
+            {
+                Icons[profile.Id] = ResolveModIcon(profile);
+            }
+        }
+    }
+
+    internal static void Clear()
+    {
+        Icons.Clear();
+        _achievements = null;
+    }
+
     public static JournalProfileIcon GetIcon(JournalProfile profile)
     {
-        if (string.Equals(profile.Id, JournalProfileIds.Vanilla, StringComparison.OrdinalIgnoreCase))
+        if (_achievements is { } texture
+            && string.Equals(profile.Id, JournalProfileIds.Vanilla, StringComparison.OrdinalIgnoreCase))
         {
-            var texture = Main.Assets.Request<Texture2D>(AchievementsTexturePath);
             var iconIndex = Main.Achievements.GetIconIndex(VanillaAchievementId);
             if (iconIndex >= 0)
             {
@@ -36,6 +58,13 @@ public static class JournalProfileIconResolver
             }
         }
 
+        return Icons.TryGetValue(profile.Id, out var icon)
+            ? icon
+            : new JournalProfileIcon(TextureAssets.Item[ItemID.Book]);
+    }
+
+    private static JournalProfileIcon ResolveModIcon(JournalProfile profile)
+    {
         foreach (var requirement in profile.Document.RequiredMods)
         {
             if (!ModLoader.TryGetMod(requirement.Name, out var mod))

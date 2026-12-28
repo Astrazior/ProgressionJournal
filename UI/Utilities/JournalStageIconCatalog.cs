@@ -6,7 +6,7 @@ namespace ProgressionJournal.UI.Utilities;
 
 public static class JournalStageIconCatalog
 {
-    private static IReadOnlyList<JournalStageIconCandidate>? _cachedCandidates;
+    private static JournalStageIconCandidate[] _cachedCandidates = [];
 
     private static readonly Dictionary<string, int> VanillaStageFallbacks =
         new(StringComparer.OrdinalIgnoreCase)
@@ -27,23 +27,24 @@ public static class JournalStageIconCatalog
             ["pre-provi"] = NPCID.MoonLordHead
         };
 
-    private static JournalStageIconCandidate[] GetCandidates(string search)
+    internal static void Prepare(IReadOnlyList<JournalProfile> profiles)
     {
-        _cachedCandidates ??= Enumerable.Range(1, NPCLoader.NPCCount - 1)
+        Clear();
+        var needsFallback = profiles
+            .Where(static profile => profile.Id != JournalProfileIds.Vanilla)
+            .SelectMany(static profile => profile.Stages)
+            .Any(static stage => !TryResolveItem(stage, out _) && !TryResolveConfigured(stage, out _));
+        if (!needsFallback) return;
+
+        _cachedCandidates = Enumerable.Range(1, NPCLoader.NPCCount - 1)
             .Select(CreateCandidate)
-            .Where(static candidate => candidate is not null)
-            .Select(static candidate => candidate!)
+            .OfType<JournalStageIconCandidate>()
             .OrderBy(static candidate => candidate.ModDisplayName, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(static candidate => candidate.DisplayName, StringComparer.CurrentCultureIgnoreCase)
             .ToArray();
-
-        return _cachedCandidates
-            .Where(candidate => string.IsNullOrWhiteSpace(search)
-                || candidate.DisplayName.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || candidate.InternalName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || candidate.ModDisplayName.Contains(search, StringComparison.CurrentCultureIgnoreCase))
-            .ToArray();
     }
+
+    internal static void Clear() => _cachedCandidates = [];
 
     public static bool TryResolve(
         JournalProfile profile,
@@ -56,9 +57,8 @@ public static class JournalStageIconCatalog
         }
 
         var stageName = JournalProfileText.GetStageName(profile, stage.Id);
-        var candidates = GetCandidates(string.Empty);
         var target = NormalizeStageName(stageName);
-        var best = candidates
+        var best = _cachedCandidates
             .Select(candidate => new
             {
                 Candidate = candidate,
