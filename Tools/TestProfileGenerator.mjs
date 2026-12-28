@@ -2551,6 +2551,28 @@ const twinsCatalog = applyVanillaSourceCatalog(twinsFirst, naturalSnapshot);
 assert.equal(twinsCatalog.itemStageFloors["Terraria/HallowedBar"], "twins");
 assert.equal(twinsCatalog.itemStageFloors["Terraria/SoulofMight"], "destroyer");
 
+const probeSnapshot = structuredClone(exactStaticEvidenceSnapshot);
+const probeCatch = probeSnapshot.fishing[0];
+const surface = { key: "Mods.ProgressionJournal.UI.FishingDepthCondition",
+  args: [{ join: [{ key: "Bestiary_Biomes.Surface" }] }] };
+const baselineWorld = { key: "Mods.ProgressionJournal.UI.FishingWorldCondition",
+  args: [{ join: [
+    { key: "Mods.ProgressionJournal.UI.FishingWorldPreHardmode" },
+    { key: "Mods.ProgressionJournal.UI.FishingWorldDay" }
+  ] }] };
+probeCatch.conditions = [localizedBiomeCondition, surface, baselineWorld];
+function probeConditions(stageId) {
+  probeCatch.earliestStageId = stageId;
+  probeCatch.earliestStageIndex = exactStaticEvidenceManifest.stages.findIndex(stage => stage.id === stageId);
+  const result = generateProfile(probeSnapshot, exactStaticEvidenceManifest);
+  return result.profile.entries.find(entry =>
+    entry.itemGroups[0][0].item === "HardmodeCrateBlade").fishingSources[0].conditions;
+}
+assert.deepEqual(probeConditions("wall-of-flesh"), [localizedBiomeCondition]);
+assert.deepEqual(probeConditions("start"), [localizedBiomeCondition, surface, baselineWorld]);
+probeCatch.conditions = [surface, baselineWorld];
+assert.deepEqual(probeConditions("wall-of-flesh"), [surface]);
+
 const exactStaticEvidenceResult = generateProfile(
   exactStaticEvidenceSnapshot,
   exactStaticEvidenceManifest);

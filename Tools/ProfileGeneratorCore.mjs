@@ -227,8 +227,11 @@ function generateProfileCore(
   };
   const snapshotShops = (snapshot.shops ?? []).map((record, index) =>
     normalizeObservedStage(record, `shop[${index}] ${record.npc}/${record.item}`));
+  const hardmodeIndex = stageIndexByFlagOrId(manifest, stageIndexes, "hardMode", "wall-of-flesh");
   const snapshotFishing = (snapshot.fishing ?? []).map((record, index) =>
-    normalizeObservedStage(record, `fishing[${index}] ${record.target}`));
+    removeFishingProbeDefaults(
+      normalizeObservedStage(record, `fishing[${index}] ${record.target}`),
+      hardmodeIndex));
   const snapshotShimmerTransforms = (snapshot.shimmerTransforms ?? [])
     .filter(transform =>
       isAllowedProfileItem(transform.input, contentMods)
@@ -3282,6 +3285,39 @@ function inheritedContainerEventMetadata(container, stageId, acquiredBy) {
         eventIcon: source.eventIcon ?? ""
       }
     : {};
+}
+
+function removeFishingProbeDefaults(record, hardmodeIndex) {
+  if (hardmodeIndex < 0 || record.earliestStageIndex < hardmodeIndex) return record;
+
+  // Progression probes apply boss flags after the baseline world. The nominal
+  // pre-Hardmode day and fixed surface depth of a biome probe are not requirements.
+  const conditions = record.conditions ?? [];
+  const world = conditions.find(value => value?.key === "Mods.ProgressionJournal.UI.FishingWorldCondition");
+  const keys = collectLocalizationLeafKeys(world);
+  if (!keys.includes("Mods.ProgressionJournal.UI.FishingWorldPreHardmode")) return record;
+
+  const biomeProbe = conditions.some(value => value?.key === "Mods.ProgressionJournal.UI.FishingBiomeCondition");
+  const defaults = new Set([
+    "Mods.ProgressionJournal.UI.FishingWorldPreHardmode",
+    "Mods.ProgressionJournal.UI.FishingWorldDay"
+  ]);
+  return {
+    ...record,
+    conditions: conditions.flatMap(value => {
+      if (value === world) {
+        const remaining = keys.filter(key => !defaults.has(key));
+        return remaining.length
+          ? [{ ...world, args: [{ join: remaining.map(key => ({ key })) }] }]
+          : [];
+      }
+      if (biomeProbe && value?.key === "Mods.ProgressionJournal.UI.FishingDepthCondition") {
+        const depths = collectLocalizationLeafKeys(value);
+        if (depths.length === 1 && depths[0] === "Bestiary_Biomes.Surface") return [];
+      }
+      return [value];
+    })
+  };
 }
 
 function toFishingSources(records) {
