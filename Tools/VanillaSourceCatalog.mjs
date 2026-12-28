@@ -147,6 +147,30 @@ const START_ITEMS = [
   "Terraria/MusketBall",
   "Terraria/WoodenArrow",
   "Terraria/FishingBobber",
+  // Quest rewards, wild critters and natural tiles can predate other recorded drops.
+  "Terraria/AnglerHat",
+  "Terraria/AnglerVest",
+  "Terraria/AnglerPants",
+  "Terraria/Buggy",
+  "Terraria/FairyCritterBlue",
+  "Terraria/FairyCritterGreen",
+  "Terraria/FairyCritterPink",
+  "Terraria/Goldfish",
+  "Terraria/GoldWorm",
+  "Terraria/LightningBug",
+  "Terraria/MagmaSnail",
+  "Terraria/Squirrel",
+  "Terraria/GemSquirrelAmethyst",
+  "Terraria/GemSquirrelTopaz",
+  "Terraria/GemSquirrelSapphire",
+  "Terraria/GemSquirrelEmerald",
+  "Terraria/GemSquirrelRuby",
+  "Terraria/GemSquirrelDiamond",
+  "Terraria/GemSquirrelAmber",
+  "Terraria/DartTrap",
+  "Terraria/PinkPricklyPear",
+  "Terraria/VileMushroom",
+  "Terraria/ViciousMushroom",
   "Terraria/Frog",
   "Terraria/Bird",
   "Terraria/Stinkbug",
@@ -406,6 +430,7 @@ const MILESTONE_FACTS = [
       "Terraria/BloodEelHead",
       "Terraria/GoblinShark",
       "Terraria/AngryNimbus",
+      "Terraria/DesertDjinn",
       "Terraria/SnowBalla",
       "Terraria/SnowmanGangsta",
       "Terraria/MisterStabby",
@@ -420,12 +445,18 @@ const MILESTONE_FACTS = [
     ]
   },
   {
+    findStage: manifest => manifest.stages.find(stage =>
+      (stage.unlock?.type === "vanilla-flag"
+        && ["downedMechBoss1", "downedMechBoss2", "downedMechBoss3"].includes(stage.unlock.key))
+      || ["destroyer", "twins", "skeletron-prime"].includes(stage.id))?.id,
+    items: ["Terraria/HallowedBar"]
+  },
+  {
     findStage: manifest => findVanillaFlagStage(manifest, "downedMechBoss1", "destroyer"),
     items: [
       "Terraria/SoulofMight",
       "Terraria/Megashark",
             "Terraria/LivingFireBlock",
-      "Terraria/HallowedBar",
       "Terraria/SuperStarCannon",
       "Terraria/DD2BallistraTowerT2Popper",
       "Terraria/DD2ExplosiveTrapT2Popper",
@@ -464,6 +495,7 @@ const MILESTONE_FACTS = [
       "Terraria/Ectoplasm",
       "Terraria/BrokenHeroSword",
       "Terraria/TempleKey",
+      "Terraria/LihzahrdFurnace",
       "Terraria/SniperRifle",
       "Terraria/ToxicFlask",
       "Terraria/TacticalShotgun",
@@ -497,6 +529,7 @@ const MILESTONE_FACTS = [
     enemies: [
       "Terraria/Psycho",
       "Terraria/GiantCursedSkull",
+      "Terraria/SkeletonSniper",
       "Terraria/Mothron",
       "Terraria/Nailhead",
       "Terraria/RustyArmoredBonesAxe",
@@ -591,6 +624,7 @@ const START_SOURCES = [
   "Terraria/YellowSlime",
   "Terraria/Zombie",
   "Terraria/ZombieEskimo",
+  "Terraria/ZombieRaincoat",
   "Terraria/DemonEye",
   "Terraria/BlueJellyfish",
   "Terraria/CaveBat",

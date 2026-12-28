@@ -2523,6 +2523,34 @@ const hallowResult = generateProfile(hallowSnapshot, applyVanillaSourceCatalog(e
 assert.equal(hallowResult.report.paths["Test/HallowMaterial"]?.stage, "wall-of-flesh",
   "A recipe using natural Hallow materials must work at Hardmode without crate loot");
 
+const naturalSnapshot = structuredClone(exactStaticEvidenceSnapshot);
+const naturalIngredients = ["Buggy", "DartTrap", "Goldfish", "Squirrel", "PinkPricklyPear"];
+naturalSnapshot.items.push(...naturalIngredients.map(name => item(`Terraria/${name}`)),
+  item("Terraria/LihzahrdFurnace"), item("Test/NaturalRecipe"), item("Test/TempleRecipe"));
+naturalSnapshot.recipes.push({
+  result: "Test/NaturalRecipe",
+  ingredients: naturalIngredients.map(name => ({ item: `Terraria/${name}`, stack: 1 })),
+  stations: [],
+  conditions: []
+}, {
+  result: "Test/TempleRecipe",
+  ingredients: [{ item: "Terraria/LihzahrdFurnace", stack: 1 }],
+  stations: [],
+  conditions: []
+});
+const naturalResult = generateProfile(naturalSnapshot, exactStaticEvidenceManifest);
+assert.equal(naturalResult.report.paths["Test/NaturalRecipe"]?.stage, "start");
+assert.equal(naturalResult.report.paths["Test/TempleRecipe"]?.stage, "plantera");
+
+const twinsFirst = structuredClone(exactStaticEvidenceManifest);
+twinsFirst.stages.splice(twinsFirst.stages.findIndex(stage => stage.id === "destroyer"), 0, {
+  id: "twins",
+  unlock: { type: "vanilla-flag", key: "downedMechBoss2" }
+});
+const twinsCatalog = applyVanillaSourceCatalog(twinsFirst, naturalSnapshot);
+assert.equal(twinsCatalog.itemStageFloors["Terraria/HallowedBar"], "twins");
+assert.equal(twinsCatalog.itemStageFloors["Terraria/SoulofMight"], "destroyer");
+
 const exactStaticEvidenceResult = generateProfile(
   exactStaticEvidenceSnapshot,
   exactStaticEvidenceManifest);
