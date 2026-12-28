@@ -63,7 +63,7 @@ internal static class JournalTooltipRenderer
                 destination.Y,
                 leftWidth,
                 destination.Height),
-            Color.White);
+            JournalUiTheme.PanelFrameTint);
         DrawSlice(
             spriteBatch,
             texture,
@@ -77,7 +77,7 @@ internal static class JournalTooltipRenderer
                 destination.Y,
                 middleWidth,
                 destination.Height),
-            Color.White);
+            JournalUiTheme.PanelFrameTint);
         DrawSlice(
             spriteBatch,
             texture,
@@ -91,7 +91,7 @@ internal static class JournalTooltipRenderer
                 destination.Y,
                 rightWidth,
                 destination.Height),
-            Color.White);
+            JournalUiTheme.PanelFrameTint);
     }
 
     public static void DrawMarker(
@@ -106,7 +106,7 @@ internal static class JournalTooltipRenderer
         spriteBatch.Draw(
             ModContent.Request<Texture2D>(JournalUiTextures.TooltipMarker).Value,
             bounds,
-            Color.White);
+            JournalUiTheme.PanelFrameTint);
     }
 
     private static Texture2D GetFrameTexture()

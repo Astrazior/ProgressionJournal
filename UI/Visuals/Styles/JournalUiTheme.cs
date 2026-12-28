@@ -8,18 +8,31 @@ public static partial class JournalUiTheme
     // Switch between InlineRule, AccentTag, and SideRail to compare category treatments in-game.
     public const JournalCategoryHeaderStyle CategoryHeaderStyle = JournalCategoryHeaderStyle.InlineRule;
 
-    public static readonly Color RootBackground = new(12, 20, 30);
-    public static readonly Color RootBorder = new(78, 101, 124);
-    public static readonly Color PanelBackground = new(21, 33, 45);
-    public static readonly Color PanelBorder = new(88, 115, 142);
-    public static readonly Color RootTitleText = new(236, 240, 245);
-    public static readonly Color ContentDescriptionText = new(198, 214, 229);
-    public static readonly Color SectionHeaderText = new(248, 204, 15);
+    // DragonLens FancyBoxes base colors from the saved layout.
+    public static readonly Color RootBackground = new(58, 70, 85); // #3A4655
+    internal static readonly Color ButtonBackground = new(49, 71, 93); // #31475D
+
+    public static readonly Color RootBorder = new(159, 162, 169);
+    public static readonly Color PanelBackground = Color.Lerp(RootBackground, new Color(30, 28, 32), 0.38f);
+    public static readonly Color PanelBorder = new(133, 139, 147);
+    public static readonly Color RootTitleText = new(241, 240, 237);
+    public static readonly Color ContentDescriptionText = new(206, 207, 211);
+    public static readonly Color SectionHeaderText = new(255, 222, 151);
     public static readonly Color WarningAccent = new(247, 213, 15);
     public static readonly Color WarningBackground = new(96, 83, 6);
-    public static readonly Color PresetPanelBackground = new(24, 43, 58);
-    public static readonly Color PresetPanelBorder = new(104, 138, 168);
-    public static readonly Color PresetPanelText = new(220, 228, 236);
+    public static readonly Color PresetPanelBackground = PanelBackground;
+    public static readonly Color PresetPanelBorder = PanelBorder;
+    public static readonly Color PresetPanelText = new(225, 226, 229);
+
+    // These textures already contain blue shading. Compensate for it before adding an accent.
+    internal static readonly Color PanelFrameTint = new(255, 244, 198);
+    internal static readonly Color SlotFrameTint = new(255, 212, 166);
+
+    private static readonly Color SageAccent = new(143, 191, 153);
+    private static readonly Color AmberAccent = new(218, 177, 115);
+    private static readonly Color LilacAccent = new(187, 156, 207);
+    private static readonly Color GoldAccent = new(230, 200, 126);
+    private static readonly Color TealAccent = new(140, 186, 192);
 
     internal static readonly Color BuildSuccess = Color.LightGreen;
     internal static readonly Color BuildError = Color.OrangeRed;
@@ -42,7 +55,7 @@ public static partial class JournalUiTheme
         RecommendationTier.Additional => new JournalPanelStyle(new Color(44, 54, 26), new Color(190, 178, 94)),
         RecommendationTier.NotRecommended => new JournalPanelStyle(new Color(64, 34, 48), new Color(205, 116, 160)),
         RecommendationTier.Useless => new JournalPanelStyle(new Color(76, 22, 22), new Color(228, 72, 72)),
-        RecommendationTier.FromGuide => new JournalPanelStyle(new Color(28, 47, 66), new Color(102, 164, 214)),
+        RecommendationTier.FromGuide => new JournalPanelStyle(PanelBackground, new Color(161, 179, 191)),
         _ => new JournalPanelStyle(PanelBackground, PanelBorder)
     };
 
@@ -53,17 +66,21 @@ public static partial class JournalUiTheme
             WarningAccent);
     }
 
-    public static JournalCategoryStyle GetCategoryStyle(JournalItemCategory category) => category switch
+    public static JournalCategoryStyle GetCategoryStyle(JournalItemCategory category)
     {
-        JournalItemCategory.Weapon => new JournalCategoryStyle(new Color(196, 162, 88), RootTitleText),
-        JournalItemCategory.ClassSpecific => new JournalCategoryStyle(new Color(104, 194, 196), RootTitleText),
-        JournalItemCategory.Armor => new JournalCategoryStyle(new Color(134, 166, 214), RootTitleText),
-        JournalItemCategory.Accessory => new JournalCategoryStyle(new Color(182, 136, 204), RootTitleText),
-        JournalItemCategory.Buff => new JournalCategoryStyle(new Color(112, 204, 132), RootTitleText),
-        JournalItemCategory.Ammunition => new JournalCategoryStyle(new Color(214, 176, 104), RootTitleText),
-        JournalItemCategory.Support => new JournalCategoryStyle(new Color(104, 188, 210), RootTitleText),
-        _ => new JournalCategoryStyle(new Color(120, 136, 152), RootTitleText)
-    };
+        var accent = category switch
+        {
+            JournalItemCategory.Weapon => AmberAccent,
+            JournalItemCategory.ClassSpecific => TealAccent,
+            JournalItemCategory.Armor => new Color(166, 183, 199),
+            JournalItemCategory.Accessory => LilacAccent,
+            JournalItemCategory.Buff => SageAccent,
+            JournalItemCategory.Ammunition => GoldAccent,
+            JournalItemCategory.Support => new Color(150, 194, 183),
+            _ => PanelBorder
+        };
+        return new JournalCategoryStyle(accent, GetAccentTitleColor(accent));
+    }
 
     public static JournalClassPalette GetClassPalette(CombatClass combatClass) => combatClass switch
     {
@@ -83,22 +100,22 @@ public static partial class JournalUiTheme
             new Color(156, 139, 255),
             new Color(231, 227, 255)),
         CombatClass.Summoner => new JournalClassPalette(
-            new Color(24, 39, 62),
+            new Color(35, 44, 53),
             new Color(84, 121, 172),
             new Color(128, 204, 255),
             new Color(224, 241, 255)),
         _ => new JournalClassPalette(
-            new Color(26, 38, 52),
+            PanelBackground,
             PanelBorder,
-            new Color(156, 196, 230),
-            new Color(226, 233, 240))
+            RootBorder,
+            RootTitleText)
     };
 
     private static JournalClassPalette GetCustomClassPalette()
     {
         return new JournalClassPalette(
-            new Color(28, 36, 48),
-            new Color(100, 120, 142),
+            PanelBackground,
+            PanelBorder,
             new Color(184, 196, 210),
             new Color(232, 236, 242));
     }

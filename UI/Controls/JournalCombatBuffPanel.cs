@@ -156,10 +156,11 @@ public sealed class JournalCombatBuffPanel : JournalVolumetricPanel
 
     private static JournalCategoryHeader CreateCategoryHeader(JournalBuffCategory category)
     {
+        var style = JournalUiTheme.GetCategoryStyle(JournalItemCategory.Buff);
         var header = new JournalCategoryHeader(
             GetCategoryTitle(category),
-            JournalUiTheme.PanelBorder,
-            JournalUiTheme.RootTitleText,
+            style.Border,
+            style.Text,
             JournalUiTheme.CategoryHeaderStyle);
         header.Width.Set(-(JournalUiMetrics.BlockHorizontalPadding * 2f), 1f);
         header.Height.Set(JournalUiMetrics.CategoryHeader.BuffHeight, 0f);

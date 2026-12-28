@@ -4,11 +4,11 @@ namespace ProgressionJournal.UI.Visuals.Styles;
 
 public static partial class JournalUiTheme
 {
-    public static readonly Color InventoryButtonHoverGlow = new(170, 208, 240);
+    public static readonly Color InventoryButtonHoverGlow = new(208, 214, 220);
     public static readonly Color InventoryButtonActiveGlow = new(165, 214, 124);
     public static readonly Color InventoryButtonShadow = new(10, 12, 20);
     internal static readonly Color CloseIconHover = new(255, 92, 92);
-    internal static readonly Color BackIconHover = new(154, 204, 240);
+    internal static readonly Color BackIconHover = new(216, 225, 230);
     internal static readonly Color IconTint = Color.White * 0.95f;
     internal static readonly Color IconHoverTint = Color.White;
     internal static readonly Color IconGlow = Color.White * 0.2f;
@@ -35,41 +35,41 @@ public static partial class JournalUiTheme
 
     public static JournalButtonStyle GetDefaultTextButtonStyle()
     {
-        return new JournalButtonStyle(new Color(38, 54, 73), new Color(100, 127, 156), new Color(226, 233, 240));
+        return new JournalButtonStyle(ButtonBackground, PanelBorder, RootTitleText);
     }
 
     public static JournalButtonStyle GetHeaderButtonStyle(bool danger)
     {
         return danger
             ? new JournalButtonStyle(new Color(52, 39, 44), new Color(98, 76, 84), new Color(234, 224, 228))
-            : new JournalButtonStyle(new Color(31, 44, 58), new Color(79, 100, 122), new Color(224, 230, 236));
+            : new JournalButtonStyle(PanelBackground, PanelBorder, PresetPanelText);
     }
 
     public static JournalButtonStyle GetTabButtonStyle(bool active)
     {
         // The existing vertical texture shades the obsidian faces. The frame and label show selection.
         return active
-            ? new JournalButtonStyle(new Color(8, 7, 10), new Color(255, 224, 154), new Color(255, 222, 151))
+            ? new JournalButtonStyle(new Color(8, 7, 10), new Color(255, 224, 154), SectionHeaderText)
             : new JournalButtonStyle(new Color(7, 7, 9), new Color(194, 177, 152), new Color(202, 201, 205));
     }
 
     internal static JournalButtonStyle GetProfileButtonStyle(bool active)
     {
         return active
-            ? new JournalButtonStyle(new Color(74, 138, 86), Color.Transparent, new Color(236, 242, 247))
-            : new JournalButtonStyle(RootBackground, Color.Transparent, new Color(205, 215, 226));
+            ? new JournalButtonStyle(ButtonBackground, Color.Transparent, SectionHeaderText)
+            : new JournalButtonStyle(PanelBackground, Color.Transparent, ContentDescriptionText);
     }
 
     public static JournalButtonStyle GetOverlayActionButtonStyle()
     {
-        return new JournalButtonStyle(new Color(29, 42, 58), new Color(112, 148, 182), new Color(226, 233, 240));
+        return new JournalButtonStyle(ButtonBackground, RootBorder, RootTitleText);
     }
 
     public static JournalButtonStyle GetStageButtonStyle(bool active)
     {
         return active
-            ? new JournalButtonStyle(new Color(60, 88, 114), new Color(156, 196, 230), new Color(226, 233, 240))
-            : new JournalButtonStyle(new Color(29, 42, 58), PanelBorder, new Color(226, 233, 240));
+            ? new JournalButtonStyle(ButtonBackground, SectionHeaderText, RootTitleText)
+            : new JournalButtonStyle(PanelBackground, PanelBorder, PresetPanelText);
     }
 
     internal static JournalButtonStyle GetButtonState(
@@ -100,9 +100,8 @@ public static partial class JournalUiTheme
                 : new JournalPanelStyle(style.Background, style.Border);
         }
 
-        var background = style == GetDefaultTextButtonStyle() ? new Color(28, 40, 62) : style.Background;
-        var frame = hovered ? Color.White : Color.White * 0.92f;
-        return new JournalPanelStyle(GetButtonFace(background, hovered), frame);
+        var frame = hovered ? SlotFrameTint : SlotFrameTint * 0.92f;
+        return new JournalPanelStyle(GetButtonFace(style.Background, hovered), frame);
     }
 
     private static JournalPanelStyle GetStageControlStyle(JournalButtonStyle style, bool hovered) => hovered
@@ -119,12 +118,12 @@ public static partial class JournalUiTheme
             : new JournalPanelStyle(
                 Color.Lerp(style.Background, RootBackground, 0.48f),
                 Color.Lerp(style.Border, RootBackground, 0.62f));
-        var frame = Color.Lerp(Color.White, panel.Border, active ? 0f : 0.16f);
+        var frame = Color.Lerp(SlotFrameTint, panel.Border, active ? 0.36f : 0.12f);
         return (
             active ? Color.Lerp(panel.Background, Color.White, 0.22f) : panel.Background,
             interactable ? frame : frame * 0.58f,
             ItemSlotOuterShadow * (active ? 0.70f : 0.84f),
-            Color.Lerp(panel.Background, Color.White, 0.42f));
+            Color.Lerp(panel.Background, RootTitleText, 0.22f));
     }
 
     internal static JournalPanelStyle GetProgressionToggleStyle(JournalButtonStyle style, bool enabled, bool hovered)
@@ -132,7 +131,7 @@ public static partial class JournalUiTheme
         var panel = GetStageControlStyle(style, hovered);
         return new JournalPanelStyle(
             enabled ? Color.Lerp(panel.Background, panel.Border, 0.20f) : panel.Background,
-            Color.Lerp(Color.White, panel.Border, enabled ? 0.44f : 0.18f));
+            Color.Lerp(SlotFrameTint, panel.Border, enabled ? 0.44f : 0.18f));
     }
 
     internal static Color GetProgressionCheckColor(bool hovered) => hovered ? Color.White : Color.White * 0.92f;
@@ -150,7 +149,7 @@ public static partial class JournalUiTheme
             return RootTitleText * 0.26f;
         }
 
-        return hovered ? Color.Lerp(Color.White, new Color(180, 214, 238), 0.18f) : Color.White;
+        return hovered ? Color.Lerp(Color.White, SectionHeaderText, 0.18f) : Color.White;
     }
 
     internal static JournalButtonStyle GetClassButtonStyle(JournalClassPalette palette, bool selected, bool hovered)
@@ -178,7 +177,7 @@ public static partial class JournalUiTheme
 
         return (
             Color.Lerp(background, Color.White, selected ? 0.10f : 0.04f),
-            Color.Lerp(Color.White, accent, selected ? 0.22f : 0.38f),
+            Color.Lerp(PanelFrameTint, accent, selected ? 0.22f : 0.38f),
             ItemSlotOuterShadow * (selected ? 0.72f : 0.9f),
             Color.Lerp(palette.Background, Color.Black, selected ? 0.18f : 0.26f) * 0.88f);
     }

@@ -4,16 +4,16 @@ namespace ProgressionJournal.UI.Visuals.Styles;
 
 public static partial class JournalUiTheme
 {
-    public static readonly Color EntryAlternativeMarker = new(162, 214, 255);
+    public static readonly Color EntryAlternativeMarker = new(192, 211, 222);
     public static readonly Color EventEntryOutline = new(228, 196, 84);
     public static readonly Color EventBadgeBackground = new(27, 33, 43, 230);
     public static readonly Color EventBadgeBorder = new(234, 214, 124);
-    public static readonly Color ItemSlotOuterShadow = new(8, 12, 17);
+    public static readonly Color ItemSlotOuterShadow = new(8, 8, 11);
     public static readonly Color ItemSlotOuterEdge = new(62, 78, 90);
     public static readonly Color ItemSlotInnerEdge = new(25, 32, 38);
     public static readonly Color ItemSlotWell = new(11, 17, 23);
     public static readonly Color ItemSlotWellHighlight = new(31, 40, 47);
-    public static readonly Color ItemSlotDefaultAccent = new(92, 122, 150);
+    public static readonly Color ItemSlotDefaultAccent = new(134, 140, 150);
     public static readonly Color ItemSlotTopBevel = new(118, 145, 166);
     public static readonly Color ItemSlotBottomBevel = new(4, 7, 10);
     public static readonly Color ItemSlotInnerShadow = new(2, 5, 8);
@@ -27,10 +27,10 @@ public static partial class JournalUiTheme
     internal static Color GetSlotTint(Color accent, bool hovered, bool disabled, bool emphasizeOuterAccent, float strength)
     {
         var tintStrength = emphasizeOuterAccent ? 0.42f : MathHelper.Clamp(strength * 0.9f, 0.06f, 0.30f);
-        var tint = Color.Lerp(Color.White, accent, tintStrength);
+        var tint = Color.Lerp(SlotFrameTint, accent, tintStrength);
         if (hovered)
         {
-            tint = Color.Lerp(tint, Color.White, 0.14f);
+            tint = Color.Lerp(tint, Color.White, 0.22f);
         }
 
         return disabled ? tint * 0.55f : tint;

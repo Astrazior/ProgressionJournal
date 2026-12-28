@@ -49,7 +49,7 @@ public sealed class JournalSourceSectionHeader : UIElement
             _title,
             textX,
             textY,
-            JournalUiTheme.GetSourceTitleColor(_accent),
+            JournalUiTheme.GetAccentTitleColor(_accent),
             JournalUiTheme.HeaderOutline,
             Vector2.Zero,
             TextScale);
@@ -129,7 +129,7 @@ public sealed class JournalSourceSectionHeader : UIElement
         if (source is { Width: > 0, Height: > 0 }
             && destination is { Width: > 0, Height: > 0 })
         {
-            spriteBatch.Draw(texture, destination, source, Color.White);
+            spriteBatch.Draw(texture, destination, source, JournalUiTheme.PanelFrameTint);
         }
     }
 }
