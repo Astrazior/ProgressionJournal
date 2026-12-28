@@ -47,8 +47,16 @@ public static partial class JournalUiTheme
 
     public static JournalButtonStyle GetTabButtonStyle(bool active)
     {
+        // The existing vertical texture shades the obsidian faces. The frame and label show selection.
         return active
-            ? new JournalButtonStyle(new Color(48, 86, 61), Color.Transparent, new Color(236, 242, 247))
+            ? new JournalButtonStyle(new Color(8, 7, 10), new Color(255, 224, 154), new Color(255, 222, 151))
+            : new JournalButtonStyle(new Color(7, 7, 9), new Color(194, 177, 152), new Color(202, 201, 205));
+    }
+
+    internal static JournalButtonStyle GetProfileButtonStyle(bool active)
+    {
+        return active
+            ? new JournalButtonStyle(new Color(74, 138, 86), Color.Transparent, new Color(236, 242, 247))
             : new JournalButtonStyle(RootBackground, Color.Transparent, new Color(205, 215, 226));
     }
 
@@ -85,20 +93,15 @@ public static partial class JournalUiTheme
 
     internal static JournalPanelStyle GetNavigationStyle(JournalButtonStyle style, bool hovered, bool profile)
     {
-        var background = style.Background;
-        if (profile)
+        if (!profile)
         {
-            if (style == GetTabButtonStyle(active: true))
-            {
-                background = new Color(74, 138, 86);
-            }
-            else if (style == GetDefaultTextButtonStyle())
-            {
-                background = new Color(28, 40, 62);
-            }
+            return hovered
+                ? new JournalPanelStyle(Color.Lerp(style.Background, Color.White, 0.045f), Color.Lerp(style.Border, Color.White, 0.28f))
+                : new JournalPanelStyle(style.Background, style.Border);
         }
 
-        var frame = hovered ? Color.White : Color.White * (profile ? 0.92f : 0.78f);
+        var background = style == GetDefaultTextButtonStyle() ? new Color(28, 40, 62) : style.Background;
+        var frame = hovered ? Color.White : Color.White * 0.92f;
         return new JournalPanelStyle(GetButtonFace(background, hovered), frame);
     }
 
