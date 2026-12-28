@@ -5,6 +5,8 @@ namespace ProgressionJournal.UI.Visuals.Styles;
 public static partial class JournalUiTheme
 {
     internal static readonly Color DimOverlay = new(7, 7, 9, 190);
+    internal static readonly Color WindowFrameBase = Color.White;
+
     // Vanilla track pixels #495EAB and #2B3865 become charcoal after multiplication.
     internal static readonly Color ScrollbarTrack = new(133, 109, 66);
     private static readonly Color ScrollbarHandle = new(181, 187, 195);

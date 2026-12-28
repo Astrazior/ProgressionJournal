@@ -134,11 +134,13 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     {
         _root = new JournalDraggablePanel
         {
-            DrawShadow = false
+            DrawShadow = false,
+            UseWindowFrame = true,
+            PreservePalette = true,
+            BackgroundColor = JournalUiTheme.WindowBackground,
+            BorderColor = JournalUiTheme.WindowFrameBase
         };
         _root.SetPadding(0f);
-        _root.BackgroundColor = JournalUiTheme.WindowBackground;
-        _root.BorderColor = JournalUiTheme.RootBorder;
         _root.PositionChanged += PositionProfileButton;
         Append(_root);
 

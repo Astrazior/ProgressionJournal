@@ -13,6 +13,7 @@ internal static class JournalUiTextures
     public const string ConditionPanelFrame = "ProgressionJournal/Assets/UI/Panels/ConditionPanelFrame";
     public const string VolumetricPanelBackground = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
     public const string VolumetricPanelFrame = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelFrame";
+    public const string WindowFrame = "ProgressionJournal/Assets/UI/Panels/WindowFrame";
     public const string ProfileButtonFrame = "ProgressionJournal/Assets/UI/Profiles/ProfileButtonFrame";
     public const string ProgressionModeCheck = "ProgressionJournal/Assets/UI/ProgressionModeCheck";
     public const string ItemSlot = "ProgressionJournal/Assets/UI/Slots/ItemSlot";

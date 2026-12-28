@@ -6,6 +6,7 @@ namespace ProgressionJournal.UI.Visuals.Elements;
 public class JournalVolumetricPanel : UIPanel
 {
     public bool DrawShadow { get; init; } = true;
+    internal bool UseWindowFrame { get; init; }
     public bool PreservePalette { get; init; }
     protected string? FrameTextureOverridePath { get; init; }
     public string? BackgroundTextureOverridePath { get; init; }
@@ -19,7 +20,7 @@ public class JournalVolumetricPanel : UIPanel
             BorderColor,
             DrawShadow,
             PreservePalette,
-            FrameTextureOverridePath,
+            UseWindowFrame ? JournalUiTextures.WindowFrame : FrameTextureOverridePath,
             BackgroundTextureOverridePath);
     }
 }
