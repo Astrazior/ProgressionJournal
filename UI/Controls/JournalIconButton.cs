@@ -8,8 +8,6 @@ namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalIconButton : JournalHoverPanel
 {
-    private const float IconPadding = 2f;
-
     private Asset<Texture2D> _iconTexture;
     private readonly float _iconScale;
     private readonly float _iconRotation;
@@ -62,7 +60,7 @@ public sealed class JournalIconButton : JournalHoverPanel
     public void EnableCloseStyle()
     {
         _showCloseStyle = true;
-        _flatHoverColor = new Color(255, 92, 92);
+        _flatHoverColor = JournalUiTheme.CloseIconHover;
     }
 
     public void EnableFlatGlyphStyle(Color hoverColor)
@@ -85,28 +83,24 @@ public sealed class JournalIconButton : JournalHoverPanel
                 dimensions,
                 _chromeStyle.Border,
                 IsMouseHovering,
-                emphasizeOuterAccent: true,
-                accentStrength: 0.16f);
+                emphasizeOuterAccent: true);
         }
         else if (_showChrome && !_showCloseStyle)
         {
-            BackgroundColor = IsMouseHovering
-                ? Color.Lerp(_chromeStyle.Background, Color.White, 0.14f)
-                : _chromeStyle.Background;
-            BorderColor = IsMouseHovering
-                ? Color.Lerp(_chromeStyle.Border, Color.White, 0.28f)
-                : _chromeStyle.Border;
+            var style = JournalUiTheme.GetButtonState(_chromeStyle, IsMouseHovering);
+            BackgroundColor = style.Background;
+            BorderColor = style.Border;
             base.DrawSelf(spriteBatch);
         }
 
         var texture = _iconTexture.Value;
-        var availableWidth = Math.Max(1f, dimensions.Width - IconPadding * 2f);
-        var availableHeight = Math.Max(1f, dimensions.Height - IconPadding * 2f);
+        var availableWidth = Math.Max(1f, dimensions.Width - JournalUiMetrics.ButtonIconPadding * 2f);
+        var availableHeight = Math.Max(1f, dimensions.Height - JournalUiMetrics.ButtonIconPadding * 2f);
         var scale = MathF.Min(availableWidth / texture.Width, availableHeight / texture.Height) * _iconScale;
         if (IsMouseHovering && !_flatHoverColor.HasValue)
         {
-            var glowScale = scale * 1.08f;
-            var glowColor = Color.White * 0.2f;
+            var glowScale = scale * JournalUiMetrics.IconGlowScale;
+            var glowColor = JournalUiTheme.IconGlow;
             var center = dimensions.Center.ToVector2();
             var origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
 
@@ -114,12 +108,12 @@ public sealed class JournalIconButton : JournalHoverPanel
             spriteBatch.Draw(texture, center + new Vector2(1f, 0f), null, glowColor, _iconRotation, origin, glowScale, SpriteEffects.None, 0f);
             spriteBatch.Draw(texture, center + new Vector2(0f, -1f), null, glowColor, _iconRotation, origin, glowScale, SpriteEffects.None, 0f);
             spriteBatch.Draw(texture, center + new Vector2(0f, 1f), null, glowColor, _iconRotation, origin, glowScale, SpriteEffects.None, 0f);
-            scale *= 1.04f;
+            scale *= JournalUiMetrics.IconHoverScale;
         }
 
         var drawColor = _flatHoverColor.HasValue && IsMouseHovering
             ? _flatHoverColor.Value
-            : Color.White * 0.95f;
+            : JournalUiTheme.IconTint;
         var drawOrigin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
 
         spriteBatch.Draw(
@@ -141,10 +135,10 @@ public sealed class JournalIconButton : JournalHoverPanel
                 _badgeText,
                 dimensions.Right - 9f,
                 dimensions.Bottom - 13f,
-                Color.White,
-                Color.Black,
+                JournalUiTheme.IconBadgeText,
+                JournalUiTheme.TextOutline,
                 Vector2.Zero,
-                0.62f);
+                JournalUiMetrics.IconBadgeTextScale);
         }
 
         if (IsMouseHovering && !string.IsNullOrWhiteSpace(_hoverText))

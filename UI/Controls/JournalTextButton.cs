@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
@@ -44,17 +43,10 @@ public sealed class JournalTextButton : JournalHoverPanel
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        BackgroundColor = IsMouseHovering
-            ? Color.Lerp(_style.Background, Color.White, 0.14f)
-            : _style.Background;
-        BorderColor = _style.Border == Color.Transparent
-            ? Color.Transparent
-            : IsMouseHovering
-                ? Color.Lerp(_style.Border, Color.White, 0.28f)
-                : _style.Border;
-        _label.TextColor = IsMouseHovering
-            ? Color.Lerp(_style.Text, Color.White, 0.18f)
-            : _style.Text;
+        var style = JournalUiTheme.GetButtonState(_style, IsMouseHovering, preserveTransparentBorder: true);
+        BackgroundColor = style.Background;
+        BorderColor = style.Border;
+        _label.TextColor = style.Text;
 
         if (_useTopTabFrame)
         {
@@ -71,8 +63,7 @@ public sealed class JournalTextButton : JournalHoverPanel
                 GetDimensions().ToRectangle(),
                 _style.Border,
                 IsMouseHovering,
-                emphasizeOuterAccent: true,
-                accentStrength: 0.16f);
+                emphasizeOuterAccent: true);
         }
         else
         {

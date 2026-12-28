@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.UI;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.RecommendationHeader;
 
 namespace ProgressionJournal.UI.Visuals.Elements;
 
@@ -11,11 +12,6 @@ public sealed class JournalRecommendationHeader(
     Color accentColor,
     string? hoverText = null) : UIElement
 {
-    private const float TitleScale = 1.06f;
-    private const int PlaqueHorizontalPadding = 18;
-    private const int PlaqueMinWidth = 150;
-    private const float HelpScale = 0.82f;
-    private const float HelpRightPadding = 7f;
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
@@ -39,8 +35,7 @@ public sealed class JournalRecommendationHeader(
             spriteBatch,
             plaqueRectangle,
             accentColor,
-            emphasizeOuterAccent: true,
-            accentStrength: 0.30f);
+            emphasizeOuterAccent: true);
 
         var textX = plaqueRectangle.Center.X - titleSize.X * 0.5f;
         var textY = plaqueRectangle.Center.Y - titleSize.Y * 0.5f + 5f;
@@ -52,7 +47,7 @@ public sealed class JournalRecommendationHeader(
             textX,
             textY,
             JournalUiTheme.RootTitleText,
-            Color.Black * 0.7f,
+            JournalUiTheme.HeaderOutline,
             Vector2.Zero,
             TitleScale);
 
@@ -78,8 +73,8 @@ public sealed class JournalRecommendationHeader(
             helpText,
             helpX,
             helpY,
-            hovered ? Color.White : JournalUiTheme.SectionHeaderText * 0.8f,
-            Color.Black * 0.7f,
+            JournalUiTheme.GetHelpMarkerColor(hovered, dimmed: true),
+            JournalUiTheme.HeaderOutline,
             Vector2.Zero,
             HelpScale);
 

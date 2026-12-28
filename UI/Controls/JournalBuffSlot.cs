@@ -10,11 +10,6 @@ namespace ProgressionJournal.UI.Controls;
 public sealed class JournalBuffSlot : UIElement
 {
     private const int AlternativeCycleTicks = 90;
-    private const string BestiarySupportIconTexturePath = "Images/UI/Bestiary/Icon_Rank_Light";
-    private const int SupportIconSize = 12;
-    private const int SupportIconPadding = 3;
-    private const float BuffIconSize = 32f;
-    private const float GroupSpacing = 4f;
 
     private readonly JournalCombatBuffEntry _entry;
     private readonly Item[][] _itemGroups;
@@ -53,7 +48,7 @@ public sealed class JournalBuffSlot : UIElement
             return 0f;
         }
 
-        return entry.ItemGroups.Sum(GetGroupWidth) + (entry.ItemGroups.Count - 1) * GroupSpacing;
+        return entry.ItemGroups.Sum(GetGroupWidth) + (entry.ItemGroups.Count - 1) * JournalUiMetrics.BuffGroupSpacing;
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -72,7 +67,7 @@ public sealed class JournalBuffSlot : UIElement
             for (var index = 0; index < _itemGroups.Length; index++)
             {
                 var group = _entry.ItemGroups[index];
-                var topOffset = group.DisplayBuffId is null ? 0f : (Height.Pixels - BuffIconSize) * 0.5f;
+                var topOffset = group.DisplayBuffId is null ? 0f : (Height.Pixels - JournalUiMetrics.BuffIconSize) * 0.5f;
                 var slotPosition = inner.TopLeft() + new Vector2(left, topOffset);
                 DrawSlot(spriteBatch, index, slotPosition);
                 DrawPriorityBadge(spriteBatch, slotPosition);
@@ -82,7 +77,7 @@ public sealed class JournalBuffSlot : UIElement
                     DrawAlternativeMarker(spriteBatch, slotPosition);
                 }
 
-                left += GetGroupWidth(group) + GroupSpacing;
+                left += GetGroupWidth(group) + JournalUiMetrics.BuffGroupSpacing;
             }
         }
         finally
@@ -125,19 +120,19 @@ public sealed class JournalBuffSlot : UIElement
         {
             var group = _entry.ItemGroups[index];
             var width = GetGroupWidth(group);
-            var topOffset = group.DisplayBuffId is null ? 0f : (Height.Pixels - BuffIconSize) * 0.5f;
+            var topOffset = group.DisplayBuffId is null ? 0f : (Height.Pixels - JournalUiMetrics.BuffIconSize) * 0.5f;
             var slotRectangle = new Rectangle(
                 inner.X + (int)left,
                 inner.Y + (int)topOffset,
                 (int)width,
-                (int)(group.DisplayBuffId is null ? inner.Height : BuffIconSize));
+                (int)(group.DisplayBuffId is null ? inner.Height : JournalUiMetrics.BuffIconSize));
 
             if (slotRectangle.Contains(Main.MouseScreen.ToPoint()))
             {
                 return index;
             }
 
-            left += width + GroupSpacing;
+            left += width + JournalUiMetrics.BuffGroupSpacing;
         }
 
         return -1;
@@ -189,7 +184,7 @@ public sealed class JournalBuffSlot : UIElement
                 rectangle,
                 _blockAccent,
                 rectangle.Contains(Main.MouseScreen.ToPoint()),
-                accentStrength: 0.30f);
+                accentStrength: JournalUiTheme.EntryAccentStrength);
             return;
         }
 
@@ -199,8 +194,8 @@ public sealed class JournalBuffSlot : UIElement
     private static void DrawBuffSlot(SpriteBatch spriteBatch, Vector2 slotPosition, int buffId)
     {
         var texture = TextureAssets.Buff[buffId].Value;
-        var scale = MathF.Min(BuffIconSize / texture.Width, BuffIconSize / texture.Height);
-        var position = slotPosition + new Vector2(BuffIconSize * 0.5f, BuffIconSize * 0.5f);
+        var scale = MathF.Min(JournalUiMetrics.BuffIconSize / texture.Width, JournalUiMetrics.BuffIconSize / texture.Height);
+        var position = slotPosition + new Vector2(JournalUiMetrics.BuffIconSize * 0.5f, JournalUiMetrics.BuffIconSize * 0.5f);
 
         spriteBatch.Draw(
             texture,
@@ -214,7 +209,7 @@ public sealed class JournalBuffSlot : UIElement
             0f);
     }
 
-    private static float GetGroupWidth(JournalItemGroup group) => group.DisplayBuffId is null ? WidthPixels : BuffIconSize;
+    private static float GetGroupWidth(JournalItemGroup group) => group.DisplayBuffId is null ? WidthPixels : JournalUiMetrics.BuffIconSize;
 
     private static void DrawAlternativeMarker(SpriteBatch spriteBatch, Vector2 slotPosition)
     {
@@ -225,9 +220,9 @@ public sealed class JournalBuffSlot : UIElement
             slotPosition.X + WidthPixels - 11f,
             slotPosition.Y - 2f,
             JournalUiTheme.EntryAlternativeMarker,
-            Color.Black,
+            JournalUiTheme.TextOutline,
             Vector2.Zero,
-            0.64f);
+            JournalUiMetrics.AlternativeMarkerScale);
     }
 
     private void DrawPriorityBadge(SpriteBatch spriteBatch, Vector2 slotPosition)
@@ -237,12 +232,12 @@ public sealed class JournalBuffSlot : UIElement
             return;
         }
 
-        var texture = Main.Assets.Request<Texture2D>(BestiarySupportIconTexturePath).Value;
+        var texture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryStar).Value;
         var iconRectangle = new Rectangle(
-            (int)slotPosition.X + SupportIconPadding,
-            (int)slotPosition.Y + SupportIconPadding,
-            SupportIconSize,
-            SupportIconSize);
+            (int)slotPosition.X + JournalUiMetrics.SupportIconPadding,
+            (int)slotPosition.Y + JournalUiMetrics.SupportIconPadding,
+            JournalUiMetrics.SupportIconSize,
+            JournalUiMetrics.SupportIconSize);
 
         spriteBatch.Draw(texture, iconRectangle, Color.White);
     }

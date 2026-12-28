@@ -11,10 +11,6 @@ namespace ProgressionJournal.UI.Composition;
 
 public static class JournalContentBuilder
 {
-    private const string SavedBuildBackgroundTexturePath = "Images/MapBG5";
-    private const float SavedBuildPreviewWidth = 126f;
-    private const float SavedBuildPreviewHeight = 178f;
-
     private static readonly JournalBuffCategory[] CombatBuffSectionOrder =
     [
         JournalBuffCategory.Station,
@@ -163,11 +159,11 @@ public static class JournalContentBuilder
             var category = JournalOrdering.EntryCategories[index];
             var button = JournalUiElementFactory.CreateIconButton(
                 TextureAssets.Item[GetEditorCategoryIconItem(category)],
-                30f,
-                30f,
+                JournalUiMetrics.EditorCategoryButtonSize,
+                JournalUiMetrics.EditorCategoryButtonSize,
                 () => onAddCategory(category),
-                0.72f);
-            button.Left.Set(-15f, buttonWidthPercent * index + buttonWidthPercent * 0.5f);
+                JournalUiMetrics.EditorCategoryIconScale);
+            button.Left.Set(-JournalUiMetrics.EditorCategoryButtonSize * 0.5f, buttonWidthPercent * index + buttonWidthPercent * 0.5f);
             button.Top.Set(top, 0f);
             button.SetHoverText(
                 $"+ {Language.GetTextValue($"Mods.ProgressionJournal.Categories.{category}")}");
@@ -193,7 +189,7 @@ public static class JournalContentBuilder
             categoryHeader.Left.Set(JournalUiMetrics.BlockHorizontalPadding, 0f);
             categoryHeader.Top.Set(top, 0f);
             block.Append(categoryHeader);
-            top += GetCategoryHeaderHeight() + GetCategoryHeaderBottomSpacing();
+            top += JournalUiMetrics.CategoryHeader.Height + JournalUiMetrics.CategoryHeader.BottomSpacing;
 
             foreach (var rowEntries in ChunkEntries(categoryEntries, JournalUiMetrics.EntrySlotsPerRow))
             {
@@ -579,18 +575,19 @@ public static class JournalContentBuilder
         card.SetPadding(0f);
         card.Width.Set(0f, 1f);
         var palette = JournalUiTheme.GetClassPalette(combatClass);
-        card.BackgroundColor = Color.Lerp(JournalUiTheme.PanelBackground, palette.Background, 0.48f);
-        card.BorderColor = Color.Lerp(JournalUiTheme.PanelBorder, palette.Border, 0.72f);
+        var cardStyle = JournalUiTheme.GetSavedBuildStyle(palette);
+        card.BackgroundColor = cardStyle.Background;
+        card.BorderColor = cardStyle.Border;
 
         var top = JournalUiMetrics.BlockVerticalPadding;
         const float titleScale = JournalUiMetrics.BuildPanelHeaderScale;
-        var title = new UIText(JournalTextUtilities.TrimToPixelWidth(build.Name, SavedBuildPreviewWidth, titleScale), titleScale, true)
+        var title = new UIText(JournalTextUtilities.TrimToPixelWidth(build.Name, JournalUiMetrics.SavedBuildPreviewWidth, titleScale), titleScale, true)
         {
-            TextColor = Color.Lerp(palette.Text, Color.White, 0.22f)
+            TextColor = cardStyle.Text
         };
         title.Left.Set(JournalUiMetrics.BlockHorizontalPadding, 0f);
         title.Top.Set(top, 0f);
-        title.Width.Set(SavedBuildPreviewWidth, 0f);
+        title.Width.Set(JournalUiMetrics.SavedBuildPreviewWidth, 0f);
         card.Append(title);
 
         AppendSavedBuildActions(card, build);
@@ -647,21 +644,22 @@ public static class JournalContentBuilder
     {
         var previewPanel = new JournalVolumetricPanel
         {
-            BackgroundTextureOverridePath = SavedBuildBackgroundTexturePath
+            BackgroundTextureOverridePath = JournalUiTextures.SavedBuildBackground
         };
         previewPanel.SetPadding(0f);
         previewPanel.Left.Set(JournalUiMetrics.BlockHorizontalPadding, 0f);
         previewPanel.Top.Set(top, 0f);
-        previewPanel.Width.Set(SavedBuildPreviewWidth, 0f);
-        previewPanel.Height.Set(SavedBuildPreviewHeight, 0f);
-        previewPanel.BackgroundColor = Color.Lerp(JournalUiTheme.RootBackground, palette.Background, 0.56f);
-        previewPanel.BorderColor = Color.Lerp(palette.Border, palette.Accent, 0.42f);
+        previewPanel.Width.Set(JournalUiMetrics.SavedBuildPreviewWidth, 0f);
+        previewPanel.Height.Set(JournalUiMetrics.SavedBuildPreviewHeight, 0f);
+        var previewStyle = JournalUiTheme.GetBuildPreviewStyle(palette);
+        previewPanel.BackgroundColor = previewStyle.Background;
+        previewPanel.BorderColor = previewStyle.Border;
         card.Append(previewPanel);
 
         var characterPreview = new JournalSavedBuildCharacterPreview(
             JournalPreviewPlayerFactory.CreateSavedBuildPreview(build, profileId, stageId),
             () => GetSavedBuildShadeOpacity(card, focusContainer),
-            1.18f);
+            JournalUiMetrics.SavedBuildPreviewScale);
         characterPreview.Width.Set(104f, 0f);
         characterPreview.Height.Set(146f, 0f);
         characterPreview.HAlign = 0.5f;
@@ -669,7 +667,7 @@ public static class JournalContentBuilder
         characterPreview.IgnoresMouseInteraction = true;
         previewPanel.Append(characterPreview);
 
-        return top + SavedBuildPreviewHeight;
+        return top + JournalUiMetrics.SavedBuildPreviewHeight;
     }
 
     private static float GetSavedBuildShadeOpacity(UIElement card, UIElement focusContainer)
@@ -684,8 +682,8 @@ public static class JournalContentBuilder
         var cardCenterY = cardDimensions.Y + cardDimensions.Height * 0.5f;
         var focusCenterY = focusDimensions.Y + focusDimensions.Height * 0.5f;
         var centerDistance = MathF.Abs(cardCenterY - focusCenterY);
-        var centerBand = cardDimensions.Height * 0.18f;
-        var fadeDistance = MathF.Max(140f, focusDimensions.Height * 0.38f);
+        var centerBand = cardDimensions.Height * JournalUiMetrics.PreviewCenterBand;
+        var fadeDistance = MathF.Max(JournalUiMetrics.PreviewMinFadeDistance, focusDimensions.Height * JournalUiMetrics.PreviewFadeFraction);
         var normalizedDistance = MathHelper.Clamp((centerDistance - centerBand) / fadeDistance, 0f, 1f);
         return MathHelper.SmoothStep(0f, 1f, normalizedDistance);
     }
@@ -695,8 +693,8 @@ public static class JournalContentBuilder
         JournalSavedBuild build,
         float top)
     {
-        const float columnLeft = 164f;
-        const int maxSlotsPerRow = 5;
+        const float columnLeft = JournalUiMetrics.SavedBuildEquipmentLeft;
+        const int maxSlotsPerRow = JournalUiMetrics.SavedBuildEquipmentPerRow;
 
         top = AppendSavedBuildSection(
             card,
@@ -739,8 +737,8 @@ public static class JournalContentBuilder
 
     private static float AppendSavedBuildConsumablesSummary(UIElement card, JournalSavedBuild build, float top)
     {
-        const float columnLeft = 482f;
-        const int maxSlotsPerRow = 4;
+        const float columnLeft = JournalUiMetrics.SavedBuildConsumablesLeft;
+        const int maxSlotsPerRow = JournalUiMetrics.SavedBuildConsumablesPerRow;
 
         var potionItems = Enumerable.Range(1, JournalBuildPlannerCatalog.PotionSlotCount)
             .Select(slotIndex => build.GetSelectedItemReference(JournalBuildPlannerCatalog.GetPotionSlotKey(slotIndex)))
@@ -850,7 +848,7 @@ public static class JournalContentBuilder
         container.Width.Set(0f, 1f);
         container.Height.Set(64f, 0f);
 
-        var label = new UIText(text, 0.72f)
+        var label = new UIText(text, JournalUiMetrics.BuildLabelScale)
         {
             HAlign = 0.5f,
             VAlign = 0.5f,
@@ -984,7 +982,7 @@ public static class JournalContentBuilder
             categoryHeader.Left.Set(JournalUiMetrics.BlockHorizontalPadding, 0f);
             categoryHeader.Top.Set(top, 0f);
             parent.Append(categoryHeader);
-            top += GetCategoryHeaderHeight() + GetCategoryHeaderBottomSpacing();
+            top += JournalUiMetrics.CategoryHeader.Height + JournalUiMetrics.CategoryHeader.BottomSpacing;
 
             foreach (var rowEntries in ChunkEntries(categoryEntries, JournalUiMetrics.EntrySlotsPerRow))
             {
@@ -1046,7 +1044,7 @@ public static class JournalContentBuilder
             JournalUiTheme.CategoryHeaderStyle);
 
         header.Width.Set(-(JournalUiMetrics.BlockHorizontalPadding * 2f), 1f);
-        header.Height.Set(GetCategoryHeaderHeight(), 0f);
+        header.Height.Set(JournalUiMetrics.CategoryHeader.Height, 0f);
         return header;
     }
 
@@ -1107,16 +1105,6 @@ public static class JournalContentBuilder
             ? JournalEntrySlot.GetVisualWidth(GetEntrySlotCount(entry))
             : JournalArmorSetSlot.GetVisualWidth();
     }
-
-    private static float GetCategoryHeaderHeight() => JournalUiTheme.CategoryHeaderStyle switch
-    {
-        _ => 20f
-    };
-
-    private static float GetCategoryHeaderBottomSpacing() => JournalUiTheme.CategoryHeaderStyle switch
-    {
-        _ => 6f
-    };
 
     private static JournalSystem JournalSystem => ModContent.GetInstance<JournalSystem>();
 }

@@ -34,7 +34,7 @@ public sealed class JournalPetPreview : UIElement
             Color.White,
             0f,
             source.Size() * 0.5f,
-            MathF.Min(scale, 1.35f),
+            MathF.Min(scale, JournalUiMetrics.PetPreviewMaxScale),
             SpriteEffects.None,
             0f);
     }

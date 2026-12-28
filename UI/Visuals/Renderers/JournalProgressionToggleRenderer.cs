@@ -2,19 +2,14 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria.ModLoader;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.ProgressionToggle;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalProgressionToggleRenderer
 {
-    private const string FrameTexturePath =
-        "ProgressionJournal/Assets/UI/Stages/StageControlFrame";
-    private const string BackgroundTexturePath =
-        "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
-    private const int SourceCornerSize = 16;
-    private const int DestinationCornerSize = 6;
     private static readonly Asset<Texture2D> CheckTexture =
-        ModContent.Request<Texture2D>("ProgressionJournal/Assets/UI/ProgressionModeCheck");
+        ModContent.Request<Texture2D>(JournalUiTextures.ProgressionModeCheck);
 
     public static void Draw(
         SpriteBatch spriteBatch,
@@ -23,14 +18,9 @@ internal static class JournalProgressionToggleRenderer
         bool enabled,
         bool hovered)
     {
-        var background = hovered
-            ? Color.Lerp(style.Background, Color.White, 0.10f)
-            : style.Background;
-        var accent = hovered
-            ? Color.Lerp(style.Border, Color.White, 0.22f)
-            : style.Border;
-        var frameTexture = ModContent.Request<Texture2D>(FrameTexturePath).Value;
-        var backgroundTexture = ModContent.Request<Texture2D>(BackgroundTexturePath).Value;
+        var colors = JournalUiTheme.GetProgressionToggleStyle(style, enabled, hovered);
+        var frameTexture = ModContent.Request<Texture2D>(JournalUiTextures.StageControlFrame).Value;
+        var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
 
         var shadow = bounds;
         shadow.Offset(2, 2);
@@ -40,16 +30,13 @@ internal static class JournalProgressionToggleRenderer
             shadow,
             SourceCornerSize,
             DestinationCornerSize,
-            JournalUiTheme.ItemSlotOuterShadow * 0.76f);
+            JournalUiTheme.ProgressionToggleShadow);
 
         var face = bounds;
         face.Inflate(-3, -3);
         if (face is { Width: > 0, Height: > 0 })
         {
-            var faceTint = enabled
-                ? Color.Lerp(background, accent, 0.20f)
-                : background;
-            spriteBatch.Draw(backgroundTexture, face, faceTint);
+            spriteBatch.Draw(backgroundTexture, face, colors.Background);
         }
 
         JournalNineSliceRenderer.Draw(
@@ -58,7 +45,7 @@ internal static class JournalProgressionToggleRenderer
             bounds,
             SourceCornerSize,
             DestinationCornerSize,
-            Color.Lerp(Color.White, accent, enabled ? 0.44f : 0.18f));
+            colors.Border);
 
         if (enabled)
         {
@@ -74,7 +61,7 @@ internal static class JournalProgressionToggleRenderer
             texture,
             position,
             null,
-            hovered ? Color.White : Color.White * 0.92f,
+            JournalUiTheme.GetProgressionCheckColor(hovered),
             0f,
             new Vector2(texture.Width * 0.5f, texture.Height * 0.5f),
             1f,

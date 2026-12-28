@@ -15,28 +15,9 @@ namespace ProgressionJournal.UI.States;
 
 public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 {
-    private const string CloseIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/Close";
-    private const string BackButtonTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/Back";
-    private const string CraftingWindowToggleTexturePath = "Images/UI/Craft_Toggle_0";
-    private const string BuildPickerFilterIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/BuildFilter";
-    private const string BuildPickerSortIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/BuildSort";
-    private const string BuildPickerSortDescendingIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/BuildSortDescending";
-    private const string BuildPickerSortAscendingIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/BuildSortAscending";
-    private const string BuildPickerMagicIconTexturePath = "Images/Mana";
     private const int BuildPickerVanillaIconItemId = ItemID.Book;
     private const int BuildPickerModsIconItemId = ItemID.Wrench;
     private const int BuildPickerMeleeIconItemId = ItemID.WoodenSword;
-    private const int BuildPickerMenuMaxColumns = 6;
-    private const float BuildPickerModeToggleWidth = 66f;
-    private const float BuildPickerMenuPadding = 5f;
-    private const float BuildPickerMenuButtonSize = 40f;
-    private const float BuildPickerMenuGap = 5f;
     private readonly Dictionary<string, JournalStageButton> _stageButtons =
         new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, CachedAcquisitionView> _acquisitionViewCache = new();
@@ -156,7 +137,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             DrawShadow = false
         };
         _root.SetPadding(0f);
-        _root.BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        _root.BackgroundColor = JournalUiTheme.WindowBackground;
         _root.BorderColor = JournalUiTheme.RootBorder;
         _root.PositionChanged += PositionProfileButton;
         Append(_root);
@@ -367,7 +348,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             var presetStageName = JournalProfileText.GetStageName(profile, stageId);
             SetContentHeader($"{presetClassName} • {presetStageName}");
             var savedBuilds = JournalSystem.GetSavedBuilds(profile.Id, stageId, classId);
-            SetContentDescription(Language.GetTextValue("Mods.ProgressionJournal.UI.PresetsCount", savedBuilds.Count), 0.76f);
+            SetContentDescription(Language.GetTextValue("Mods.ProgressionJournal.UI.PresetsCount", savedBuilds.Count), JournalUiMetrics.PresetsCountScale);
 
             if (showingBuildBuilder)
             {
@@ -516,12 +497,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     {
         var (iconItemId, accent) = localizationKey switch
         {
-            "Mods.ProgressionJournal.UI.SelectedItemWorldGeneration" => (ItemID.WorldGlobe, new Color(104, 184, 132)),
-            "Mods.ProgressionJournal.UI.SelectedItemCrafts" => (ItemID.WorkBench, new Color(220, 174, 92)),
-            "Mods.ProgressionJournal.UI.SelectedItemShimmer" => (ItemID.ShimmerBlock, new Color(166, 126, 224)),
-            "Mods.ProgressionJournal.UI.SelectedItemDrops" => (ItemID.Gel, new Color(205, 116, 118)),
-            "Mods.ProgressionJournal.UI.SelectedItemShops" => (ItemID.GoldCoin, new Color(232, 198, 92)),
-            "Mods.ProgressionJournal.UI.SelectedItemFishing" => (ItemID.GoldenFishingRod, new Color(92, 176, 218)),
+            "Mods.ProgressionJournal.UI.SelectedItemWorldGeneration" => (ItemID.WorldGlobe, JournalUiTheme.WorldGenerationAccent),
+            "Mods.ProgressionJournal.UI.SelectedItemCrafts" => (ItemID.WorkBench, JournalUiTheme.CraftingAccent),
+            "Mods.ProgressionJournal.UI.SelectedItemShimmer" => (ItemID.ShimmerBlock, JournalUiTheme.ShimmerAccent),
+            "Mods.ProgressionJournal.UI.SelectedItemDrops" => (ItemID.Gel, JournalUiTheme.DropAccent),
+            "Mods.ProgressionJournal.UI.SelectedItemShops" => (ItemID.GoldCoin, JournalUiTheme.ShopAccent),
+            "Mods.ProgressionJournal.UI.SelectedItemFishing" => (ItemID.GoldenFishingRod, JournalUiTheme.FishingAccent),
             _ => (ItemID.Book, JournalUiTheme.PanelBorder)
         };
         var header = new JournalSourceSectionHeader(
@@ -534,7 +515,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private UIPanel CreateRecipeSourceCard(JournalRecipeSource recipe)
     {
-        var panel = CreateSourceCard(new Color(220, 174, 92));
+        var panel = CreateSourceCard(JournalUiTheme.CraftingAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -572,7 +553,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private UIPanel CreateShimmerSourceCard(JournalShimmerSource shimmerSource)
     {
-        var panel = CreateSourceCard(new Color(166, 126, 224));
+        var panel = CreateSourceCard(JournalUiTheme.ShimmerAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -587,11 +568,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     }
 
     private JournalSourceCard CreateWorldGenSourceCard(JournalDropSource source) =>
-        CreateDropSourceCard(source, new Color(104, 184, 132));
+        CreateDropSourceCard(source, JournalUiTheme.WorldGenerationAccent);
 
     private JournalSourceCard CreateDropSourceCard(JournalDropSource drop, Color? accent = null)
     {
-        var panel = CreateSourceCard(accent ?? new Color(205, 116, 118));
+        var panel = CreateSourceCard(accent ?? JournalUiTheme.DropAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -644,7 +625,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private JournalSourceCard CreateAggregatedNpcDropSourceCard(IReadOnlyList<JournalDropSource> drops)
     {
-        var panel = CreateSourceCard(new Color(205, 116, 118));
+        var panel = CreateSourceCard(JournalUiTheme.DropAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -710,7 +691,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private JournalSourceCard CreateAggregatedBossDropSourceCard(IReadOnlyList<JournalDropSource> drops)
     {
-        var panel = CreateSourceCard(new Color(205, 116, 118));
+        var panel = CreateSourceCard(JournalUiTheme.DropAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -743,7 +724,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private UIPanel CreateShopSourceCard(JournalShopSource shop)
     {
-        var panel = CreateSourceCard(new Color(232, 198, 92));
+        var panel = CreateSourceCard(JournalUiTheme.ShopAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -766,7 +747,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private UIPanel CreateFishingSourceCard(JournalFishingSource fishingSource)
     {
-        var panel = CreateSourceCard(new Color(92, 176, 218));
+        var panel = CreateSourceCard(JournalUiTheme.FishingAccent);
         panel.Width.Set(0f, 1f);
 
         var top = JournalUiMetrics.BlockVerticalPadding;
@@ -791,7 +772,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private static UIElement CreateSourceNotice(string text)
     {
-        const float noticeLineHeight = 24f;
+        const float noticeLineHeight = JournalUiMetrics.AcquisitionNoticeLineHeight;
 
         var container = new UIElement();
         container.Width.Set(0f, 1f);
@@ -974,9 +955,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             }
 
             var condition = conditions[conditionIndex];
-            var textColor = JournalAcquisitionVisuals.IsHardmodeCondition(condition)
-                ? new Color(235, 91, 91)
-                : new Color(238, 204, 94);
+            var textColor = JournalUiTheme.GetConditionTextColor(JournalAcquisitionVisuals.IsHardmodeCondition(condition));
             foreach (var line in JournalTextUtilities.WrapToPixelWidth(
                          condition,
                          maxWidth,
@@ -1031,7 +1010,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             return top;
         }
 
-        const float spacing = 8f;
+        const float spacing = JournalUiMetrics.SourceTokenSpacing;
         var rows = new List<List<JournalSourceTokenData>>();
         var currentRow = new List<JournalSourceTokenData>();
         var currentRowWidth = 0f;
@@ -1318,7 +1297,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         if (selectedModGroup is null)
         {
             _buildPickerFilterButton.SetIconAsset(
-                BuildPickerFilterIconTexturePath);
+                JournalUiTextures.BuildFilter);
             _buildPickerFilterButton.SetItemIcon(0);
         }
         else
@@ -1327,7 +1306,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         _buildPickerSortButton.SetIconAsset(
-            BuildPickerSortIconTexturePath);
+            JournalUiTextures.BuildSort);
         _buildPickerSortButton.SetItemIcon(0);
 
         _buildPickerSearchInput.HintText = Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerSearchHint");
@@ -1470,7 +1449,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
                 _buildPickerFilterMenuPanel,
                 2,
                 BuildPickerDamageFilter.Magic,
-                BuildPickerMagicIconTexturePath);
+                JournalUiTextures.ManaIcon);
             AddBuildPickerDamageFilterButton(
                 _buildPickerFilterMenuPanel,
                 3,
@@ -1485,13 +1464,13 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         AddBuildPickerMenuButton(
             _buildPickerFilterMenuPanel,
-            showDamageFilters ? sourceRow * BuildPickerMenuMaxColumns : index,
-            CreateBuildPickerAssetIconButton(ResetBuildPickerFilters, CloseIconTexturePath),
+            showDamageFilters ? sourceRow * JournalUiMetrics.BuildPickerMenuMaxColumns : index,
+            CreateBuildPickerAssetIconButton(ResetBuildPickerFilters, JournalUiTextures.Close),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerFilterResetTooltip"),
             HasBuildPickerFilters());
         return;
 
-        int NextSourceIndex() => showDamageFilters ? sourceRow++ * BuildPickerMenuMaxColumns : index++;
+        int NextSourceIndex() => showDamageFilters ? sourceRow++ * JournalUiMetrics.BuildPickerMenuMaxColumns : index++;
     }
 
     private static JournalBuildFilterIconButton CreateBuildPickerAssetIconButton(
@@ -1547,7 +1526,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         AddBuildPickerMenuButton(
             panel,
-            row * BuildPickerMenuMaxColumns + 1,
+            row * JournalUiMetrics.BuildPickerMenuMaxColumns + 1,
             button,
             Language.GetTextValue($"Mods.ProgressionJournal.UI.BuildPickerDamage{filter}Tooltip"),
             _buildPickerDamageFilter == filter);
@@ -1561,41 +1540,41 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             0,
-            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Descending), BuildPickerSortDescendingIconTexturePath),
+            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Descending), JournalUiTextures.BuildSortDescending),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerPowerDescTooltip"),
             _buildPickerPowerSort == BuildPickerPowerSort.Descending);
 
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             1,
-            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Ascending), BuildPickerSortAscendingIconTexturePath),
+            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Ascending), JournalUiTextures.BuildSortAscending),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerPowerAscTooltip"),
             _buildPickerPowerSort == BuildPickerPowerSort.Ascending);
 
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             2,
-            CreateBuildPickerAssetIconButton(ResetBuildPickerPowerSort, CloseIconTexturePath),
+            CreateBuildPickerAssetIconButton(ResetBuildPickerPowerSort, JournalUiTextures.Close),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerSortResetTooltip"),
             _buildPickerPowerSort != BuildPickerPowerSort.None);
     }
 
     private static void ApplyBuildPickerIconMenuLayout(UIPanel panel, int buttonCount, bool alignRight)
     {
-        var columns = Math.Max(1, Math.Min(BuildPickerMenuMaxColumns, buttonCount));
-        var rows = Math.Max(1, (int)Math.Ceiling(buttonCount / (float)BuildPickerMenuMaxColumns));
-        var width = BuildPickerMenuPadding * 2f
-            + columns * BuildPickerMenuButtonSize
-            + (columns - 1) * BuildPickerMenuGap;
+        var columns = Math.Max(1, Math.Min(JournalUiMetrics.BuildPickerMenuMaxColumns, buttonCount));
+        var rows = Math.Max(1, (int)Math.Ceiling(buttonCount / (float)JournalUiMetrics.BuildPickerMenuMaxColumns));
+        var width = JournalUiMetrics.BuildPickerMenuPadding * 2f
+            + columns * JournalUiMetrics.BuildPickerMenuButtonSize
+            + (columns - 1) * JournalUiMetrics.BuildPickerMenuGap;
         if (alignRight)
         {
             panel.Left.Set(-(JournalUiMetrics.BuildPickerInset + width), 1f);
         }
 
         panel.Width.Set(width, 0f);
-        panel.Height.Set(BuildPickerMenuPadding * 2f
-            + rows * BuildPickerMenuButtonSize
-            + (rows - 1) * BuildPickerMenuGap,
+        panel.Height.Set(JournalUiMetrics.BuildPickerMenuPadding * 2f
+            + rows * JournalUiMetrics.BuildPickerMenuButtonSize
+            + (rows - 1) * JournalUiMetrics.BuildPickerMenuGap,
             0f);
     }
 
@@ -1605,13 +1584,13 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         int damageButtonCount)
     {
         var rows = Math.Max(1, Math.Max(sourceButtonCount, damageButtonCount));
-        panel.Width.Set(BuildPickerMenuPadding * 2f
-            + 2 * BuildPickerMenuButtonSize
-            + BuildPickerMenuGap,
+        panel.Width.Set(JournalUiMetrics.BuildPickerMenuPadding * 2f
+            + 2 * JournalUiMetrics.BuildPickerMenuButtonSize
+            + JournalUiMetrics.BuildPickerMenuGap,
             0f);
-        panel.Height.Set(BuildPickerMenuPadding * 2f
-            + rows * BuildPickerMenuButtonSize
-            + (rows - 1) * BuildPickerMenuGap,
+        panel.Height.Set(JournalUiMetrics.BuildPickerMenuPadding * 2f
+            + rows * JournalUiMetrics.BuildPickerMenuButtonSize
+            + (rows - 1) * JournalUiMetrics.BuildPickerMenuGap,
             0f);
     }
 
@@ -1622,12 +1601,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         string hoverText,
         bool active)
     {
-        var column = index % BuildPickerMenuMaxColumns;
-        var row = index / BuildPickerMenuMaxColumns;
-        button.Left.Set(BuildPickerMenuPadding + column * (BuildPickerMenuButtonSize + BuildPickerMenuGap), 0f);
-        button.Top.Set(BuildPickerMenuPadding + row * (BuildPickerMenuButtonSize + BuildPickerMenuGap), 0f);
-        button.Width.Set(BuildPickerMenuButtonSize, 0f);
-        button.Height.Set(BuildPickerMenuButtonSize, 0f);
+        var column = index % JournalUiMetrics.BuildPickerMenuMaxColumns;
+        var row = index / JournalUiMetrics.BuildPickerMenuMaxColumns;
+        button.Left.Set(JournalUiMetrics.BuildPickerMenuPadding + column * (JournalUiMetrics.BuildPickerMenuButtonSize + JournalUiMetrics.BuildPickerMenuGap), 0f);
+        button.Top.Set(JournalUiMetrics.BuildPickerMenuPadding + row * (JournalUiMetrics.BuildPickerMenuButtonSize + JournalUiMetrics.BuildPickerMenuGap), 0f);
+        button.Width.Set(JournalUiMetrics.BuildPickerMenuButtonSize, 0f);
+        button.Height.Set(JournalUiMetrics.BuildPickerMenuButtonSize, 0f);
         button.UseOptionTileStyle();
         button.SetHoverText(hoverText);
         button.SetActive(active);
@@ -1636,17 +1615,17 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void ApplyBuildPickerToolbarLayout(float panelWidth)
     {
-        const float buttonSize = 34f;
-        const float buttonGap = 4f;
-        const float searchSortGap = 12f;
+        const float buttonSize = JournalUiMetrics.BuildPickerToolbarButtonSize;
+        const float buttonGap = JournalUiMetrics.BuildPickerToolbarGap;
+        const float searchSortGap = JournalUiMetrics.BuildPickerSearchSortGap;
 
         var firstSlotLeft = GetBuildPickerFirstSlotLeft(panelWidth);
         var filterButtonLeft = MathF.Max(0f, firstSlotLeft - buttonSize - buttonGap);
         var sortButtonLeft = -(JournalUiMetrics.BuildPickerInset + buttonSize);
-        var allItemsButtonLeft = sortButtonLeft - BuildPickerModeToggleWidth - buttonGap;
+        var allItemsButtonLeft = sortButtonLeft - JournalUiMetrics.BuildPickerModeToggleWidth - buttonGap;
         var searchRightInset = JournalUiMetrics.BuildPickerInset
             + buttonSize
-            + BuildPickerModeToggleWidth
+            + JournalUiMetrics.BuildPickerModeToggleWidth
             + buttonGap
             + searchSortGap;
 
@@ -1995,8 +1974,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         var rootDimensions = _root.GetDimensions();
-        var panelWidth = MathF.Min(440f, rootDimensions.Width - 48f);
-        const float panelHeight = 210f;
+        var panelWidth = MathF.Min(JournalUiMetrics.BuildSaveMaxWidth, rootDimensions.Width - 48f);
+        const float panelHeight = JournalUiMetrics.BuildSaveHeight;
         _buildSavePanel.Width.Set(panelWidth, 0f);
         _buildSavePanel.Height.Set(panelHeight, 0f);
         _buildSavePanel.Left.Set((rootDimensions.Width - panelWidth) * 0.5f, 0f);
@@ -2022,8 +2001,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         var rootDimensions = _root.GetDimensions();
-        const float panelWidth = 156f;
-        const float panelHeight = 92f;
+        const float panelWidth = JournalUiMetrics.BuildExportWidth;
+        const float panelHeight = JournalUiMetrics.BuildExportHeight;
         _buildExportPanel.Width.Set(panelWidth, 0f);
         _buildExportPanel.Height.Set(panelHeight, 0f);
         _buildExportPanel.Left.Set((rootDimensions.Width - panelWidth) * 0.5f, 0f);
@@ -2219,7 +2198,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         var characterPreview = new JournalSavedBuildCharacterPreview(
             JournalPreviewPlayerFactory.CreateSavedBuildPreview(build, build.ProfileId, build.StageId),
             static () => 0f,
-            1.18f);
+            JournalUiMetrics.SavedBuildPreviewScale);
         characterPreview.Width.Set(118f, 0f);
         characterPreview.Height.Set(152f, 0f);
         characterPreview.HAlign = 0.5f;
@@ -2242,7 +2221,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private static UIElement CreateSharedBuildSection(string title, IReadOnlyList<JournalSavedBuildItemReference> itemReferences)
     {
-        const int itemsPerRow = 8;
+        const int itemsPerRow = JournalUiMetrics.SharedBuildItemsPerRow;
 
         var panel = JournalUiElementFactory.CreatePanel();
         panel.Width.Set(0f, 1f);
@@ -2340,11 +2319,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private void InitializeHeader()
     {
         _closeButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
+            JournalUiTextures.Close,
             JournalUiMetrics.CloseTabWidth,
             JournalUiMetrics.ActionTabHeight,
             () => JournalSystem.HideView(),
-            1.12f);
+            JournalUiMetrics.CloseIconScale);
         _closeButton.Left.Set(-JournalUiMetrics.CloseTabWidth, 1f);
         _closeButton.Top.Set(0f, 0f);
         _root.Append(_closeButton);
@@ -2435,40 +2414,40 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _buildImportButton = JournalUiElementFactory.CreateIconButton(
             TextureAssets.Camera[6],
-            30f,
-            30f,
+            JournalUiMetrics.BuildActionSize,
+            JournalUiMetrics.BuildActionSize,
             () => JournalSystem.ImportSavedBuilds(),
-            0.9f);
+            JournalUiMetrics.BuildToolbarIconScale);
         _buildImportButton.Left.Set(-76f, 1f);
         _buildImportButton.Top.Set(8f, 0f);
         _buildImportButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportTooltip"));
 
         _buildBuilderButton = JournalUiElementFactory.CreateIconButton(
-            CraftingWindowToggleTexturePath,
-            30f,
-            30f,
+            JournalUiTextures.CraftingToggle,
+            JournalUiMetrics.BuildActionSize,
+            JournalUiMetrics.BuildActionSize,
             () => JournalSystem.ShowBuildBuilderPage(),
-            0.9f);
+            JournalUiMetrics.BuildToolbarIconScale);
         _buildBuilderButton.Left.Set(-38f, 1f);
         _buildBuilderButton.Top.Set(8f, 0f);
         _buildBuilderButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildBuilderTab"));
 
         _buildBackButton = JournalUiElementFactory.CreateIconButton(
-            BackButtonTexturePath,
-            30f,
-            30f,
+            JournalUiTextures.Back,
+            JournalUiMetrics.BuildActionSize,
+            JournalUiMetrics.BuildActionSize,
             () => JournalSystem.ShowPresetsTab(),
-            1.65f);
+            JournalUiMetrics.BuildBackIconScale);
         _buildBackButton.Left.Set(-76f, 1f);
         _buildBackButton.Top.Set(8f, 0f);
         _buildBackButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildBackTooltip"));
 
         _buildSaveButton = JournalUiElementFactory.CreateIconButton(
             TextureAssets.Item[ItemID.Book],
-            30f,
-            30f,
+            JournalUiMetrics.BuildActionSize,
+            JournalUiMetrics.BuildActionSize,
             () => JournalSystem.OpenBuildSaveDialog(),
-            0.9f);
+            JournalUiMetrics.BuildToolbarIconScale);
         _buildSaveButton.Left.Set(-38f, 1f);
         _buildSaveButton.Top.Set(8f, 0f);
         _buildSaveButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveTooltip"));
@@ -2553,9 +2532,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sourcePanel.Height.Set(-JournalUiMetrics.ContentBodyBottomInset, 1f);
 
         _sourceClearButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
-            24f,
-            24f,
+            JournalUiTextures.Close,
+            JournalUiMetrics.DialogCloseSize,
+            JournalUiMetrics.DialogCloseSize,
             () => JournalSystem.ClearSelectedItem(),
             1f);
         _sourceClearButton.Left.Set(-30f, 1f);
@@ -2693,17 +2672,17 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void InitializeBuildPickerOverlay()
     {
-        const float filterButtonSize = 34f;
-        const float filterButtonGap = 8f;
-        const float filterButtonLeft = 4f;
+        const float filterButtonSize = JournalUiMetrics.BuildPickerToolbarButtonSize;
+        const float filterButtonGap = JournalUiMetrics.BuildPickerSearchGap;
+        const float filterButtonLeft = JournalUiMetrics.BuildPickerFilterLeft;
         const float sortButtonLeft = -(JournalUiMetrics.BuildPickerInset + filterButtonSize);
-        const float allItemsButtonLeft = sortButtonLeft - BuildPickerModeToggleWidth - 4f;
+        const float allItemsButtonLeft = sortButtonLeft - JournalUiMetrics.BuildPickerModeToggleWidth - JournalUiMetrics.BuildPickerToolbarGap;
 
         _buildPickerOverlay = new JournalDimOverlay(() => JournalSystem.CloseBuildSlotPicker());
 
         _buildPickerPanel = JournalUiElementFactory.CreatePanel();
         _buildPickerPanel.SetPadding(0f);
-        _buildPickerPanel.BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        _buildPickerPanel.BackgroundColor = JournalUiTheme.WindowBackground;
         _buildPickerPanel.BorderColor = JournalUiTheme.RootBorder;
 
         _buildPickerTitle = new UIText(string.Empty, JournalUiMetrics.BuildPickerTitleScale, true)
@@ -2715,37 +2694,37 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerPanel.Append(_buildPickerTitle);
 
         _buildPickerCloseButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
-            24f,
-            24f,
+            JournalUiTextures.Close,
+            JournalUiMetrics.DialogCloseSize,
+            JournalUiMetrics.DialogCloseSize,
             () => JournalSystem.CloseBuildSlotPicker(),
-            1.12f);
+            JournalUiMetrics.CloseIconScale);
         _buildPickerCloseButton.Left.Set(-34f, 1f);
         _buildPickerCloseButton.Top.Set(8f, 0f);
         _buildPickerPanel.Append(_buildPickerCloseButton);
 
         _buildPickerFilterButton = new JournalBuildFilterIconButton(ToggleBuildPickerFilterMenu);
         _buildPickerFilterButton.SetIconAsset(
-            BuildPickerFilterIconTexturePath);
+            JournalUiTextures.BuildFilter);
         _buildPickerFilterButton.Left.Set(filterButtonLeft, 0f);
-        _buildPickerFilterButton.Top.Set(84f, 0f);
+        _buildPickerFilterButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
         _buildPickerFilterButton.Width.Set(filterButtonSize, 0f);
         _buildPickerFilterButton.Height.Set(filterButtonSize, 0f);
         _buildPickerPanel.Append(_buildPickerFilterButton);
 
         _buildPickerAllItemsButton = new JournalBuildItemModeToggle(JournalSystem.ToggleBuildAllItems);
         _buildPickerAllItemsButton.Left.Set(allItemsButtonLeft, 1f);
-        _buildPickerAllItemsButton.Top.Set(84f, 0f);
-        _buildPickerAllItemsButton.Width.Set(BuildPickerModeToggleWidth, 0f);
+        _buildPickerAllItemsButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
+        _buildPickerAllItemsButton.Width.Set(JournalUiMetrics.BuildPickerModeToggleWidth, 0f);
         _buildPickerAllItemsButton.Height.Set(filterButtonSize, 0f);
         _buildPickerAllItemsButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildAllItemsTooltip"));
         _buildPickerPanel.Append(_buildPickerAllItemsButton);
 
         _buildPickerSortButton = new JournalBuildFilterIconButton(ToggleBuildPickerSortMenu);
         _buildPickerSortButton.SetIconAsset(
-            BuildPickerSortIconTexturePath);
+            JournalUiTextures.BuildSort);
         _buildPickerSortButton.Left.Set(sortButtonLeft, 1f);
-        _buildPickerSortButton.Top.Set(84f, 0f);
+        _buildPickerSortButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
         _buildPickerSortButton.Width.Set(filterButtonSize, 0f);
         _buildPickerSortButton.Height.Set(filterButtonSize, 0f);
         _buildPickerPanel.Append(_buildPickerSortButton);
@@ -2753,22 +2732,22 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerFilterMenuPanel = JournalUiElementFactory.CreatePanel();
         _buildPickerFilterMenuPanel.SetPadding(0f);
         _buildPickerFilterMenuPanel.Left.Set(filterButtonLeft, 0f);
-        _buildPickerFilterMenuPanel.Top.Set(122f, 0f);
-        _buildPickerFilterMenuPanel.BackgroundColor = JournalUiTheme.RootBackground * 0.96f;
-        _buildPickerFilterMenuPanel.BorderColor = Color.Transparent;
+        _buildPickerFilterMenuPanel.Top.Set(JournalUiMetrics.BuildPickerMenuTop, 0f);
+        _buildPickerFilterMenuPanel.BackgroundColor = JournalUiTheme.BuildPickerMenu.Background;
+        _buildPickerFilterMenuPanel.BorderColor = JournalUiTheme.BuildPickerMenu.Border;
 
         _buildPickerSortMenuPanel = JournalUiElementFactory.CreatePanel();
         _buildPickerSortMenuPanel.SetPadding(0f);
         _buildPickerSortMenuPanel.Left.Set(sortButtonLeft, 1f);
-        _buildPickerSortMenuPanel.Top.Set(122f, 0f);
-        _buildPickerSortMenuPanel.BackgroundColor = JournalUiTheme.RootBackground * 0.96f;
-        _buildPickerSortMenuPanel.BorderColor = Color.Transparent;
+        _buildPickerSortMenuPanel.Top.Set(JournalUiMetrics.BuildPickerMenuTop, 0f);
+        _buildPickerSortMenuPanel.BackgroundColor = JournalUiTheme.BuildPickerMenu.Background;
+        _buildPickerSortMenuPanel.BorderColor = JournalUiTheme.BuildPickerMenu.Border;
 
         _buildPickerSearchBackground = JournalUiElementFactory.CreatePanel();
         _buildPickerSearchBackground.Left.Set(JournalUiMetrics.BuildPickerInset, 0f);
-        _buildPickerSearchBackground.Top.Set(83f, 0f);
+        _buildPickerSearchBackground.Top.Set(JournalUiMetrics.BuildPickerToolbarTop - 1f, 0f);
         _buildPickerSearchBackground.Width.Set(-(JournalUiMetrics.BuildPickerInset * 2f + filterButtonSize + filterButtonGap), 1f);
-        _buildPickerSearchBackground.Height.Set(34f, 0f);
+        _buildPickerSearchBackground.Height.Set(filterButtonSize, 0f);
         _buildPickerPanel.Append(_buildPickerSearchBackground);
 
         _buildPickerSearchInput = new JournalTextInput(string.Empty);
@@ -2801,10 +2780,10 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _buildSavePanel = JournalUiElementFactory.CreatePanel();
         _buildSavePanel.SetPadding(0f);
-        _buildSavePanel.BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        _buildSavePanel.BackgroundColor = JournalUiTheme.WindowBackground;
         _buildSavePanel.BorderColor = JournalUiTheme.RootBorder;
 
-        _buildSaveTitle = new UIText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveDialogTitle"), 0.58f, true)
+        _buildSaveTitle = new UIText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveDialogTitle"), JournalUiMetrics.BuildSaveTitleScale, true)
         {
             HAlign = 0.5f,
             TextColor = JournalUiTheme.RootTitleText
@@ -2826,9 +2805,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildSaveNameInput.Height.Set(20f, 0f);
         inputBackground.Append(_buildSaveNameInput);
 
-        _buildSaveMessage = new UIText(string.Empty, 0.78f)
+        _buildSaveMessage = new UIText(string.Empty, JournalUiMetrics.BuildSaveMessageScale)
         {
-            TextColor = new Color(224, 146, 146)
+            TextColor = JournalUiTheme.BuildSaveMessage
         };
         _buildSaveMessage.Left.Set(24f, 0f);
         _buildSaveMessage.Top.Set(112f, 0f);
@@ -2838,9 +2817,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildSaveCancelButton = JournalUiElementFactory.CreateTextButton(
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveCancel"),
             0f,
-            32f,
+            JournalUiMetrics.BuildDialogButtonHeight,
             () => JournalSystem.CloseBuildSaveDialog(),
-            0.88f);
+            JournalUiMetrics.BuildDialogButtonScale);
         _buildSaveCancelButton.Left.Set(24f, 0f);
         _buildSaveCancelButton.Top.Set(-50f, 1f);
         _buildSaveCancelButton.Width.Set(-18f, 0.5f);
@@ -2851,9 +2830,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildSaveConfirmButton = JournalUiElementFactory.CreateTextButton(
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveConfirm"),
             0f,
-            32f,
+            JournalUiMetrics.BuildDialogButtonHeight,
             SaveBuildFromDialog,
-            0.88f);
+            JournalUiMetrics.BuildDialogButtonScale);
         _buildSaveConfirmButton.Left.Set(6f, 0.5f);
         _buildSaveConfirmButton.Top.Set(-50f, 1f);
         _buildSaveConfirmButton.Width.Set(-30f, 0.5f);
@@ -2868,25 +2847,25 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _buildExportPanel = JournalUiElementFactory.CreatePanel();
         _buildExportPanel.SetPadding(0f);
-        _buildExportPanel.BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        _buildExportPanel.BackgroundColor = JournalUiTheme.WindowBackground;
         _buildExportPanel.BorderColor = JournalUiTheme.RootBorder;
 
         _buildExportCloseButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
-            24f,
-            24f,
+            JournalUiTextures.Close,
+            JournalUiMetrics.DialogCloseSize,
+            JournalUiMetrics.DialogCloseSize,
             () => JournalSystem.CloseBuildExportDialog(),
-            1.12f);
+            JournalUiMetrics.CloseIconScale);
         _buildExportCloseButton.Left.Set(-30f, 1f);
         _buildExportCloseButton.Top.Set(6f, 0f);
         _buildExportPanel.Append(_buildExportCloseButton);
 
         _buildExportFileButton = JournalUiElementFactory.CreateIconButton(
             TextureAssets.Camera[6],
-            46f,
-            46f,
+            JournalUiMetrics.BuildExportButtonSize,
+            JournalUiMetrics.BuildExportButtonSize,
             () => JournalSystem.ExportSelectedBuildToFile(),
-            0.78f);
+            JournalUiMetrics.BuildExportFileScale);
         _buildExportFileButton.Left.Set(24f, 0f);
         _buildExportFileButton.Top.Set(32f, 0f);
         _buildExportFileButton.EnableSlotChrome(JournalUiTheme.GetDefaultTextButtonStyle());
@@ -2894,10 +2873,10 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _buildExportChatButton = JournalUiElementFactory.CreateIconButton(
             TextureAssets.Chat,
-            46f,
-            46f,
+            JournalUiMetrics.BuildExportButtonSize,
+            JournalUiMetrics.BuildExportButtonSize,
             () => JournalSystem.ExportSelectedBuildToChat(),
-            0.82f);
+            JournalUiMetrics.BuildExportChatScale);
         _buildExportChatButton.Left.Set(86f, 0f);
         _buildExportChatButton.Top.Set(32f, 0f);
         _buildExportChatButton.EnableSlotChrome(JournalUiTheme.GetDefaultTextButtonStyle());
@@ -2910,7 +2889,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _sharedBuildPanel = JournalUiElementFactory.CreatePanel();
         _sharedBuildPanel.SetPadding(0f);
-        _sharedBuildPanel.BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        _sharedBuildPanel.BackgroundColor = JournalUiTheme.WindowBackground;
         _sharedBuildPanel.BorderColor = JournalUiTheme.RootBorder;
 
         _sharedBuildTitle = new UIText(string.Empty, JournalUiMetrics.BuildPickerTitleScale, true)
@@ -2921,7 +2900,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sharedBuildTitle.Top.Set(14f, 0f);
         _sharedBuildPanel.Append(_sharedBuildTitle);
 
-        _sharedBuildMeta = new UIText(string.Empty, 0.72f)
+        _sharedBuildMeta = new UIText(string.Empty, JournalUiMetrics.SharedBuildMetaScale)
         {
             HAlign = 0.5f,
             TextColor = JournalUiTheme.ContentDescriptionText
@@ -2930,11 +2909,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sharedBuildPanel.Append(_sharedBuildMeta);
 
         _sharedBuildCloseIconButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
-            24f,
-            24f,
+            JournalUiTextures.Close,
+            JournalUiMetrics.DialogCloseSize,
+            JournalUiMetrics.DialogCloseSize,
             () => JournalSystem.CloseSharedBuildPreview(),
-            1.12f);
+            JournalUiMetrics.CloseIconScale);
         _sharedBuildCloseIconButton.Left.Set(-34f, 1f);
         _sharedBuildCloseIconButton.Top.Set(8f, 0f);
         _sharedBuildPanel.Append(_sharedBuildCloseIconButton);
@@ -2958,9 +2937,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sharedBuildCloseButton = JournalUiElementFactory.CreateTextButton(
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSaveCancel"),
             0f,
-            32f,
+            JournalUiMetrics.BuildDialogButtonHeight,
             () => JournalSystem.CloseSharedBuildPreview(),
-            0.88f);
+            JournalUiMetrics.BuildDialogButtonScale);
         _sharedBuildCloseButton.Left.Set(24f, 0f);
         _sharedBuildCloseButton.Top.Set(-50f, 1f);
         _sharedBuildCloseButton.Width.Set(-18f, 0.5f);
@@ -2970,9 +2949,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sharedBuildAddButton = JournalUiElementFactory.CreateTextButton(
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSharedAdd"),
             0f,
-            32f,
+            JournalUiMetrics.BuildDialogButtonHeight,
             () => JournalSystem.ImportSharedBuildPreview(),
-            0.88f);
+            JournalUiMetrics.BuildDialogButtonScale);
         _sharedBuildAddButton.Left.Set(6f, 0.5f);
         _sharedBuildAddButton.Top.Set(-50f, 1f);
         _sharedBuildAddButton.Width.Set(-30f, 0.5f);
@@ -3070,21 +3049,27 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         const float widthOffset = -2f * JournalUiMetrics.TopTabsGap / 3f;
 
-        _classButton = JournalUiElementFactory.CreateTextButton(string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight, () => JournalSystem.ShowClassSelection(), 0.92f);
+        _classButton = JournalUiElementFactory.CreateTextButton(
+            string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight,
+            () => JournalSystem.ShowClassSelection(), JournalUiMetrics.TopTabTextScale);
         _classButton.Left.Set(0f, 0f);
         _classButton.Top.Set(JournalUiMetrics.TopTabsButtonTop, 0f);
         _classButton.Width.Set(widthOffset, 1f / 3f);
         _classButton.EnableTopTabFrame();
         _contentTabsPanel.Append(_classButton);
 
-        _overviewTabButton = JournalUiElementFactory.CreateTextButton(string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight, () => JournalSystem.ShowOverviewTab(), 0.92f);
+        _overviewTabButton = JournalUiElementFactory.CreateTextButton(
+            string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight,
+            () => JournalSystem.ShowOverviewTab(), JournalUiMetrics.TopTabTextScale);
         _overviewTabButton.Left.Set(JournalUiMetrics.TopTabsGap / 3f, 1f / 3f);
         _overviewTabButton.Top.Set(JournalUiMetrics.TopTabsButtonTop, 0f);
         _overviewTabButton.Width.Set(widthOffset, 1f / 3f);
         _overviewTabButton.EnableTopTabFrame();
         _contentTabsPanel.Append(_overviewTabButton);
 
-        _presetsTabButton = JournalUiElementFactory.CreateTextButton(string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight, () => JournalSystem.ShowPresetsTab(), 0.92f);
+        _presetsTabButton = JournalUiElementFactory.CreateTextButton(
+            string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight,
+            () => JournalSystem.ShowPresetsTab(), JournalUiMetrics.TopTabTextScale);
         _presetsTabButton.Left.Set(JournalUiMetrics.TopTabsGap * 2f / 3f, 2f / 3f);
         _presetsTabButton.Top.Set(JournalUiMetrics.TopTabsButtonTop, 0f);
         _presetsTabButton.Width.Set(widthOffset, 1f / 3f);

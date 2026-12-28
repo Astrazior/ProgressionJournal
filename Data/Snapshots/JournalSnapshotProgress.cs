@@ -77,17 +77,17 @@ internal sealed class JournalSnapshotProgress : IDisposable
 
             _batch ??= new SpriteBatch(device);
             var center = new Vector2(device.Viewport.Width / 2f, device.Viewport.Height / 2f);
-            device.Clear(new Color(17, 24, 43));
+            device.Clear(JournalUiTheme.ExportBackground);
             _batch.Begin();
-            Utils.DrawBorderString(_batch, title, center - new Vector2(0, 48), Color.LightBlue, 1f, 0.5f);
-            Utils.DrawBorderString(_batch, status, center, Color.White, 1f, 0.5f);
+            Utils.DrawBorderString(_batch, title, center - new Vector2(0, 48), JournalUiTheme.ExportTitle, 1f, 0.5f);
+            Utils.DrawBorderString(_batch, status, center, JournalUiTheme.ExportStatus, 1f, 0.5f);
             if (total > 0)
             {
                 var width = Math.Min(520, device.Viewport.Width * 2 / 3);
                 var bar = new Rectangle((int)center.X - width / 2, (int)center.Y + 46, width, 8);
-                _batch.Draw(TextureAssets.MagicPixel.Value, bar, new Color(49, 63, 89));
+                _batch.Draw(TextureAssets.MagicPixel.Value, bar, JournalUiTheme.ExportTrack);
                 bar.Width = (int)((long)width * completed / total);
-                _batch.Draw(TextureAssets.MagicPixel.Value, bar, Color.LightSkyBlue);
+                _batch.Draw(TextureAssets.MagicPixel.Value, bar, JournalUiTheme.ExportProgress);
             }
 
             _batch.End();

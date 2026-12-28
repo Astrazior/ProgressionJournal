@@ -17,8 +17,6 @@ public sealed class JournalMechanicalBossDivider : UIElement
 
 public sealed class JournalMechanicalBossHelpMarker(string hoverText) : UIElement
 {
-    private const float MarkerTextScale = 0.72f;
-
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
@@ -27,17 +25,17 @@ public sealed class JournalMechanicalBossHelpMarker(string hoverText) : UIElemen
         var hovered = dimensions.ToRectangle().Contains(Main.MouseScreen.ToPoint());
         const string markerText = "?";
         var font = FontAssets.MouseText.Value;
-        var textSize = font.MeasureString(markerText) * MarkerTextScale;
+        var textSize = font.MeasureString(markerText) * JournalUiMetrics.MechanicalBossMarkerTextScale;
         Utils.DrawBorderStringFourWay(
             spriteBatch,
             font,
             markerText,
             dimensions.X + (dimensions.Width - textSize.X) * 0.5f,
             dimensions.Y + (dimensions.Height - textSize.Y) * 0.5f + 2f,
-            hovered ? Color.White : JournalUiTheme.SectionHeaderText,
-            Color.Black * 0.7f,
+            JournalUiTheme.GetHelpMarkerColor(hovered),
+            JournalUiTheme.HeaderOutline,
             Vector2.Zero,
-            MarkerTextScale);
+            JournalUiMetrics.MechanicalBossMarkerTextScale);
 
         if (hovered)
         {

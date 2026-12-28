@@ -1,8 +1,9 @@
-using Microsoft.Xna.Framework;
 using System.Globalization;
+using Microsoft.Xna.Framework;
+
 namespace ProgressionJournal.UI.Visuals.Styles;
 
-public static class JournalUiTheme
+public static partial class JournalUiTheme
 {
     // Switch between InlineRule, AccentTag, and SideRail to compare category treatments in-game.
     public const JournalCategoryHeaderStyle CategoryHeaderStyle = JournalCategoryHeaderStyle.InlineRule;
@@ -19,55 +20,21 @@ public static class JournalUiTheme
     public static readonly Color PresetPanelBackground = new(24, 43, 58);
     public static readonly Color PresetPanelBorder = new(104, 138, 168);
     public static readonly Color PresetPanelText = new(220, 228, 236);
-    public static readonly Color InventoryButtonHoverGlow = new(170, 208, 240);
-    public static readonly Color InventoryButtonActiveGlow = new(165, 214, 124);
-    public static readonly Color InventoryButtonShadow = new(10, 12, 20);
-    public static readonly Color EntryAlternativeMarker = new(162, 214, 255);
-    public static readonly Color EventEntryOutline = new(228, 196, 84);
-    public static readonly Color EventBadgeBackground = new(27, 33, 43, 230);
-    public static readonly Color EventBadgeBorder = new(234, 214, 124);
-    public static readonly Color ItemSlotOuterShadow = new(8, 12, 17);
-    public static readonly Color ItemSlotOuterEdge = new(62, 78, 90);
-    public static readonly Color ItemSlotInnerEdge = new(25, 32, 38);
-    public static readonly Color ItemSlotWell = new(11, 17, 23);
-    public static readonly Color ItemSlotWellHighlight = new(31, 40, 47);
-    public static readonly Color ItemSlotDefaultAccent = new(92, 122, 150);
-    public static readonly Color ItemSlotTopBevel = new(118, 145, 166);
-    public static readonly Color ItemSlotBottomBevel = new(4, 7, 10);
-    public static readonly Color ItemSlotInnerShadow = new(2, 5, 8);
-    public static readonly Color ItemSlotCornerStud = new(126, 151, 172);
-    public static readonly Color ItemSlotMarkerText = new(250, 254, 255);
+
+    internal static readonly Color BuildSuccess = Color.LightGreen;
+    internal static readonly Color BuildError = Color.OrangeRed;
+    internal const string BuildChatPrefixHex = "8FCFFF";
+    internal static readonly Color BuildChatMessage = new(144, 213, 255);
+    internal static readonly Color BuildChatLink = new(255, 231, 132);
+    internal static readonly Color BuildChatOutline = Color.Black * 0.72f;
+
+    internal static readonly Color ExportBackground = new(17, 24, 43);
+    internal static readonly Color ExportTitle = Color.LightBlue;
+    internal static readonly Color ExportStatus = Color.White;
+    internal static readonly Color ExportTrack = new(49, 63, 89);
+    internal static readonly Color ExportProgress = Color.LightSkyBlue;
 
     public static float RootBackgroundOpacity => 0.98f;
-
-    public static JournalButtonStyle GetDefaultTextButtonStyle()
-    {
-        return new JournalButtonStyle(new Color(38, 54, 73), new Color(100, 127, 156), new Color(226, 233, 240));
-    }
-
-    public static JournalButtonStyle GetHeaderButtonStyle(bool danger)
-    {
-        return danger ? new JournalButtonStyle(new Color(52, 39, 44), new Color(98, 76, 84), new Color(234, 224, 228)) : new JournalButtonStyle(new Color(31, 44, 58), new Color(79, 100, 122), new Color(224, 230, 236));
-    }
-
-    public static JournalButtonStyle GetTabButtonStyle(bool active)
-    {
-        return active
-            ? new JournalButtonStyle(new Color(48, 86, 61), Color.Transparent, new Color(236, 242, 247))
-            : new JournalButtonStyle(RootBackground, Color.Transparent, new Color(205, 215, 226));
-    }
-
-    public static JournalButtonStyle GetOverlayActionButtonStyle()
-    {
-        return new JournalButtonStyle(new Color(29, 42, 58), new Color(112, 148, 182), new Color(226, 233, 240));
-    }
-
-    public static JournalButtonStyle GetStageButtonStyle(bool active)
-    {
-        return active
-            ? new JournalButtonStyle(new Color(60, 88, 114), new Color(156, 196, 230), new Color(226, 233, 240))
-            : new JournalButtonStyle(new Color(29, 42, 58), PanelBorder, new Color(226, 233, 240));
-    }
 
     public static JournalPanelStyle GetRecommendationBlockStyle(RecommendationTier tier) => tier switch
     {
@@ -173,7 +140,6 @@ public static class JournalUiTheme
         color = default;
         return false;
     }
-
 }
 
 public readonly record struct JournalButtonStyle(Color Background, Color Border, Color Text);

@@ -12,8 +12,20 @@ Namespaces mirror the folder structure:
 
 ## Styles
 
-- `Styles/JournalUiTheme.cs`: colors and reusable visual palettes.
-- `Styles/JournalUiMetrics.cs`: shared UI dimensions and spacing.
+The `JournalUiTheme` partial class groups colors and state-dependent tints by component.
+Controls pass the current state to the theme and renderers draw the resulting colors.
+
+| File in `Styles/` | What to edit |
+| --- | --- |
+| `JournalUiTheme.cs` | Base colors, recommendations, classes, categories, chat and export progress |
+| `JournalUiTheme.Buttons.cs` | Buttons, tabs, icons, toggles, class cards and hover effects |
+| `JournalUiTheme.Panels.cs` | Panels, sources, headers, input, scrolling, overlays and tooltips |
+| `JournalUiTheme.Slots.cs` | Item slots, stack counts, markers and badges |
+| `JournalUiMetrics.cs` | Dimensions, spacing, text and icon scales, frame corners |
+| `JournalUiTextures.cs` | Texture paths shared by controls and renderers |
+
+Keep asset loading in the drawing code. Use `Color.White` directly for untinted
+textures and `Color.Transparent` to suppress built-in panel drawing.
 
 ## Renderers
 

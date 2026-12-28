@@ -4,6 +4,7 @@ using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.UI;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.CategoryHeader;
 
 namespace ProgressionJournal.UI.Visuals.Elements;
 
@@ -16,10 +17,6 @@ public enum JournalCategoryHeaderStyle
 
 public sealed class JournalCategoryHeader : UIElement
 {
-    private const float TextScale = 0.76f;
-    private const float LeftPadding = 2f;
-    private const float RightPadding = 12f;
-    private const float TextVerticalOffset = 1f;
     private readonly string _title;
     private readonly Color _accentColor;
     private readonly Color _textColor;
@@ -70,6 +67,7 @@ public sealed class JournalCategoryHeader : UIElement
     private void DrawAccentTag(SpriteBatch spriteBatch, Texture2D pixel, DynamicSpriteFont font, CalculatedStyle dimensions, Vector2 titleSize)
     {
         var centerY = dimensions.Y + dimensions.Height * 0.5f;
+        var colors = JournalUiTheme.GetCategoryTag(_accentColor);
         var tagX = dimensions.X + LeftPadding;
         var tagY = centerY - titleSize.Y * 0.5f - 4f;
         var tagWidth = titleSize.X + 18f;
@@ -80,17 +78,18 @@ public sealed class JournalCategoryHeader : UIElement
         var lineEnd = dimensions.X + dimensions.Width - RightPadding;
         var lineY = (int)(centerY + 1f);
 
-        DrawRectangle(spriteBatch, pixel, tagX, tagY, tagWidth, tagHeight, _accentColor * 0.16f);
-        DrawRectangle(spriteBatch, pixel, tagX, tagY, 4f, tagHeight, _accentColor * 0.92f);
-        DrawSegment(spriteBatch, pixel, tagX + 4f, tagX + tagWidth, (int)tagY, 1, _accentColor * 0.56f);
-        DrawSegment(spriteBatch, pixel, tagX + 4f, tagX + tagWidth, (int)(tagY + tagHeight - 1f), 1, _accentColor * 0.32f);
-        DrawSegment(spriteBatch, pixel, lineStart, lineEnd, lineY, 1, _accentColor * 0.34f);
+        DrawRectangle(spriteBatch, pixel, tagX, tagY, tagWidth, tagHeight, colors.Background);
+        DrawRectangle(spriteBatch, pixel, tagX, tagY, 4f, tagHeight, colors.Rail);
+        DrawSegment(spriteBatch, pixel, tagX + 4f, tagX + tagWidth, (int)tagY, 1, colors.Top);
+        DrawSegment(spriteBatch, pixel, tagX + 4f, tagX + tagWidth, (int)(tagY + tagHeight - 1f), 1, colors.Bottom);
+        DrawSegment(spriteBatch, pixel, lineStart, lineEnd, lineY, 1, colors.Rule);
         DrawText(spriteBatch, font, textX, textY);
     }
 
     private void DrawSideRail(SpriteBatch spriteBatch, Texture2D pixel, DynamicSpriteFont font, CalculatedStyle dimensions, Vector2 titleSize)
     {
         var centerY = dimensions.Y + dimensions.Height * 0.5f;
+        var colors = JournalUiTheme.GetCategoryRail(_accentColor);
         var railX = dimensions.X + LeftPadding;
         var railY = dimensions.Y + 2f;
         var railHeight = dimensions.Height - 4f;
@@ -100,9 +99,9 @@ public sealed class JournalCategoryHeader : UIElement
         var underlineY = (int)(centerY + titleSize.Y * 0.5f) + 1;
 
         DrawRectangle(spriteBatch, pixel, railX, railY, 4f, railHeight, _accentColor);
-        DrawRectangle(spriteBatch, pixel, railX, railY, 12f, 1f, _accentColor * 0.48f);
-        DrawRectangle(spriteBatch, pixel, railX, railY + railHeight - 1f, 12f, 1f, _accentColor * 0.28f);
-        DrawSegment(spriteBatch, pixel, textX, underlineEnd, underlineY, 1, _accentColor * 0.34f);
+        DrawRectangle(spriteBatch, pixel, railX, railY, 12f, 1f, colors.Top);
+        DrawRectangle(spriteBatch, pixel, railX, railY + railHeight - 1f, 12f, 1f, colors.Bottom);
+        DrawSegment(spriteBatch, pixel, textX, underlineEnd, underlineY, 1, colors.Rule);
         DrawText(spriteBatch, font, textX, textY);
     }
 
@@ -115,7 +114,7 @@ public sealed class JournalCategoryHeader : UIElement
             x,
             y,
             _textColor,
-            Color.Black * 0.65f,
+            JournalUiTheme.CategoryOutline,
             Vector2.Zero,
             TextScale);
     }

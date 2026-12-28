@@ -44,8 +44,8 @@ public sealed class JournalBuildCandidateSlot : UIElement
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
-        var targetScale = IsMouseHovering && !_disabled ? 1.08f : 1f;
-        _visualScale = MathHelper.Lerp(_visualScale, targetScale, 0.35f);
+        var targetScale = IsMouseHovering && !_disabled ? JournalUiMetrics.BuildCandidateHoverScale : 1f;
+        _visualScale = MathHelper.Lerp(_visualScale, targetScale, JournalUiMetrics.BuildCandidateScaleSpeed);
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)

@@ -9,76 +9,52 @@ namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalBuildActionButton : JournalHoverPanel
 {
-    private const string FavoriteIconTexturePath = "Images/UI/Bestiary/Icon_Rank_Light";
-    private const string ExportIconTexturePath = "Images/UI/IconQuickload";
-    private const float Padding = 2f;
-
     private readonly ButtonKind _kind;
     private readonly Asset<Texture2D>? _iconTexture;
-    private readonly Color _iconColor;
-    private readonly Color _hoverIconColor;
+    private readonly JournalIconStyle _iconStyle;
     private string? _hoverText;
 
     private JournalBuildActionButton(
         ButtonKind kind,
         Action onClick,
-        Color iconColor,
-        Color hoverIconColor)
+        JournalIconStyle iconStyle)
     {
         _kind = kind;
-        var onClick1 = onClick;
-        _iconColor = iconColor;
-        _hoverIconColor = hoverIconColor;
+        _iconStyle = iconStyle;
 
         SetPadding(0f);
-        Width.Set(30f, 0f);
-        Height.Set(30f, 0f);
+        Width.Set(JournalUiMetrics.BuildActionSize, 0f);
+        Height.Set(JournalUiMetrics.BuildActionSize, 0f);
         BackgroundColor = Color.Transparent;
         BorderColor = Color.Transparent;
-        OnLeftClick += (_, _) => onClick1();
+        OnLeftClick += (_, _) => onClick();
 
         _iconTexture = kind switch
         {
-            ButtonKind.Favorite => Main.Assets.Request<Texture2D>(FavoriteIconTexturePath),
-            ButtonKind.Export => Main.Assets.Request<Texture2D>(ExportIconTexturePath),
+            ButtonKind.Favorite => Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryStar),
+            ButtonKind.Export => Main.Assets.Request<Texture2D>(JournalUiTextures.ExportIcon),
             _ => _iconTexture
         };
     }
 
     public static JournalBuildActionButton CreateFavorite(bool active, Action onClick)
     {
-        return new JournalBuildActionButton(
-            ButtonKind.Favorite,
-            onClick,
-            active ? new Color(255, 226, 82) : new Color(164, 176, 188),
-            active ? new Color(255, 242, 142) : new Color(222, 230, 238));
+        return new JournalBuildActionButton(ButtonKind.Favorite, onClick, JournalUiTheme.GetFavoriteStyle(active));
     }
 
     public static JournalBuildActionButton CreateTrash(Action onClick)
     {
-        return new JournalBuildActionButton(
-            ButtonKind.Trash,
-            onClick,
-            new Color(208, 196, 188),
-            new Color(255, 164, 164));
+        return new JournalBuildActionButton(ButtonKind.Trash, onClick, JournalUiTheme.DeleteBuild);
     }
 
     public static JournalBuildActionButton CreateEdit(Action onClick)
     {
-        return new JournalBuildActionButton(
-            ButtonKind.Edit,
-            onClick,
-            Color.White,
-            Color.White);
+        return new JournalBuildActionButton(ButtonKind.Edit, onClick, JournalUiTheme.BuildAction);
     }
 
     public static JournalBuildActionButton CreateExport(Action onClick)
     {
-        return new JournalBuildActionButton(
-            ButtonKind.Export,
-            onClick,
-            Color.White,
-            Color.White);
+        return new JournalBuildActionButton(ButtonKind.Export, onClick, JournalUiTheme.BuildAction);
     }
 
     public void SetHoverText(string hoverText)
@@ -100,18 +76,18 @@ public sealed class JournalBuildActionButton : JournalHoverPanel
     {
         var dimensions = GetDimensions().ToRectangle();
         var texture = GetIconTexture();
-        var availableSize = MathF.Max(1f, MathF.Min(dimensions.Width, dimensions.Height) - Padding * 2f);
+        var availableSize = MathF.Max(1f, MathF.Min(dimensions.Width, dimensions.Height) - JournalUiMetrics.ButtonIconPadding * 2f);
         var scale = MathF.Min(availableSize / texture.Width, availableSize / texture.Height);
         if (IsMouseHovering)
         {
-            scale *= 1.08f;
+            scale *= JournalUiMetrics.BuildActionHoverScale;
         }
 
         spriteBatch.Draw(
             texture,
             dimensions.Center.ToVector2(),
             null,
-            IsMouseHovering ? _hoverIconColor : _iconColor,
+            IsMouseHovering ? _iconStyle.Hover : _iconStyle.Normal,
             0f,
             texture.Size() * 0.5f,
             scale,

@@ -6,13 +6,6 @@ namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalNavigationButtonRenderer
 {
-    private const string TabFrameTexturePath =
-        "ProgressionJournal/Assets/UI/Stages/StageControlFrame";
-    private const string ProfileFrameTexturePath =
-        "ProgressionJournal/Assets/UI/Profiles/ProfileButtonFrame";
-    private const string BackgroundTexturePath =
-        "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
-
     public static void DrawTab(
         SpriteBatch spriteBatch,
         Rectangle bounds,
@@ -22,14 +15,12 @@ internal static class JournalNavigationButtonRenderer
         Draw(
             spriteBatch,
             bounds,
-            style,
-            hovered,
-            TabFrameTexturePath,
-            16,
-            8,
-            4,
-            4,
-            0.78f,
+            JournalUiTheme.GetNavigationStyle(style, hovered, profile: false),
+            JournalUiTextures.StageControlFrame,
+            JournalUiMetrics.TabSourceCornerSize,
+            JournalUiMetrics.TabCornerSize,
+            JournalUiMetrics.TabFaceInset,
+            JournalUiMetrics.TabFaceInset,
             faceAfterFrame: true);
     }
 
@@ -39,59 +30,33 @@ internal static class JournalNavigationButtonRenderer
         JournalButtonStyle style,
         bool hovered)
     {
-        if (style == JournalUiTheme.GetTabButtonStyle(active: true))
-        {
-            style = style with
-            {
-                Background = new Color(74, 138, 86)
-            };
-        }
-        else if (style == JournalUiTheme.GetDefaultTextButtonStyle())
-        {
-            style = style with
-            {
-                Background = new Color(28, 40, 62)
-            };
-        }
-
         Draw(
             spriteBatch,
             bounds,
-            style,
-            hovered,
-            ProfileFrameTexturePath,
-            24,
-            12,
+            JournalUiTheme.GetNavigationStyle(style, hovered, profile: true),
+            JournalUiTextures.ProfileButtonFrame,
+            JournalUiMetrics.ProfileSourceCornerSize,
+            JournalUiMetrics.ProfileCornerSize,
             0,
-            5,
-            0.92f,
+            JournalUiMetrics.ProfileFaceVerticalInset,
             faceAfterFrame: false);
     }
 
     private static void Draw(
         SpriteBatch spriteBatch,
         Rectangle bounds,
-        JournalButtonStyle style,
-        bool hovered,
+        JournalPanelStyle colors,
         string frameTexturePath,
         int sourceCornerSize,
         int destinationCornerSize,
         int faceHorizontalInset,
         int faceVerticalInset,
-        float frameOpacity,
         bool faceAfterFrame)
     {
         if (bounds is not { Width: > 0, Height: > 0 })
         {
             return;
         }
-
-        var faceColor = hovered
-            ? Color.Lerp(style.Background, Color.White, 0.14f)
-            : style.Background;
-        var frameColor = hovered
-            ? Color.White
-            : Color.White * frameOpacity;
 
         if (!faceAfterFrame)
         {
@@ -100,7 +65,7 @@ internal static class JournalNavigationButtonRenderer
                 bounds,
                 faceHorizontalInset,
                 faceVerticalInset,
-                faceColor);
+                colors.Background);
         }
 
         var frameTexture = ModContent.Request<Texture2D>(frameTexturePath).Value;
@@ -110,7 +75,7 @@ internal static class JournalNavigationButtonRenderer
             bounds,
             sourceCornerSize,
             destinationCornerSize,
-            frameColor);
+            colors.Border);
 
         if (faceAfterFrame)
         {
@@ -119,7 +84,7 @@ internal static class JournalNavigationButtonRenderer
                 bounds,
                 faceHorizontalInset,
                 faceVerticalInset,
-                faceColor);
+                colors.Background);
         }
     }
 
@@ -136,7 +101,7 @@ internal static class JournalNavigationButtonRenderer
             return;
         }
 
-        var backgroundTexture = ModContent.Request<Texture2D>(BackgroundTexturePath).Value;
+        var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
         spriteBatch.Draw(backgroundTexture, bounds, faceColor);
     }
 }

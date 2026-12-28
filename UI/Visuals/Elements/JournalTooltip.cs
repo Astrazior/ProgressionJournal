@@ -3,28 +3,12 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.UI.Chat;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.Tooltip;
 
 namespace ProgressionJournal.UI.Visuals.Elements;
 
 internal static class JournalTooltip
 {
-    private const float MaxWidth = 360f;
-    private const float TextScale = 1f;
-    private const int Padding = 10;
-    private const int Offset = 16;
-    private const float ArmorContentWidth = 420f;
-    private const float ArmorTitleScale = 1.08f;
-    private const float ArmorBodyScale = 0.94f;
-    private const float ArmorSectionTitleScale = 0.88f;
-    private const float ArmorDefenseValueScale = 1.18f;
-    private const float ArmorDefenseValueWidth = 84f;
-    private const int ArmorOuterPadding = 14;
-    private const int ArmorSectionGap = 12;
-    private const int ArmorInnerPadding = 10;
-    private const int ArmorEffectIndent = 14;
-    private const int ArmorEffectMarkerSize = 7;
-    private const int ArmorRowGap = 6;
-
     private static string? _pendingText;
     private static ArmorSetTooltipContent? _pendingArmorSet;
 
@@ -108,7 +92,7 @@ internal static class JournalTooltip
         var defenseValueBlock = CreateTextBlock(
             content.TotalDefense.ToString(),
             ArmorDefenseValueWidth,
-            Color.White,
+            JournalUiTheme.TooltipDefenseText,
             ArmorDefenseValueScale);
         var effectsTitleBlock = content.Effects.Length == 0
             ? TextBlock.Empty
@@ -244,7 +228,7 @@ internal static class JournalTooltip
             (int)MathF.Ceiling(cursorY),
             (int)ArmorContentWidth,
             (int)MathF.Ceiling(bonusContentHeight));
-        DrawInsetPanel(spriteBatch, bonusBounds, bonusAccent, 0.12f);
+        DrawInsetPanel(spriteBatch, bonusBounds, bonusAccent, JournalUiTheme.TooltipBonusAccentStrength);
         var bonusX = bonusBounds.X + ArmorInnerPadding;
         var bonusY = (float)(bonusBounds.Y + ArmorInnerPadding);
         DrawTextBlock(
@@ -361,9 +345,8 @@ internal static class JournalTooltip
     {
         DrawTextBlock(spriteBatch, title, position, availableWidth);
 
-        const float ruleGap = 10f;
-        var ruleX = position.X + title.Size.X + ruleGap;
-        var ruleWidth = availableWidth - title.Size.X - ruleGap;
+        var ruleX = position.X + title.Size.X + RuleGap;
+        var ruleWidth = availableWidth - title.Size.X - RuleGap;
         if (ruleWidth <= 0f)
         {
             return;
@@ -373,7 +356,7 @@ internal static class JournalTooltip
             spriteBatch,
             new Rectangle(
                 (int)MathF.Ceiling(ruleX),
-                (int)MathF.Ceiling(position.Y + title.Size.Y * 0.43f),
+                (int)MathF.Ceiling(position.Y + title.Size.Y * RuleHeightFraction),
                 (int)MathF.Floor(ruleWidth),
                 1));
     }

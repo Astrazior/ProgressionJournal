@@ -4,18 +4,12 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.SourceHeader;
 
 namespace ProgressionJournal.UI.Visuals.Elements;
 
 public sealed class JournalSourceSectionHeader : UIElement
 {
-    private const string DividerTexturePath =
-        "ProgressionJournal/Assets/UI/Sources/SourceHeaderDivider";
-    private const int DividerLeftCapWidth = 6;
-    private const int DividerRightCapWidth = 22;
-    private const float IconSize = 30f;
-    private const float TextScale = 0.7f;
-
     private readonly string _title;
     private readonly int _iconItemId;
     private readonly Color _accent;
@@ -55,8 +49,8 @@ public sealed class JournalSourceSectionHeader : UIElement
             _title,
             textX,
             textY,
-            Color.Lerp(JournalUiTheme.RootTitleText, _accent, 0.24f),
-            Color.Black * 0.7f,
+            JournalUiTheme.GetSourceTitleColor(_accent),
+            JournalUiTheme.HeaderOutline,
             Vector2.Zero,
             TextScale);
 
@@ -64,7 +58,7 @@ public sealed class JournalSourceSectionHeader : UIElement
         var lineWidth = Math.Max(0, (int)(bounds.X + bounds.Width - lineX - 5f));
         if (lineWidth > 0)
         {
-            var dividerTexture = ModContent.Request<Texture2D>(DividerTexturePath).Value;
+            var dividerTexture = ModContent.Request<Texture2D>(JournalUiTextures.SourceHeaderDivider).Value;
             DrawDivider(
                 spriteBatch,
                 dividerTexture,
@@ -81,18 +75,18 @@ public sealed class JournalSourceSectionHeader : UIElement
         Texture2D texture,
         Rectangle destination)
     {
-        var leftWidth = Math.Min(DividerLeftCapWidth, destination.Width);
+        var leftWidth = Math.Min(JournalUiMetrics.DividerLeftCapWidth, destination.Width);
         var remainingWidth = Math.Max(0, destination.Width - leftWidth);
-        var rightWidth = Math.Min(DividerRightCapWidth, remainingWidth);
+        var rightWidth = Math.Min(JournalUiMetrics.DividerRightCapWidth, remainingWidth);
         var middleWidth = remainingWidth - rightWidth;
         var sourceMiddleWidth = texture.Width
-                                - DividerLeftCapWidth
-                                - DividerRightCapWidth;
+                                - JournalUiMetrics.DividerLeftCapWidth
+                                - JournalUiMetrics.DividerRightCapWidth;
 
         DrawDividerSlice(
             spriteBatch,
             texture,
-            new Rectangle(0, 0, DividerLeftCapWidth, texture.Height),
+            new Rectangle(0, 0, JournalUiMetrics.DividerLeftCapWidth, texture.Height),
             new Rectangle(
                 destination.X,
                 destination.Y,
@@ -102,7 +96,7 @@ public sealed class JournalSourceSectionHeader : UIElement
             spriteBatch,
             texture,
             new Rectangle(
-                DividerLeftCapWidth,
+                JournalUiMetrics.DividerLeftCapWidth,
                 0,
                 sourceMiddleWidth,
                 texture.Height),
@@ -115,9 +109,9 @@ public sealed class JournalSourceSectionHeader : UIElement
             spriteBatch,
             texture,
             new Rectangle(
-                texture.Width - DividerRightCapWidth,
+                texture.Width - JournalUiMetrics.DividerRightCapWidth,
                 0,
-                DividerRightCapWidth,
+                JournalUiMetrics.DividerRightCapWidth,
                 texture.Height),
             new Rectangle(
                 destination.Right - rightWidth,

@@ -17,7 +17,6 @@ public static class JournalBuildChat
 {
     private static bool _unloaded;
     private const string BuildTagName = "pjb";
-    private const string JournalIconTexturePath = "ProgressionJournal/Assets/UI/JournalButtonIcon";
 
     public static void RegisterTags()
     {
@@ -59,7 +58,7 @@ public static class JournalBuildChat
     {
         if (!JournalBuildStorage.TryReadBuildPayload(payload, out _))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), JournalUiTheme.BuildError);
             return;
         }
 
@@ -68,7 +67,7 @@ public static class JournalBuildChat
         switch (Main.netMode)
         {
             case NetmodeID.SinglePlayer:
-                Main.NewText(message, new Color(144, 213, 255));
+                Main.NewText(message, JournalUiTheme.BuildChatMessage);
                 break;
 
             case NetmodeID.MultiplayerClient:
@@ -90,7 +89,8 @@ public static class JournalBuildChat
 
         return Language.GetTextValue(
             "Mods.ProgressionJournal.UI.BuildSharedChatMessage",
-            buildTag
+            buildTag,
+            JournalUiTheme.BuildChatPrefixHex
         );
     }
 
@@ -138,13 +138,13 @@ public static class JournalBuildChat
         private static Asset<Texture2D>? _journalIconTexture;
 
         private static Asset<Texture2D> JournalIconTexture =>
-            _journalIconTexture ??= ModContent.Request<Texture2D>(JournalIconTexturePath);
+            _journalIconTexture ??= ModContent.Request<Texture2D>(JournalUiTextures.JournalButtonIcon);
 
         private readonly string _label;
         private readonly string _payload;
 
         public BuildSnippet(string text, string payload)
-            : base(text, new Color(255, 231, 132))
+            : base(text, JournalUiTheme.BuildChatLink)
         {
             _label = text;
             _payload = payload;
@@ -167,7 +167,7 @@ public static class JournalBuildChat
             float scale = 1f)
         {
             var font = FontAssets.MouseText.Value;
-            var drawColor = new Color(255, 231, 132);
+            var drawColor = JournalUiTheme.BuildChatLink;
 
             if (_unloaded || ProgressionJournal.Instance is null)
             {
@@ -182,7 +182,7 @@ public static class JournalBuildChat
                         position.X,
                         position.Y,
                         drawColor,
-                        Color.Black * 0.72f,
+                        JournalUiTheme.BuildChatOutline,
                         Vector2.Zero,
                         scale);
                 }
@@ -231,7 +231,7 @@ public static class JournalBuildChat
                 textPosition.X,
                 textPosition.Y,
                 drawColor,
-                Color.Black * 0.72f,
+                JournalUiTheme.BuildChatOutline,
                 Vector2.Zero,
                 scale);
 

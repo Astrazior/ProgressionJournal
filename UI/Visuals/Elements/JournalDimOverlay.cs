@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent;
 using Terraria.UI;
@@ -24,6 +23,6 @@ public sealed class JournalDimOverlay : UIElement
         base.DrawSelf(spriteBatch);
 
         var dimensions = GetDimensions().ToRectangle();
-        spriteBatch.Draw(TextureAssets.MagicPixel.Value, dimensions, new Color(4, 8, 14, 190));
+        spriteBatch.Draw(TextureAssets.MagicPixel.Value, dimensions, JournalUiTheme.DimOverlay);
     }
 }

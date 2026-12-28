@@ -8,11 +8,8 @@ namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalStageButton : JournalHoverPanel
 {
-    private const float IconPadding = 6f;
-    private const float IconOverlap = 10f;
-
     private static readonly Asset<Texture2D> LockedMarkerTexture =
-        Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Icon_Locked");
+        Main.Assets.Request<Texture2D>(JournalUiTextures.LockedStage);
 
     private readonly List<(HeadTextureKind Kind, int Slot)> _headSlots = [];
     private string _tooltipText = string.Empty;
@@ -117,23 +114,23 @@ public sealed class JournalStageButton : JournalHoverPanel
         }
 
         var dimensions = GetInnerDimensions();
-        var maxWidth = Math.Max(0f, dimensions.Width - IconPadding * 2f);
-        var maxHeight = Math.Max(0f, dimensions.Height - IconPadding * 2f);
+        var maxWidth = Math.Max(0f, dimensions.Width - JournalUiMetrics.StageButtonIconPadding * 2f);
+        var maxHeight = Math.Max(0f, dimensions.Height - JournalUiMetrics.StageButtonIconPadding * 2f);
         if (maxWidth <= 0f || maxHeight <= 0f)
         {
             return;
         }
 
-        var slotWidth = (maxWidth + IconOverlap * (_headSlots.Count - 1)) / _headSlots.Count;
+        var slotWidth = (maxWidth + JournalUiMetrics.StageButtonIconOverlap * (_headSlots.Count - 1)) / _headSlots.Count;
         if (slotWidth <= 0f)
         {
             return;
         }
 
-        var totalWidth = slotWidth * _headSlots.Count - IconOverlap * (_headSlots.Count - 1);
+        var totalWidth = slotWidth * _headSlots.Count - JournalUiMetrics.StageButtonIconOverlap * (_headSlots.Count - 1);
         var startX = dimensions.Center().X - totalWidth * 0.5f + slotWidth * 0.5f;
-        var shadowColor = new Color(10, 12, 20) * 0.55f;
-        var iconColor = canHighlight ? Color.White : new Color(235, 240, 245);
+        var shadowColor = JournalUiTheme.IconShadow;
+        var iconColor = JournalUiTheme.GetStageIconColor(canHighlight);
 
         for (var index = 0; index < _headSlots.Count; index++)
         {
@@ -145,9 +142,9 @@ public sealed class JournalStageButton : JournalHoverPanel
             var iconWidth = texture.Width;
             var iconHeight = texture.Height;
             var scale = MathF.Min(slotWidth / iconWidth, maxHeight / iconHeight);
-            scale = MathF.Min(scale, 1.35f);
+            scale = MathF.Min(scale, JournalUiMetrics.StageIconMaxScale);
 
-            var drawPosition = new Vector2(startX + index * (slotWidth - IconOverlap), dimensions.Center().Y - 1f);
+            var drawPosition = new Vector2(startX + index * (slotWidth - JournalUiMetrics.StageButtonIconOverlap), dimensions.Center().Y - 1f);
             var origin = new Vector2(iconWidth * 0.5f, iconHeight * 0.5f);
 
             spriteBatch.Draw(texture, drawPosition + new Vector2(1f, 2f), null, shadowColor, 0f, origin, scale, SpriteEffects.None, 0f);
@@ -181,15 +178,15 @@ public sealed class JournalStageButton : JournalHoverPanel
     {
         var dimensions = GetInnerDimensions();
         var texture = LockedMarkerTexture.Value;
-        var maxWidth = Math.Max(1f, dimensions.Width - IconPadding * 2f);
-        var maxHeight = Math.Max(1f, dimensions.Height - IconPadding * 2f);
+        var maxWidth = Math.Max(1f, dimensions.Width - JournalUiMetrics.StageButtonIconPadding * 2f);
+        var maxHeight = Math.Max(1f, dimensions.Height - JournalUiMetrics.StageButtonIconPadding * 2f);
         var scale = MathF.Min(maxWidth / texture.Width, maxHeight / texture.Height);
-        scale = MathF.Min(scale, 1.1f);
+        scale = MathF.Min(scale, JournalUiMetrics.LockedStageIconMaxScale);
 
         var center = dimensions.Center();
         var position = new Vector2(center.X, center.Y);
         var origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
-        var drawColor = _isInteractable && IsMouseHovering ? Color.White : new Color(235, 240, 245);
+        var drawColor = JournalUiTheme.GetStageIconColor(_isInteractable && IsMouseHovering);
 
         spriteBatch.Draw(texture, position, null, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
     }

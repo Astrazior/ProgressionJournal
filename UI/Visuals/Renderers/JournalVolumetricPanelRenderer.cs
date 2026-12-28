@@ -2,21 +2,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ModLoader;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.VolumetricPanel;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalVolumetricPanelRenderer
 {
-    private const string DefaultFrameTexturePath =
-        "ProgressionJournal/Assets/UI/Panels/VolumetricPanelFrame";
-    private const string BackgroundTexturePath =
-        "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
-    private const int SourceCornerSize = 10;
-    private const int DestinationCornerSize = 10;
-    private const int FrameInset = 4;
-    private const int ShadowOffsetX = 4;
-    private const int ShadowOffsetY = 5;
-
     public static void Draw(
         SpriteBatch spriteBatch,
         Rectangle bounds,
@@ -33,19 +24,11 @@ internal static class JournalVolumetricPanelRenderer
         }
 
         var frameTexture = ModContent.Request<Texture2D>(
-            frameTextureOverridePath ?? DefaultFrameTexturePath).Value;
+            frameTextureOverridePath ?? JournalUiTextures.VolumetricPanelFrame).Value;
         var backgroundTexture = backgroundTextureOverridePath is null
-            ? ModContent.Request<Texture2D>(BackgroundTexturePath).Value
+            ? ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value
             : Main.Assets.Request<Texture2D>(backgroundTextureOverridePath).Value;
-        var stoneBorder = Color.Lerp(border, new Color(92, 88, 82), 0.35f);
-        var stoneBackground = Color.Lerp(background, new Color(54, 52, 49), 0.25f);
-        var opaqueBorder = new Color(border.R, border.G, border.B);
-        var frameTint = preservePalette
-            ? opaqueBorder
-            : Color.Lerp(Color.White, stoneBorder, 0.08f);
-        var backgroundTint = preservePalette
-            ? background
-            : Color.Lerp(stoneBackground, Color.White, 0.055f);
+        var colors = JournalUiTheme.GetPanelTints(background, border, preservePalette);
 
         if (drawShadow)
         {
@@ -57,7 +40,7 @@ internal static class JournalVolumetricPanelRenderer
                 shadowBounds,
                 SourceCornerSize,
                 DestinationCornerSize,
-                JournalUiTheme.ItemSlotOuterShadow * 0.78f);
+                JournalUiTheme.PanelShadow);
         }
 
         var inner = bounds;
@@ -69,7 +52,7 @@ internal static class JournalVolumetricPanelRenderer
                 spriteBatch.Draw(
                     backgroundTexture,
                     inner,
-                    backgroundTint);
+                    colors.Background);
             }
             else
             {
@@ -83,7 +66,7 @@ internal static class JournalVolumetricPanelRenderer
             bounds,
             SourceCornerSize,
             DestinationCornerSize,
-            frameTint);
+            colors.Border);
     }
 
     private static void DrawCroppedBackground(SpriteBatch spriteBatch, Texture2D texture, Rectangle destination)

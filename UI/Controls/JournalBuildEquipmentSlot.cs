@@ -64,9 +64,9 @@ public sealed class JournalBuildEquipmentSlot : UIElement
                     dimensions.X + 8f,
                     dimensions.Y + 13f,
                     JournalUiTheme.RootTitleText,
-                    Color.Black,
+                    JournalUiTheme.TextOutline,
                     Vector2.Zero,
-                    0.72f);
+                    JournalUiMetrics.BuildSlotLabelScale);
             }
         }
         finally

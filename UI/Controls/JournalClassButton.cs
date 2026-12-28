@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
@@ -29,10 +28,10 @@ public sealed class JournalClassButton : JournalHoverPanel
         {
             HAlign = 0.5f
         };
-        _title.Top.Set(JournalUiMetrics.ClassButtonTitleTop + 5f, 0f);
+        _title.Top.Set(JournalUiMetrics.ClassButtonTitleTop + JournalUiMetrics.ClassButtonTitleOffset, 0f);
 
         var previewPlayer = JournalPreviewPlayerFactory.Create(classDefinition);
-        var characterPreview = new UICharacter(previewPlayer, false, false, 1.42f);
+        var characterPreview = new UICharacter(previewPlayer, false, false, JournalUiMetrics.ClassPreviewScale);
         characterPreview.Width.Set(JournalUiMetrics.ClassButtonPreviewWidth, 0f);
         characterPreview.Height.Set(JournalUiMetrics.ClassButtonPreviewHeight, 0f);
         characterPreview.HAlign = 0.5f;
@@ -81,11 +80,10 @@ public sealed class JournalClassButton : JournalHoverPanel
     private void ApplyVisualState()
     {
         var palette = JournalUiTheme.GetClassPalette(_classDefinition);
-        var emphasis = _selected ? 1f : IsMouseHovering ? 0.52f : 0f;
-
-        BackgroundColor = Color.Lerp(palette.Background, palette.Accent * 0.2f, emphasis);
-        BorderColor = Color.Lerp(palette.Border, palette.Accent, _selected ? 0.9f : IsMouseHovering ? 0.55f : 0.18f);
-        _title.TextColor = Color.Lerp(palette.Text * 0.88f, Color.White, _selected ? 0.82f : IsMouseHovering ? 0.35f : 0f);
+        var style = JournalUiTheme.GetClassButtonStyle(palette, _selected, IsMouseHovering);
+        BackgroundColor = style.Background;
+        BorderColor = style.Border;
+        _title.TextColor = style.Text;
     }
 }
 

@@ -117,12 +117,12 @@ public sealed class JournalTextInput : UIElement
         var dimensions = GetDimensions();
         if (CurrentString.Length == 0 && !_focused)
         {
-            Utils.DrawBorderString(spriteBatch, HintText, new Vector2(dimensions.X, dimensions.Y), Color.Gray);
+            Utils.DrawBorderString(spriteBatch, HintText, new Vector2(dimensions.X, dimensions.Y), JournalUiTheme.TextInputHint);
             return;
         }
 
         Main.LocalPlayer.mouseInterface = true;
-        Utils.DrawBorderString(spriteBatch, displayText, new Vector2(dimensions.X, dimensions.Y), Color.White);
+        Utils.DrawBorderString(spriteBatch, displayText, new Vector2(dimensions.X, dimensions.Y), JournalUiTheme.TextInputValue);
     }
 
     private static bool JustPressed(Keys key)

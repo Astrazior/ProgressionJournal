@@ -3,16 +3,12 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.IconTextButton;
 
 namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalIconTextButton : JournalHoverPanel
 {
-    private const float IconPaddingLeft = 10f;
-    private const float IconSize = 20f;
-    private const float TextLeft = 36f;
-    private const float TextRight = 10f;
-
     private Asset<Texture2D> _iconTexture;
     private Rectangle? _iconSourceRectangle;
     private readonly UIText _label;
@@ -65,15 +61,10 @@ public sealed class JournalIconTextButton : JournalHoverPanel
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        BackgroundColor = IsMouseHovering
-            ? Color.Lerp(_style.Background, Color.White, 0.14f)
-            : _style.Background;
-        BorderColor = IsMouseHovering
-            ? Color.Lerp(_style.Border, Color.White, 0.28f)
-            : _style.Border;
-        _label.TextColor = IsMouseHovering
-            ? Color.Lerp(_style.Text, Color.White, 0.18f)
-            : _style.Text;
+        var style = JournalUiTheme.GetButtonState(_style, IsMouseHovering);
+        BackgroundColor = style.Background;
+        BorderColor = style.Border;
+        _label.TextColor = style.Text;
 
         if (_useProfileFrame)
         {
@@ -94,7 +85,7 @@ public sealed class JournalIconTextButton : JournalHoverPanel
         var sourceHeight = _iconSourceRectangle?.Height ?? texture.Height;
         var scale = MathF.Min(IconSize / sourceWidth, IconSize / sourceHeight);
         var iconCenter = new Vector2(dimensions.X + IconPaddingLeft + IconSize * 0.5f, dimensions.Center.Y);
-        var drawColor = IsMouseHovering ? Color.White : Color.White * 0.95f;
+        var drawColor = IsMouseHovering ? JournalUiTheme.IconHoverTint : JournalUiTheme.IconTint;
 
         spriteBatch.Draw(
             texture,

@@ -730,11 +730,11 @@ public sealed class JournalSystem : ModSystem
 
         if (JournalBuildStorage.ExportBuild(build, exportPath))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExported", Path.GetFileName(exportPath)), Color.LightGreen);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExported", Path.GetFileName(exportPath)), JournalUiTheme.BuildSuccess);
             return;
         }
 
-        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), Color.OrangeRed);
+        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), JournalUiTheme.BuildError);
     }
 
     public void ExportSelectedBuildToChat()
@@ -750,7 +750,7 @@ public sealed class JournalSystem : ModSystem
 
         if (!JournalBuildStorage.TryExportBuildPayload(build, out var payload))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildExportFailed"), JournalUiTheme.BuildError);
             return;
         }
 
@@ -766,11 +766,11 @@ public sealed class JournalSystem : ModSystem
 
         if (!JournalBuildStorage.ImportBuild(importPath, out var importedName))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), JournalUiTheme.BuildError);
             return;
         }
 
-        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImported", importedName), Color.LightGreen);
+        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImported", importedName), JournalUiTheme.BuildSuccess);
         RefreshView();
     }
 
@@ -778,7 +778,7 @@ public sealed class JournalSystem : ModSystem
     {
         if (!JournalBuildStorage.TryReadBuildPayload(payload, out var build))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSharedInvalid"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildSharedInvalid"), JournalUiTheme.BuildError);
             return;
         }
 
@@ -791,7 +791,7 @@ public sealed class JournalSystem : ModSystem
 
         if (!JournalProfileRegistry.Select(build.ProfileId))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), JournalUiTheme.BuildError);
             return;
         }
 
@@ -828,11 +828,11 @@ public sealed class JournalSystem : ModSystem
 
         if (!JournalBuildStorage.ImportBuild(build, out var importedName))
         {
-            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), Color.OrangeRed);
+            Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImportFailed"), JournalUiTheme.BuildError);
             return;
         }
 
-        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImported", importedName), Color.LightGreen);
+        Main.NewText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildImported", importedName), JournalUiTheme.BuildSuccess);
         SharedBuildPreview = null;
         RefreshView();
     }
@@ -932,7 +932,7 @@ public sealed class JournalSystem : ModSystem
 
     private static bool ShouldDrawJournalButton => !Main.gameMenu && Main.playerInventory;
 
-    private IReadOnlyList<string> GetAvailableStageOrder()
+    private string[] GetAvailableStageOrder()
     {
         return ProgressionModeEnabled
             ? JournalProfileRegistry.Active.Stages.Where(IsStageAvailable).Select(static value => value.Id).ToArray()
@@ -1040,7 +1040,7 @@ public sealed class JournalSystem : ModSystem
 
         foreach (var stage in JournalProfileRegistry.Active.Stages)
         {
-            if (JournalProfileUnlockRegistry.IsUnlocked(stage, out _))
+            if (JournalProfileUnlockRegistry.IsUnlocked(stage, out var _))
             {
                 current = stage.Id;
             }

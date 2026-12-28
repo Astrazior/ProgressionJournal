@@ -10,9 +10,7 @@ namespace ProgressionJournal.UI.Utilities;
 
 public static class JournalProfileIconResolver
 {
-    private const string AchievementsTexturePath = "Images/UI/Achievements";
     private const string VanillaAchievementId = "PURIFY_ENTIRE_WORLD";
-    private const int AchievementIconSize = 64;
 
     private static readonly Dictionary<string, JournalProfileIcon> Icons = new(StringComparer.OrdinalIgnoreCase);
     private static Asset<Texture2D>? _achievements;
@@ -20,7 +18,7 @@ public static class JournalProfileIconResolver
     internal static void Prepare(IReadOnlyList<JournalProfile> profiles)
     {
         Clear();
-        _achievements = Main.Assets.Request<Texture2D>(AchievementsTexturePath, AssetRequestMode.AsyncLoad);
+        _achievements = Main.Assets.Request<Texture2D>(JournalUiTextures.Achievements, AssetRequestMode.AsyncLoad);
         foreach (var profile in profiles)
         {
             if (profile.Id != JournalProfileIds.Vanilla)
@@ -44,16 +42,16 @@ public static class JournalProfileIconResolver
             var iconIndex = Main.Achievements.GetIconIndex(VanillaAchievementId);
             if (iconIndex >= 0)
             {
-                var columns = texture.Value.Width / AchievementIconSize;
+                var columns = texture.Value.Width / JournalUiMetrics.AchievementIconSize;
                 if (columns > 0)
                 {
                     return new JournalProfileIcon(
                         texture,
                         new Rectangle(
-                            iconIndex % columns * AchievementIconSize,
-                            iconIndex / columns * AchievementIconSize,
-                            AchievementIconSize,
-                            AchievementIconSize));
+                            iconIndex % columns * JournalUiMetrics.AchievementIconSize,
+                            iconIndex / columns * JournalUiMetrics.AchievementIconSize,
+                            JournalUiMetrics.AchievementIconSize,
+                            JournalUiMetrics.AchievementIconSize));
                 }
             }
         }

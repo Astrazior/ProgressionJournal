@@ -10,9 +10,9 @@ namespace ProgressionJournal.UI.Controls;
 public sealed class JournalScrollbar : UIScrollbar
 {
     private static readonly Asset<Texture2D> TrackTexture =
-        Main.Assets.Request<Texture2D>("Images/UI/Scrollbar");
+        Main.Assets.Request<Texture2D>(JournalUiTextures.Scrollbar);
     private static readonly Asset<Texture2D> HandleTexture =
-        Main.Assets.Request<Texture2D>("Images/UI/ScrollbarInner");
+        Main.Assets.Request<Texture2D>(JournalUiTextures.ScrollbarInner);
 
     private bool _isDragging;
     private float _dragYOffset;
@@ -65,14 +65,12 @@ public sealed class JournalScrollbar : UIScrollbar
             spriteBatch,
             TrackTexture.Value,
             bounds,
-            new Color(72, 78, 86));
+            JournalUiTheme.ScrollbarTrack);
         DrawBar(
             spriteBatch,
             HandleTexture.Value,
             handle,
-            handleHovered || _isDragging
-                ? Color.White
-                : Color.White * 0.85f);
+            JournalUiTheme.GetScrollbarHandleColor(handleHovered || _isDragging));
     }
 
     private Rectangle GetHandleRectangle()

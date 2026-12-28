@@ -4,33 +4,22 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.BuildItemModeToggle;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalBuildItemModeToggleRenderer
 {
-    private const string ProfileBookTexturePath =
-        "ProgressionJournal/Assets/UI/JournalButtonIcon";
-    private const int OuterInset = 1;
-    private const int ContentInset = 6;
-    private const int IconGap = 4;
-
     public static void Draw(
         SpriteBatch spriteBatch,
         Rectangle bounds,
         bool allItemsEnabled,
         bool hovered)
     {
-        var outerBackground = hovered
-            ? Color.Lerp(JournalUiTheme.PanelBackground, Color.White, 0.08f)
-            : JournalUiTheme.PanelBackground;
-        var outerBorder = hovered
-            ? Color.Lerp(JournalUiTheme.PanelBorder, Color.White, 0.18f)
-            : JournalUiTheme.PanelBorder;
-
+        var panel = JournalUiTheme.GetBuildModePanelStyle(hovered);
         var outer = bounds;
         outer.Inflate(-OuterInset, -OuterInset);
-        JournalVolumetricPanelRenderer.Draw(spriteBatch, outer, outerBackground, outerBorder);
+        JournalVolumetricPanelRenderer.Draw(spriteBatch, outer, panel.Background, panel.Border);
 
         var content = outer;
         content.Inflate(-ContentInset, -ContentInset);
@@ -42,24 +31,20 @@ internal static class JournalBuildItemModeToggleRenderer
             iconWidth,
             content.Height);
 
-        var inactiveColor = JournalUiTheme.RootTitleText * 0.26f;
-        var activeColor = hovered
-            ? Color.Lerp(Color.White, new Color(180, 214, 238), 0.18f)
-            : Color.White;
-        var bookTexture = ModContent.Request<Texture2D>(ProfileBookTexturePath).Value;
+        var bookTexture = ModContent.Request<Texture2D>(JournalUiTextures.JournalButtonIcon).Value;
 
         DrawTextureIcon(
             spriteBatch,
             leftIconBounds,
             bookTexture,
             bookTexture.Frame(),
-            allItemsEnabled ? inactiveColor : activeColor,
+            JournalUiTheme.GetBuildModeIconColor(!allItemsEnabled, hovered),
             1f);
         DrawItemIcon(
             spriteBatch,
             rightIconBounds,
             ItemID.Chest,
-            allItemsEnabled ? activeColor : inactiveColor,
+            JournalUiTheme.GetBuildModeIconColor(allItemsEnabled, hovered),
             1f);
     }
 

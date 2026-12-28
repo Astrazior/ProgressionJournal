@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.ItemSlot;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
@@ -25,12 +26,6 @@ public readonly record struct JournalSlotMarker(
 
 public static class JournalItemSlotRenderer
 {
-    private const string ItemSlotTexturePath =
-        "ProgressionJournal/Assets/UI/Slots/ItemSlot";
-    private const float ItemSizeLimit = 32f;
-    private const int SourceCornerSize = 16;
-    private const int DestinationCornerSize = 10;
-
     public static void Draw(
         SpriteBatch spriteBatch,
         Item item,
@@ -41,13 +36,13 @@ public static class JournalItemSlotRenderer
         float scale = 1f,
         bool emphasizeOuterAccent = false,
         JournalSlotMarker? marker = null,
-        float accentStrength = 0.08f)
+        float accentStrength = JournalUiTheme.ItemSlotAccentStrength)
     {
         DrawBackground(spriteBatch, rectangle, accent, hovered, disabled, emphasizeOuterAccent, accentStrength);
 
         if (!item.IsAir)
         {
-            var itemColor = disabled ? Color.White * 0.42f : Color.White;
+            var itemStyle = JournalUiTheme.GetSlotItemStyle(disabled);
 
             ItemSlot.DrawItemIcon(
                 item,
@@ -56,7 +51,7 @@ public static class JournalItemSlotRenderer
                 rectangle.Center.ToVector2(),
                 scale,
                 ItemSizeLimit,
-                itemColor);
+                itemStyle.Icon);
 
             if (item.stack > 1)
             {
@@ -66,10 +61,10 @@ public static class JournalItemSlotRenderer
                     item.stack.ToString(),
                     rectangle.X + 10f,
                     rectangle.Y + 26f,
-                    itemColor,
-                    Color.Black * (disabled ? 0.42f : 1f),
+                    itemStyle.Icon,
+                    itemStyle.Outline,
                     Vector2.Zero,
-                    0.8f);
+                    JournalUiMetrics.ItemStackScale);
             }
         }
 
@@ -86,26 +81,17 @@ public static class JournalItemSlotRenderer
         bool hovered = false,
         bool disabled = false,
         bool emphasizeOuterAccent = false,
-        float accentStrength = 0.08f)
+        float accentStrength = JournalUiTheme.ItemSlotAccentStrength)
     {
-        var texture = ModContent.Request<Texture2D>(ItemSlotTexturePath).Value;
-        var tintStrength = emphasizeOuterAccent
-            ? 0.42f
-            : MathHelper.Clamp(accentStrength * 0.9f, 0.06f, 0.30f);
-        var tint = Color.Lerp(Color.White, accent, tintStrength);
-
-        if (hovered)
-        {
-            tint = Color.Lerp(tint, Color.White, 0.14f);
-        }
-
+        var texture = ModContent.Request<Texture2D>(JournalUiTextures.ItemSlot).Value;
+        var tint = JournalUiTheme.GetSlotTint(accent, hovered, disabled, emphasizeOuterAccent, accentStrength);
         JournalNineSliceRenderer.Draw(
             spriteBatch,
             texture,
             rectangle,
             SourceCornerSize,
             DestinationCornerSize,
-            disabled ? tint * 0.55f : tint);
+            tint);
     }
 
     private static void DrawMarker(
@@ -114,21 +100,21 @@ public static class JournalItemSlotRenderer
         JournalSlotMarker marker,
         bool disabled)
     {
-        var color = disabled ? marker.Color * 0.45f : marker.Color;
-
         if (marker.Placement == JournalSlotMarkerPlacement.LeftRail)
         {
+            var style = JournalUiTheme.GetMarkerRailStyle(marker.Color, disabled);
             var rail = new Rectangle(slot.X + 3, slot.Y + 8, 3, slot.Height - 16);
-            DrawChamferedRectangle(spriteBatch, rail, 1, Color.Lerp(color, Color.Black, 0.25f));
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(rail.X, rail.Y + 1, 1, rail.Height - 2), Lighten(color, 0.25f));
+            DrawChamferedRectangle(spriteBatch, rail, 1, style.Background);
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(rail.X, rail.Y + 1, 1, rail.Height - 2), style.Highlight);
             return;
         }
 
         if (marker.Placement == JournalSlotMarkerPlacement.BottomRail)
         {
+            var style = JournalUiTheme.GetMarkerRailStyle(marker.Color, disabled);
             var rail = new Rectangle(slot.X + 8, slot.Bottom - 5, slot.Width - 16, 3);
-            DrawChamferedRectangle(spriteBatch, rail, 1, Color.Lerp(color, Color.Black, 0.25f));
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(rail.X + 1, rail.Y, rail.Width - 2, 1), Lighten(color, 0.25f));
+            DrawChamferedRectangle(spriteBatch, rail, 1, style.Background);
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(rail.X + 1, rail.Y, rail.Width - 2, 1), style.Highlight);
             return;
         }
 
@@ -136,7 +122,7 @@ public static class JournalItemSlotRenderer
         var drawText = marker.DrawText && !string.IsNullOrWhiteSpace(text);
 
         var font = FontAssets.ItemStack.Value;
-        var textScale = text.Length <= 1 ? 0.66f : 0.54f;
+        var textScale = text.Length <= 1 ? JournalUiMetrics.ShortMarkerScale : JournalUiMetrics.LongMarkerScale;
         var textSize = drawText ? font.MeasureString(text) * textScale : Vector2.Zero;
 
         var badgeWidth = drawText
@@ -145,29 +131,28 @@ public static class JournalItemSlotRenderer
 
         badgeWidth = Math.Min(badgeWidth, Math.Max(10, slot.Width - 8));
 
-        const int badgeHeight = 13;
-
         var badge = marker.Placement switch
         {
-            JournalSlotMarkerPlacement.TopLeft => new Rectangle(slot.X + 3, slot.Y + 3, badgeWidth, badgeHeight),
-            JournalSlotMarkerPlacement.BottomRight => new Rectangle(slot.Right - badgeWidth - 3, slot.Bottom - badgeHeight - 3, badgeWidth, badgeHeight),
-            JournalSlotMarkerPlacement.BottomLeft => new Rectangle(slot.X + 3, slot.Bottom - badgeHeight - 3, badgeWidth, badgeHeight),
-            _ => new Rectangle(slot.Right - badgeWidth - 3, slot.Y + 3, badgeWidth, badgeHeight)
+            JournalSlotMarkerPlacement.TopLeft => new Rectangle(slot.X + 3, slot.Y + 3, badgeWidth, BadgeHeight),
+            JournalSlotMarkerPlacement.BottomRight => new Rectangle(slot.Right - badgeWidth - 3, slot.Bottom - BadgeHeight - 3, badgeWidth, BadgeHeight),
+            JournalSlotMarkerPlacement.BottomLeft => new Rectangle(slot.X + 3, slot.Bottom - BadgeHeight - 3, badgeWidth, BadgeHeight),
+            _ => new Rectangle(slot.Right - badgeWidth - 3, slot.Y + 3, badgeWidth, BadgeHeight)
         };
 
+        var colors = JournalUiTheme.GetMarkerBadgeStyle(marker.Color, disabled);
         var shadow = badge;
         shadow.Offset(1, 1);
 
-        DrawChamferedRectangle(spriteBatch, shadow, 2, Color.Black * (disabled ? 0.30f : 0.50f));
-        DrawChamferedRectangle(spriteBatch, badge, 2, Color.Lerp(color, Color.Black, 0.22f));
-        DrawBevel(spriteBatch, badge, 2, Lighten(color, 0.24f), Color.Lerp(color, Color.Black, 0.50f));
+        DrawChamferedRectangle(spriteBatch, shadow, 2, colors.Shadow);
+        DrawChamferedRectangle(spriteBatch, badge, 2, colors.Background);
+        DrawBevel(spriteBatch, badge, 2, colors.Top, colors.Bottom);
 
         var inner = badge;
         inner.Inflate(-2, -2);
 
         if (inner is { Width: > 0, Height: > 0 })
         {
-            DrawChamferedRectangle(spriteBatch, inner, 1, color * (disabled ? 0.28f : 0.48f));
+            DrawChamferedRectangle(spriteBatch, inner, 1, colors.Fill);
         }
 
         if (!drawText)
@@ -185,8 +170,8 @@ public static class JournalItemSlotRenderer
             text,
             textPosition.X,
             textPosition.Y,
-            Color.White * (disabled ? 0.60f : 1f),
-            Color.Black * (disabled ? 0.48f : 0.95f),
+            colors.Text,
+            colors.Outline,
             Vector2.Zero,
             textScale);
     }
@@ -222,11 +207,11 @@ public static class JournalItemSlotRenderer
             spriteBatch.Draw(pixel, new Rectangle(rectangle.X + cornerCut - i - 1, rectangle.Y + i, 1, 1), topLeft);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.X + i, rectangle.Y + cornerCut - i - 1, 1, 1), topLeft);
 
-            spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - cornerCut + i, rectangle.Y + i, 1, 1), topLeft * 0.70f);
+            spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - cornerCut + i, rectangle.Y + i, 1, 1), topLeft * JournalUiTheme.MarkerCornerOpacity);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - i - 1, rectangle.Y + cornerCut - i - 1, 1, 1), bottomRight);
 
             spriteBatch.Draw(pixel, new Rectangle(rectangle.X + i, rectangle.Bottom - cornerCut + i, 1, 1), bottomRight);
-            spriteBatch.Draw(pixel, new Rectangle(rectangle.X + cornerCut - i - 1, rectangle.Bottom - i - 1, 1, 1), bottomRight * 0.70f);
+            spriteBatch.Draw(pixel, new Rectangle(rectangle.X + cornerCut - i - 1, rectangle.Bottom - i - 1, 1, 1), bottomRight * JournalUiTheme.MarkerCornerOpacity);
 
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - cornerCut + i, rectangle.Bottom - i - 1, 1, 1), bottomRight);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - i - 1, rectangle.Bottom - cornerCut + i, 1, 1), bottomRight);
@@ -272,10 +257,5 @@ public static class JournalItemSlotRenderer
             spriteBatch.Draw(pixel, new Rectangle(rectangle.X + inset, rectangle.Y + row, width, 1), color);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.X + inset, rectangle.Bottom - row - 1, width, 1), color);
         }
-    }
-
-    private static Color Lighten(Color color, float amount)
-    {
-        return Color.Lerp(color, Color.White, amount);
     }
 }

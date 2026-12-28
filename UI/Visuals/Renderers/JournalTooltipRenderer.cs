@@ -1,29 +1,18 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.ModLoader;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.Tooltip;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalTooltipRenderer
 {
-    private const string FrameTexturePath =
-        "ProgressionJournal/Assets/UI/Tooltips/TooltipFrame";
-    private const string MarkerTexturePath =
-        "ProgressionJournal/Assets/UI/Tooltips/TooltipMarker";
-    private const string DividerTexturePath =
-        "ProgressionJournal/Assets/UI/Sources/SourceHeaderDivider";
-    private const int TextureSize = 64;
-    private const int SourceCornerSize = 12;
-    private const int DestinationCornerSize = 12;
-    private const int DividerLeftCapWidth = 6;
-    private const int DividerRightCapWidth = 22;
-
     public static void DrawPanel(
         SpriteBatch spriteBatch,
         Rectangle bounds,
         Color accent,
         bool drawShadow = true,
-        float accentStrength = 0.10f)
+        float accentStrength = JournalUiTheme.TooltipAccentStrength)
     {
         if (bounds is not { Width: > 0, Height: > 0 })
         {
@@ -34,13 +23,13 @@ internal static class JournalTooltipRenderer
         {
             var shadowBounds = bounds;
             shadowBounds.Offset(5, 6);
-            DrawNineSlice(spriteBatch, shadowBounds, Color.Black * 0.48f);
+            DrawNineSlice(spriteBatch, shadowBounds, JournalUiTheme.TooltipShadow);
         }
 
         DrawNineSlice(
             spriteBatch,
             bounds,
-            Color.Lerp(Color.White, accent, accentStrength));
+            JournalUiTheme.GetTooltipTint(accent, accentStrength));
     }
 
     public static void DrawRule(
@@ -52,23 +41,23 @@ internal static class JournalTooltipRenderer
             return;
         }
 
-        var texture = ModContent.Request<Texture2D>(DividerTexturePath).Value;
+        var texture = ModContent.Request<Texture2D>(JournalUiTextures.SourceHeaderDivider).Value;
         var destination = new Rectangle(
             bounds.X,
             bounds.Center.Y - texture.Height / 2,
             bounds.Width,
             texture.Height);
-        var leftWidth = Math.Min(DividerLeftCapWidth, destination.Width);
+        var leftWidth = Math.Min(JournalUiMetrics.DividerLeftCapWidth, destination.Width);
         var remainingWidth = Math.Max(0, destination.Width - leftWidth);
-        var rightWidth = Math.Min(DividerRightCapWidth, remainingWidth);
+        var rightWidth = Math.Min(JournalUiMetrics.DividerRightCapWidth, remainingWidth);
         var middleWidth = remainingWidth - rightWidth;
         var sourceMiddleWidth =
-            texture.Width - DividerLeftCapWidth - DividerRightCapWidth;
+            texture.Width - JournalUiMetrics.DividerLeftCapWidth - JournalUiMetrics.DividerRightCapWidth;
 
         DrawSlice(
             spriteBatch,
             texture,
-            new Rectangle(0, 0, DividerLeftCapWidth, texture.Height),
+            new Rectangle(0, 0, JournalUiMetrics.DividerLeftCapWidth, texture.Height),
             new Rectangle(
                 destination.X,
                 destination.Y,
@@ -79,7 +68,7 @@ internal static class JournalTooltipRenderer
             spriteBatch,
             texture,
             new Rectangle(
-                DividerLeftCapWidth,
+                JournalUiMetrics.DividerLeftCapWidth,
                 0,
                 sourceMiddleWidth,
                 texture.Height),
@@ -93,9 +82,9 @@ internal static class JournalTooltipRenderer
             spriteBatch,
             texture,
             new Rectangle(
-                texture.Width - DividerRightCapWidth,
+                texture.Width - JournalUiMetrics.DividerRightCapWidth,
                 0,
-                DividerRightCapWidth,
+                JournalUiMetrics.DividerRightCapWidth,
                 texture.Height),
             new Rectangle(
                 destination.Right - rightWidth,
@@ -115,14 +104,14 @@ internal static class JournalTooltipRenderer
         }
 
         spriteBatch.Draw(
-            ModContent.Request<Texture2D>(MarkerTexturePath).Value,
+            ModContent.Request<Texture2D>(JournalUiTextures.TooltipMarker).Value,
             bounds,
             Color.White);
     }
 
     private static Texture2D GetFrameTexture()
     {
-        return ModContent.Request<Texture2D>(FrameTexturePath).Value;
+        return ModContent.Request<Texture2D>(JournalUiTextures.TooltipFrame).Value;
     }
 
     private static void DrawNineSlice(

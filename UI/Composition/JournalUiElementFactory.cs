@@ -9,11 +9,6 @@ namespace ProgressionJournal.UI.Composition;
 
 public static class JournalUiElementFactory
 {
-    private const string CloseIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/Close";
-    private const string BackIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/Back";
-
     public static UIPanel CreatePanel(bool preservePalette = false)
     {
         var panel = new JournalVolumetricPanel
@@ -26,7 +21,7 @@ public static class JournalUiElementFactory
         return panel;
     }
 
-    public static JournalTextButton CreateTextButton(string text, float width, float height, Action onClick, float textScale = 0.48f)
+    public static JournalTextButton CreateTextButton(string text, float width, float height, Action onClick, float textScale = JournalUiMetrics.TextButtonScale)
     {
         var button = new JournalTextButton(text, textScale, onClick);
         button.Width.Set(width, 0f);
@@ -40,13 +35,13 @@ public static class JournalUiElementFactory
             ? ModContent.Request<Texture2D>(texturePath)
             : Main.Assets.Request<Texture2D>(texturePath);
         var button = new JournalIconButton(texture, iconScale, onClick, iconRotation);
-        if (string.Equals(texturePath, CloseIconTexturePath, StringComparison.Ordinal))
+        if (string.Equals(texturePath, JournalUiTextures.Close, StringComparison.Ordinal))
         {
             button.EnableCloseStyle();
         }
-        else if (string.Equals(texturePath, BackIconTexturePath, StringComparison.Ordinal))
+        else if (string.Equals(texturePath, JournalUiTextures.Back, StringComparison.Ordinal))
         {
-            button.EnableFlatGlyphStyle(new Color(154, 204, 240));
+            button.EnableFlatGlyphStyle(JournalUiTheme.BackIconHover);
         }
 
         button.Width.Set(width, 0f);
@@ -68,7 +63,7 @@ public static class JournalUiElementFactory
         float width,
         float height,
         Action onClick,
-        float textScale = 0.4f,
+        float textScale = JournalUiMetrics.IconTextButtonScale,
         Rectangle? sourceRectangle = null)
     {
         var button = new JournalIconTextButton(texture, text, textScale, onClick, sourceRectangle);
@@ -86,7 +81,7 @@ public static class JournalUiElementFactory
 
     public static UIText CreateSectionHeader(string text)
     {
-        var header = new UIText(text, 0.56f, true);
+        var header = new UIText(text, JournalUiMetrics.SectionHeaderScale, true);
         header.Height.Set(22f, 0f);
         header.VAlign = 0.5f;
         header.TextColor = JournalUiTheme.SectionHeaderText;

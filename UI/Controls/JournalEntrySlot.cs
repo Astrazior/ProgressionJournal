@@ -13,14 +13,6 @@ namespace ProgressionJournal.UI.Controls;
 public sealed class JournalEntrySlot : UIElement
 {
     private const int AlternativeCycleTicks = 90;
-    private const string BestiaryFilterIconTexturePath = "Images/UI/Bestiary/Icon_Tags_Shadow";
-    private const string BestiarySupportIconTexturePath = "Images/UI/Bestiary/Icon_Rank_Light";
-    private const int BestiaryFilterIconColumns = 16;
-    private const int BestiaryFilterIconRows = 5;
-    private const int EventBadgeSize = 18;
-    private const int EventBadgePadding = 2;
-    private const int SupportIconSize = 12;
-    private const int SupportIconPadding = 3;
 
     private readonly JournalItemGroup[] _sourceGroups;
     private readonly Item[][] _itemGroups;
@@ -233,7 +225,7 @@ public sealed class JournalEntrySlot : UIElement
             accent,
             rectangle.Contains(Main.MouseScreen.ToPoint()),
             emphasizeOuterAccent: _hasEvent,
-            accentStrength: 0.30f);
+            accentStrength: JournalUiTheme.EntryAccentStrength);
     }
 
     private static void DrawAlternativeMarker(SpriteBatch spriteBatch, Vector2 slotPosition)
@@ -245,9 +237,9 @@ public sealed class JournalEntrySlot : UIElement
             slotPosition.X + WidthPixels - 11f,
             slotPosition.Y - 2f,
             JournalUiTheme.EntryAlternativeMarker,
-            Color.Black,
+            JournalUiTheme.TextOutline,
             Vector2.Zero,
-            0.64f);
+            JournalUiMetrics.AlternativeMarkerScale);
     }
 
     private void DrawSupportBadge(SpriteBatch spriteBatch, Vector2 slotPosition)
@@ -257,12 +249,12 @@ public sealed class JournalEntrySlot : UIElement
             return;
         }
 
-        var texture = Main.Assets.Request<Texture2D>(BestiarySupportIconTexturePath).Value;
+        var texture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryStar).Value;
         var iconRectangle = new Rectangle(
-            (int)slotPosition.X + SupportIconPadding,
-            (int)slotPosition.Y + SupportIconPadding,
-            SupportIconSize,
-            SupportIconSize);
+            (int)slotPosition.X + JournalUiMetrics.SupportIconPadding,
+            (int)slotPosition.Y + JournalUiMetrics.SupportIconPadding,
+            JournalUiMetrics.SupportIconSize,
+            JournalUiMetrics.SupportIconSize);
 
         spriteBatch.Draw(texture, iconRectangle, Color.White);
     }
@@ -275,16 +267,16 @@ public sealed class JournalEntrySlot : UIElement
         }
 
         var badgeRectangle = new Rectangle(
-            (int)slotPosition.X + (int)WidthPixels - EventBadgeSize - EventBadgePadding,
-            (int)slotPosition.Y + TextureAssets.InventoryBack9.Height() - EventBadgeSize - EventBadgePadding,
-            EventBadgeSize,
-            EventBadgeSize);
+            (int)slotPosition.X + (int)WidthPixels - JournalUiMetrics.EventBadgeSize - JournalUiMetrics.EventBadgePadding,
+            (int)slotPosition.Y + TextureAssets.InventoryBack9.Height() - JournalUiMetrics.EventBadgeSize - JournalUiMetrics.EventBadgePadding,
+            JournalUiMetrics.EventBadgeSize,
+            JournalUiMetrics.EventBadgeSize);
 
         if (_eventBadgeFrame is { } frame)
         {
-            var itemTexture = Main.Assets.Request<Texture2D>(BestiaryFilterIconTexturePath).Value;
+            var itemTexture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryFilter).Value;
             var sourceRectangle = GetBestiaryFilterSourceRectangle(itemTexture, frame);
-            const int maxIconSize = EventBadgeSize;
+            const int maxIconSize = JournalUiMetrics.EventBadgeSize;
             var scale = MathF.Min(maxIconSize / (float)sourceRectangle.Width, maxIconSize / (float)sourceRectangle.Height);
             var drawPosition = new Vector2(badgeRectangle.Center.X, badgeRectangle.Center.Y);
 
@@ -304,7 +296,7 @@ public sealed class JournalEntrySlot : UIElement
         if (_eventIcon is not null)
         {
             var itemTexture = _eventIcon.Value;
-            const int maxIconSize = EventBadgeSize;
+            const int maxIconSize = JournalUiMetrics.EventBadgeSize;
             var scale = MathF.Min(maxIconSize / (float)itemTexture.Width, maxIconSize / (float)itemTexture.Height);
 
             spriteBatch.Draw(
@@ -327,9 +319,9 @@ public sealed class JournalEntrySlot : UIElement
             badgeRectangle.X + 5f,
             badgeRectangle.Y + 1f,
             JournalUiTheme.EventBadgeBorder,
-            Color.Black,
+            JournalUiTheme.TextOutline,
             Vector2.Zero,
-            0.52f);
+            JournalUiMetrics.EventBadgeScale);
     }
 
     private static Asset<Texture2D>? TryResolveEventIcon(string assetPath)
@@ -357,10 +349,10 @@ public sealed class JournalEntrySlot : UIElement
 
     private static Rectangle GetBestiaryFilterSourceRectangle(Texture2D texture, int frame)
     {
-        var frameWidth = texture.Width / BestiaryFilterIconColumns;
-        var frameHeight = texture.Height / BestiaryFilterIconRows;
-        var frameX = frame % BestiaryFilterIconColumns;
-        var frameY = frame / BestiaryFilterIconColumns;
+        var frameWidth = texture.Width / JournalUiMetrics.BestiaryFilterIconColumns;
+        var frameHeight = texture.Height / JournalUiMetrics.BestiaryFilterIconRows;
+        var frameX = frame % JournalUiMetrics.BestiaryFilterIconColumns;
+        var frameY = frame / JournalUiMetrics.BestiaryFilterIconColumns;
 
         return new Rectangle(frameX * frameWidth, frameY * frameHeight, frameWidth, frameHeight);
     }

@@ -9,8 +9,6 @@ namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalItemStrip : UIElement
 {
-    private const float SlotSpacing = 4f;
-
     private readonly JournalSavedBuildItemReference[] _items;
     private readonly int[] _stacks;
     private readonly Action<int>? _onItemSelected;
@@ -58,7 +56,7 @@ public sealed class JournalItemStrip : UIElement
             return 0f;
         }
 
-        return itemCount * SlotWidth + (itemCount - 1) * SlotSpacing;
+        return itemCount * SlotWidth + (itemCount - 1) * JournalUiMetrics.ItemStripSlotSpacing;
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -79,7 +77,7 @@ public sealed class JournalItemStrip : UIElement
 
             for (var index = 0; index < _items.Length; index++)
             {
-                var position = GetInnerDimensions().ToRectangle().TopLeft() + new Vector2(index * (SlotWidth + SlotSpacing), 0f);
+                var position = GetInnerDimensions().ToRectangle().TopLeft() + new Vector2(index * (SlotWidth + JournalUiMetrics.ItemStripSlotSpacing), 0f);
                 if (_items[index].IsLoaded && JournalItemUtilities.TryCreateItem(_items[index].Type, out var item))
                 {
                     item.stack = _stacks[index];
@@ -129,7 +127,7 @@ public sealed class JournalItemStrip : UIElement
         for (var index = 0; index < _items.Length; index++)
         {
             var rectangle = new Rectangle(
-                inner.X + (int)(index * (SlotWidth + SlotSpacing)),
+                inner.X + (int)(index * (SlotWidth + JournalUiMetrics.ItemStripSlotSpacing)),
                 inner.Y,
                 (int)SlotWidth,
                 inner.Height);
@@ -166,9 +164,9 @@ public sealed class JournalItemStrip : UIElement
             position.X + SlotWidth * 0.5f - 5f,
             position.Y + rectangle.Height * 0.5f - 11f,
             JournalUiTheme.SectionHeaderText,
-            Color.Black,
+            JournalUiTheme.TextOutline,
             Vector2.Zero,
-            0.9f);
+            JournalUiMetrics.ItemStripLabelScale);
     }
 
     private static string GetUnloadedHoverText(JournalSavedBuildItemReference itemReference)

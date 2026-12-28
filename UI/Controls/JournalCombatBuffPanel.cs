@@ -98,17 +98,17 @@ public sealed class JournalCombatBuffPanel : JournalVolumetricPanel
                 var capturedCategory = category;
                 var addButton = JournalUiElementFactory.CreateIconButton(
                     TextureAssets.Item[GetCategoryIconItem(category)],
-                    30f,
-                    24f,
+                    JournalUiMetrics.BuffCategoryButtonWidth,
+                    JournalUiMetrics.BuffCategoryButtonHeight,
                     () => _onAddCategory(capturedCategory),
-                    0.68f);
-                addButton.Left.Set(-JournalUiMetrics.BlockHorizontalPadding - 30f, 1f);
+                    JournalUiMetrics.BuffCategoryIconScale);
+                addButton.Left.Set(-JournalUiMetrics.BlockHorizontalPadding - JournalUiMetrics.BuffCategoryButtonWidth, 1f);
                 addButton.Top.Set(top - 2f, 0f);
                 addButton.SetHoverText(GetCategoryTitle(category));
                 Append(addButton);
             }
 
-            top += GetCategoryHeaderHeight() + GetCategoryHeaderBottomSpacing();
+            top += JournalUiMetrics.CategoryHeader.BuffHeight + JournalUiMetrics.CategoryHeader.BuffBottomSpacing;
 
             foreach (var rowEntries in ChunkEntries(categoryEntries, _slotsPerRow))
             {
@@ -162,7 +162,7 @@ public sealed class JournalCombatBuffPanel : JournalVolumetricPanel
             JournalUiTheme.RootTitleText,
             JournalUiTheme.CategoryHeaderStyle);
         header.Width.Set(-(JournalUiMetrics.BlockHorizontalPadding * 2f), 1f);
-        header.Height.Set(GetCategoryHeaderHeight(), 0f);
+        header.Height.Set(JournalUiMetrics.CategoryHeader.BuffHeight, 0f);
         return header;
     }
 
@@ -220,17 +220,4 @@ public sealed class JournalCombatBuffPanel : JournalVolumetricPanel
         return entries.Sum(JournalBuffSlot.GetVisualWidth)
             + JournalUiMetrics.EntrySpacing * (entries.Count - 1);
     }
-
-    private static float GetCategoryHeaderHeight() => JournalUiTheme.CategoryHeaderStyle switch
-    {
-        JournalCategoryHeaderStyle.AccentTag => 24f,
-        JournalCategoryHeaderStyle.SideRail => 22f,
-        _ => 20f
-    };
-
-    private static float GetCategoryHeaderBottomSpacing() => JournalUiTheme.CategoryHeaderStyle switch
-    {
-        JournalCategoryHeaderStyle.AccentTag => 7f,
-        _ => 6f
-    };
 }

@@ -2,24 +2,19 @@ using ProgressionJournal.Systems;
 using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
 using Terraria.UI;
+using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.ProfileManager;
 
 namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
 {
-    private const string CloseIconTexturePath =
-        "ProgressionJournal/Assets/UI/Icons/Close";
-    private const float WarningAreaHeight = 138f;
-    private const float WarningTextScale = 0.68f;
-    private const float WarningLineHeight = 20f;
-
     private readonly UIList _profileList;
     private readonly UIScrollbar _profileScrollbar;
 
     public JournalProfileManagerPanel()
     {
         SetPadding(0f);
-        BackgroundColor = JournalUiTheme.RootBackground * JournalUiTheme.RootBackgroundOpacity;
+        BackgroundColor = JournalUiTheme.WindowBackground;
         BorderColor = JournalUiTheme.RootBorder;
 
         _profileList = new JournalSmoothScrollList { ListPadding = 6f };
@@ -32,7 +27,7 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
         RemoveAllChildren();
         _profileList.Clear();
 
-        var title = new UIText(Language.GetTextValue("Mods.ProgressionJournal.UI.ProfileManagerTitle"), 0.74f, true)
+        var title = new UIText(Language.GetTextValue("Mods.ProgressionJournal.UI.ProfileManagerTitle"), JournalUiMetrics.ProfileTitleScale, true)
         {
             HAlign = 0.5f,
             TextColor = JournalUiTheme.RootTitleText
@@ -41,11 +36,11 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
         Append(title);
 
         var closeButton = JournalUiElementFactory.CreateIconButton(
-            CloseIconTexturePath,
-            36f,
-            36f,
+            JournalUiTextures.Close,
+            JournalUiMetrics.ProfileCloseSize,
+            JournalUiMetrics.ProfileCloseSize,
             system.CloseProfileManager,
-            1.08f);
+            JournalUiMetrics.ProfileCloseScale);
         closeButton.Left.Set(-44f, 1f);
         closeButton.Top.Set(52f, 0f);
         closeButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.ProfileClose"));
@@ -73,9 +68,9 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
                 profileIcon.Texture,
                 $"{profile.DisplayName}{warning}",
                 0f,
-                48f,
+                JournalUiMetrics.ProfileEntryHeight,
                 () => system.SelectProfile(profile.Id),
-                0.78f,
+                JournalUiMetrics.ProfileEntryScale,
                 profileIcon.SourceRectangle);
             button.Width.Set(0f, 1f);
             button.EnableProfileFrame();
@@ -89,7 +84,7 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
 
     private void AppendProfileWarning()
     {
-        const float horizontalInset = 20f;
+        const float horizontalInset = WarningHorizontalInset;
 
         var warningContainer = new UIElement();
         warningContainer.Left.Set(horizontalInset, 0f);

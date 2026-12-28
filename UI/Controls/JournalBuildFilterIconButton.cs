@@ -80,11 +80,7 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
 
         BorderColor = Color.Transparent;
         var bounds = GetDimensions().ToRectangle();
-        var iconColor = _active
-            ? JournalUiTheme.SectionHeaderText
-            : IsMouseHovering
-                ? Color.White
-                : JournalUiTheme.RootTitleText * 0.86f;
+        var iconColor = JournalUiTheme.GetFilterIconColor(_active, IsMouseHovering);
         DrawDynamicIcon(spriteBatch, bounds, iconColor);
 
         if (IsMouseHovering && !string.IsNullOrWhiteSpace(_hoverText))
@@ -98,8 +94,8 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
         var dimensions = GetDimensions();
         var bounds = dimensions.ToRectangle();
         var panelTexture = Main.Assets.Request<Texture2D>(_active
-            ? "Images/UI/CharCreation/PanelGrayscale"
-            : "Images/UI/CharCreation/CategoryPanel").Value;
+            ? JournalUiTextures.ActiveFilterPanel
+            : JournalUiTextures.FilterPanel).Value;
 
         Utils.DrawSplicedPanel(
             spriteBatch,
@@ -108,15 +104,17 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
             (int)dimensions.Y,
             (int)dimensions.Width,
             (int)dimensions.Height,
-            10,
-            10,
-            10,
-            10,
+            JournalUiMetrics.FilterOptionCornerSize,
+            JournalUiMetrics.FilterOptionCornerSize,
+            JournalUiMetrics.FilterOptionCornerSize,
+            JournalUiMetrics.FilterOptionCornerSize,
             Color.White);
 
         if (IsMouseHovering && !_active)
         {
-            Fill(spriteBatch, bounds.X + 4, bounds.Y + 4, bounds.Width - 8, bounds.Height - 8, Color.White * 0.08f);
+            const int inset = JournalUiMetrics.FilterOptionInset;
+            Fill(spriteBatch, bounds.X + inset, bounds.Y + inset,
+                bounds.Width - 2 * inset, bounds.Height - 2 * inset, JournalUiTheme.FilterOptionHover);
         }
 
         DrawDynamicIcon(spriteBatch, bounds, Color.White);
@@ -131,7 +129,7 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
     {
         if (_iconTexture is not null)
         {
-            DrawTextureCentered(spriteBatch, _iconTexture, _iconSourceRectangle, bounds, color, 0.7f);
+            DrawTextureCentered(spriteBatch, _iconTexture, _iconSourceRectangle, bounds, color);
             return;
         }
 
@@ -142,18 +140,20 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
                 var iconTexture = _iconTexturePath.StartsWith("ProgressionJournal/", StringComparison.Ordinal)
                     ? ModContent.Request<Texture2D>(_iconTexturePath).Value
                     : Main.Assets.Request<Texture2D>(_iconTexturePath).Value;
-                DrawTextureCentered(spriteBatch, iconTexture, _iconSourceRectangle, bounds, color, 0.7f);
+                DrawTextureCentered(spriteBatch, iconTexture, _iconSourceRectangle, bounds, color);
                 return;
             }
-            catch
+            catch (Exception exception)
             {
+                ProgressionJournal.Instance?.Logger.Debug(
+                    $"Could not draw build filter icon '{_iconTexturePath}'.", exception);
                 return;
             }
         }
 
         if (_itemIconId <= 0 || _itemIconId >= TextureAssets.Item.Length) return;
         Main.instance.LoadItem(_itemIconId);
-        DrawTextureCentered(spriteBatch, TextureAssets.Item[_itemIconId].Value, null, bounds, Color.White, 0.7f);
+        DrawTextureCentered(spriteBatch, TextureAssets.Item[_itemIconId].Value, null, bounds, Color.White);
     }
 
     private static void DrawTextureCentered(
@@ -161,13 +161,12 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
         Texture2D texture,
         Rectangle? sourceRectangle,
         Rectangle bounds,
-        Color color,
-        float maxBoundsScale)
+        Color color)
     {
         var sourceWidth = sourceRectangle?.Width ?? texture.Width;
         var sourceHeight = sourceRectangle?.Height ?? texture.Height;
-        var maxWidth = bounds.Width * maxBoundsScale;
-        var maxHeight = bounds.Height * maxBoundsScale;
+        var maxWidth = bounds.Width * JournalUiMetrics.FilterIconScale;
+        var maxHeight = bounds.Height * JournalUiMetrics.FilterIconScale;
         var scale = MathF.Min(maxWidth / sourceWidth, maxHeight / sourceHeight);
         var position = new Vector2(bounds.X + bounds.Width * 0.5f, bounds.Y + bounds.Height * 0.5f);
         var origin = new Vector2(sourceWidth * 0.5f, sourceHeight * 0.5f);
