@@ -468,6 +468,24 @@ export function normalizeAgentRules(document, support) {
         if (rule.station && rule.stageId) assignments.stationStages[rule.station] = rule.stageId;
         break;
       case "condition-stage":
+        if (rule.anyConditionKeys !== undefined) {
+          if (!Array.isArray(rule.anyConditionKeys) || !rule.anyConditionKeys.length
+              || rule.anyConditionKeys.some(key => typeof key !== "string" || !key.trim())
+              || rule.conditionKeys?.length || rule.conditionTypes?.length || rule.conditionDescriptions?.length) {
+            problems.push(`${label}: anyConditionKeys requires a non-empty list of keys and no other matchers`);
+            break;
+          }
+          // A conditionKeys array matches a complete expression. Alternatives match individual keys.
+          for (const key of new Set(rule.anyConditionKeys)) {
+            assignments.conditionStages.push({
+              stageId: rule.stageId,
+              sources: rule.sources ?? ["drop", "shop", "recipe"],
+              sourceIds: rule.sourceIds ?? [],
+              conditionKeys: [key]
+            });
+          }
+          break;
+        }
         assignments.conditionStages.push({
           stageId: rule.stageId,
           sources: rule.sources ?? ["drop", "shop", "recipe"],

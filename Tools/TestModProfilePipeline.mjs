@@ -2147,6 +2147,24 @@ const validRule = {
   ignoredItems: [],
   ignoredIssues: []
 };
+const shopRule = {
+  ...validRule.rules[0],
+  kind: "condition-stage",
+  stageId: "boss",
+  sources: ["shop"],
+  sourceIds: ["Test/Shop"],
+  anyConditionKeys: ["Test.First", "Test.Second"]
+};
+const alternatives = normalizeAgentRules({ ...validRule, rules: [shopRule] }, testSupport);
+assert.deepEqual(alternatives.problems, []);
+assert.deepEqual(alternatives.assignments.conditionStages.map(rule => rule.conditionKeys),
+  [["Test.First"], ["Test.Second"]]);
+assert(alternatives.assignments.conditionStages.every(rule =>
+  rule.sourceIds[0] === "Test/Shop" && rule.sources[0] === "shop" && rule.stageId === "boss"));
+assert(normalizeAgentRules({
+  ...validRule, rules: [{ ...shopRule, conditionKeys: ["Test.Composite"] }]
+}, testSupport).problems.length > 0);
+
 const normalized = normalizeAgentRules(validRule, testSupport);
 assert.deepEqual(normalized.problems, []);
 assert.equal(normalized.assignments.itemStages["Test/Sword"], "boss");
