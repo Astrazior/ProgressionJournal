@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { generateProfile } from "./ProfileGeneratorCore.mjs";
+import { applyVanillaSourceCatalog } from "./VanillaSourceCatalog.mjs";
 import {
   isVanillaSupportItem,
   VanillaSupportItemIds
@@ -2507,6 +2508,21 @@ const exactStaticEvidenceManifest = {
     "Test/OpaqueWorldInteraction": "eye-of-cthulhu"
   }
 };
+const hallowSnapshot = structuredClone(exactStaticEvidenceSnapshot);
+hallowSnapshot.items.push(
+  item("Terraria/CrystalShard"),
+  item("Terraria/PearlstoneBlock", { placedTile: "Terraria/Pearlstone" }),
+  item("Test/HallowMaterial"));
+hallowSnapshot.recipes.push({
+  result: "Test/HallowMaterial",
+  ingredients: [{ item: "Terraria/CrystalShard", stack: 2 }, { item: "Terraria/PearlstoneBlock", stack: 8 }],
+  stations: ["Terraria/Anvils"],
+  conditions: []
+});
+const hallowResult = generateProfile(hallowSnapshot, applyVanillaSourceCatalog(exactStaticEvidenceManifest, hallowSnapshot));
+assert.equal(hallowResult.report.paths["Test/HallowMaterial"]?.stage, "wall-of-flesh",
+  "A recipe using natural Hallow materials must work at Hardmode without crate loot");
+
 const exactStaticEvidenceResult = generateProfile(
   exactStaticEvidenceSnapshot,
   exactStaticEvidenceManifest);

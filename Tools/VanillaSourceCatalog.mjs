@@ -310,6 +310,7 @@ const MILESTONE_FACTS = [
       "Terraria/AdamantiteBar",
       "Terraria/TitaniumBar",
       "Terraria/CrystalShard",
+      "Terraria/PearlstoneBlock",
       "Terraria/Pearlwood",
       ...HARDMODE_TREE_FRUITS,
       "Terraria/CursedFlame",
