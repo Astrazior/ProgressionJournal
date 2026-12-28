@@ -2034,7 +2034,13 @@ const fargoSupport = readJson(path.join(modsRoot, "FargowiltasSouls", "support.j
 assert(fargoSupport.requiredMods.some(mod => mod.name === "FargowiltasSouls"));
 assert(fargoSupport.requiredMods.some(mod => mod.name === "Fargowiltas"));
 const fargoModStages = fargoSupport.stages.filter(stage => stage.iconMod === "FargowiltasSouls");
-assert.equal(fargoModStages.length, 16);
+assert.equal(fargoModStages.length, 19);
+for (const npc of ["Escarghost", "Tyrantlion", "DragonSnatcher"]) {
+  const stage = fargoModStages.find(entry => entry.iconNpc === npc);
+  assert.equal(stage.unlock.key, `Downed${npc}`);
+  assert.deepEqual(stage.dropSources, [`FargowiltasSouls/${npc}`]);
+}
+assert.equal(fargoModStages.find(stage => stage.id === "lifelight").iconNpc, "Lifelight");
 assert(fargoModStages.every(stage =>
   stage.name.key === `Mods.FargowiltasSouls.NPCs.${stage.iconNpc}.DisplayName`
   && typeof stage.name["en-US"] === "string"
@@ -2059,7 +2065,7 @@ assert.deepEqual(
   {
     key: "Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName",
     "en-US": "Eridanus, Champion of Cosmos",
-    "ru-RU": "Эриданус, чемпион Космоса"
+    "ru-RU": "Эридан, чемпион Космоса"
   });
 
 const redemptionSupport = readJson(path.join(modsRoot, "Redemption", "support.json"));

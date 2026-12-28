@@ -1,7 +1,7 @@
 {
   "name": {
-    "en-US": "Fargo's Souls progression",
-    "ru-RU": "Прогрессия Fargo's Souls"
+    "en-US": "Fargo's Souls: Returnal progression",
+    "ru-RU": "Прогрессия Fargo's Souls: Returnal"
   },
   "classes": [
     {
@@ -234,6 +234,42 @@
       }
     },
     {
+      "id": "escarghost",
+      "name": {
+        "key": "Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName",
+        "en-US": "Escarghost",
+        "ru-RU": "Эскардух"
+      },
+      "iconMod": "FargowiltasSouls",
+      "iconNpc": "Escarghost",
+      "dropSources": [
+        "FargowiltasSouls/Escarghost"
+      ],
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "FargowiltasSouls",
+        "key": "DownedEscarghost"
+      }
+    },
+    {
+      "id": "tyrantlion",
+      "name": {
+        "key": "Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName",
+        "en-US": "Tyrantlion",
+        "ru-RU": "Муравьиный лев-тиран"
+      },
+      "iconMod": "FargowiltasSouls",
+      "iconNpc": "Tyrantlion",
+      "dropSources": [
+        "FargowiltasSouls/Tyrantlion"
+      ],
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "FargowiltasSouls",
+        "key": "DownedTyrantlion"
+      }
+    },
+    {
       "id": "cursed-coffin",
       "name": {
         "key": "Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName",
@@ -269,6 +305,24 @@
       }
     },
     {
+      "id": "dragon-snatcher",
+      "name": {
+        "key": "Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName",
+        "en-US": "Dragon Snatcher",
+        "ru-RU": "Драконий хвататель"
+      },
+      "iconMod": "FargowiltasSouls",
+      "iconNpc": "DragonSnatcher",
+      "dropSources": [
+        "FargowiltasSouls/DragonSnatcher"
+      ],
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "FargowiltasSouls",
+        "key": "DownedDragonSnatcher"
+      }
+    },
+    {
       "id": "queen-bee",
       "name": {
         "en-US": "Queen Bee",
@@ -282,6 +336,22 @@
       "unlock": {
         "type": "vanilla-flag",
         "key": "downedQueenBee"
+      }
+    },
+    {
+      "id": "skeletron",
+      "name": {
+        "en-US": "Skeletron",
+        "ru-RU": "Скелетрон"
+      },
+      "iconMod": "Terraria",
+      "iconNpc": "SkeletronHead",
+      "dropSources": [
+        "Terraria/SkeletronHead"
+      ],
+      "unlock": {
+        "type": "vanilla-flag",
+        "key": "downedBoss3"
       }
     },
     {
@@ -301,19 +371,21 @@
       }
     },
     {
-      "id": "skeletron",
+      "id": "deviantt",
       "name": {
-        "en-US": "Skeletron",
-        "ru-RU": "Скелетрон"
+        "key": "Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName",
+        "en-US": "Deviantt",
+        "ru-RU": "Девиантт"
       },
-      "iconMod": "Terraria",
-      "iconNpc": "SkeletronHead",
+      "iconMod": "FargowiltasSouls",
+      "iconNpc": "DeviBoss",
       "dropSources": [
-        "Terraria/SkeletronHead"
+        "FargowiltasSouls/DeviBoss"
       ],
       "unlock": {
-        "type": "vanilla-flag",
-        "key": "downedBoss3"
+        "type": "mod-flag",
+        "mod": "FargowiltasSouls",
+        "key": "DownedDevi"
       }
     },
     {
@@ -373,23 +445,6 @@
       }
     },
     {
-      "id": "destroyer",
-      "name": {
-        "en-US": "The Destroyer",
-        "ru-RU": "Уничтожитель"
-      },
-      "iconMod": "Terraria",
-      "iconNpc": "TheDestroyer",
-      "dropSources": [
-        "Terraria/TheDestroyer"
-      ],
-      "accessorySlots": 6,
-      "unlock": {
-        "type": "vanilla-flag",
-        "key": "downedMechBoss1"
-      }
-    },
-    {
       "id": "twins",
       "name": {
         "en-US": "The Twins",
@@ -405,6 +460,23 @@
       "unlock": {
         "type": "vanilla-flag",
         "key": "downedMechBoss2"
+      }
+    },
+    {
+      "id": "destroyer",
+      "name": {
+        "en-US": "The Destroyer",
+        "ru-RU": "Уничтожитель"
+      },
+      "iconMod": "Terraria",
+      "iconNpc": "TheDestroyer",
+      "dropSources": [
+        "Terraria/TheDestroyer"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "vanilla-flag",
+        "key": "downedMechBoss1"
       }
     },
     {
@@ -427,14 +499,14 @@
     {
       "id": "lifelight",
       "name": {
-        "key": "Mods.FargowiltasSouls.NPCs.LifeChallenger.DisplayName",
+        "key": "Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName",
         "en-US": "Lifelight",
         "ru-RU": "Жизнесвет"
       },
       "iconMod": "FargowiltasSouls",
-      "iconNpc": "LifeChallenger",
+      "iconNpc": "Lifelight",
       "dropSources": [
-        "FargowiltasSouls/LifeChallenger"
+        "FargowiltasSouls/Lifelight"
       ],
       "unlock": {
         "type": "mod-flag",
@@ -477,28 +549,6 @@
       }
     },
     {
-      "id": "betsy",
-      "name": {
-        "en-US": "Betsy",
-        "ru-RU": "Бетси"
-      },
-      "iconMod": "Terraria",
-      "iconNpc": "DD2Betsy",
-      "dropSources": [
-        "Terraria/DD2Betsy"
-      ],
-      "enemies": [
-        "Terraria/DD2DarkMageT3",
-        "Terraria/DD2OgreT3",
-        "Terraria/DD2Betsy"
-      ],
-      "accessorySlots": 6,
-      "unlock": {
-        "type": "vanilla-flag",
-        "key": "DD2Event.DownedInvasionT3"
-      }
-    },
-    {
       "id": "duke-fishron",
       "name": {
         "en-US": "Duke Fishron",
@@ -530,6 +580,28 @@
       "unlock": {
         "type": "vanilla-flag",
         "key": "downedEmpressOfLight"
+      }
+    },
+    {
+      "id": "betsy",
+      "name": {
+        "en-US": "Betsy",
+        "ru-RU": "Бетси"
+      },
+      "iconMod": "Terraria",
+      "iconNpc": "DD2Betsy",
+      "dropSources": [
+        "Terraria/DD2Betsy"
+      ],
+      "enemies": [
+        "Terraria/DD2DarkMageT3",
+        "Terraria/DD2OgreT3",
+        "Terraria/DD2Betsy"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "vanilla-flag",
+        "key": "DD2Event.DownedInvasionT3"
       }
     },
     {
@@ -570,29 +642,11 @@
       }
     },
     {
-      "id": "deviantt",
-      "name": {
-        "key": "Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName",
-        "en-US": "Deviantt",
-        "ru-RU": "Девиантт"
-      },
-      "iconMod": "FargowiltasSouls",
-      "iconNpc": "DeviBoss",
-      "dropSources": [
-        "FargowiltasSouls/DeviBoss"
-      ],
-      "unlock": {
-        "type": "mod-flag",
-        "mod": "FargowiltasSouls",
-        "key": "DownedDevi"
-      }
-    },
-    {
       "id": "timber-champion",
       "name": {
         "key": "Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName",
         "en-US": "Champion of Timber",
-        "ru-RU": "Чемпион Дерева"
+        "ru-RU": "Чемпион Леса"
       },
       "iconMod": "FargowiltasSouls",
       "iconNpc": "TimberChampion",
@@ -736,7 +790,7 @@
       "name": {
         "key": "Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName",
         "en-US": "Eridanus, Champion of Cosmos",
-        "ru-RU": "Эриданус, чемпион Космоса"
+        "ru-RU": "Эридан, чемпион Космоса"
       },
       "iconMod": "FargowiltasSouls",
       "iconNpc": "CosmosChampion",
@@ -754,7 +808,7 @@
       "name": {
         "key": "Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName",
         "en-US": "Abominationn",
-        "ru-RU": "Выродокк"
+        "ru-RU": "Отвратт"
       },
       "iconMod": "FargowiltasSouls",
       "iconNpc": "AbomBoss",
@@ -787,15 +841,15 @@
     }
   ],
   "id": "builtin.fargosouls",
-  "profileVersion": "1",
+  "profileVersion": "2.0.0.15",
   "requiredMods": [
     {
       "name": "FargowiltasSouls",
-      "version": "1.7.3.9"
+      "version": "2.0.0.15"
     },
     {
       "name": "Fargowiltas",
-      "version": "3.3.6.7"
+      "version": "3.4.0.6"
     }
   ],
   "contentMods": [

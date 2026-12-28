@@ -4,340 +4,41 @@
   "profileId": "builtin.fargosouls",
   "rules": [
     {
-      "id": "fargo-availability-FargowiltasSouls-CactusEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/CactusEnchant",
+      "id": "deviantt-rare-enemy-shop",
+      "kind": "source-stage",
       "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
+      "source": "Fargowiltas/Deviantt",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.CanTownNPCSpawn checks DownedBools[rareEnemy] or EternityMode when no boss is alive. Neither private state was observed. A pre-boss rare kill suffices and individual stock still needs its own flags."
     },
     {
-      "id": "fargo-availability-FargowiltasSouls-EbonwoodEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/EbonwoodEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-GoldEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/GoldEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-PlatinumEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/PlatinumEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-RainEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/RainEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-ShadewoodEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/ShadewoodEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-WoodEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/WoodEnchant",
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'pre-boss'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-AnglerEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/AnglerEnchant",
-      "stageId": "eye-of-cthulhu",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'post-eye'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-MeteorEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/MeteorEnchant",
-      "stageId": "world-evil",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'post-evil'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-MoltenEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/MoltenEnchant",
-      "stageId": "world-evil",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'post-evil'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-ForbiddenEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/ForbiddenEnchant",
-      "stageId": "wall-of-flesh",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'hardmode'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-PalladiumEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/PalladiumEnchant",
-      "stageId": "wall-of-flesh",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'hardmode'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-PearlwoodEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/PearlwoodEnchant",
-      "stageId": "wall-of-flesh",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'hardmode'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-WizardEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/WizardEnchant",
-      "stageId": "wall-of-flesh",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'hardmode'."
-    },
-    {
-      "id": "fargo-availability-FargowiltasSouls-TurtleEnchant",
-      "kind": "item-stage",
-      "item": "FargowiltasSouls/TurtleEnchant",
-      "stageId": "skeletron-prime",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-08",
-      "reason": "Official enchantment availability guide assigns this item to 'post-mechs'."
-    },
-    {
-      "id": "fargo-mode-drop-conditions-are-source-gated",
-      "kind": "condition-stage",
-      "stageId": "start",
-      "sources": [
-        "drop"
-      ],
-      "conditionTypes": [
-        "FargowiltasSouls.Core.ItemDropRules.Conditions.EModeDropCondition",
-        "FargowiltasSouls.Core.ItemDropRules.Conditions.NotEModeDropCondition",
-        "FargowiltasSouls.Core.ItemDropRules.Conditions.EModeEarlyBirdRewardDropCondition",
-        "Terraria.GameContent.ItemDropRules.Conditions+LegacyHack_IsABoss",
-        "Terraria.GameContent.ItemDropRules.Conditions+MissingTwin"
-      ],
-      "conditionDescriptions": [],
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Eternity_Mode",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "These conditions select Eternity, non-Eternity, early-bird, segmented-boss, or surviving-twin loot branches; the defeated source remains the progression gate."
-    },
-    {
-      "id": "fargo-runtime-supporter-drop-conditions",
-      "kind": "condition-stage",
-      "stageId": "start",
-      "sources": [
-        "drop"
-      ],
-      "conditionTypes": [
-        "FargowiltasSouls.Core.ItemDropRules.Conditions.RuntimeDropCondition"
-      ],
-      "conditionDescriptions": [],
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Category:Patreon_items",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "Runtime supporter conditions enable optional Patreon items but do not add a later progression milestone; the enemy or boss source determines availability."
-    },
-    {
-      "id": "fargo-hardmode-drop-condition",
-      "kind": "condition-stage",
-      "stageId": "wall-of-flesh",
-      "sources": [
-        "drop"
-      ],
-      "conditionTypes": [
-        "Terraria.GameContent.ItemDropRules.Conditions+IsHardmode"
-      ],
-      "conditionDescriptions": [],
-      "sourceUrl": "https://terraria.wiki.gg/wiki/Hardmode",
-      "sourceVersion": "Terraria 1.4.4.9",
-      "checkedAt": "2026-06-14",
-      "reason": "Hardmode begins after Wall of Flesh."
-    },
-    {
-      "id": "fargo-prehardmode-drop-condition",
-      "kind": "condition-stage",
-      "stageId": "start",
-      "sources": [
-        "drop"
-      ],
-      "conditionTypes": [
-        "Terraria.GameContent.ItemDropRules.Conditions+IsPreHardmode"
-      ],
-      "conditionDescriptions": [],
-      "sourceUrl": "https://terraria.wiki.gg/wiki/Pre-Hardmode",
-      "sourceVersion": "Terraria 1.4.4.9",
-      "checkedAt": "2026-06-14",
-      "reason": "A pre-Hardmode restriction does not require a defeated boss."
-    },
-    {
-      "id": "meteor-enchant-world-evil-condition",
-      "kind": "condition-stage",
-      "stageId": "world-evil",
-      "sources": [
-        "recipe"
-      ],
-      "sourceIds": [
-        "FargowiltasSouls/MeteorEnchant"
-      ],
-      "conditionTypes": [],
-      "conditionDescriptions": [
-        "После победы над Пожирателем миров или Мозгом Ктулху"
-      ],
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Guide:Enchantment_Availability",
-      "sourceVersion": "26424",
-      "checkedAt": "2026-06-14",
-      "reason": "The official availability guide places Meteor Enchantment after the world-evil boss."
-    },
-    {
-      "id": "fargo-neutral-shop-conditions",
-      "kind": "condition-stage",
-      "stageId": "start",
-      "sources": [
-        "shop"
-      ],
-      "conditionTypes": [],
-      "conditionDescriptions": [
-        "В хардмоде",
-        "Держите в инвентаре оружие, которое использует хрупкие кости как боеприпасы",
-        "Have a weapon that uses Brittle Bones as ammunition in your inventory",
-        "Have a weapon that uses seeds as ammunition in your inventory"
-      ],
-      "sourceUrl": "https://terraria.wiki.gg/wiki/NPCs",
-      "sourceVersion": "Terraria 1.4.4.9; Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "The vendor's own arrival stage remains authoritative; holding a matching weapon does not create a boss milestone."
-    },
-    {
-      "id": "abominationn-post-pillars-shop-condition",
-      "kind": "condition-stage",
-      "stageId": "lunatic-cultist",
-      "sources": [
-        "shop"
-      ],
-      "sourceIds": [
-        "Fargowiltas/Abominationn"
-      ],
-      "conditionTypes": [],
-      "conditionDescriptions": [
-        "После победы над небесными башнями"
-      ],
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Abominationn",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "The shop entry opens after the Celestial Pillars, represented by the Lunatic Cultist stage in this profile."
-    },
-    {
-      "id": "crucible-of-the-cosmos-stage",
-      "kind": "station-stage",
-      "station": "Fargowiltas/CrucibleCosmosSheet",
-      "stageId": "moon-lord",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Crucible_of_the_Cosmos",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "The official recipe requires Luminite Bars and the Ancient Manipulator, so the station is available after Moon Lord."
-    },
-    {
-      "id": "shimmer-weapon-variants",
-      "kind": "item-stage",
+      "id": "held-weapon-damage",
+      "kind": "item-override",
       "items": [
-        "FargowiltasSouls/DestroyerGun"
+        "FargowiltasSouls/GaiaGreaves",
+        "FargowiltasSouls/GaiaHelmet",
+        "FargowiltasSouls/GaiaPlate",
+        "FargowiltasSouls/MasochistSoul",
+        "FargowiltasSouls/UniverseSoul",
+        "FargowiltasSouls/MutantAntibodies"
       ],
-      "stageId": "destroyer",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Destroyer_Gun",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "Destroyer Gun is the Shimmer transform of Electric Whip and shares its Destroyer availability."
+      "override": {
+        "classes": [
+          "melee",
+          "ranged",
+          "magic",
+          "summoner"
+        ]
+      },
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "UpdateEquip or UpdateAccessory calls FargoExtensionMethods.ProcessDamageTypeFromHeldItem for GetDamage. It handles all four classes but defaults to summon with an empty hand, so a single equipment probe misses classes."
     },
     {
-      "id": "queen-bee-shimmer-weapon-variant",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/HiveStaff"
-      ],
-      "stageId": "queen-bee",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Hive_Staff",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "Hive Staff is the Shimmer transform of The Small Sting and shares its Queen Bee availability."
-    },
-    {
-      "id": "abominationn-shimmer-weapon-variant",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/OpticStaffEX"
-      ],
-      "stageId": "abominationn",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Optic_Staff_EX",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "Optic Staff EX is the Shimmer transform of Gemini Glaives and shares its Abominationn-tier availability."
-    },
-    {
-      "id": "paradox-wolf-patreon-accessory",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/ParadoxWolfSoul"
-      ],
-      "stageId": "start",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Category:Patreon_items",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "The official Patreon player hook can drop this accessory on player death without a boss progression requirement."
-    },
-    {
-      "id": "the-destroyer-hybrid-whip-classification",
+      "id": "destroyer-whip",
       "kind": "item-override",
       "item": "FargowiltasSouls/TheDestroyer",
       "override": {
@@ -346,172 +47,274 @@
           "summoner"
         ]
       },
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/The_Destroyer_(item)",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "The official source defines The Destroyer as a summon-damage whip that explicitly accepts melee prefixes, so both detected class affinities are intentional."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "TheDestroyer.SetDefaults uses DefaultToWhip and MeleePrefix returns true. The exported summon damage class does not include this explicit melee affinity."
     },
     {
-      "id": "fargowiltas-post-skeletron-infinite-ammo",
-      "kind": "item-stage",
-      "items": [
-        "Fargowiltas/BoneQuiver"
-      ],
-      "stageId": "skeletron",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Bone_Quiver",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "The recipe requires Bone Arrows and a Crystal Ball, making it post-Skeletron."
-    },
-    {
-      "id": "fargowiltas-post-world-evil-infinite-ammo",
-      "kind": "item-stage",
-      "items": [
-        "Fargowiltas/MeteorPouch"
-      ],
-      "stageId": "world-evil",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Meteor_Pouch",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "The recipe requires Meteor Shot, available after the world-evil boss in this profile."
-    },
-    {
-      "id": "fargowiltas-post-plantera-infinite-ammo",
-      "kind": "item-stage",
-      "items": [
-        "Fargowiltas/ClusterRocket1Box",
-        "Fargowiltas/ClusterRocket2Box"
-      ],
-      "stageId": "plantera",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Category:Unlimited_ammunition",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "These recipes use Cyborg rockets, Shroomite-derived rockets, or post-Plantera venom ammunition."
-    },
-    {
-      "id": "post-moon-lord-crucible-equipment",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/ArchWizardsSoul",
-        "FargowiltasSouls/BerserkerSoul",
-        "FargowiltasSouls/BigBrainBuster",
-        "FargowiltasSouls/ColossusSoul",
-        "FargowiltasSouls/ConjuristsSoul",
-        "FargowiltasSouls/EaterLauncher",
-        "FargowiltasSouls/FleshCannon",
-        "FargowiltasSouls/FlightMasterySoul",
-        "FargowiltasSouls/HellZone",
-        "FargowiltasSouls/MechanicalLeashOfCthulhu",
-        "FargowiltasSouls/MissDrakovisFishingPole",
-        "FargowiltasSouls/SlimeSlingingSlasher",
-        "FargowiltasSouls/SnipersSoul",
-        "FargowiltasSouls/SupersonicSoul",
-        "FargowiltasSouls/TheBigSting",
-        "FargowiltasSouls/TrawlerSoul",
-        "FargowiltasSouls/WorldShaperSoul"
-      ],
-      "stageId": "moon-lord",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Crucible_of_the_Cosmos",
-      "sourceVersion": "Fargo's Souls 1.7.3.9; Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-14",
-      "reason": "These official recipes require the post-Moon-Lord Crucible of the Cosmos and do not require a later Fargo boss energy."
-    },
-    {
-      "id": "deviantt-energy-equipment",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/TouhouStaff"
-      ],
-      "stageId": "deviantt",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Deviating_Energy",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "These recipes require Deviating Energy and no later Fargo boss material."
-    },
-    {
-      "id": "abominationn-energy-equipment",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/Blender",
-        "FargowiltasSouls/DestroyerGun2",
-        "FargowiltasSouls/DimensionSoul",
-        "FargowiltasSouls/DragonBreath2",
-        "FargowiltasSouls/GeminiGlaives",
-        "FargowiltasSouls/GolemTome2",
-        "FargowiltasSouls/NukeFishron",
-        "FargowiltasSouls/RefractorBlaster2",
-        "FargowiltasSouls/TheDestroyer",
-        "FargowiltasSouls/UmbraRegalia",
-        "FargowiltasSouls/UniverseSoul"
-      ],
-      "stageId": "abominationn",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Abomination_Energy",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "These official recipes require Abomination Energy and no later Mutant material."
-    },
-    {
-      "id": "mutant-eternal-energy-equipment",
-      "kind": "item-stage",
-      "items": [
-        "FargowiltasSouls/EternitySoul",
-        "FargowiltasSouls/GuardianTome",
-        "FargowiltasSouls/Penetrator",
-        "FargowiltasSouls/PhantasmalLeashOfCthulhu",
-        "FargowiltasSouls/SlimeRain",
-        "FargowiltasSouls/SparklingLove",
-        "FargowiltasSouls/StyxGazer",
-        "FargowiltasSouls/TheBiggestSting"
-      ],
-      "stageId": "mutant",
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Eternal_Energy",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "These final recipes require Eternal Energy from Mutant."
-    },
-    {
-      "id": "abominationn-scythe-after-pillars",
-      "kind": "item-stage",
-      "item": "Fargowiltas/AbominationnScythe",
-      "stageId": "lunatic-cultist",
-      "sourceUrl": "https://github.com/Fargowilta/Fargowiltas/blob/3.3.6.7/Content/NPCs/Abominationn.cs",
-      "sourceVersion": "Fargowiltas 3.3.6.7",
-      "checkedAt": "2026-06-15",
-      "reason": "Abominationn sells the scythe only after the celestial towers have been defeated."
-    },
-    {
-      "id": "mutant-cursed-coffin-summon-shop-condition",
+      "id": "eternity-and-energized-loot",
       "kind": "condition-stage",
-      "stageId": "cursed-coffin",
+      "stageId": "start",
+      "sources": [
+        "drop"
+      ],
+      "conditionTypes": [
+        "FargowiltasSouls.Core.ItemDropRules.Conditions.NotEModeDropCondition",
+        "FargowiltasSouls.Core.ItemDropRules.Conditions.EModeEarlyBirdRewardDropCondition",
+        "FargowiltasSouls.Core.ItemDropRules.Conditions.SwarmNotEmodeDropCondition",
+        "FargowiltasSouls.Core.ItemDropRules.Conditions.LockOutsideofCelebSeed",
+        "FargowiltasSouls.Core.ItemDropRules.Conditions.SwarmDropCondition"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "The CanDrop methods only test simulation, game mode, world seed or pre-Hardmode. None imposes a later milestone than the source."
+    },
+    {
+      "id": "supporter-loot",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "drop"
+      ],
+      "conditionDescriptions": [
+        "[i:FargowiltasSouls/RoombaPet] Patreon Drop in Eternity Mode",
+        "[i:FargowiltasSouls/RoombaPet] Patreon Drop"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "These two RuntimeDropCondition branches test supporter settings and mode. Other dynamic predicates are not covered."
+    },
+    {
+      "id": "prehardmode-only",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "drop"
+      ],
+      "conditionTypes": [
+        "Terraria.GameContent.ItemDropRules.Conditions+IsPreHardmode"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "The pre-Hardmode predicate restricts the end of the window, leaving the earliest stage to the source."
+    },
+    {
+      "id": "eternity-desert-and-snow-spawns",
+      "kind": "source-stage",
+      "stageId": "start",
+      "sources": [
+        "FargowiltasSouls/CactusMimic",
+        "FargowiltasSouls/Wendidog"
+      ],
+      "verifiedSpawnVersion": "2.0.0.15",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Neither spawn was observed. CactusMimic.SpawnChance accepts desert sand in Eternity mode and Wendidog.SpawnChance checks surface snow and weather. Main.hardMode changes their positive rates without gating them."
+    },
+    {
+      "id": "trojan-squirrel-lantern-night",
+      "kind": "condition-stage",
+      "stageId": "trojan-squirrel",
       "sources": [
         "shop"
       ],
       "sourceIds": [
-        "Fargowiltas/Mutant"
+        "Terraria/PartyGirl"
       ],
-      "conditionTypes": [],
-      "conditionDescriptions": [
-        "After the boss has been defeated"
+      "conditionKeys": [
+        "Conditions.NightLanterns"
       ],
-      "sourceUrl": "https://fargosmods.wiki.gg/wiki/Cursed_Coffin",
-      "sourceVersion": "Fargowiltas Souls snapshot shop condition for CoffinSummon",
-      "checkedAt": "2026-07-26",
-      "reason": "For the Mutant's Coffin Summon shop entry, the otherwise generic condition refers specifically to defeating the Cursed Coffin."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "TrojanSquirrel.OnKill calls NPC.SetEventFlagCleared with event -1. OnGameEventClearedForTheFirstTime schedules the first Lantern Night, which the shop probe did not see."
+    },
+    {
+      "id": "deviantt-rare-enemies-start",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "Fargowiltas/Deviantt"
+      ],
+      "anyConditionKeys": [
+        "Mods.Fargowiltas.Conditions.WormDown",
+        "Mods.Fargowiltas.Conditions.PinkyDown",
+        "Mods.Fargowiltas.Conditions.ScoutDown",
+        "Mods.Fargowiltas.Conditions.DoctorDown",
+        "Mods.Fargowiltas.Conditions.MinerDown",
+        "Mods.Fargowiltas.Conditions.TimDown",
+        "Mods.Fargowiltas.Conditions.GnomeDown",
+        "Mods.Fargowiltas.Conditions.NymphDown"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.AddVanillaShop uses private DownedBools kill flags absent from the shop probe. Only rare enemy kills available before bosses are required."
+    },
+    {
+      "id": "deviantt-rare-enemies-skeletron",
+      "kind": "condition-stage",
+      "stageId": "skeletron",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "Fargowiltas/Deviantt"
+      ],
+      "anyConditionKeys": [
+        "Mods.Fargowiltas.Conditions.DungeonSlimeDown"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.AddVanillaShop uses private DownedBools kill flags absent from the shop probe. The check also requires downedBoss3."
+    },
+    {
+      "id": "deviantt-rare-enemies-wall-of-flesh",
+      "kind": "condition-stage",
+      "stageId": "wall-of-flesh",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "Fargowiltas/Deviantt"
+      ],
+      "anyConditionKeys": [
+        "Mods.Fargowiltas.Conditions.BloodFish2Down",
+        "Mods.Fargowiltas.Conditions.MedusaDown",
+        "Mods.Fargowiltas.Conditions.ClownDown",
+        "Mods.Fargowiltas.Conditions.MothDown",
+        "Mods.Fargowiltas.Conditions.RainbowSlimeDown",
+        "Mods.Fargowiltas.Conditions.WyvernDown",
+        "Mods.Fargowiltas.Conditions.RuneDown",
+        "Mods.Fargowiltas.Conditions.IceGolemDown",
+        "Mods.Fargowiltas.Conditions.SandDown",
+        "Mods.Fargowiltas.Conditions.SummonerDown",
+        "Mods.Fargowiltas.Conditions.PirateDown"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.AddVanillaShop uses private DownedBools kill flags absent from the shop probe. The predicates require hardMode. The goblin and pirate invasions add no further boss gate."
+    },
+    {
+      "id": "deviantt-rare-enemies-twins",
+      "kind": "condition-stage",
+      "stageId": "twins",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "Fargowiltas/Deviantt"
+      ],
+      "anyConditionKeys": [
+        "Mods.Fargowiltas.Conditions.DevilDown"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.AddVanillaShop uses private DownedBools kill flags absent from the shop probe. The predicate requires downedMechBossAny. The Twins are first in this profile."
+    },
+    {
+      "id": "deviantt-rare-enemies-plantera",
+      "kind": "condition-stage",
+      "stageId": "plantera",
+      "sources": [
+        "shop"
+      ],
+      "sourceIds": [
+        "Fargowiltas/Deviantt"
+      ],
+      "anyConditionKeys": [
+        "Mods.Fargowiltas.Conditions.NailheadDown",
+        "Mods.Fargowiltas.Conditions.MothronDown",
+        "Mods.Fargowiltas.Conditions.LeeDown",
+        "Mods.Fargowiltas.Conditions.PaladinDown",
+        "Mods.Fargowiltas.Conditions.SkeleGunDown",
+        "Mods.Fargowiltas.Conditions.SkeleMagesDown"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073",
+      "sourceVersion": "Fargowiltas 3.4.0.6 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Deviantt.AddVanillaShop uses private DownedBools kill flags absent from the shop probe. Nailhead checks downedPlantBoss. Mothron requires all mechs and the spawn was first observed after Plantera. The remaining kill flags require post-Plantera dungeon enemies."
+    },
+    {
+      "id": "wolf-death",
+      "kind": "world-source",
+      "stageId": "wall-of-flesh",
+      "item": "FargowiltasSouls/ParadoxWolfSoul",
+      "sourceReference": "FargowiltasSouls/PatreonPlayer.Kill",
+      "sourceName": {
+        "en-US": "Killed by a Wolf (Patreon Wolf enabled)",
+        "ru-RU": "Гибель от волка при включённой настройке Patreon Wolf"
+      },
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "PatreonPlayer.Kill spawns this item on death to an active Wolf (NPC 155) with PatreonWolf enabled. This Hardmode player death hook is outside registered NPC loot."
+    },
+    {
+      "id": "no-hit-BrokenSpearhead",
+      "kind": "item-stage",
+      "stageId": "mutant",
+      "item": "FargowiltasSouls/BrokenSpearhead",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "MutantBoss.OnKill creates the material directly with Item.NewItem on an Eternity no-hit kill. It has no registered loot rule. The finished weapon still uses its exported recipe."
+    },
+    {
+      "id": "no-hit-BrokenHilt",
+      "kind": "item-stage",
+      "stageId": "abominationn",
+      "item": "FargowiltasSouls/BrokenHilt",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "AbomBoss.OnKill creates the material directly with Item.NewItem on an Eternity no-hit kill. It has no registered loot rule. The finished weapon still uses its exported recipe."
     }
   ],
   "ignoredItems": [
     {
-      "id": "internal-inactive-test-and-projectile-items",
+      "id": "inactive-accessory-variants",
       "items": [
-        "FargowiltasSouls/BionomicClusterInactive",
-        "FargowiltasSouls/FallenStarDayItem",
-        "FargowiltasSouls/GravityTestItem",
-        "FargowiltasSouls/MysticSkullInactive"
+        "FargowiltasSouls/LithosphericLanternInactive",
+        "FargowiltasSouls/RunicCandleInactive"
       ],
-      "sourceUrl": "https://github.com/Fargowilta/FargowiltasSouls",
-      "sourceVersion": "Fargo's Souls 1.7.3.9",
-      "checkedAt": "2026-06-14",
-      "reason": "These are internal toggle-state copies, a projectile-dropped material, or an explicit placeholder test accessory; they are not independent player-facing combat choices."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "RightClick restores the corresponding active accessory. Neither toggle state is a separate acquisition."
+    },
+    {
+      "id": "daytime-star",
+      "items": [
+        "FargowiltasSouls/FallenStarDayItem"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "FallenStarDay.OnKill creates this temporary item. OnPickup grants vanilla Fallen Star (75) instead."
+    },
+    {
+      "id": "retired-ammo",
+      "items": [
+        "FargowiltasSouls/FargoArrow",
+        "FargowiltasSouls/FargoBullet"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735",
+      "sourceVersion": "Fargo's Souls: Returnal 2.0.0.15 installed DLL",
+      "checkedAt": "2026-12-28",
+      "reason": "Both AddRecipes methods immediately return. No other item creation references, shop, shimmer or loot source were found in this release."
     }
   ],
   "ignoredIssues": []
