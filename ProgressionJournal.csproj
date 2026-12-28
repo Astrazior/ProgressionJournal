@@ -8,9 +8,9 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
-	<!-- References -->
+	<!-- The offline DLL indexer builds separately. -->
 	<ItemGroup>
-		
+		<Compile Remove="Tools/DllIndex/**/*.cs" />
 	</ItemGroup>
 
 </Project>

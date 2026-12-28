@@ -26,6 +26,31 @@ https://steamcommunity.com/sharedfiles/filedetails?id=3710545729
 
 Open tModLoader and use `Workshop -> Develop Mods -> Build + Reload`.
 
+## Offline DLL lookup
+
+Run from the repository root in PowerShell with the .NET 8 SDK and the local tModLoader installation.
+This tool runs independently of `/pjexport`. It reads the main DLL of a modern `.tmod` or a standalone
+managed DLL with Mono.Cecil, without running mod code. Pass the exact build you are investigating.
+
+```powershell
+dotnet build Tools/DllIndex
+$tool = 'Tools/DllIndex/bin/Debug/net8.0/DllIndex.dll'
+$mod = 'C:\path\to\CalamityMod.tmod'
+$index = dotnet $tool $mod
+rg -F 'ItemType<CausticCroakerStaff>' $index
+rg '^AresBody::DefineExoMechLoot\t' $index
+```
+
+Each row gives the referenced symbol, containing method, method token and **all** matching IL offsets.
+Use the token from that same build to read one method, or add an offset to see up to eight instructions
+on either side. For example, with CalamityMod 2.2.4, use `dotnet $tool $mod 060044D9 IL_003f`.
+Follow helpers by searching for their `Type::Method` in the first column.
+
+The index is cached in `.profile-check/dll-index` by DLL content hash. Re-run the index command after
+updates. Short target names can collide across namespaces and overloads. Check the full IL before drawing
+conclusions. References alone cannot establish drop conditions, and dynamic or numeric IDs may have no
+named reference.
+
 ## API
 
 External mods can register additional journal entries through `Mod.Call`.
