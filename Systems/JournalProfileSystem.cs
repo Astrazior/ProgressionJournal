@@ -12,9 +12,41 @@ public sealed class JournalProfileSystem : ModSystem
             return;
         }
 
+        RegisterRedemptionQuests();
         JournalProfileRegistry.Load(JournalRepository.GetAllVanillaEntries());
-        global::ProgressionJournal.Data.Resolvers.JournalLegacyDirectDropAnalyzer.PrepareRuntimeCatalog();
+        JournalLegacyDirectDropAnalyzer.PrepareRuntimeCatalog();
         JournalArmorSetOverviewResolver.Prepare();
+    }
+
+    private static void RegisterRedemptionQuests()
+    {
+        if (!ModLoader.TryGetMod("Redemption", out var mod))
+        {
+            return;
+        }
+
+        // Redemption 0.8.0.5080 uses quest counters in its Boss Checklist callbacks.
+        var quests = mod.Code.GetType("Redemption.Globals.RedeQuest");
+        RegisterCounter(mod.Code.GetType("Redemption.Globals.RedeBossDowned"), "erhanDeath", 1);
+        RegisterCounter(quests, "calaviaVar", 3);
+        RegisterCounter(quests, "spiritZealotVar", 3);
+        RegisterCounter(quests, "demonSpiritVar", 3);
+        RegisterCounter(quests, "eymenVar", 9);
+        RegisterCounter(quests, "nozaVar", 5);
+
+        static void RegisterCounter(Type? owner, string name, int minimum)
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Static
+                | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            if (owner?.GetField(name, flags) is not { } field
+                || (field.FieldType != typeof(byte) && field.FieldType != typeof(int)))
+            {
+                return;
+            }
+
+            JournalProfileUnlockRegistry.Register($"Redemption/{name}",
+                () => Convert.ToInt32(field.GetValue(null)) >= minimum);
+        }
     }
 
     public override void Unload()

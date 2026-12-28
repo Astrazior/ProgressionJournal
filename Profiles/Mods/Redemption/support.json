@@ -4,14 +4,14 @@
   "targetMod": "Redemption",
   "id": "mod.redemption",
   "name": {
-    "en-US": "Mod of Redemption [BETA] progression",
-    "ru-RU": "Прогрессия Mod of Redemption [BETA]"
+    "en-US": "Mod of Redemption progression",
+    "ru-RU": "Прогрессия Mod of Redemption"
   },
-  "profileVersion": "0.8.0.4501",
+  "profileVersion": "0.8.0.5080",
   "requiredMods": [
     {
       "name": "Redemption",
-      "version": "0.8.0.4501"
+      "version": "0.8.0.5080"
     },
     {
       "name": "BetterDialogue",
@@ -179,6 +179,24 @@
       }
     },
     {
+      "id": "impaler-buck",
+      "name": {
+        "en-US": "Impaler Buck",
+        "ru-RU": "Бак Пронзатель"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "Buck_DHN",
+      "dropSources": [
+        "Redemption/Buck_DHN"
+      ],
+      "accessorySlots": 5,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedBuck"
+      }
+    },
+    {
       "id": "king-slime",
       "name": {
         "en-US": "King Slime",
@@ -222,13 +240,41 @@
       "iconMod": "Redemption",
       "iconNpc": "Erhan",
       "dropSources": [
-        "Redemption/Erhan"
+        "Redemption/Erhan",
+        "Redemption/PalebatImp"
+      ],
+      "accessorySlots": 5,
+      "unlock": {
+        "mode": "any",
+        "conditions": [
+          {
+            "type": "mod-flag",
+            "mod": "Redemption",
+            "key": "downedErhan"
+          },
+          {
+            "type": "external",
+            "key": "Redemption/erhanDeath"
+          }
+        ]
+      }
+    },
+    {
+      "id": "raveyard",
+      "name": {
+        "en-US": "Raveyard",
+        "ru-RU": "Тусовище"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "RaveyardSkeleton",
+      "dropSources": [
+        "Redemption/RaveyardSkeleton"
       ],
       "accessorySlots": 5,
       "unlock": {
         "type": "mod-flag",
         "mod": "Redemption",
-        "key": "downedErhan"
+        "key": "downedSkeletonInvasion"
       }
     },
     {
@@ -374,6 +420,24 @@
       }
     },
     {
+      "id": "obsidian-watcher",
+      "name": {
+        "en-US": "Obsidian Watcher",
+        "ru-RU": "Обсидиановый наблюдатель"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "ObsidianWatcher",
+      "dropSources": [
+        "Redemption/ObsidianWatcher"
+      ],
+      "accessorySlots": 5,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedObsidianWatcher"
+      }
+    },
+    {
       "id": "calavia",
       "name": {
         "en-US": "Calavia",
@@ -386,9 +450,18 @@
       ],
       "accessorySlots": 5,
       "unlock": {
-        "type": "mod-flag",
-        "mod": "Redemption",
-        "key": "downedCalavia"
+        "mode": "any",
+        "conditions": [
+          {
+            "type": "mod-flag",
+            "mod": "Redemption",
+            "key": "downedCalavia"
+          },
+          {
+            "type": "external",
+            "key": "Redemption/calaviaVar"
+          }
+        ]
       }
     },
     {
@@ -427,6 +500,40 @@
       "unlock": {
         "type": "vanilla-flag",
         "key": "hardMode"
+      }
+    },
+    {
+      "id": "spirit-zealot",
+      "name": {
+        "en-US": "Spirit Zealot",
+        "ru-RU": "Дух фанатика"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "SpiritZealot",
+      "dropSources": [
+        "Redemption/SpiritZealot"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "external",
+        "key": "Redemption/spiritZealotVar"
+      }
+    },
+    {
+      "id": "demon-spirit",
+      "name": {
+        "en-US": "Vengeful Demon Spirit",
+        "ru-RU": "Мстительный дух демона"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "DemonSpirit",
+      "dropSources": [
+        "Redemption/DemonSpirit"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "external",
+        "key": "Redemption/demonSpiritVar"
       }
     },
     {
@@ -768,6 +875,75 @@
       }
     },
     {
+      "id": "void-ventriloquist",
+      "name": {
+        "en-US": "Void Ventriloquist",
+        "ru-RU": "Чревовещатель Бездны"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "VoidVentriloquist",
+      "dropSources": [
+        "Redemption/VoidVentriloquist",
+        "Redemption/VoidVentriloquist_Hand",
+        "Redemption/VV_KingPuppet"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedVV"
+      }
+    },
+    {
+      "id": "warden",
+      "name": {
+        "en-US": "The Warden",
+        "ru-RU": "Страж"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "Warden",
+      "dropSources": [
+        "Redemption/Warden",
+        "Redemption/Warden_Fake",
+        "Redemption/Warden_Echo"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedWarden"
+      }
+    },
+    {
+      "id": "soulless-keeper",
+      "name": {
+        "en-US": "Soulless Keeper",
+        "ru-RU": "Бездушная Хранительница"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "Keeper_Soulless",
+      "dropSources": [
+        "Redemption/Keeper_Soulless",
+        "Redemption/Keeper_Soulless_Echo"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "mode": "any",
+        "conditions": [
+          {
+            "type": "mod-flag",
+            "mod": "Redemption",
+            "key": "downedKeeperSoulless"
+          },
+          {
+            "type": "mod-flag",
+            "mod": "Redemption",
+            "key": "wardenSaved"
+          }
+        ]
+      }
+    },
+    {
       "id": "ancient-deity-duo",
       "name": {
         "en-US": "Ancient Deity Duo",
@@ -788,6 +964,84 @@
       }
     },
     {
+      "id": "golden-gateway",
+      "name": {
+        "en-US": "Golden Gateway",
+        "ru-RU": "Золотые врата"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "GoldenPortal",
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "GoldenGateway"
+      }
+    },
+    {
+      "id": "hikarite-ambush",
+      "name": {
+        "en-US": "Hikarite Ambush",
+        "ru-RU": "Хикаритовая засада"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "HikariteGem",
+      "dropSources": [
+        "Redemption/HikariteGem"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "mode": "any",
+        "conditions": [
+          {
+            "type": "external",
+            "key": "Redemption/eymenVar"
+          },
+          {
+            "type": "external",
+            "key": "Redemption/nozaVar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eymen",
+      "name": {
+        "en-US": "Eymen, Anglonic High Templar",
+        "ru-RU": "Эймен, Высший тамплиер Ангулона"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "Eymen",
+      "dropSources": [
+        "Redemption/Eymen",
+        "Redemption/Eymen_Spirit"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedEymen"
+      }
+    },
+    {
+      "id": "noza",
+      "name": {
+        "en-US": "Noza, Tamer of Evil",
+        "ru-RU": "Ноза, Укротительница зла"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "Noza",
+      "dropSources": [
+        "Redemption/Noza"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedNoza"
+      }
+    },
+    {
       "id": "nebuleus",
       "name": {
         "en-US": "Nebuleus, Angel of the Cosmos",
@@ -804,6 +1058,98 @@
         "type": "mod-flag",
         "mod": "Redemption",
         "key": "downedNebuleus"
+      }
+    },
+    {
+      "id": "ancient-automaton",
+      "name": {
+        "en-US": "Ancient Automaton",
+        "ru-RU": "Древний автоматон"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "AncientAutomaton",
+      "dropSources": [
+        "Redemption/AncientAutomaton"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedAutomaton"
+      }
+    },
+    {
+      "id": "emerald-knight",
+      "name": {
+        "en-US": "Alrok, Emerald Knight",
+        "ru-RU": "Алрок, Изумрудный рыцарь"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "EmeraldKnight",
+      "dropSources": [
+        "Redemption/EmeraldKnight",
+        "Redemption/EmeraldKnight_Spirit"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedAlrok"
+      }
+    },
+    {
+      "id": "church-automaton",
+      "name": {
+        "en-US": "Church Automaton",
+        "ru-RU": "Церковный автоматон"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "ChurchAutomaton",
+      "dropSources": [
+        "Redemption/ChurchAutomaton"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedChurchAutomaton"
+      }
+    },
+    {
+      "id": "fool",
+      "name": {
+        "en-US": "The Fool",
+        "ru-RU": "Дурень"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "FoolBoss",
+      "dropSources": [
+        "Redemption/FoolBoss",
+        "Redemption/FoolBoss_P2"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedFool"
+      }
+    },
+    {
+      "id": "omega-prototype-4",
+      "name": {
+        "en-US": "4th Omega Prototype",
+        "ru-RU": "Омега-прототип №4"
+      },
+      "iconMod": "Redemption",
+      "iconNpc": "OS",
+      "dropSources": [
+        "Redemption/OS"
+      ],
+      "accessorySlots": 6,
+      "unlock": {
+        "type": "mod-flag",
+        "mod": "Redemption",
+        "key": "downedOmega4"
       }
     }
   ],

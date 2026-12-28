@@ -35,11 +35,9 @@
       "kind": "condition-stage",
       "stageId": "keeper",
       "sources": [
-        "recipe",
         "shop"
       ],
       "conditionKeys": [
-        "Mods.Redemption.Conditions.RepairedByFallen",
         "Mods.Redemption.Conditions.HasSpiritWalker"
       ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha",
@@ -116,7 +114,6 @@
         "Redemption/MoonflareBat",
         "Redemption/MoonflareSkeleton",
         "Redemption/Newb",
-        "Redemption/RaveyardSkeleton",
         "Redemption/SkeletonAssassin",
         "Redemption/SkeletonDuelist",
         "Redemption/SkeletonFlagbearer",
@@ -258,23 +255,6 @@
       "reason": "The body segment is part of the Omega Gigapora boss encounter."
     },
     {
-      "id": "patient-zero-postgame-sources",
-      "kind": "source-stage",
-      "sources": [
-        "Redemption/BabbyDragonBody",
-        "Redemption/BabbyDragonHead",
-        "Redemption/BabbyDragonLeg",
-        "Redemption/BabbyDragonTail1",
-        "Redemption/BabbyDragonTail2",
-        "Redemption/ShadesoulNPC"
-      ],
-      "stageId": "patient-zero",
-      "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha",
-      "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
-      "checkedAt": "2026-08-25",
-      "reason": "BabbyDragonHead.SpawnChance directly requires downedPZ; the related body segments and post-Laboratory shadesoul content share that postgame path."
-    },
-    {
       "id": "nebuleus-mirage-sources",
       "kind": "source-stage",
       "sources": [
@@ -301,8 +281,12 @@
       "id": "beach-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Conditions.InBeach"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Conditions.InBeach"
+      ],
       "sourceUrl": "https://github.com/tModLoader/tModLoader",
       "sourceVersion": "tModLoader 2026.6.3.6",
       "checkedAt": "2026-08-25",
@@ -312,8 +296,12 @@
       "id": "below-surface-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Conditions.InBelowSurface"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Conditions.InBelowSurface"
+      ],
       "sourceUrl": "https://github.com/tModLoader/tModLoader",
       "sourceVersion": "tModLoader 2026.6.3.6",
       "checkedAt": "2026-08-25",
@@ -323,8 +311,12 @@
       "id": "solar-eclipse-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Conditions.SolarEclipse"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Conditions.SolarEclipse"
+      ],
       "sourceUrl": "https://github.com/tModLoader/tModLoader",
       "sourceVersion": "tModLoader 2026.6.3.6",
       "checkedAt": "2026-08-25",
@@ -334,8 +326,12 @@
       "id": "moonlight-recipe-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["recipe"],
-      "conditionKeys": ["Mods.Redemption.Conditions.InMoonlight"],
+      "sources": [
+        "recipe"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.InMoonlight"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/Globals/RedeCondition.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -345,8 +341,12 @@
       "id": "finland-day-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Mods.Redemption.Conditions.IsFinlandDay"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.IsFinlandDay"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/Globals/RedeCondition.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -356,8 +356,12 @@
       "id": "not-finland-day-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Mods.Redemption.Conditions.IsNotFinlandDay"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.IsNotFinlandDay"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/Globals/RedeCondition.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -367,8 +371,12 @@
       "id": "element-book-shop-condition",
       "kind": "condition-stage",
       "stageId": "start",
-      "sources": ["shop"],
-      "conditionKeys": ["Mods.Redemption.Conditions.ElementBookQuest"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.ElementBookQuest"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/Globals/RedeCondition.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -378,8 +386,12 @@
       "id": "fallen-repair-condition",
       "kind": "condition-stage",
       "stageId": "keeper",
-      "sources": ["recipe"],
-      "conditionKeys": ["Mods.Redemption.Conditions.RepairedByFallen"],
+      "sources": [
+        "recipe"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.RepairedByFallen"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/NPCs/Friendly/TownNPCs/Fallen.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -389,8 +401,12 @@
       "id": "spirit-walker-shop-condition",
       "kind": "condition-stage",
       "stageId": "keeper",
-      "sources": ["shop"],
-      "conditionKeys": ["Mods.Redemption.Conditions.HasSpiritWalker"],
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.HasSpiritWalker"
+      ],
       "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/NPCs/Friendly/TownNPCs/Fallen.cs",
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
@@ -762,45 +778,6 @@
       "reason": "Keeper creates Keeper's Circlet directly in its scripted death sequence, outside the ordinary NPCLoot table observed by the export."
     },
     {
-      "id": "spirit-walker-crux-cards",
-      "kind": "item-stage",
-      "items": [
-        "Redemption/CruxCardAnglonSkeletons",
-        "Redemption/CruxCardForestNymph",
-        "Redemption/CruxCardGathicSkeletons",
-        "Redemption/CruxCardGladestone",
-        "Redemption/CruxCardMossyGoliath",
-        "Redemption/CruxCardSkeleton",
-        "Redemption/CruxCardSkeletonAssassin",
-        "Redemption/CruxCardTied"
-      ],
-      "stageId": "keeper",
-      "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/tree/main/NPCs/Friendly",
-      "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
-      "checkedAt": "2026-08-25",
-      "reason": "These cards are issued by RequestCrux or Spirit Walker dialogue interactions rather than a recipe/drop. The required Spirit Walker progression is established through Keeper."
-    },
-    {
-      "id": "calavia-crux-card",
-      "kind": "item-stage",
-      "item": "Redemption/CruxCardCalavia",
-      "stageId": "calavia",
-      "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/NPCs/Minibosses/Calavia/Calavia_NPC.cs",
-      "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
-      "checkedAt": "2026-08-25",
-      "reason": "Calavia issues this card through RequestCrux only at her completed quest state."
-    },
-    {
-      "id": "skull-digger-crux-card",
-      "kind": "item-stage",
-      "item": "Redemption/CruxCardSkullDigger",
-      "stageId": "skull-digger",
-      "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha/blob/main/NPCs/Friendly/SkullDiggerFriendly.cs",
-      "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
-      "checkedAt": "2026-08-25",
-      "reason": "The friendly post-encounter Skull Digger issues this card through RequestCrux."
-    },
-    {
       "id": "abandoned-laboratory-container-loot",
       "kind": "item-stage",
       "items": [
@@ -986,51 +963,1397 @@
       "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
       "checkedAt": "2026-08-25",
       "reason": "LabGen places Holoshield in the main-loot rotation of world-generated Standard Lab Lockers."
+    },
+    {
+      "id": "golden-gateway-dragons",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/BabbyDragonBody",
+        "Redemption/BabbyDragonHead",
+        "Redemption/BabbyDragonLeg",
+        "Redemption/BabbyDragonTail1",
+        "Redemption/BabbyDragonTail2"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BabbyDragonHead.SpawnChance (0600382E) requires hardmode, Moon Lord and GoldenGateway in the sky. The old probe stages do not set this flag. The body and tails spawn with the head."
+    },
+    {
+      "id": "soulless-caverns",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/SoullessWanderer",
+        "Redemption/SoullessDuelist",
+        "Redemption/SoullessAssassin"
+      ],
+      "stageId": "moon-lord",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeNPC.EditSpawnPool (0600975D, IL_0124-0161) adds these unobserved enemies to the cavern pool after Moon Lord."
+    },
+    {
+      "id": "gateway-underworld",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/WarImp",
+        "Redemption/HollowfireDemon",
+        "Redemption/Balvath_DHN",
+        "Redemption/ElderBalvath_DHN",
+        "Redemption/CinderWitness"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "WarImp.SpawnChance (06005AF4) and HollowfireDemon.SpawnChance (06005C89) check GoldenGateway, absent from the old probe stages. The same gate applies to Balvath_DHN (06005D07), ElderBalvath_DHN (06005D4D) and CinderWitness (06005A20)."
+    },
+    {
+      "id": "buck-wayfarer",
+      "kind": "condition-stage",
+      "stageId": "impaler-buck",
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.DownedBuck"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Redemption's custom DownedBuck condition on Zephos checks the same flag as the Buck Boss Checklist callback (0600AB5E). No stage existed for this flag in the export."
+    },
+    {
+      "id": "templar-forge",
+      "kind": "condition-stage",
+      "stageId": "hikarite-ambush",
+      "sources": [
+        "recipe"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.ForgedByTemplar"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SmithButton_TemplarSmith.get_Condition (0600A276) requires nonnegative alignment and eymenVar >= 9, the Templar branch of the Hikarite Ambush callback. Recipes carry the service key only."
+    },
+    {
+      "id": "hollowfire-forge",
+      "kind": "condition-stage",
+      "stageId": "golden-gateway",
+      "sources": [
+        "recipe"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.ForgedByHollowfire"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Smith_HollowfireSmith.IsActive (0600A832) requires negative alignment and GoldenGateway. The service button is not in the recipe condition."
+    },
+    {
+      "id": "hollowfire-repair",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "recipe"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.RepairedByHollowfire"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonForgeTentTile.NearbyEffects (06001AC3) spawns the smith before the gateway. RepairButton.IsActive and OnClick (060044AF, 060044B2) require the smith but not the forge unlock. Ingredients gate each repair."
+    },
+    {
+      "id": "slayer-ship-holochests",
+      "kind": "world-source",
+      "items": [
+        "Redemption/HyperTechRevolvers",
+        "Redemption/CyberChakram",
+        "Redemption/AndroidHologram",
+        "Redemption/Biocontainer",
+        "Redemption/GlobalDischarge",
+        "Redemption/MortalCoil"
+      ],
+      "stageId": "king-slayer-iii",
+      "sourceName": "Holochest",
+      "sourceReference": "Redemption/HolochestTile",
+      "sourceItem": "Redemption/Holokey",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SlayerShip.ShipChest (06000185, IL_0125-015b) rotates six items in world-generated chests. HolochestTile.RightClick (06001C08) uses the Holokey from KS3. These chest contents are absent from the snapshot."
+    },
+    {
+      "id": "crux-spirit-weapons",
+      "kind": "item-override",
+      "items": [
+        "Redemption/CruxCardAlrok",
+        "Redemption/CruxCardAnglonSkeletons",
+        "Redemption/CruxCardBalvath",
+        "Redemption/CruxCardBloodSkeletons",
+        "Redemption/CruxCardCalavia",
+        "Redemption/CruxCardDemons",
+        "Redemption/CruxCardForestNymph",
+        "Redemption/CruxCardGathicSkeletons",
+        "Redemption/CruxCardGladestone",
+        "Redemption/CruxCardMossyGoliath",
+        "Redemption/CruxCardPicket",
+        "Redemption/CruxCardRaveyard",
+        "Redemption/CruxCardSkeleton",
+        "Redemption/CruxCardSkeletonAssassin",
+        "Redemption/CruxCardSkullDigger",
+        "Redemption/CruxCardSunkenCaptain",
+        "Redemption/CruxCardTemplar",
+        "Redemption/CruxCardTheCoffin",
+        "Redemption/CruxCardTied",
+        "Redemption/CruxCardUndeadMages"
+      ],
+      "override": {
+        "category": "Weapon",
+        "classes": [
+          "summoner"
+        ]
+      },
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BaseCruxCard.SetDefaults (0600750C) sets Default and SpiritDamage. ModifyWeaponDamage (0600750D) applies Summon scaling with TriheadBracelet.UpdateAccessory (06008F3C). The exported damage class cannot represent this conditional summon scaling."
+    },
+    {
+      "id": "crux-raveyard",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardRaveyard"
+      ],
+      "stageId": "keeper",
+      "sourceName": "Cloaked Spectre",
+      "sourceReference": "Redemption/CloakedSpectre",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "CloakedSpectre.SpawnChance (06004150) requires Spirit Walker. CruxButton_CloakedSpectre.OnClick issues the card through dialogue outside drop tables."
+    },
+    {
+      "id": "soulless-outside",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "drop"
+      ],
+      "conditionTypes": [
+        "Redemption.Globals.OutSoullessCondition"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "CanDrop (06009404) excludes statues and the Soulless biome, not a stage. The cavern spawn of the three enemies gates ShadesoulGateway."
+    },
+    {
+      "id": "inventory-and-ooze-rolls",
+      "kind": "condition-stage",
+      "stageId": "start",
+      "sources": [
+        "drop"
+      ],
+      "conditionTypes": [
+        "Redemption.Globals.NotOwnedCondition",
+        "Redemption.Globals.SludgeSpoonCondition"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "CanDrop (06009420 and 06009428) checks inventory or a luck roll based on OozeBlob size. Neither custom condition adds progression to the source NPC."
+    },
+    {
+      "id": "cosmic-locket-cutscene",
+      "kind": "condition-stage",
+      "stageId": "golden-gateway",
+      "sources": [
+        "shop"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Conditions.CosmicLocketCutscene"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "The custom shop predicate (0600AA62) reads cosmicLocketCutscene. GoldenPortal.AI (060041A7) sets it in the gateway sequence, spawned by RedeGen.PreUpdateWorld (06000164, IL_0245)."
+    },
+    {
+      "id": "soulless-fishing",
+      "kind": "condition-stage",
+      "stageId": "moon-lord",
+      "sources": [
+        "fishing"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Biomes.SoullessBiome.DisplayName"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessBiome.IsBiomeActive (06009D0D) needs SoullessSub. Its entry item ShadesoulGateway drops from enemies added after Moon Lord by RedeNPC.EditSpawnPool (0600975D). The fishing probe forces the biome without entering the subworld."
+    },
+    {
+      "id": "kingdom-fishing",
+      "kind": "condition-stage",
+      "stageId": "nebuleus",
+      "sources": [
+        "fishing"
+      ],
+      "conditionKeys": [
+        "Mods.Redemption.Biomes.RuinedKingdomBiome.DisplayName"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RuinedKingdomBiome.IsBiomeActive (06009CF3) requires the subworld. FoolBarrierTile.NearbyEffects (06000B2E) opens the kingdom after downedNebuleus and newbGone (Newb.AI, 060044F9). The fishing probe bypasses this barrier."
+    },
+    {
+      "id": "soulless-area-spawns",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/AbyssStingerNPC",
+        "Redemption/ShadesoulNPC",
+        "Redemption/SoullessMarionette_Doll"
+      ],
+      "stageId": "moon-lord",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessArea.NPCSpawnPool (060092D1) adds these enemies inside the subworld reached through ShadesoulGateway. The ordinary spawn probe never enters that subworld."
+    },
+    {
+      "id": "kingdom-spawns",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/BloodSkeleton",
+        "Redemption/BloodAmalgam",
+        "Redemption/KeepPicket"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KingdomArea.NPCSpawnPool (060092B3) and SoullessSub.OnLoad (060001B5) populate the kingdom behind FoolBarrierTile (06000B2E). The latter checks downedNebuleus and newbGone, absent from normal spawn probes."
+    },
+    {
+      "id": "onyxwood-trees",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/ShadowTree"
+      ],
+      "stageId": "moon-lord",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPass6.ApplyPass (060001CF, IL_0908) grows ShadowTree in the ShadesoulGateway subworld. The snapshot has the wood drop but no subworld tree generation."
+    },
+    {
+      "id": "silverwood-trees",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/SilverwoodTree",
+        "Redemption/SilverwoodTree2"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPass6.ApplyPass (060001CF, IL_0924 and IL_092b) grows Silverwood trees in the kingdom behind FoolBarrierTile (06000B2E). The tile drops do not describe subworld access."
+    },
+    {
+      "id": "shinkite-world-ore",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/ShinkiteTile"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGen.PostUpdateWorld (0600015B, IL_0191 and IL_0235) converts tiles after GoldenGateway on negative alignment via 06009FC7. Tile drops alone cannot locate this ore."
+    },
+    {
+      "id": "demon-dealer-chips",
+      "kind": "world-source",
+      "items": [
+        "Redemption/RuneChip"
+      ],
+      "stageId": "start",
+      "sourceName": "Demon Dealer",
+      "sourceReference": "Redemption/DemonDealer",
+      "sourceItem": "Terraria/GoldCoin",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BigCasinoTable1Tile.NearbyEffects (06001A60) spawns the dealer before the quest raids. Chips10Button.OnClick (0600A714) exchanges a gold coin outside NPC shops."
+    },
+    {
+      "id": "blood-thresher-remains",
+      "kind": "world-source",
+      "items": [
+        "Redemption/BloodThresherBody",
+        "Redemption/BloodThresherHead",
+        "Redemption/BloodThresherHead2",
+        "Redemption/BloodThresherLegs"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Blood Thresher remains",
+      "sourceReference": "Redemption/BloodThresherTile",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPass5.ApplyPass (060001CD) places four frames on kingdom ruins behind FoolBarrierTile (06000B2E). BloodThresherTile.GetItemDrops (0600A0F6) selects the piece by frame Y, absent from the snapshot."
+    },
+    {
+      "id": "crux-zealot",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardUndeadMages"
+      ],
+      "stageId": "spirit-zealot",
+      "sourceName": "Spirit Zealot",
+      "sourceReference": "Redemption/SpiritZealot",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritZealot.CruxButton (06004108) gives the card through spirit dialogue after the encounter, outside drop tables."
+    },
+    {
+      "id": "crux-demon",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardDemons"
+      ],
+      "stageId": "demon-spirit",
+      "sourceName": "Vengeful Demon Spirit",
+      "sourceReference": "Redemption/DemonSpirit",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonSpirit.CruxButton (06004093) offers the card in the initial fort branch. The later Balvath branch has a distinct quest requirement. Dialogue is not exported."
+    },
+    {
+      "id": "crux-alrok",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardAlrok"
+      ],
+      "stageId": "emerald-knight",
+      "sourceName": "Alrok",
+      "sourceReference": "Redemption/AlrokSpirit",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "AlrokSpirit.HasCruxButton and CruxButton (06003FEA, 06003FEC) require downedAlrok and issue the card through dialogue, outside drop tables."
+    },
+    {
+      "id": "crux-templar",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardTemplar"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Templar spirit",
+      "sourceReference": "Redemption/SpiritTemplar",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritTemplar.HasCruxButton and CruxButton (06005ABE, 06005AC0) require eymenVar >= 7 in the Templar quest between Golden Gateway and Hikarite Ambush. Dialogue is not exported."
+    },
+    {
+      "id": "shadow-glare-catch",
+      "kind": "item-stage",
+      "item": "Redemption/ShadowGlare",
+      "stageId": "void-ventriloquist",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
+    },
+    {
+      "id": "shadow-glare-fishing",
+      "kind": "fishing-source",
+      "item": "Redemption/ShadowGlare",
+      "conditions": [
+        "Soulless Caverns after Void Ventriloquist or the Warden"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedePlayer.CatchFish (060096B3, IL_035f) adds Shadow Glare to very rare or legendary Soulless catches after downedVV or downedWarden. No catch was observed under the old stage flags."
+    },
+    {
+      "id": "gateway-tents",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/DemonShopkeeper",
+        "Redemption/ImpTailor",
+        "Redemption/Eymen_NPC"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonShopTentTile, DemonTailorTentTile and CommandTentTile.NearbyEffects (06001AD0, 06001ADD, 06000E5D) spawn the NPCs after GoldenGateway. These tent spawns are outside the sampled world."
+    },
+    {
+      "id": "gateway-bastion",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/ElderBalvath_Gatekeeper",
+        "Redemption/SmokerDemon"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BastionGateTile.NearbyEffects (06001A36, IL_0196) and BastionArea.PreUpdateWorld (0600929C, IL_05c1) create them during the GoldenGateway quest window outside the normal spawn pool."
+    },
+    {
+      "id": "twinface-subworld",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/TwinfaceSoulless"
+      ],
+      "stageId": "moon-lord",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessSub.OnLoad (060001B5, IL_0123 and IL_0176) creates Twinface on entry with the subworld encounter state. Normal spawn probes do not enter ShadesoulGateway."
+    },
+    {
+      "id": "elder-wood-chests",
+      "kind": "world-source",
+      "items": [
+        "Redemption/ElderWoodCrossbow",
+        "Redemption/BeardedHatchet",
+        "Redemption/StitchedRags",
+        "Redemption/Earthbind",
+        "Redemption/Mistfall",
+        "Redemption/BronzeWand",
+        "Redemption/DeadRinger",
+        "Redemption/Violin",
+        "Redemption/ElderWood",
+        "Redemption/Archcloth",
+        "Redemption/WaraxeFragment1",
+        "Redemption/WaraxeFragment2",
+        "Redemption/VendettaPotion",
+        "Redemption/SoulStealerPotion",
+        "Redemption/AscensionPotion"
+      ],
+      "stageId": "start",
+      "sourceName": "Elder Wood Chest",
+      "sourceReference": "Redemption/ElderWoodChestTile",
+      "sourceItem": "Redemption/ElderWoodChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGen.ElderWoodChest (06000161) places style 0 chests during world creation (06000162, 06000179, 06009FD6, 06009FD7). IsLockedChest (06001BD7) locks only style 1. The exported tables omit these earlier chest rolls."
+    },
+    {
+      "id": "captain-crux",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardSunkenCaptain"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceName": "Sunken Captain",
+      "sourceReference": "Redemption/SunkenCaptain",
+      "sourceItem": "Redemption/SunkenCaptainPainting",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Fallen sells the painting after the Pirates. SunkenCaptainPaintingTile.RightClick (060012F7) invokes CanDeadRing (0600945E), and SunkenCaptain.CruxButton (060042FC) gives the card through dialogue. The profile groups the Pirates with early hardmode."
+    },
+    {
+      "id": "shadestone-chests",
+      "kind": "world-source",
+      "items": [
+        "Redemption/MaskOfGrief",
+        "Redemption/CageFlail",
+        "Redemption/VesselDagger",
+        "Redemption/ChakrogAnglerPotion",
+        "Redemption/SoulScroll",
+        "Redemption/SoulCandles",
+        "Redemption/ManiacsLantern",
+        "Redemption/StatuetteOfFaith"
+      ],
+      "stageId": "moon-lord",
+      "sourceName": "Shadestone Chest",
+      "sourceReference": "Redemption/ShadestoneChestTile",
+      "sourceItem": "Redemption/ShadestoneChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPass2.SpookChest (060001C2) inserts this loot when ShadesoulGateway opens the subworld. The exported container table omits the chest rolls and the equivalent random arrays in ShadestoneCrate.RightClick (06008052)."
+    },
+    {
+      "id": "kingdom-chests",
+      "kind": "world-source",
+      "items": [
+        "Redemption/MantlePotion"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Silverwood Chest",
+      "sourceReference": "Redemption/SilverwoodChestTile",
+      "sourceItem": "Redemption/SilverwoodChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPass2.RKChest (060001C3) places potions behind FoolBarrierTile. Generated chest contents and the potion array in SilverwoodCrate.RightClick (06007FC3) are absent from the exported tables."
+    },
+    {
+      "id": "silverwood-fruit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/ClockworkOrange",
+        "Redemption/Groundcherry"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Silverwood tree",
+      "sourceReference": "Redemption/SilverwoodTree",
+      "sourceItem": "Redemption/Silverwood",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SilverwoodTree.Shake (06000625) awards fruit in the Ruined Kingdom. The tile drop records cover cutting, not shaking, the trees behind FoolBarrierTile."
+    },
+    {
+      "id": "chapel-opus",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/PocketOpusTile"
+      ],
+      "stageId": "start",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGen (06000175) places RuinChapels.shmstruct with PocketOpusTile at world generation. RightClick (06000B58) allows picking it up. Tile loot alone cannot locate the chapel."
+    },
+    {
+      "id": "grave-foxglove",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/BewitchedFoxgloveTile"
+      ],
+      "stageId": "start",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGlobalTile.RandomUpdate (06009447, IL_0164) grows the flower near gravestones (191 or 488) in a separate branch with no boss check. Growth is absent from tile loot."
+    },
+    {
+      "id": "elder-tree-fruit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/Avocado",
+        "Redemption/Olives"
+      ],
+      "stageId": "start",
+      "sourceName": "Elder tree",
+      "sourceReference": "Redemption/ElderTree",
+      "sourceItem": "Redemption/ElderWood",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "ElderTree.Shake (06000594) awards fruit on the trees growing on ancient grass or dirt (06000595). Tree shaking is outside tile loot."
+    },
+    {
+      "id": "lab-cabinet-kit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/FirstAidKit"
+      ],
+      "stageId": "abandoned-laboratory",
+      "sourceName": "Laboratory cabinet",
+      "sourceReference": "Redemption/LabCabinetTile",
+      "sourceItem": "Redemption/LabCabinet",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "AbandonedLab.Place (06000153) places the cabinet in the lab. RightClick (06001577, IL_00ab) awards the kit directly outside the loot tables."
+    },
+    {
+      "id": "cavern-chest",
+      "kind": "world-source",
+      "items": [
+        "Redemption/Sesshoseki"
+      ],
+      "stageId": "plantera",
+      "sourceName": "Cavern biome chest",
+      "sourceReference": "Redemption/CavernBiomeChestTile",
+      "sourceItem": "Redemption/CavernBiomeKey",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BiomeChestGen.GenerateBiomeChests (06000130, IL_0036) inserts it during world creation. CavernBiomeChestTile.RightClick (06001BCF) requires Plantera and a Cavern Biome Key. The snapshot omits generated chest inventories."
+    },
+    {
+      "id": "crux-gift-invisibilitycloak",
+      "kind": "world-source",
+      "items": [
+        "Redemption/InvisibilityCloak"
+      ],
+      "stageId": "keeper",
+      "sourceName": "Spirit Assassin",
+      "sourceReference": "Redemption/SpiritAssassin",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RequestCruxButton.RequestCrux (06002F9B, IL_007f and IL_00a2) checks the spirit type and gives an extra item in the card dialogue. This requires Spirit Walker and an Empty Crux Card and is not NPC loot."
+    },
+    {
+      "id": "crux-gift-angloniclongsword",
+      "kind": "world-source",
+      "items": [
+        "Redemption/AnglonicLongsword"
+      ],
+      "stageId": "keeper",
+      "sourceName": "Spirit Common Guard",
+      "sourceReference": "Redemption/SpiritCommonGuard",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RequestCruxButton.RequestCrux (06002F9B, IL_007f and IL_00a2) checks the spirit type and gives an extra item in the card dialogue. This requires Spirit Walker and an Empty Crux Card and is not NPC loot."
+    },
+    {
+      "id": "ferryman-spawn",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/VagrantSpirit_Ferryman"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "VagrantSpirit_Ferryman.SpawnChance (06004128) requires hardmode and Spirit Walker. Normal probes do not model the spirit state."
+    },
+    {
+      "id": "ferryman-offering",
+      "kind": "world-source",
+      "items": [
+        "Redemption/FerrymansLantern"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceName": "Vagrant Ferryman",
+      "sourceReference": "Redemption/VagrantSpirit_Ferryman",
+      "sourceItem": "Redemption/StitchedRags",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "VagrantSpirit.PreHoverInteract and AI (060037FE, 060037FB) handle the Stitched Rags offering to the hardmode Ferryman (06004128) outside NPC loot."
+    },
+    {
+      "id": "entombed-statue",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/EntombedAutomaton"
+      ],
+      "stageId": "start",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGen (06000176) places IceDecalMSpecial1.shstruct with the automaton statue. HitWire (060013CF) spawns the NPC on activation without a boss flag. Spawn probes do not trigger wired statues."
+    },
+    {
+      "id": "ragnos-event",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/Ragnos"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeQuest.RagnosEvent (06009369, IL_00d4 onward) spawns Ragnos in hardmode before Golem. SpawnChance (06004875) alone misses this scripted first visit."
+    },
+    {
+      "id": "mage-card-summons",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/CorpseWalkerPriest_SS",
+        "Redemption/MoonflareSkeleton_SS"
+      ],
+      "stageId": "spirit-zealot",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "CruxCardUndeadMages (06006844) creates both spirits after the Spirit Zealot dialogue reward (06004108). Card summons bypass natural spawning."
+    },
+    {
+      "id": "templar-smith-defender",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/TemplarSmith_DHN"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "TemplarSmith.IsHidden and PreAI (060031FF, 0600320E) create the combat form at nozaVar 2 (0600A808), before the ambush at 5. This quest transformation bypasses spawning."
+    },
+    {
+      "id": "water-relic-chest",
+      "kind": "world-source",
+      "items": [
+        "Redemption/WaterRelicFragment1",
+        "Redemption/WaterRelicFragment2"
+      ],
+      "stageId": "spirit-zealot",
+      "sourceName": "Hall of Heroes",
+      "sourceReference": "Redemption/ElderWoodChestTile",
+      "sourceItem": "Redemption/LockedElderWoodChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "HallOfHeroes.shstruct (06000179) stores both fragments in its locked chest. Ragnos supplies ElderKey (0600A61C) and ElderWoodChestTile.RightClick (06001BDD) checks spiritZealotVar >= 3. Generated inventories are not loot tables."
+    },
+    {
+      "id": "godslayer-chest",
+      "kind": "world-source",
+      "items": [
+        "Redemption/UnholyHiltFragment",
+        "Redemption/UnholyBladeFragment"
+      ],
+      "stageId": "plantera",
+      "sourceName": "Godslayer chest",
+      "sourceReference": "Redemption/GodslayerChestTile",
+      "sourceItem": "Redemption/GodslayerChest",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BlazingBastion and BlazingBastionL.shstruct (06000134) store both fragments. GodslayerChestTile.RightClick (06001BFA) checks Plantera and GodslayerKey from DemonSpirit (0600A41A). The export lacks preset chest inventories."
+    },
+    {
+      "id": "offer-euri",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CreedRing"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Eymen",
+      "sourceReference": "Redemption/Eymen_NPC",
+      "sourceItem": "Redemption/WaterRelicWeapon",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "OfferEuriButton_Eymen (0600A298, 0600A29A) trades the repaired relic at eymenVar 5, after Golden Gateway and before the ambush. This dialogue is outside shops."
+    },
+    {
+      "id": "offer-godslayer",
+      "kind": "world-source",
+      "items": [
+        "Redemption/BurningEyeRing"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Noza, Tamer of Evil",
+      "sourceReference": "Redemption/Noza_Sitting",
+      "sourceItem": "Redemption/Godslayer",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "OfferGodslayerButton_Noza (0600A7ED, 0600A7EF) trades Godslayer at nozaVar 1. BastionArea.PreUpdateWorld (0600929C) requires Golden Gateway for Noza. The trade is outside shops."
+    },
+    {
+      "id": "skivix-spice",
+      "kind": "world-source",
+      "items": [
+        "Redemption/DeviousStew"
+      ],
+      "stageId": "obsidian-watcher",
+      "sourceName": "Skivix",
+      "sourceReference": "Redemption/Skivix",
+      "sourceItem": "Redemption/RedHotSpice",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeGen.PreUpdateWorld (06000164) places Skivix at the imp hut before Golden Gateway. QuestButton_Skivix (0600A7C1, 0600A7C2) trades Red Hot Spice from Obsidian Watcher outside shop tables."
+    },
+    {
+      "id": "balvath-card",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardBalvath"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Vengeful Demon Spirit",
+      "sourceReference": "Redemption/DemonSpirit",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonSpirit.CruxButton (06004093) switches to this card at skivixVar 14 (06009365). SkivixFindProtesters (06009364) requires Golden Gateway, then GiveLetterButton (0600A434) and AI (0600409E) advance the dialogue outside loot tables."
+    },
+    {
+      "id": "balvath-summon",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/Balvath_SS"
+      ],
+      "stageId": "golden-gateway",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "CruxCardBalvath.SafeSetDefaults (06005E1C) binds this summon to the card from DemonSpirit after SkivixFindProtesters (06009364). Card summons bypass natural spawning."
+    },
+    {
+      "id": "casino-coupon-exchange",
+      "kind": "world-source",
+      "items": [
+        "Redemption/ChipLauncher",
+        "Redemption/SlotSword",
+        "Redemption/SuperZap",
+        "Redemption/SunderMaracas"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Rhulek the Bouncer",
+      "sourceReference": "Redemption/BalvathBouncer",
+      "sourceItem": "Redemption/CasinoCoupon",
+      "showDropRate": false,
+      "conditions": [
+        "5 Casino Coupons"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BastionArea.PreUpdateWorld (0600929C) creates Noza after Golden Gateway. Noza_Sitting.AI (06005C12, IL_02ec) spawns bouncer type 3 for ExchangeButton (0600A6D2). TradeUI.OnActivate (0600041E) charges five coupons from SlotsUI.Results (06000449) outside shop tables."
+    },
+    {
+      "id": "kingdom-statue",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/KeepGuardian"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepUpperHalf and KeepLowerHalf.shstruct (060001C5) contain the statue behind FoolBarrierTile (06000B2E). KeepGuardianStatueTile.HitWire (06001868) bypasses natural spawning."
+    },
+    {
+      "id": "boiling-blood-death",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/BloodskullGhost"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "BuffPlayer.PreKill (0600961E, IL_032e) creates the ghost on death under BoilingBloodDebuff from BloodSkeleton (06003D55) or blood crystals (06000A6A) in the Ruined Kingdom. Spawn probes do not model player death."
+    },
+    {
+      "id": "kingdom-timeshifter",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/RyoganTimeshifter"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KingdomArea.Update (060092A7, IL_0983) requires newbGone and downedNebuleus before timeBroken and foolDeath 7. Scripted subworld spawns bypass probes."
+    },
+    {
+      "id": "ryogan-tea",
+      "kind": "world-source",
+      "items": [
+        "Redemption/GoldLeafTea"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Ryogan Timeshifter",
+      "sourceReference": "Redemption/RyoganTimeshifter_Sitting",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RyoganTimeshifter.AI (06003E4D) sets timeBroken. KingdomArea.Update (060092A7, IL_0a26) then creates the seated NPC whose GetChat (06003E77) gives tea outside shop tables."
+    },
+    {
+      "id": "coffin-quest",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/CoffinSkeleton"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "HeavyAutomatonRemainsTile in RuinedMinesFull.shstruct (060001C5, 06000C92) opens spirit dialogue before the final Fool ending. SoullessSub_AutomatonQuest.OnLoad (060001EF) creates the quest NPC outside normal spawning."
+    },
+    {
+      "id": "coffin-card",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardTheCoffin"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Spirit Automaton",
+      "sourceReference": "Redemption/SpiritAutomaton",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "HeavyAutomatonRemainsTile.RightClick (06000C92) summons the spirit in RuinedMinesFull. Intro dialogue (0600A37D) raises reputation to 4 and QuestButton (0600A3A5, 0600A3A7) grants the card after the Coffin quest outside loot tables."
+    },
+    {
+      "id": "picket-card",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CruxCardPicket"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Murotan the Mighty",
+      "sourceReference": "Redemption/MurotanSpirit",
+      "sourceItem": "Redemption/EmptyCruxCard",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "MurotanCorpseTile.RightClick (06000CBA) in KeepBarracks summons the spirit before the final Fool ending. UlrythTombTile.RightClick (06001914) takes RubyWaltz in RuinedKingdomTown2. CruxButton (06003E29) then awards the card outside loot tables."
+    },
+    {
+      "id": "dylith-gareth",
+      "kind": "world-source",
+      "items": [
+        "Redemption/GarethsTome"
+      ],
+      "stageId": "fool",
+      "sourceName": "The Fool",
+      "sourceReference": "Redemption/FoolBoss_NPC",
+      "sourceItem": "Redemption/GarethsJournal",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepUpperHalf.shstruct contains the journal. KingdomArea.Update (060092A7, IL_0e08) requires downedFool and foolDeath 4. JournalButton_Dylith (0600A698) exchanges it in dialogue outside shop tables."
+    },
+    {
+      "id": "dylith-riki",
+      "kind": "world-source",
+      "items": [
+        "Redemption/RikisTome"
+      ],
+      "stageId": "fool",
+      "sourceName": "The Fool",
+      "sourceReference": "Redemption/FoolBoss_NPC",
+      "sourceItem": "Redemption/RikisJournal",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RuinedKingdomTown1.shstruct contains the journal. KingdomArea.Update (060092A7, IL_0e08) requires downedFool and foolDeath 4. JournalButton_Dylith (0600A698) exchanges it in dialogue outside shop tables."
+    },
+    {
+      "id": "kingdom-structures",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/AncientSlateTile",
+        "Redemption/AncientSlateGemTile",
+        "Redemption/ArchpriestsStaffTile",
+        "Redemption/ToxicAngel2Tile"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SoullessPassStructures.ApplyPass (060001C5) places RuinedKingdomTown1, RuinedMinesFull, KeepUpperHalf and KeepLowerHalf.shstruct behind FoolBarrierTile (06000B2E). The snapshot records tile loot but not the subworld layouts."
+    },
+    {
+      "id": "scarlet-eye-offering",
+      "kind": "source-stage",
+      "sources": [
+        "Redemption/BloodBeckonerTile"
+      ],
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RuinedMinesFull and RuinedMinesAlrok.shstruct (060001C5) contain ScarletSkullTile and BloodBeckonerTile. ScarletSkullTile.KillTile and KillMultiTile (060018B3, 060018B4) supplies ScarletEye. RightClick (0600173C) consumes it and breaks the tile. The tile table lacks this interaction."
+    },
+    {
+      "id": "kingdom-smeltery",
+      "kind": "station-stage",
+      "station": "Redemption/AncientSmelteryTile",
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RuinedMinesFull.shstruct (060001C5) places the station behind FoolBarrierTile (06000B2E). RightClick (06001699) uses ScorchingCoal from BloodSkeleton. The crafted smeltery places AncientSmelteryTileSafe. The recipe here requires the world station."
+    },
+    {
+      "id": "keep-anvil",
+      "kind": "station-stage",
+      "station": "Redemption/KeepAnvilTile",
+      "stageId": "nebuleus",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepLowerHalf.shstruct (060001C5) places this station in the Keep behind the smeltery gate (06001654, 06001699). The export contains recipes but no station placement."
+    },
+    {
+      "id": "evergold-chests",
+      "kind": "world-source",
+      "items": [
+        "Redemption/ClockworkDrillSpear",
+        "Redemption/EvergoldPistol",
+        "Redemption/CogworkGauche",
+        "Redemption/ClockworkSpringbot",
+        "Redemption/SilverwoodScepter",
+        "Redemption/CrackedDrillHead",
+        "Redemption/AncientCommanderStaff",
+        "Redemption/EvergoldPauldron"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Evergold chest",
+      "sourceReference": "Redemption/EvergoldChestTile",
+      "sourceItem": "Redemption/EvergoldChestLocked",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepBarracks.shstruct (060001C5) serializes the eight rewards in StructureHelper chest data. EvergoldChestTile.RightClick (06001BEC) uses EvergoldKey from BloodSkeleton. Preset chest loot is absent from the snapshot."
+    },
+    {
+      "id": "cogwork-remains",
+      "kind": "world-source",
+      "items": [
+        "Redemption/ClockworkSword"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Cogwork remains",
+      "sourceReference": "Redemption/CogworkRemainsTile",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepBarracks.shstruct (060001C5) includes CogworkRemainsTile. RightClick and KillMultiTile (0600179F, 060017A0) award the sword outside normal tile loot."
+    },
+    {
+      "id": "keep-censer",
+      "kind": "world-source",
+      "items": [
+        "Redemption/SmolderingCenser"
+      ],
+      "stageId": "nebuleus",
+      "sourceName": "Smoldering censer",
+      "sourceReference": "Redemption/SmolderingCenserTile",
+      "sourceItem": "Redemption/SmolderingCenserTileItem",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "KeepUpperHalf.shstruct (060001C5) contains the censer. SmolderingCenserTile.KillMultiTile (060018D5) creates the item directly outside normal tile loot."
+    },
+    {
+      "id": "attune-cantripstaff-blank",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CantripStaff_Blank"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceName": "Spirit Stranger (attunement)",
+      "sourceReference": "Redemption/SpiritWalkerMan",
+      "sourceItem": "Redemption/CantripStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritWalkerMan.Attunements (060042D2) maps CantripStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-cantripstaff-cold",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CantripStaff_Cold"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceName": "Old Spirit Lady (attunement)",
+      "sourceReference": "Redemption/SpiritNiricLady",
+      "sourceItem": "Redemption/CantripStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritNiricLady.Attunements (060042A4) maps CantripStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-cantripstaff-life",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CantripStaff_Life"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceName": "Treebark Dryad (attunement)",
+      "sourceReference": "Redemption/TreebarkDryad",
+      "sourceItem": "Redemption/CantripStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "TreebarkDryad.Attunements (0600430F) maps CantripStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-cindergazerstaff-anrthre",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CinderGazerStaff_Anrthre"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Anr'thre (attunement)",
+      "sourceReference": "Redemption/HollowfireSmith",
+      "sourceItem": "Redemption/CinderGazerStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "HollowfireSmith.Attunements (06005CC5) maps CinderGazerStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. DemonForgeTentTile (06001AC3) spawns the smith even before Golden Gateway."
+    },
+    {
+      "id": "attune-cindergazerstaff-demonspirit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CinderGazerStaff_DemonSpirit"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Vengeful Demon Spirit (attunement)",
+      "sourceReference": "Redemption/DemonSpirit",
+      "sourceItem": "Redemption/CinderGazerStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonSpirit.Attunements (06004098) maps CinderGazerStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-cindergazerstaff-yapper",
+      "kind": "world-source",
+      "items": [
+        "Redemption/CinderGazerStaff_Yapper"
+      ],
+      "stageId": "golden-gateway",
+      "sourceName": "Demon Proselytizer (attunement)",
+      "sourceReference": "Redemption/DemonYapper",
+      "sourceItem": "Redemption/CinderGazerStaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "DemonYapper.Attunements (06005A6C) maps CinderGazerStaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-devilspact-blaze",
+      "kind": "world-source",
+      "items": [
+        "Redemption/DevilsPact_Blaze"
+      ],
+      "stageId": "skeletron",
+      "sourceName": "Anr'thre (attunement)",
+      "sourceReference": "Redemption/HollowfireSmith",
+      "sourceItem": "Redemption/DevilsPact",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "HollowfireSmith.Attunements (06005CC5) maps DevilsPact to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. DemonForgeTentTile (06001AC3) spawns the smith even before Golden Gateway."
+    },
+    {
+      "id": "attune-holybible-force",
+      "kind": "world-source",
+      "items": [
+        "Redemption/HolyBible_Force"
+      ],
+      "stageId": "erhan",
+      "sourceName": "Impaler Buck (attunement)",
+      "sourceReference": "Redemption/Buck",
+      "sourceItem": "Redemption/HolyBible",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Buck.Attunements (0600316E) maps HolyBible to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-holybible-spirit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/HolyBible_Spirit"
+      ],
+      "stageId": "keeper",
+      "sourceName": "Spirit Common Guard (attunement)",
+      "sourceReference": "Redemption/SpiritCommonGuard",
+      "sourceItem": "Redemption/HolyBible",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritCommonGuard.Attunements (0600425D) maps HolyBible to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. Spirit Walker requires the Keeper."
+    },
+    {
+      "id": "attune-soulscepter-mournful",
+      "kind": "world-source",
+      "items": [
+        "Redemption/SoulScepter_Mournful"
+      ],
+      "stageId": "skull-digger",
+      "sourceName": "Skull Digger (attunement)",
+      "sourceReference": "Redemption/SkullDiggerFriendly",
+      "sourceItem": "Redemption/SoulScepter",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SkullDiggerFriendly.Attunements (06004202) maps SoulScepter to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The friendly form follows Skull Digger."
+    },
+    {
+      "id": "attune-spellsong-spirit",
+      "kind": "world-source",
+      "items": [
+        "Redemption/Spellsong_Spirit"
+      ],
+      "stageId": "plantera",
+      "sourceName": "Spirit Templar (attunement)",
+      "sourceReference": "Redemption/SpiritTemplar",
+      "sourceItem": "Redemption/Spellsong",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritTemplar.Attunements (06005AC3) maps Spellsong to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. PlaceRuinedTemplarCamp (06000135) places the remains at generation. RightClick (06000D40, 06000D43) checks CanDeadRing, not the CruxButton quest. Spellsong requires Ectoplasm."
+    },
+    {
+      "id": "attune-sunshardgreatstaff-heavy",
+      "kind": "world-source",
+      "items": [
+        "Redemption/SunshardGreatstaff_Heavy"
+      ],
+      "stageId": "skeletron-prime",
+      "sourceName": "Spirit Zealot (attunement)",
+      "sourceReference": "Redemption/SpiritZealot",
+      "sourceItem": "Redemption/SunshardGreatstaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritZealot.Attunements (0600410D) maps SunshardGreatstaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-sunshardgreatstaff-light",
+      "kind": "world-source",
+      "items": [
+        "Redemption/SunshardGreatstaff_Light"
+      ],
+      "stageId": "skeletron-prime",
+      "sourceName": "Squire (attunement)",
+      "sourceReference": "Redemption/Ragnos",
+      "sourceItem": "Redemption/SunshardGreatstaff",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Ragnos.Attunements (06004872) maps SunshardGreatstaff to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
+    },
+    {
+      "id": "attune-waterrelicweapon-hydrophobic",
+      "kind": "world-source",
+      "items": [
+        "Redemption/WaterRelicWeapon_Hydrophobic"
+      ],
+      "stageId": "spirit-zealot",
+      "sourceName": "Spirit Zealot (attunement)",
+      "sourceReference": "Redemption/SpiritZealot",
+      "sourceItem": "Redemption/WaterRelicWeapon",
+      "showDropRate": false,
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "SpiritZealot.Attunements (0600410D) maps WaterRelicWeapon to this variant. AttuneButton (06002F87, 06002F8B, 06002F8A) changes the held item in dialogue outside recipes. The base weapon controls the earliest stage."
     }
   ],
   "ignoredItems": [
     {
-      "id": "unobtainable-or-disabled-redemption-combat-items",
+      "id": "armor-set-proxies",
       "items": [
-        "Redemption/AngelCake",
-        "Redemption/Avocado",
-        "Redemption/BlazingBalisong",
-        "Redemption/BlightedBoline",
-        "Redemption/BlightedRoot",
-        "Redemption/BloodLetter",
-        "Redemption/BuddingBoline",
-        "Redemption/EnchantedPear",
-        "Redemption/FirstAidKit",
-        "Redemption/GraveSteelSecespita",
-        "Redemption/HardlightCasque",
-        "Redemption/HikariteBreastplate",
-        "Redemption/HikariteGreaves",
-        "Redemption/HikariteHelmet",
-        "Redemption/IceCreamFloat",
-        "Redemption/Incisor",
-        "Redemption/KeepersKnife",
-        "Redemption/Lament",
-        "Redemption/MutagenRitualist",
-        "Redemption/ObsidianTecpatl",
-        "Redemption/Olives",
-        "Redemption/RitualistEmblem",
-        "Redemption/Shadeshake",
-        "Redemption/ShinkiteChestplate",
-        "Redemption/ShinkiteHelmet",
-        "Redemption/ShinkiteLeggings",
-        "Redemption/SoulSkewer",
-        "Redemption/VortiHat",
-        "Redemption/VortiPants",
-        "Redemption/VortiRobes",
-        "Redemption/WineBottle",
-        "Redemption/WornDagger",
+        "Redemption/HikariteHolySword",
         "Redemption/XeniumGrenadeCannon"
       ],
-      "sourceUrl": "https://github.com/Hallam9K/RedemptionAlpha",
-      "sourceVersion": "Redemption 0.8.0.4501 source, commit 5edb3c6475cc2528d168f01fa99fd363ab71cd63",
-      "checkedAt": "2026-08-25",
-      "reason": "The current source has no active recipe, drop, shop, catch, world-generation placement, or scripted grant for the listed items. Several Ritualist recipes and Blackhole Fragment are explicitly commented out; Xenium Grenade Cannon derives from TemporaryItem and is created only as an armor UI/held-item surrogate."
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Both derive from TemporaryItem and are created as armor-set actions by HikariteHelmet.UpdateArmorSet (06008C97) and XeniumVisor.UpdateArmorSet (06008BE2). TemporaryItem.PostUpdate (06005DB2) clears world drops and CanPickup (06005DB3) returns false."
+    },
+    {
+      "id": "registered-without-acquisition-5080",
+      "items": [
+        "Redemption/AngelCake",
+        "Redemption/CruxCardBloodSkeletons",
+        "Redemption/EnchantedPear",
+        "Redemption/SoADevelopment"
+      ],
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "Definitions 06007940-42, 06005E1F-21, 06007981-83 and 06005DD4-5 have no incoming acquisition in the isolated export, no external item reference or name lookup in the 5080 DLL index and no occurrence in structure inventories. EnchantedPear is only an input to Ambrosia. Recheck these registrations when the mod changes."
     }
   ],
-  "ignoredIssues": []
+  "ignoredIssues": [
+    {
+      "id": "opus-resale",
+      "issueId": "unresolved-condition.98b94c03e0f9",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "PocketOpus.UpdateInventory (060074C1) sets pocketOpusGiven, read by RedeConditions (0600AA5E). Both shop entries are replacements after ownership, never an initial acquisition. The chapel tile supplies the first copy."
+    },
+    {
+      "id": "creation-wings-display-recipe",
+      "issueId": "unresolved-condition.a053bfbee8c3",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2893332653",
+      "sourceVersion": "Redemption 0.8.0.5080, Workshop 2026.10, Redemption.dll",
+      "checkedAt": "2026-12-28",
+      "reason": "RedeConditions (060093DB, IL_08a3) binds NeverTrue to 0600AA6B, which returns false unconditionally. This display recipe cannot grant CreationWings. Only the exported BlackholeWings shimmer route applies."
+    }
+  ]
 }

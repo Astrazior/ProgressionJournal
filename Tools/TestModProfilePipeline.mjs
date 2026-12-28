@@ -66,6 +66,14 @@ assert(localizedTextSource.includes("Language.Exists(Key)")
   && localizedTextSource.includes("ReadLocaleValues(root, result)")
   && localizedTextSource.includes("WriteLocaleValues(writer, value)"),
 "External localization keys must retain built-in locale fallbacks");
+function getGeneratedStage(profile, itemId) {
+  const [mod, item] = itemId.split("/");
+  const entry = [...profile.entries, ...(profile.combatBuffs ?? [])].find(entry =>
+    (entry.itemGroups ?? []).flat().some(reference =>
+      reference.mod === mod && reference.item === item));
+  return entry?.evaluations?.[0]?.stageId ?? entry?.stageId;
+}
+
 const expected = ["CalamityMod", "FargowiltasSouls", "ThoriumMod"];
 const requiredFiles = [
   "support.json",
@@ -86,6 +94,44 @@ for (const modDirectory of fs.readdirSync(modsRoot, { withFileTypes: true })) {
   const support = readJson(path.join(directory, "support.json"));
   const snapshot = readJson(path.join(directory, "snapshot.json"));
   const profile = readJson(path.join(directory, "profile.json"));
+  if (modDirectory.name === "Redemption") {
+    const report = readJson(path.join(directory, "report.json"));
+    assert.equal(profile.profileVersion, snapshot.mods.find(mod => mod.name === modDirectory.name)?.version);
+    for (const [itemId, stageId] of Object.entries({
+      "Redemption/ElderWoodCrossbow": "start",
+      "Redemption/PocketOpus": "start",
+      "Redemption/CruxCardSkeleton": "keeper",
+      "Redemption/HolyBible_Spirit": "keeper",
+      "Redemption/ForgottenSword": "obsidian-watcher",
+      "Redemption/CantripStaff_Cold": "wall-of-flesh",
+      "Redemption/WaterRelicWeapon": "spirit-zealot",
+      "Redemption/AndroidHologram": "king-slayer-iii",
+      "Redemption/Godslayer": "plantera",
+      "Redemption/Spellsong_Spirit": "plantera",
+      "Redemption/CorruptedSentryBase": "omega-gigapora",
+      "Redemption/ShadeHead": "warden",
+      "Redemption/CruxCardBalvath": "golden-gateway",
+      "Redemption/ChipLauncher": "golden-gateway",
+      "Redemption/BlindJustice": "eymen",
+      "Redemption/ClockworkShotgun": "nebuleus",
+      "Redemption/RikisTome": "fool",
+      "Terraria/Zenith": "golden-gateway",
+      "Terraria/TitanPotion": "skeletron"
+    })) {
+      assert.equal(getGeneratedStage(profile, itemId), stageId, `Redemption: unexpected stage for ${itemId}`);
+    }
+    assert.equal(report.generation.paths["Redemption/Boulderslate"].stage, "nebuleus");
+    assert.equal(report.generation.paths["Redemption/ShadestoneCrate"].stage, "moon-lord");
+    assert.equal(report.generation.paths["Redemption/PocketOpus"].via, "tile:Redemption/PocketOpusTile");
+    assert.equal(report.generation.paths["Redemption/CreationWings"].via, "shimmer:Redemption/BlackholeWings");
+    assert.equal(report.generation.paths["Redemption/EvergoldBar"].via, "recipe:Redemption/EvergoldOre");
+    assert.deepEqual(report.audit.sourceCoverage.uncovered, []);
+    for (const item of ["HikariteHolySword", "XeniumGrenadeCannon"]) {
+      assert.equal(getGeneratedStage(profile, `Redemption/${item}`), undefined, `${item} is a temporary armor ability`);
+    }
+    assert.equal(getGeneratedStage(profile, "Redemption/ObliterationDrive"), undefined,
+      "Obliteration Drive is now a mount");
+  }
   const crimsonRodSource = profile.worldGenSources.find(source =>
     source.item.mod === "Terraria" && source.item.item === "CrimsonRod");
   if (crimsonRodSource) {
@@ -1197,17 +1243,7 @@ for (const modName of expected) {
         `${modName}: generated custom event '${entry.customEventName}' has no event icon`);
     }
   }
-  const generatedStageOf = itemId => {
-    const [mod, item] = itemId.split("/");
-    return [...profile.entries, ...(profile.combatBuffs ?? [])].find(entry =>
-      (entry.itemGroups ?? []).flat().some(reference =>
-        reference.mod === mod && reference.item === item))
-      ?.evaluations?.[0]?.stageId
-      ?? [...profile.entries, ...(profile.combatBuffs ?? [])].find(entry =>
-        (entry.itemGroups ?? []).flat().some(reference =>
-          reference.mod === mod && reference.item === item))
-        ?.stageId;
-  };
+  const generatedStageOf = itemId => getGeneratedStage(profile, itemId);
   for (const fruit of [
     "Apple",
     "Apricot",
