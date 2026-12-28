@@ -95,6 +95,12 @@ for (const modDirectory of fs.readdirSync(modsRoot, { withFileTypes: true })) {
   const snapshot = readJson(path.join(directory, "snapshot.json"));
   const profile = readJson(path.join(directory, "profile.json"));
   if (modDirectory.name === "Redemption") {
+    for (const stage of profile.stages.filter(stage => stage.iconMod === "Redemption")) {
+      const npc = snapshot.npcs.find(value => value.id === "Redemption/" + stage.iconNpc);
+      if (npc?.bossHeadSlot >= 0) continue;
+      assert(stage.iconItem && snapshot.items.some(item => item.id === "Redemption/" + stage.iconItem),
+        "Redemption stage missing a boss head or item icon: " + stage.id);
+    }
     const report = readJson(path.join(directory, "report.json"));
     assert.equal(profile.profileVersion, snapshot.mods.find(mod => mod.name === modDirectory.name)?.version);
     for (const [itemId, stageId] of Object.entries({
