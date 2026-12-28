@@ -937,12 +937,21 @@ assert(npcSpawnResolverSource.includes("PositiveSpawnChanceTypes")
 "NPC probe stages must expose measurable runtime diagnostics");
 assert(!npcSpawnResolverSource.includes("NPCLoader.EditSpawnRate(player, ref spawnRate, ref maxSpawns);"),
   "A frequency-only GlobalNPC.EditSpawnRate hook must not gate availability probes");
-assert(npcSpawnResolverSource.indexOf("ObserveExactSpawnPool(catalog, spawnInfo, context);")
-  < npcSpawnResolverSource.indexOf("ObserveFullSpawnInTemporaryArena(catalog, spawnArena, player, context);"),
+const exactPoolIndex = npcSpawnResolverSource.indexOf("ObserveExactSpawnPool(catalog, spawnInfo, context);");
+assert(exactPoolIndex >= 0 && exactPoolIndex < npcSpawnResolverSource.indexOf(
+  "ObserveChosenSpawn(catalog, spawnInfo, context, pool);")
+  && exactPoolIndex < npcSpawnResolverSource.indexOf("ObserveFullSpawnInTemporaryArena(catalog, spawnArena, player, context);"),
 "Per-NPC spawn APIs must run before the isolated full-spawn probe");
+assert(npcSpawnResolverSource.includes("!first.OnlyFinalDraw")
+  && npcSpawnResolverSource.includes("pool.GetValueOrDefault(selected)")
+  && npcSpawnResolverSource.includes("const int seedCount = 8;"),
+"Random or unconfirmed spawn pools must keep the supplemental selection probes");
 const progressionScenarioSource = fs.readFileSync(
   path.join(root, "Data", "Resolvers", "JournalRuntimeProgressionScenarios.cs"),
   "utf8");
+assert(npcSpawnResolverSource.includes(".Select(progression.GetSpawnVariantIndices)")
+  && progressionScenarioSource.includes('is "mod-flag" or "vanilla-flag" or "npc"'),
+"NPC spawn probes must preserve every distinct applied progression variant");
 assert(progressionScenarioSource.includes("\"vanilla:downedMechBossAny\"")
   && progressionScenarioSource.includes("ApplyDerivedVanillaFlags"),
 "Derived Terraria progression flags are not reproduced by runtime scenarios");

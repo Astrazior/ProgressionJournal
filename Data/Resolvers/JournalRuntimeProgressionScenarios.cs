@@ -97,6 +97,19 @@ internal sealed class JournalRuntimeProgressionScenarios : IDisposable
             : _stageVariants[Math.Min(stageIndex, _stageVariants.Length - 1)].Length;
     }
 
+    // Spawn observations only record the stage. Quest predicates that ApplyCondition
+    // cannot set must not multiply identical probes within that stage.
+    public int[] GetSpawnVariantIndices(int stageIndex)
+    {
+        var variants = _stageVariants[stageIndex];
+        return Enumerable.Range(0, variants.Length)
+            .DistinctBy(index => string.Join('\n', variants[index]
+                .Where(static condition => condition.Type.Trim().ToLowerInvariant()
+                    is "mod-flag" or "vanilla-flag" or "npc")
+                .Select(GetConditionKey)), StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+    }
+
     public HashSet<string> GetVariantConditionKeys(int stageIndex, int variantIndex)
     {
         if (stageIndex < 0)

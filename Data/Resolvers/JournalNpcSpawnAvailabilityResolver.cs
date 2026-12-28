@@ -228,6 +228,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
         public int CandidateNpcCount { get; init; }
         public int ModNpcTemplateCount { get; init; }
         public int ContextCount { get; set; }
+        public int SingleSelectionCount { get; set; }
         public int SpawnRateBlockedContextCount { get; set; }
         public HashSet<int> PositiveSpawnChanceTypes { get; } = [];
         public HashSet<int> ChosenSpawnTypes { get; } = [];
@@ -475,11 +476,12 @@ internal static class JournalNpcSpawnAvailabilityResolver
         {
             PreparePlayers(player);
             Main.netMode = NetmodeID.SinglePlayer;
+            var variants = Enumerable.Range(0, progression.Count)
+                .Select(progression.GetSpawnVariantIndices)
+                .ToArray();
             foreach (var context in CreateContexts(catalog))
             {
-                for (var variantIndex = 0;
-                     variantIndex < progression.GetVariantCount(context.StageIndex);
-                     variantIndex++)
+                foreach (var variantIndex in variants[context.StageIndex])
                 {
                     var worldScenarios = context is { EventIndex: 0, PlayerSafe: false }
                         ? JournalWorldStateIsolation.IdentityScenarios
@@ -518,8 +520,8 @@ internal static class JournalNpcSpawnAvailabilityResolver
                                 // SpawnChance/EditSpawnPool and Terraria's invasion membership sets are
                                 // exhaustive for the current context. Random selectors remain supplemental:
                                 // an unsuccessful finite sample must not erase an invasion member.
-                                ObserveExactSpawnPool(catalog, spawnInfo, context);
-                                ObserveChosenSpawn(catalog, spawnInfo, context);
+                                var pool = ObserveExactSpawnPool(catalog, spawnInfo, context);
+                                ObserveChosenSpawn(catalog, spawnInfo, context, pool);
                                 ObserveVanillaInvasionMembers(catalog, context);
                                 ObserveDd2WaveEnemies(catalog, context);
 
@@ -567,6 +569,9 @@ internal static class JournalNpcSpawnAvailabilityResolver
             }
         }
 
+        ProgressionJournal.Instance?.Logger.Info(
+            $"NPC spawn probe: {catalog.Counters.ContextCount} contexts, "
+            + $"{catalog.Counters.SingleSelectionCount} skipped repeated selections.");
         PropagateEquivalentWorldVariantObservations(catalog.Observations);
         return catalog;
     }
@@ -1066,7 +1071,7 @@ internal static class JournalNpcSpawnAvailabilityResolver
         };
     }
 
-    private static void ObserveExactSpawnPool(
+    private static Dictionary<int, float>? ObserveExactSpawnPool(
         Catalog catalog,
         NPCSpawnInfo spawnInfo,
         SpawnContext context)
@@ -1098,10 +1103,15 @@ internal static class JournalNpcSpawnAvailabilityResolver
                     AddObservation(catalog.Observations, npcType, context);
                 }
             }
+
+            return SpawnHelperResetMethod is not null && SpawnHelperDoChecksMethod is not null
+                ? pool
+                : null;
         }
         catch (Exception exception)
         {
             RecordFailure(catalog, "exact spawn pool", exception);
+            return null;
         }
     }
 
@@ -1169,18 +1179,61 @@ internal static class JournalNpcSpawnAvailabilityResolver
                && declaringType != typeof(GlobalNPC);
     }
 
+    // ChooseSpawn makes one final NextDouble draw. Any earlier Main.rand use
+    // can affect pool membership, so those contexts still need every seed.
+    private sealed class SelectionRandom() : UnifiedRandom(0)
+    {
+        private int _doubleDraws;
+        private bool _otherDraw;
+
+        public bool OnlyFinalDraw => _doubleDraws == 1 && !_otherDraw;
+
+        public override double NextDouble()
+        {
+            _doubleDraws++;
+            return base.NextDouble();
+        }
+
+        public override int Next()
+        {
+            _otherDraw = true;
+            return base.Next();
+        }
+
+        public override int Next(int maxValue)
+        {
+            _otherDraw = true;
+            return base.Next(maxValue);
+        }
+
+        public override int Next(int minValue, int maxValue)
+        {
+            _otherDraw = true;
+            return base.Next(minValue, maxValue);
+        }
+
+        public override void NextBytes(byte[] buffer)
+        {
+            _otherDraw = true;
+            base.NextBytes(buffer);
+        }
+    }
+
     private static void ObserveChosenSpawn(
         Catalog catalog,
         NPCSpawnInfo spawnInfo,
-        SpawnContext context)
+        SpawnContext context,
+        Dictionary<int, float>? pool)
     {
+        const int seedCount = 8;
         try
         {
-            for (var seed = 0; seed < 8; seed++)
+            var first = new SelectionRandom();
+            for (var seed = 0; seed < seedCount; seed++)
             {
-                Main.rand = new UnifiedRandom(seed);
-                if (NPCLoader.ChooseSpawn(spawnInfo) is { } npcType and > 0
-                    )
+                Main.rand = seed == 0 ? first : new UnifiedRandom(seed);
+                var chosen = NPCLoader.ChooseSpawn(spawnInfo);
+                if (chosen is { } npcType and > 0)
                 {
                     catalog.Counters.ChosenSpawnTypes.Add(npcType);
                     if (!context.Invasion && IsOrdinaryNpc(npcType))
@@ -1188,6 +1241,19 @@ internal static class JournalNpcSpawnAvailabilityResolver
                         AddObservation(catalog.Observations, npcType, context);
                     }
                 }
+
+                if (seed != 0 || !ReferenceEquals(Main.rand, first) || !first.OnlyFinalDraw
+                    || pool is null || chosen is not { } selected || !(pool.GetValueOrDefault(selected) > 0f))
+                {
+                    continue;
+                }
+
+                // The entire positive pool was already recorded. Leave the next
+                // probe at the same RNG position as the last seeded selection.
+                Main.rand = new UnifiedRandom(seedCount - 1);
+                _ = Main.rand.NextDouble();
+                catalog.Counters.SingleSelectionCount++;
+                break;
             }
         }
         catch (Exception exception)
