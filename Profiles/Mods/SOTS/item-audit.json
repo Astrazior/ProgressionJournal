@@ -3,22 +3,22 @@
   "version": 2,
   "targetMod": "SOTS",
   "profileId": "mod.sots",
-  "generatedAtUtc": "2026-08-25T23:29:15.163Z",
-  "snapshotGeneratedAtUtc": "2026-08-16T12:13:03.2752837Z",
+  "generatedAtUtc": "2026-12-28T10:55:10.642Z",
+  "snapshotGeneratedAtUtc": "2026-12-28T07:40:26.6184272Z",
   "summary": {
     "snapshotItems": 6469,
     "contentItems": 1014,
-    "profileEntries": 1154,
+    "profileEntries": 1219,
     "profileBuffEntries": 180,
-    "profileItemReferences": 1394,
-    "equipmentReferences": 1214,
+    "profileItemReferences": 1460,
+    "equipmentReferences": 1280,
     "buffReferences": 180,
     "profileSourceGaps": 0,
-    "excluded": 3116,
-    "acquiredNonProfile": 127,
+    "excluded": 3140,
+    "acquiredNonProfile": 129,
     "unresolvedAvailability": 0,
     "unavailableCombat": 0,
-    "noAcquisitionPath": 1832
+    "noAcquisitionPath": 1740
   },
   "items": [
     {
@@ -169,10 +169,10 @@
       "name": "Alchemist's Charm",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "plantera",
       "via": "recipe:Terraria/CharmofMyths+SOTS/LihzahrdTail+SOTS/GlowJelly+Terraria/Ectoplasm",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -213,7 +213,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -236,10 +237,10 @@
       "name": "Belphegor's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -247,7 +248,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -446,10 +448,10 @@
       "name": "Music Box (Cursed Pyramid)",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "plantera",
+      "via": "recipe:SOTS/PyramidSlab+SOTS/CursedHiveBlock+SOTS/SoulResidue+Terraria/MusicBox",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -556,10 +558,10 @@
       "name": "Anomaly Interceptor",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/AnomalyLocator+SOTS/WonderEgg",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -567,10 +569,10 @@
       "name": "Anomaly Locator",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [],
@@ -627,10 +629,10 @@
       "name": "Archaeologist's Toolbelt",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [],
@@ -841,10 +843,10 @@
       "name": "Bag of Ammunition Gathering",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -852,7 +854,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -963,7 +966,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -1035,7 +1039,8 @@
                 "kind": "item-owned",
                 "item": "SOTS/FlareDetonator"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -1159,10 +1164,10 @@
       "name": "Bloodstained Coin",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/Vertebrae+SOTS/AncientSteelBar+SOTS/FragmentOfEvil",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -1225,7 +1230,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -1380,10 +1386,10 @@
       "name": "Calculator",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "advisor",
       "via": "recipe:SOTS/PrecariousCluster+SOTS/HardlightAlloy",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -1468,10 +1474,10 @@
       "name": "Challenger's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/AmethystRing+SOTS/TopazRing+SOTS/SapphireRing+SOTS/EmeraldRing+SOTS/RubyRing+SOTS/DiamondRing+SOTS/AmberRing+SOTS/PrecariousCluster",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -1512,7 +1518,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -1876,7 +1883,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -2124,10 +2132,10 @@
       "name": "Crushing Resistor",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
-      "via": "npc:SOTS/NatureConstruct",
-      "reason": "not combat equipment",
+      "via": "npc:SOTS/EarthenConstruct",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -2195,10 +2203,10 @@
       "name": "Cursed Apple",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -2206,7 +2214,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -2240,10 +2249,10 @@
       "name": "Infected Pyramid Brick",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "world-evil",
+      "via": "npc:SOTS/WallMimic",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -2416,10 +2425,10 @@
       "name": "Light-Bringer's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -2427,7 +2436,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -2725,7 +2735,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -2737,10 +2748,10 @@
       "name": "Drill Arm",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "excavator",
       "via": "container:SOTS/ExcavatorBossBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -2803,10 +2814,10 @@
       "name": "Earthdrive",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "start",
+      "via": "npc:SOTS/EarthenGizmo",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -2836,7 +2847,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -2883,7 +2895,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "recipe:SOTS/FragmentOfEarth+Terraria/TungstenOre",
+      "via": "npc:SOTS/EarthenConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -3168,7 +3180,7 @@
       "mod": "SOTS",
       "contentItem": true,
       "status": "equipment",
-      "stage": "king-slime",
+      "stage": "start",
       "via": "npc:SOTS/EarthenConstruct",
       "reason": "Included in the generated profile.",
       "evidence": null
@@ -3202,7 +3214,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/NatureConstruct",
+      "via": "npc:SOTS/EarthenConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -3255,10 +3267,10 @@
       "name": "Emerald Bracelet",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "container:SOTS/PyramidCrate",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -3277,10 +3289,10 @@
       "name": "Leviathan's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -3288,7 +3300,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -3300,10 +3313,10 @@
       "name": "Amulet of Emptiness",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "manifest",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -3322,10 +3335,10 @@
       "name": "Endothermic Afterburner",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "start",
+      "via": "npc:SOTS/PermafrostConstruct",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -3366,7 +3379,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -3829,10 +3843,10 @@
       "name": "Exotic Polarizer",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "lux",
       "via": "recipe:SOTS/DissolvingAether+SOTS/DissolvingBrilliance+SOTS/DissolvingUmbra+SOTS/AncientSteelBar+SOTS/PhaseBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -3840,10 +3854,10 @@
       "name": "Experimental Injection",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "putrid-pinky",
       "via": "npc:SOTS/PutridPinkyPhase2",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -3884,10 +3898,10 @@
       "name": "Ebonbody Block",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "npc:SOTS/Famished",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -3895,10 +3909,10 @@
       "name": "Crimbody Block",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "npc:SOTS/Famished",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -3972,10 +3986,10 @@
       "name": "Flashspark Boots",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "polaris",
       "via": "recipe:Terraria/TerrasparkBoots+SOTS/AbsoluteBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4084,7 +4098,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/SittingMushroom",
+      "via": "npc:SOTS/EarthenConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4095,7 +4109,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/Fistfull",
+      "via": "npc:SOTS/Famished",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4117,7 +4131,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/NatureSlime",
+      "via": "npc:SOTS/NatureConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4128,7 +4142,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/TwilightScouter",
+      "via": "npc:SOTS/OtherworldlyConstructHead",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4139,7 +4153,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "global:Terraria/GlobalNPCDrops",
+      "via": "npc:SOTS/PermafrostConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4150,7 +4164,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/PhantarayCore",
+      "via": "npc:SOTS/TidalConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -4225,10 +4239,10 @@
       "name": "Frigid Hourglass",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "polaris",
       "via": "container:SOTS/PolarisBossBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4368,10 +4382,10 @@
       "name": "Gel Wings",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "putrid-pinky",
       "via": "container:SOTS/PinkyBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4412,10 +4426,10 @@
       "name": "Gilded Blade Wings",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "lux",
       "via": "recipe:SOTS/MachinaBooster+SOTS/SpiritInsignia",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4445,7 +4459,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -4457,10 +4472,10 @@
       "name": "Glow Jelly",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "queen-bee",
       "via": "recipe:SOTS/RoyalJelly+SOTS/GlowSpores",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4567,10 +4582,10 @@
       "name": "Gold Battery",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/GoldBar+SOTS/FragmentOfEvil",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4600,10 +4615,10 @@
       "name": "Golden Trowel",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [],
@@ -4748,10 +4763,10 @@
       "name": "Gravity Anchor",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "npc:SOTS/Ultracap",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -4803,10 +4818,10 @@
       "name": "Guide to Illumination",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "glowmoth",
       "via": "npc:SOTS/Glowmoth",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -5034,10 +5049,10 @@
       "name": "Heart in a Jar",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "pharaohs-curse",
       "via": "container:SOTS/CurseBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -5045,10 +5060,10 @@
       "name": "Heart of the Sea",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/LifeCrystal+SOTS/DissolvingDeluge+SOTS/RipplePotion",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -5166,10 +5181,10 @@
       "name": "Hydrokinetic Antennae",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "npc:SOTS/PhantarayCore",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -5320,7 +5335,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -5607,10 +5623,10 @@
       "name": "Infinity Pouch",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/BagOfAmmoGathering",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -5794,7 +5810,8 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -5817,7 +5834,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -5906,10 +5924,10 @@
       "name": "Lihzahrd Tail",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "plantera",
       "via": "npc:Terraria/Lihzahrd",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -6005,10 +6023,10 @@
       "name": "Spirit Golf Ball",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "lux",
       "via": "npc:SOTS/Lux",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -6049,10 +6067,10 @@
       "name": "Machina Booster",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "wall-of-flesh",
       "via": "recipe:SOTS/TwilightGyroscope+SOTS/DissolvingAether+SOTS/StarlightAlloy+Terraria/SoulofFlight",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -6159,7 +6177,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6237,7 +6256,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6260,7 +6280,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6283,7 +6304,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6306,7 +6328,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6329,7 +6352,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6352,7 +6376,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6375,7 +6400,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6398,7 +6424,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6421,10 +6448,10 @@
       "name": "Mr. Burns",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/CharredWood+Terraria/Silk",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -6443,10 +6470,10 @@
       "name": "Mr. Glorp",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/MrBurns",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -6487,7 +6514,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6897,7 +6925,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/Fistfull",
+      "via": "npc:SOTS/Famished",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -6939,7 +6967,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -6973,10 +7002,10 @@
       "name": "Otherworldly Amplifier",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/Amber+SOTS/FragmentOfOtherworld",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -7292,10 +7321,10 @@
       "name": "Particle Relocator",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "wall-of-flesh",
+      "via": "npc:SOTS/ChaosConstruct",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -7413,7 +7442,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -7436,7 +7466,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -7461,7 +7492,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "recipe:SOTS/FragmentOfPermafrost+Terraria/TungstenOre",
+      "via": "npc:SOTS/PermafrostConstruct",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -7822,7 +7853,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -7999,10 +8031,10 @@
       "name": "Plasma Shrimp",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "wall-of-flesh",
       "via": "recipe:SOTS/PistolShrimp+Terraria/SorcererEmblem+SOTS/DissolvingDeluge",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8037,10 +8069,10 @@
       "name": "Platinum Battery",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/PlatinumBar+SOTS/FragmentOfEvil",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8257,10 +8289,10 @@
       "name": "Putrid Coin",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/RottenChunk+SOTS/AncientSteelBar+SOTS/FragmentOfEvil",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8609,7 +8641,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -8621,10 +8654,10 @@
       "name": "Rocking Horse",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/CharredWood+SOTS/AncientSteelBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8643,10 +8676,10 @@
       "name": "Rot Heart",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "start",
+      "via": "npc:SOTS/Famished",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8687,10 +8720,10 @@
       "name": "Royal Jelly",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "queen-bee",
       "via": "npc:Terraria/QueenBee",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -8742,10 +8775,10 @@
       "name": "Beelzebub's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -8753,7 +8786,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -8908,10 +8942,10 @@
       "name": "Mammon's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -8919,7 +8953,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -9151,10 +9186,10 @@
       "name": "Shield of Desecar",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/DissolvingEarth+Terraria/GoldBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9162,10 +9197,10 @@
       "name": "Shield of Stekpla",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/DissolvingAurora+Terraria/PlatinumBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9184,10 +9219,10 @@
       "name": "Shoe Ice",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:Terraria/ShoeSpikes+SOTS/FragmentOfPermafrost",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9294,10 +9329,10 @@
       "name": "Skyware Battery",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "wall-of-flesh",
       "via": "recipe:SOTS/PlatinumBattery+Terraria/ArmorPolish+SOTS/StarlightAlloy",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9316,7 +9351,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -9658,10 +9694,10 @@
       "name": "Spirit Insignia",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "lux",
       "via": "recipe:SOTS/SpiritSymphony+Terraria/EmpressFlightBooster+SOTS/DissolvingBrilliance",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9691,10 +9727,10 @@
       "name": "Spirit Symphony",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "lux",
       "via": "container:SOTS/LuxBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -9900,7 +9936,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -9967,10 +10004,10 @@
       "name": "Subspace Boosters",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "subspace-serpent",
       "via": "recipe:SOTS/FlashsparkBoots+Terraria/Tabi+SOTS/SanguiteBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10044,10 +10081,10 @@
       "name": "Sunlight Amulet",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "container:SOTS/PyramidCrate",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10132,10 +10169,10 @@
       "name": "Synthetic Liver",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -10143,7 +10180,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -10287,10 +10325,10 @@
       "name": "The Dark Eye",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "world-evil",
+      "via": "npc:SOTS/WallMimic",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10298,10 +10336,10 @@
       "name": "Thermal Polarizer",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "wall-of-flesh",
       "via": "recipe:SOTS/DissolvingNether+SOTS/DissolvingAurora+SOTS/AncientSteelBar+SOTS/FrigidBar+Terraria/HellstoneBar",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10342,7 +10380,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -10618,10 +10657,10 @@
       "name": "Tiny Planet",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "recipe:SOTS/TinyPlanetFish+Terraria/StoneBlock",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10684,10 +10723,10 @@
       "name": "Accuser's Ring",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -10695,7 +10734,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -10828,10 +10868,10 @@
       "name": "Twilight Beads",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "npc:SOTS/TwilightDevil",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10863,7 +10903,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "start",
-      "via": "npc:SOTS/TwilightScouter",
+      "via": "npc:SOTS/HoloBlade",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -10872,10 +10912,10 @@
       "name": "Twilight Gyroscope",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "advisor",
       "via": "container:SOTS/TheAdvisorBossBag",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -10896,7 +10936,7 @@
       "contentItem": true,
       "status": "excluded",
       "stage": "advisor",
-      "via": "npc:SOTS/TwilightScouter",
+      "via": "npc:SOTS/OtherworldlyConstructHead",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -11455,7 +11495,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -11511,10 +11552,10 @@
       "name": "Wishing Star",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "shop:SOTS/Archaeologist",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": {
         "kind": "shop",
         "conditions": [
@@ -11522,7 +11563,8 @@
             "type": "Terraria.Condition",
             "description": "In a certain location",
             "key": "Mods.SOTS.Common.ArchaeologistShopCondition",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -11710,10 +11752,10 @@
       "name": "Zombie Hand",
       "mod": "SOTS",
       "contentItem": true,
-      "status": "excluded",
+      "status": "equipment",
       "stage": "start",
       "via": "npc:Terraria/Zombie",
-      "reason": "not combat equipment",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -12134,7 +12176,7 @@
       "contentItem": false,
       "status": "excluded",
       "stage": "skeletron",
-      "via": "shimmer:Terraria/BewitchingTable",
+      "via": "fishing",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -12902,7 +12944,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13711,7 +13754,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13833,13 +13877,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13864,13 +13910,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13895,13 +13943,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13937,13 +13987,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -13968,13 +14020,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -14021,13 +14075,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -14359,13 +14415,15 @@
             "type": "Terraria.Condition",
             "description": "When the player has not consumed an Artisan Loaf before",
             "key": "Conditions.NoAteLoaf",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a third quarter, waning crescent or new moon",
             "key": "Conditions.MoonPhasesNearNew",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -14784,7 +14842,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -14895,7 +14954,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 70%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -15731,7 +15791,8 @@
             "type": "Terraria.Condition",
             "description": "In a Snow biome",
             "key": "Conditions.InSnow",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16154,7 +16215,8 @@
             "type": "Terraria.Condition",
             "description": "When the Wizard is present",
             "key": "Conditions.NpcIsPresent",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16254,7 +16316,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16616,7 +16679,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 10%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16639,7 +16703,8 @@
             "type": "Terraria.Condition",
             "description": "In Hardmode when in a For the Worthy world, otherwise anytime",
             "key": "Conditions.HardmodeFTW",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16706,7 +16771,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Eye of Cthulhu",
             "key": "Conditions.DownedEyeOfCthulhu",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -16773,7 +16839,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17010,7 +17077,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17258,7 +17326,8 @@
             "type": "Terraria.Condition",
             "description": "During a full or new moon",
             "key": "Conditions.MoonPhases04",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17621,7 +17690,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/FlareGun"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -17734,13 +17804,15 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating the Lunatic Cultist",
             "key": "Conditions.DownedLunaticCultist",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17763,13 +17835,15 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating the Lunatic Cultist",
             "key": "Conditions.DownedLunaticCultist",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17901,7 +17975,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -17946,19 +18021,22 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "Not during a Blood Moon or Solar Eclipse",
             "key": "Conditions.NotBloodOrSun",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a Hallow biome",
             "key": "Conditions.InHallow",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -18118,7 +18196,8 @@
             "type": "Terraria.Condition",
             "description": "During a full, waning gibbous, new or waxing crescent moon",
             "key": "Conditions.MoonPhasesEvenQuarters",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -18537,7 +18616,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -19236,7 +19316,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -19796,7 +19877,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -20054,7 +20136,8 @@
             "type": "Terraria.Condition",
             "description": "During a first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesQuarter3",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -20132,7 +20215,8 @@
             "type": "Terraria.Condition",
             "description": "During a first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesQuarter3",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -20743,7 +20827,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/CandyCornRifle"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -21032,7 +21117,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -21945,7 +22031,8 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22034,7 +22121,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22057,7 +22145,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22201,7 +22290,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Martians",
             "key": "Conditions.DownedMartians",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22224,13 +22314,15 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Martians",
             "key": "Conditions.DownedMartians",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a Blood Moon or Solar Eclipse",
             "key": "Conditions.BloodOrSun",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22506,7 +22598,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Eye of Cthulhu",
             "key": "Conditions.DownedEyeOfCthulhu",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22529,7 +22622,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -22574,7 +22668,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -23402,10 +23497,10 @@
       "name": "Corrupt Campfire",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Wood+Terraria/CorruptTorch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23457,13 +23552,15 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a world with The Corruption",
             "key": "Conditions.WorldCorrupt",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -23497,10 +23594,10 @@
       "name": "Corrupt Growth Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23508,10 +23605,10 @@
       "name": "Corrupt Mass Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23519,10 +23616,10 @@
       "name": "Corrupt Pustule Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23530,10 +23627,10 @@
       "name": "Corrupt Tendril Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23607,7 +23704,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Eater of Worlds",
             "key": "Conditions.DownedEaterOfWorlds",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -23674,10 +23772,10 @@
       "name": "Corrupt Torch",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Torch+Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -23789,13 +23887,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a first quarter moon",
             "key": "Conditions.FirstQuarterMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -23818,13 +23918,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a first quarter moon",
             "key": "Conditions.FirstQuarterMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -24012,10 +24114,10 @@
       "name": "Crimson Crust Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24023,10 +24125,10 @@
       "name": "Crimson Scab Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24034,10 +24136,10 @@
       "name": "Crimson Teeth Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24045,10 +24147,10 @@
       "name": "Crimson Blister Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24078,10 +24180,10 @@
       "name": "Crimson Campfire",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Wood+Terraria/CrimsonTorch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24259,7 +24361,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Brain of Cthulhu",
             "key": "Conditions.DownedBrainOfCthulhu",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -24337,10 +24440,10 @@
       "name": "Crimson Torch",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/Torch+Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24375,10 +24478,10 @@
       "name": "Crimstone Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -24386,10 +24489,10 @@
       "name": "Crimstone Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24397,10 +24500,10 @@
       "name": "Crimstone Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24408,10 +24511,10 @@
       "name": "Crimstone Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24430,10 +24533,10 @@
       "name": "Crimtane Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "eye-of-cthulhu",
+      "via": "recipe:Terraria/CrimtaneOre+Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24441,10 +24544,10 @@
       "name": "Crimtane Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "eye-of-cthulhu",
+      "via": "recipe:Terraria/CrimtaneBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -24485,7 +24588,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25217,7 +25321,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25240,7 +25345,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25263,7 +25369,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25330,7 +25437,8 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25375,7 +25483,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25535,7 +25644,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating King Slime",
             "key": "Conditions.DownedKingSlime",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25609,13 +25719,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25640,13 +25752,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25765,13 +25879,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25796,13 +25912,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25845,13 +25963,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25876,13 +25996,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -25980,13 +26102,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -26011,13 +26135,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -26582,10 +26708,10 @@
       "name": "Demonite Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "eye-of-cthulhu",
+      "via": "recipe:Terraria/DemoniteOre+Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -26593,10 +26719,10 @@
       "name": "Demonite Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "eye-of-cthulhu",
+      "via": "recipe:Terraria/DemoniteBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -27141,7 +27267,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 35%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27268,13 +27395,15 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Moon Lord",
             "key": "Conditions.DownedMoonLord",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27319,7 +27448,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27452,7 +27582,8 @@
             "type": "Terraria.Condition",
             "description": "During a full or waning gibbous moon",
             "key": "Conditions.MoonPhasesQuarter0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27475,7 +27606,8 @@
             "type": "Terraria.Condition",
             "description": "During a full or waning gibbous moon",
             "key": "Conditions.MoonPhasesQuarter0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27520,7 +27652,8 @@
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27789,7 +27922,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Eater of Worlds, Brain of Cthulhu, Skeletron, or Wall of Flesh",
             "key": "Conditions.DownedB2B3HM",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27812,7 +27946,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Eater of Worlds, Brain of Cthulhu, Skeletron, or Wall of Flesh",
             "key": "Conditions.DownedB2B3HM",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27835,7 +27970,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27869,7 +28005,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -27903,7 +28040,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -28152,8 +28290,8 @@
       "mod": "Terraria",
       "contentItem": false,
       "status": "excluded",
-      "stage": "wall-of-flesh",
-      "via": "shimmer:Terraria/DungeonFishingCrateHard",
+      "stage": "skeletron",
+      "via": "fishing",
       "reason": "not combat equipment",
       "evidence": null
     },
@@ -28634,10 +28772,10 @@
       "name": "Ebonstone Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "acquired-non-profile",
+      "stage": "start",
+      "via": "initial",
+      "reason": "Acquisition path resolved, but the item is not a profile entry.",
       "evidence": null
     },
     {
@@ -28645,10 +28783,10 @@
       "name": "Ebonstone Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -28656,10 +28794,10 @@
       "name": "Ebonstone Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -28667,10 +28805,10 @@
       "name": "Ebonstone Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "start",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -28997,7 +29135,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -29020,13 +29159,15 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -29379,7 +29520,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -29632,7 +29774,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -29709,7 +29852,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/JackOLanternLauncher"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -29734,7 +29878,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -30290,10 +30435,10 @@
       "name": "Trapped Flesh Chest",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshChest+Terraria/Wire",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -30433,10 +30578,10 @@
       "name": "Trapped Lesion Chest",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionChest+Terraria/Wire",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -30785,7 +30930,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -30808,7 +30954,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -31141,7 +31288,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -31306,7 +31454,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -31763,7 +31912,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/FlareGun"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -31887,10 +32037,10 @@
       "name": "Flesh Bathtub",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31898,10 +32048,10 @@
       "name": "Flesh Bed",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Silk",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31909,10 +32059,10 @@
       "name": "Flesh Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/CrimstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31920,10 +32070,10 @@
       "name": "Flesh Block Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31931,10 +32081,10 @@
       "name": "Flesh Bookcase",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Book",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31942,10 +32092,10 @@
       "name": "Flesh Candelabra",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31953,10 +32103,10 @@
       "name": "Flesh Candle",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31975,10 +32125,10 @@
       "name": "Flesh Chair",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31986,10 +32136,10 @@
       "name": "Flesh Chandelier",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Torch+Terraria/Chain",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -31997,10 +32147,10 @@
       "name": "Flesh Chest",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/IronBar",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32008,10 +32158,10 @@
       "name": "Flesh Clock",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32030,7 +32180,8 @@
             "type": "Terraria.Condition",
             "description": "In a world with The Crimson",
             "key": "Conditions.WorldCrimson",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32042,10 +32193,10 @@
       "name": "Flesh Door",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32053,10 +32204,10 @@
       "name": "Flesh Dresser",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32086,10 +32237,10 @@
       "name": "Flesh Lamp",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/Torch+Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32097,10 +32248,10 @@
       "name": "Flesh Lantern",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32119,10 +32270,10 @@
       "name": "Flesh Piano",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/Bone+Terraria/FleshBlock+Terraria/Book",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32130,10 +32281,10 @@
       "name": "Flesh Platform",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32141,10 +32292,10 @@
       "name": "Flesh Sink",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/WaterBucket",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32152,10 +32303,10 @@
       "name": "Flesh Sofa",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock+Terraria/Silk",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32163,10 +32314,10 @@
       "name": "Flesh Table",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32174,10 +32325,10 @@
       "name": "Flesh Work Bench",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -32377,7 +32528,8 @@
             "type": "Terraria.Condition",
             "description": "During an NPC birthday party",
             "key": "Conditions.BirthdayParty",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32400,7 +32552,8 @@
             "type": "Terraria.Condition",
             "description": "During an NPC birthday party",
             "key": "Conditions.BirthdayParty",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32423,7 +32576,8 @@
             "type": "Terraria.Condition",
             "description": "During an NPC birthday party",
             "key": "Conditions.BirthdayParty",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32749,7 +32903,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32772,7 +32927,8 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -32872,13 +33028,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new, waxing crescent, first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesHalf1",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33638,13 +33796,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33667,7 +33827,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33690,7 +33851,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33713,7 +33875,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33758,7 +33921,8 @@
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -33896,7 +34060,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -34348,7 +34513,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -34920,7 +35086,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -35366,7 +35533,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36843,13 +37011,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a full, waning gibbous, third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesHalf0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36872,13 +37042,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waxing gibbous moon",
             "key": "Conditions.WaxingGibbousMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36901,13 +37073,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waning crescent moon",
             "key": "Conditions.WaningCrescentMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36930,13 +37104,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waxing crescent moon",
             "key": "Conditions.WaxingCrescentMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36959,13 +37135,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waxing gibbous moon",
             "key": "Conditions.WaxingGibbousMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -36988,13 +37166,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waning crescent moon",
             "key": "Conditions.WaningCrescentMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -37017,13 +37197,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a waxing crescent moon",
             "key": "Conditions.WaxingCrescentMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -37436,7 +37618,8 @@
             "type": "Terraria.Condition",
             "description": "Not during a Blood Moon",
             "key": "Conditions.NotBloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -37459,7 +37642,8 @@
             "type": "Terraria.Condition",
             "description": "Not during a Blood Moon",
             "key": "Conditions.NotBloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -37526,7 +37710,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -37889,7 +38074,8 @@
             "type": "Terraria.Condition",
             "description": "During a waning crescent or waxing gibbous moon",
             "key": "Conditions.MoonPhases37",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -38329,7 +38515,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -38385,19 +38572,22 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "Not during a Blood Moon or Solar Eclipse",
             "key": "Conditions.NotBloodOrSun",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "Not in The Hallow biome",
             "key": "Conditions.NotInHallow",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -38700,7 +38890,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -38750,7 +38941,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -38778,10 +38970,10 @@
       "name": "Hallowed Prism Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -38789,10 +38981,10 @@
       "name": "Hallowed Cavern Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -38800,10 +38992,10 @@
       "name": "Hallowed Shard Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -38811,10 +39003,10 @@
       "name": "Hallowed Crystalline Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -38844,10 +39036,10 @@
       "name": "Hallowed Campfire",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/Wood+Terraria/HallowedTorch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -38899,7 +39091,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -39021,7 +39214,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -39033,10 +39227,10 @@
       "name": "Hallowed Torch",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/Torch+Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -39159,7 +39353,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -39797,13 +39992,15 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -39925,7 +40122,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Martians",
             "key": "Conditions.DownedMartians",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40212,7 +40410,8 @@
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40570,13 +40769,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40601,13 +40802,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40632,13 +40835,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40674,13 +40879,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40705,13 +40912,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40736,13 +40945,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -40926,7 +41137,8 @@
             "type": "Terraria.Condition",
             "description": "In a Snow biome",
             "key": "Conditions.InSnow",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -41382,10 +41594,10 @@
       "name": "Intense Rainbow Dye",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/RainbowDye",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -41827,13 +42039,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new, waxing crescent, first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesHalf1",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -41889,7 +42103,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -41912,7 +42127,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -41990,13 +42206,15 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -42261,7 +42479,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -42377,7 +42596,8 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -42625,7 +42845,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 10%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -42994,19 +43215,22 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating the Pirates",
             "key": "Conditions.DownedPirates",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -43731,25 +43955,29 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -43909,10 +44137,10 @@
       "name": "Lesion Bathtub",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43920,10 +44148,10 @@
       "name": "Lesion Bed",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Silk",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43931,10 +44159,10 @@
       "name": "Lesion Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/EbonstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43942,10 +44170,10 @@
       "name": "Lesion Block Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43953,10 +44181,10 @@
       "name": "Lesion Bookcase",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Book",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43964,10 +44192,10 @@
       "name": "Lesion Candelabra",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43975,10 +44203,10 @@
       "name": "Lesion Candle",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43986,10 +44214,10 @@
       "name": "Lesion Chair",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -43997,10 +44225,10 @@
       "name": "Lesion Chandelier",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Torch+Terraria/Chain",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44008,10 +44236,10 @@
       "name": "Lesion Chest",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/IronBar",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44019,10 +44247,10 @@
       "name": "Lesion Clock",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/IronBar+Terraria/Glass+Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44030,10 +44258,10 @@
       "name": "Lesion Door",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44041,10 +44269,10 @@
       "name": "Lesion Dresser",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44052,10 +44280,10 @@
       "name": "Lesion Lamp",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44063,10 +44291,10 @@
       "name": "Lesion Lantern",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Torch",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44074,10 +44302,10 @@
       "name": "Lesion Piano",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/Bone+Terraria/LesionBlock+Terraria/Book",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44085,10 +44313,10 @@
       "name": "Lesion Platform",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44096,10 +44324,10 @@
       "name": "Lesion Sink",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/WaterBucket",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44107,10 +44335,10 @@
       "name": "Lesion Sofa",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock+Terraria/Silk",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44129,7 +44357,8 @@
             "type": "Terraria.Condition",
             "description": "In a world with The Corruption",
             "key": "Conditions.WorldCorrupt",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -44141,10 +44370,10 @@
       "name": "Lesion Table",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44152,10 +44381,10 @@
       "name": "Lesion Work Bench",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -44165,14 +44394,9 @@
       "contentItem": false,
       "status": "buff",
       "stage": "start",
-      "via": "shop:Terraria/Merchant",
+      "via": "tile:Terraria/Bottles",
       "reason": "Included in the generated profile.",
-      "evidence": {
-        "kind": "observed-shop",
-        "conditions": [],
-        "prerequisites": [],
-        "currencyItems": null
-      }
+      "evidence": null
     },
     {
       "id": "Terraria/LesserManaPotion",
@@ -44181,14 +44405,9 @@
       "contentItem": false,
       "status": "buff",
       "stage": "start",
-      "via": "shop:Terraria/Merchant",
+      "via": "tile:Terraria/Bottles",
       "reason": "Included in the generated profile.",
-      "evidence": {
-        "kind": "observed-shop",
-        "conditions": [],
-        "prerequisites": [],
-        "currencyItems": null
-      }
+      "evidence": null
     },
     {
       "id": "Terraria/LesserRestorationPotion",
@@ -44233,7 +44452,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 45%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -44272,7 +44492,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 25%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -44297,7 +44518,7 @@
       "contentItem": false,
       "status": "buff",
       "stage": "start",
-      "via": "world:Terraria/Heart",
+      "via": "npc:SOTS/Famished",
       "reason": "Included in the generated profile.",
       "evidence": null
     },
@@ -44465,7 +44686,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 50%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -45053,7 +45275,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/LivingWoodWand"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -46184,13 +46407,15 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -46422,7 +46647,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -46874,7 +47100,8 @@
             "type": "Terraria.Condition",
             "description": "In a Snow biome",
             "key": "Conditions.InSnow",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -47106,7 +47333,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Martians",
             "key": "Conditions.DownedMartians",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48058,7 +48286,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48251,7 +48480,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 25%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48439,13 +48669,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48470,13 +48702,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48501,13 +48735,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48543,13 +48779,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48574,13 +48812,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48605,13 +48845,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48702,7 +48944,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 50%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -48736,7 +48979,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Queen Bee",
             "key": "Conditions.DownedQueenBee",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -49089,7 +49333,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -49469,13 +49714,15 @@
             "type": "Terraria.Condition",
             "description": "Not in the Underworld",
             "key": "Conditions.NotInUnderworld",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a Mushroom biome",
             "key": "Conditions.InGlowshroom",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -49586,7 +49833,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -50954,7 +51202,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/NailGun"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -51001,7 +51250,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51596,7 +51846,8 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51619,7 +51870,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51675,7 +51927,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51819,7 +52072,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51853,7 +52107,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -51876,7 +52131,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -52985,7 +53241,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -53869,7 +54126,8 @@
             "type": "Terraria.Condition",
             "description": "During an NPC birthday party",
             "key": "Conditions.BirthdayParty",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -53903,7 +54161,8 @@
             "type": "Terraria.Condition",
             "description": "During an NPC birthday party",
             "key": "Conditions.BirthdayParty",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -54062,10 +54321,10 @@
       "name": "Pearlstone Block",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "manifest",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -54073,10 +54332,10 @@
       "name": "Pearlstone Brick",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -54084,10 +54343,10 @@
       "name": "Pearlstone Brick Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBrick",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -54095,10 +54354,10 @@
       "name": "Pearlstone Wall",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "recipe:Terraria/PearlstoneBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -56061,7 +56320,8 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56084,7 +56344,8 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56500,13 +56761,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesQuarter3",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56529,13 +56792,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a full or waning gibbous moon",
             "key": "Conditions.MoonPhasesQuarter0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56558,13 +56823,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new or waxing crescent moon",
             "key": "Conditions.MoonPhasesQuarter2",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56587,13 +56854,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesQuarter1",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56616,13 +56885,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesQuarter3",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56645,13 +56916,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a full or waning gibbous moon",
             "key": "Conditions.MoonPhasesQuarter0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56674,13 +56947,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new or waxing crescent moon",
             "key": "Conditions.MoonPhasesQuarter2",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56703,13 +56978,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesQuarter1",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56732,13 +57009,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a first quarter or waxing gibbous moon",
             "key": "Conditions.MoonPhasesQuarter3",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56761,13 +57040,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a full or waning gibbous moon",
             "key": "Conditions.MoonPhasesQuarter0",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56790,13 +57071,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new or waxing crescent moon",
             "key": "Conditions.MoonPhasesQuarter2",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -56819,13 +57102,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesQuarter1",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57055,13 +57340,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new moon",
             "key": "Conditions.NewMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57198,7 +57485,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57243,19 +57531,22 @@
             "type": "Terraria.Condition",
             "description": "After defeating The Destroyer",
             "key": "Conditions.DownedDestroyer",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating The Twins",
             "key": "Conditions.DownedTwins",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron Prime",
             "key": "Conditions.DownedSkeletronPrime",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57734,7 +58025,8 @@
             "type": "Terraria.Condition",
             "description": "During a third quarter or first quarter moon",
             "key": "Conditions.MoonPhases26",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57899,19 +58191,22 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a Blood Moon or Solar Eclipse",
             "key": "Conditions.BloodOrSun",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a world with The Corruption",
             "key": "Conditions.WorldCorrupt",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -57989,7 +58284,8 @@
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -58023,13 +58319,15 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -58206,7 +58504,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 40%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -58317,10 +58616,10 @@
       "name": "Rainbow Dye",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "wall-of-flesh",
+      "via": "manifest",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -58361,25 +58660,29 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating The Twins",
             "key": "Conditions.DownedTwins",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron Prime",
             "key": "Conditions.DownedSkeletronPrime",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating The Destroyer",
             "key": "Conditions.DownedDestroyer",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -58446,10 +58749,10 @@
       "name": "Rainbow String",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "equipment",
+      "stage": "start",
+      "via": "recipe:Terraria/WhiteString+Terraria/RainbowDye",
+      "reason": "Included in the generated profile.",
       "evidence": null
     },
     {
@@ -58737,7 +59040,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -58963,7 +59267,8 @@
             "type": "Terraria.Condition",
             "description": "During a waning gibbous or waxing crescent moon",
             "key": "Conditions.MoonPhases15",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -59178,7 +59483,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -59509,7 +59815,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -60125,7 +60432,8 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -60148,7 +60456,8 @@
             "type": "Terraria.Condition",
             "description": "At night or during Solar Eclipse",
             "key": "Conditions.NightOrEclipse",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -60171,7 +60480,8 @@
             "type": "Terraria.Condition",
             "description": "During a Solar Eclipse",
             "key": "Conditions.SolarEclipse",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -60516,7 +60826,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -60742,7 +61053,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -61034,13 +61346,15 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Moon Lord",
             "key": "Conditions.DownedMoonLord",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -62383,7 +62697,8 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -62505,7 +62820,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -62627,7 +62943,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -62980,7 +63297,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -63025,7 +63343,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -63525,19 +63844,21 @@
       "via": "shop:Terraria/ArmsDealer",
       "reason": "Included in the generated profile.",
       "evidence": {
-        "kind": "shop",
+        "kind": "observed-shop",
         "conditions": [
           {
             "type": "Terraria.Condition",
             "description": "During a Blood Moon, or anytime in Hardmode",
             "key": "Conditions.BloodMoonOrHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a world with Silver Ore",
             "key": "Conditions.WorldGenSilver",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -63686,7 +64007,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -64319,13 +64641,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a Blood Moon",
             "key": "Conditions.BloodMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -64722,7 +65046,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -65069,13 +65394,15 @@
             "type": "Terraria.Condition",
             "description": "Not in a Remix world",
             "key": "Conditions.WorldNotRemix",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Moon Lord",
             "key": "Conditions.DownedMoonLord",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -65928,7 +66255,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -66072,13 +66400,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -66117,7 +66447,8 @@
             "type": "Terraria.Condition",
             "description": "At night, or all day during a full moon",
             "key": "Conditions.NightDayFullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
@@ -66128,7 +66459,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/FlareGun"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -66153,7 +66485,8 @@
             "type": "Terraria.Condition",
             "description": "At night, or all day during a full moon",
             "key": "Conditions.NightDayFullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67001,13 +67334,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67032,13 +67367,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67063,13 +67400,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67094,13 +67433,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67125,13 +67466,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67156,13 +67499,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating any mechanical boss",
             "key": "Conditions.DownedMechBossAny",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -67329,7 +67674,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/StakeLauncher"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -68073,7 +68419,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68129,19 +68476,22 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Eye of Cthulhu",
             "key": "Conditions.DownedEyeOfCthulhu",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Eater of Worlds or Brain of Cthulhu",
             "key": "Conditions.DownedBoss2",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68279,7 +68629,8 @@
             "type": "Terraria.Condition",
             "description": "During Halloween",
             "key": "Conditions.Halloween",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68302,7 +68653,8 @@
             "type": "Terraria.Condition",
             "description": "Anytime before hardmode, or during a full, waning gibbous, third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesHalf0OrPreHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68347,7 +68699,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68370,7 +68723,8 @@
             "type": "Terraria.Condition",
             "description": "Anytime before hardmode, or during a full, waning gibbous, third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesHalf0OrPreHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68415,7 +68769,8 @@
             "type": "Terraria.Condition",
             "description": "Anytime before hardmode, or during a full, waning gibbous, third quarter or waning crescent moon",
             "key": "Conditions.MoonPhasesHalf0OrPreHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68471,7 +68826,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Golem",
             "key": "Conditions.DownedGolem",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68549,7 +68905,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68753,7 +69110,8 @@
             "type": "Terraria.Condition",
             "description": "During a full, third quarter, new or first quarter moon",
             "key": "Conditions.MoonPhasesEven",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -68885,7 +69243,8 @@
                 "kind": "item-owned",
                 "item": "Terraria/Stynger"
               }
-            ]
+            ],
+            "combination": ""
           }
         ],
         "prerequisites": [
@@ -68965,7 +69324,8 @@
             "type": "Terraria.Condition",
             "description": "During daytime",
             "key": "Conditions.TimeDay",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -69471,13 +69831,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a third quarter moon",
             "key": "Conditions.ThirdQuarterMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -69566,7 +69928,8 @@
             "type": "Terraria.Condition",
             "description": "When the Tax Collector is present",
             "key": "Conditions.NpcIsPresent",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -69589,7 +69952,8 @@
             "type": "Terraria.Condition",
             "description": "When the Tax Collector is present",
             "key": "Conditions.NpcIsPresent",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -69623,7 +69987,8 @@
             "type": "Terraria.Condition",
             "description": "When the Tax Collector is present",
             "key": "Conditions.NpcIsPresent",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70271,7 +70636,8 @@
             "type": "Terraria.Condition",
             "description": "During a waning gibbous moon",
             "key": "Conditions.WaningGibbousMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70294,7 +70660,8 @@
             "type": "Terraria.Condition",
             "description": "During a waning gibbous moon",
             "key": "Conditions.WaningGibbousMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70526,13 +70893,15 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70687,13 +71056,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "During a new moon",
             "key": "Conditions.NewMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70738,7 +71109,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70761,7 +71133,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70784,7 +71157,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -70818,13 +71192,15 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a Jungle biome",
             "key": "Conditions.InJungle",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -71537,10 +71913,10 @@
       "name": "Flesh Toilet",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/FleshBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -71592,10 +71968,10 @@
       "name": "Lesion Toilet",
       "mod": "Terraria",
       "contentItem": false,
-      "status": "no-acquisition-path",
-      "stage": "",
-      "via": "",
-      "reason": "No acquisition path was resolved.",
+      "status": "excluded",
+      "stage": "destroyer",
+      "via": "recipe:Terraria/LesionBlock",
+      "reason": "not combat equipment",
       "evidence": null
     },
     {
@@ -72103,7 +72479,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -72214,7 +72591,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 50%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -72556,13 +72934,15 @@
             "type": "Terraria.Condition",
             "description": "During a Blood Moon, or anytime in Hardmode",
             "key": "Conditions.BloodMoonOrHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "In a world with Tungsten Ore",
             "key": "Conditions.WorldGenTungsten",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -72849,7 +73229,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Martians",
             "key": "Conditions.DownedMartians",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73020,7 +73401,8 @@
             "type": "Terraria.Condition",
             "description": "During a waning gibbous moon",
             "key": "Conditions.WaningGibbousMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73120,7 +73502,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73143,7 +73526,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73446,7 +73830,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73469,7 +73854,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 30%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73569,7 +73955,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Plantera",
             "key": "Conditions.DownedPlantera",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73614,7 +74001,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -73637,7 +74025,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -74618,7 +75007,7 @@
       "contentItem": false,
       "status": "equipment",
       "stage": "skeletron",
-      "via": "manifest",
+      "via": "tile:Terraria/Books",
       "reason": "Included in the generated profile.",
       "evidence": null
     },
@@ -74720,7 +75109,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating Skeletron",
             "key": "Conditions.DownedSkeletron",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -75095,13 +75485,15 @@
             "type": "Terraria.Condition",
             "description": "During daytime",
             "key": "Conditions.TimeDay",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating the Lunatic Cultist",
             "key": "Conditions.DownedLunaticCultist",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -75124,13 +75516,15 @@
             "type": "Terraria.Condition",
             "description": "During daytime",
             "key": "Conditions.TimeDay",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "After defeating the Lunatic Cultist",
             "key": "Conditions.DownedLunaticCultist",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -75224,13 +75618,15 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -75253,13 +75649,15 @@
             "type": "Terraria.Condition",
             "description": "During a full moon",
             "key": "Conditions.FullMoon",
-            "facts": []
+            "facts": [],
+            "combination": ""
           },
           {
             "type": "Terraria.Condition",
             "description": "At night",
             "key": "Conditions.TimeNight",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -75293,7 +75691,8 @@
             "type": "Terraria.Condition",
             "description": "In a Graveyard biome",
             "key": "Conditions.InGraveyard",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -76061,7 +76460,8 @@
             "type": "Terraria.Condition",
             "description": "When the Bestiary has been filled to at least 50%",
             "key": "Conditions.BestiaryPercentage",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -76577,7 +76977,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -76759,7 +77160,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -76793,7 +77195,8 @@
             "type": "Terraria.Condition",
             "description": "After defeating the Eye of Cthulhu, Eater of Worlds, Brain of Cthulhu, Queen Bee, Skeletron or Wall of Flesh",
             "key": "Conditions.DownedEarlygameBoss",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],
@@ -76816,7 +77219,8 @@
             "type": "Terraria.Condition",
             "description": "In hardmode",
             "key": "Conditions.InHardmode",
-            "facts": []
+            "facts": [],
+            "combination": ""
           }
         ],
         "prerequisites": [],

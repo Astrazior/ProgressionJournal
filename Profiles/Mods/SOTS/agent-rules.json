@@ -175,6 +175,43 @@
       "reason": "The bundled source gives the pre-Hardmode Phantaray encounter no boss-progression gate; core state only selects the drop branch."
     },
     {
+      "id": "abandoned-village-underground-sources",
+      "kind": "source-stage",
+      "sources": [
+        "SOTS/EarthenGizmo",
+        "SOTS/Famished"
+      ],
+      "stageId": "start",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2843112914",
+      "sourceVersion": "SOTS 0.25.1.10 bundled source, tModLoader 2026.10",
+      "checkedAt": "2026-12-28",
+      "reason": "SOTSNPCs.EditSpawnPool adds EarthenGizmo underground in the Abandoned Village. FamishedCarrier.PreAI can infect a cavern carrier, including that gizmo, and OnKill spawns Famished. Neither requires a boss. The spawn probe missed this biome and the carrier interaction."
+    },
+    {
+      "id": "pyramid-hive-mimic",
+      "kind": "source-stage",
+      "sources": [
+        "SOTS/WallMimic"
+      ],
+      "stageId": "world-evil",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2843112914",
+      "sourceVersion": "SOTS 0.25.1.10 bundled source, tModLoader 2026.10",
+      "checkedAt": "2026-12-28",
+      "reason": "SOTSTile.CanKillTile blocks pyramid tiles including CursedHive until NPC.downedBoss2. CursedHive.KillTile can then create SpawnEnemyProj with ai[0] = -3, which spawns WallMimic on death outside the natural spawn pool."
+    },
+    {
+      "id": "hallow-surface-construct",
+      "kind": "source-stage",
+      "sources": [
+        "SOTS/ChaosConstruct"
+      ],
+      "stageId": "wall-of-flesh",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=2843112914",
+      "sourceVersion": "SOTS 0.25.1.10 bundled source, tModLoader 2026.10",
+      "checkedAt": "2026-12-28",
+      "reason": "SOTSNPCs.EditSpawnPool adds ChaosConstruct in the surface Hallow during Hardmode. ElectromagneticLure.CapableNPCS checks the same conditions. This rare spawn was not observed by the probe."
+    },
+    {
       "id": "pre-boss-natural-npc-sources",
       "kind": "source-stage",
       "sources": [

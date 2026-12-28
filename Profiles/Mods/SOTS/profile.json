@@ -7,15 +7,15 @@
     "ru-RU": "Прогрессия [c/c694e8:Secrets Of The Shadows]"
   },
   "author": "Progression Journal",
-  "profileVersion": "0.25.1.9",
+  "profileVersion": "0.25.1.10",
   "readOnly": true,
   "sourceUrl": "",
   "sourceRevision": "",
-  "generatedAtUtc": "2026-08-25T23:29:14.048Z",
+  "generatedAtUtc": "2026-12-28T10:55:08.651Z",
   "requiredMods": [
     {
       "name": "SOTS",
-      "version": "0.25.1.9"
+      "version": "0.25.1.10"
     }
   ],
   "classes": [
@@ -680,6 +680,21 @@
     {
       "item": {
         "mod": "SOTS",
+        "item": "CursedApple",
+        "displayName": "Cursed Apple"
+      },
+      "sourceName": "Cursed Apple Tile",
+      "sourceReference": "SOTS/CursedAppleTile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "SOTS",
         "item": "Dreamcatcher",
         "displayName": "Dreamcatcher"
       },
@@ -776,6 +791,27 @@
       "showDropRate": false,
       "conditions": [
         "One item from the matching Gula Vault loot rotation; opened with an Old Key"
+      ]
+    },
+    {
+      "item": {
+        "mod": "SOTS",
+        "item": "EmptyNecklace",
+        "displayName": "Amulet of Emptiness"
+      },
+      "sourceName": "Sanctuary Invidia Chest",
+      "sourceReference": "SOTS/InvidiaChestTile",
+      "sourceItem": {
+        "mod": "SOTS",
+        "item": "InvidiaChest",
+        "displayName": "Invidia Chest"
+      },
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": [
+        "Guaranteed in its matching Sanctuary quarter chest"
       ]
     },
     {
@@ -939,6 +975,27 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": []
+    },
+    {
+      "item": {
+        "mod": "SOTS",
+        "item": "MrBurns",
+        "displayName": "Mr. Burns"
+      },
+      "sourceName": "Locked Ruined Chest",
+      "sourceReference": "SOTS/RuinedChestTile",
+      "sourceItem": {
+        "mod": "SOTS",
+        "item": "RuinedChest",
+        "displayName": "Ruined Chest"
+      },
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": [
+        "One item from the Ruined Chest loot rotation; opened with an Old Key"
+      ]
     },
     {
       "item": {
@@ -1295,6 +1352,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "AbigailsFlower",
+        "displayName": "Abigail's Flower"
+      },
+      "sourceName": "Abigails Flower",
+      "sourceReference": "Terraria/AbigailsFlower",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Aglet",
         "displayName": "Aglet"
       },
@@ -1340,7 +1412,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1357,7 +1437,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -1423,7 +1511,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1440,7 +1532,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
     },
     {
@@ -1487,7 +1587,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -1519,7 +1623,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -1555,7 +1667,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -1586,6 +1706,21 @@
       "stackMin": 1,
       "stackMax": 1,
       "showDropRate": true,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "Bone",
+        "displayName": "Bone"
+      },
+      "sourceName": "Bone Block",
+      "sourceReference": "Terraria/BoneBlock",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
       "conditions": []
     },
     {
@@ -1719,7 +1854,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -1796,8 +1939,31 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Ocean palm trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPalmFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Ocean palm trees."
+        }
       ]
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "CopperCoin",
+        "displayName": "Copper Coin"
+      },
+      "sourceName": "Copper Coin",
+      "sourceReference": "Terraria/CopperCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
     },
     {
       "item": {
@@ -1810,7 +1976,7 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 99,
+      "stackMax": 100,
       "showDropRate": false,
       "conditions": []
     },
@@ -1849,6 +2015,7 @@
       "conditions": [
         {
           "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
           "fallback": "Generated in the underground chasms of the Crimson"
         }
       ]
@@ -1886,7 +2053,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -1903,7 +2078,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Corruption trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaEbonwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Corruption trees."
+        }
       ]
     },
     {
@@ -2101,7 +2284,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2340,7 +2531,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2349,7 +2548,7 @@
         "item": "LesserHealingPotion",
         "displayName": "Lesser Healing Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -2379,7 +2578,7 @@
         "item": "LesserManaPotion",
         "displayName": "Lesser Mana Potion"
       },
-      "sourceName": "Bottles",
+      "sourceName": "Bottle",
       "sourceReference": "Terraria/Bottles",
       "sourceItem": null,
       "dropRate": 1,
@@ -2435,7 +2634,11 @@
       "showDropRate": false,
       "conditions": [
         "After all three mechanical bosses have been defeated",
-        "Grows naturally on Jungle grass in the Underground Jungle"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaLifeFruitPlantCondition",
+          "args": [],
+          "fallback": "Grows naturally on Jungle grass in the Underground Jungle"
+        }
       ]
     },
     {
@@ -2561,7 +2764,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2608,7 +2819,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -2625,7 +2840,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Rarely grows naturally on Jungle grass below the surface"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaNaturesGiftPlantCondition",
+          "args": [],
+          "fallback": "Rarely grows naturally on Jungle grass below the surface"
+        }
       ]
     },
     {
@@ -2672,7 +2891,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -2689,7 +2912,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Forest trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaForestFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Forest trees."
+        }
       ]
     },
     {
@@ -2706,7 +2937,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Jungle trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaMahoganyFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Jungle trees."
+        }
       ]
     },
     {
@@ -2727,6 +2966,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "PlatinumCoin",
+        "displayName": "Platinum Coin"
+      },
+      "sourceName": "Platinum Coin",
+      "sourceReference": "Terraria/PlatinumCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "Plum",
         "displayName": "Plum"
       },
@@ -2738,7 +2992,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Snow biome trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaBorealFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Snow biome trees."
+        }
       ]
     },
     {
@@ -2755,7 +3017,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -2787,7 +3057,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Crimson trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaShadewoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Crimson trees."
+        }
       ]
     },
     {
@@ -2932,6 +3210,21 @@
     {
       "item": {
         "mod": "Terraria",
+        "item": "SilverBullet",
+        "displayName": "Silver Bullet"
+      },
+      "sourceName": "Pots",
+      "sourceReference": "Terraria/Pots",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 10,
+      "stackMax": 20,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
         "item": "SilverCoin",
         "displayName": "Silver Coin"
       },
@@ -2940,7 +3233,22 @@
       "sourceItem": null,
       "dropRate": 1,
       "stackMin": 1,
-      "stackMax": 68,
+      "stackMax": 67,
+      "showDropRate": false,
+      "conditions": []
+    },
+    {
+      "item": {
+        "mod": "Terraria",
+        "item": "SilverCoin",
+        "displayName": "Silver Coin"
+      },
+      "sourceName": "Silver Coin",
+      "sourceReference": "Terraria/SilverCoinPile",
+      "sourceItem": null,
+      "dropRate": 1,
+      "stackMin": 1,
+      "stackMax": 1,
       "showDropRate": false,
       "conditions": []
     },
@@ -3007,7 +3315,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Underworld ash trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaAshFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Underworld ash trees."
+        }
       ]
     },
     {
@@ -3058,7 +3374,15 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Can drop while cutting down trees of this type: Hallow trees."
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaFruitTreeCuttingCondition",
+          "args": [
+            {
+              "key": "Mods.ProgressionJournal.UI.VanillaPearlwoodFruitTreeSource"
+            }
+          ],
+          "fallback": "Can drop while cutting down trees of this type: Hallow trees."
+        }
       ]
     },
     {
@@ -3158,7 +3482,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -3175,7 +3503,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Crimson"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaCrimsonHeartLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Crimson"
+        }
       ]
     },
     {
@@ -3346,7 +3678,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated in the underground chasms of the Corruption"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaShadowOrbLocationCondition",
+          "args": [],
+          "fallback": "Generated in the underground chasms of the Corruption"
+        }
       ]
     },
     {
@@ -3378,7 +3714,11 @@
       "stackMax": 1,
       "showDropRate": false,
       "conditions": [
-        "Generated as a special blue book on shelves in the Dungeon"
+        {
+          "key": "Mods.ProgressionJournal.UI.VanillaDungeonBooksCondition",
+          "args": [],
+          "fallback": "Generated as a special blue book on shelves in the Dungeon"
+        }
       ]
     },
     {
@@ -6007,14 +6347,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -7432,14 +7769,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -10322,14 +10656,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -10810,14 +11141,11 @@
               ]
             },
             {
-              "key": "Mods.ProgressionJournal.UI.FishingWorldCondition",
+              "key": "Mods.ProgressionJournal.UI.FishingProgressionCondition",
               "args": [
                 {
-                  "join": [
-                    {
-                      "key": "Mods.ProgressionJournal.UI.FishingWorldHardmode"
-                    }
-                  ]
+                  "en-US": "Wall of Flesh",
+                  "ru-RU": "Стена плоти"
                 }
               ]
             }
@@ -12582,6 +12910,39 @@
       "evaluations": [
         {
           "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.twilightbeads",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "TwilightBeads",
+            "displayName": "Twilight Beads"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -23355,7 +23716,7 @@
       ],
       "evaluations": [
         {
-          "stageId": "king-slime",
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -24727,6 +25088,39 @@
       "evaluations": [
         {
           "stageId": "moon-lord",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.tinyplanet",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "TinyPlanet",
+            "displayName": "Tiny Planet"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -31552,6 +31946,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.topazring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "TopazRing",
+            "displayName": "Accuser's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.aglet",
       "category": "Accessory",
       "classes": [
@@ -31573,6 +32000,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.alchemistscharm",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "AlchemistsCharm",
+            "displayName": "Alchemist's Charm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -31633,6 +32093,39 @@
             "mod": "Terraria",
             "item": "AmphibianBoots",
             "displayName": "Amphibian Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.emptynecklace",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "EmptyNecklace",
+            "displayName": "Amulet of Emptiness"
           }
         ]
       ],
@@ -31775,6 +32268,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.anomalyinterceptor",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "AnomalyInterceptor",
+            "displayName": "Anomaly Interceptor"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.anomalylocator",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "AnomalyLocator",
+            "displayName": "Anomaly Locator"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.apprenticescarf",
       "category": "Accessory",
       "classes": [
@@ -31821,6 +32380,39 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.archaeologisttoolbelt",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ArchaeologistToolbelt",
+            "displayName": "Archaeologist's Toolbelt"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -32001,6 +32593,39 @@
             "mod": "SOTS",
             "item": "BackupBow",
             "displayName": "Backup Bow"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.bagofammogathering",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "BagOfAmmoGathering",
+            "displayName": "Bag of Ammunition Gathering"
           }
         ]
       ],
@@ -32307,6 +32932,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.rubyring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "RubyRing",
+            "displayName": "Beelzebub's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.amethystring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "AmethystRing",
+            "displayName": "Belphegor's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.berserkerglove",
       "category": "Accessory",
       "classes": [
@@ -32505,6 +33196,39 @@
             "mod": "Terraria",
             "item": "BlizzardinaBottle",
             "displayName": "Blizzard in a Bottle"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.bloodstainedcoin",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "BloodstainedCoin",
+            "displayName": "Bloodstained Coin"
           }
         ]
       ],
@@ -32816,6 +33540,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.calculator",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "Calculator",
+            "displayName": "Calculator"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "advisor",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.celestialcuffs",
       "category": "Accessory",
       "classes": [
@@ -32990,6 +33747,39 @@
       "evaluations": [
         {
           "stageId": "golem",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.challengerring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ChallengerRing",
+            "displayName": "Challenger's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33378,6 +34168,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.crushingresistor",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "CrushingResistor",
+            "displayName": "Crushing Resistor"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.crushingtransformer",
       "category": "Accessory",
       "classes": [
@@ -33395,6 +34218,39 @@
       "evaluations": [
         {
           "stageId": "skeletron",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.cursedapple",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "CursedApple",
+            "displayName": "Cursed Apple"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -33535,6 +34391,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.drillhand",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "DrillHand",
+            "displayName": "Drill Arm"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "excavator",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.sandboots",
       "category": "Accessory",
       "classes": [
@@ -33550,6 +34439,39 @@
             "mod": "Terraria",
             "item": "SandBoots",
             "displayName": "Dunerider Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.earthdrive",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "EarthDrive",
+            "displayName": "Earthdrive"
           }
         ]
       ],
@@ -33601,6 +34523,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.emeraldbracelet",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "EmeraldBracelet",
+            "displayName": "Emerald Bracelet"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.rainbowwings",
       "category": "Accessory",
       "classes": [
@@ -33622,6 +34577,105 @@
       "evaluations": [
         {
           "stageId": "empress-of-light",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.endothermicafterburner",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "EndothermicAfterburner",
+            "displayName": "Endothermic Afterburner"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.exoticpolarizer",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ExoticPolarizer",
+            "displayName": "Exotic Polarizer"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lux",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.experimentalinjection",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ExperimentalInjection",
+            "displayName": "Experimental Injection"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "putrid-pinky",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -34049,6 +35103,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.flashsparkboots",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "FlashsparkBoots",
+            "displayName": "Flashspark Boots"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "polaris",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.creativewings",
       "category": "Accessory",
       "classes": [
@@ -34297,6 +35384,39 @@
       "evaluations": [
         {
           "stageId": "plantera",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.frigidhourglass",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "FrigidHourglass",
+            "displayName": "Frigid Hourglass"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "polaris",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -34615,6 +35735,105 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.gelwings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GelWings",
+            "displayName": "Gel Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "putrid-pinky",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.gildedbladewings",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GildedBladeWings",
+            "displayName": "Gilded Blade Wings"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lux",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.glowjelly",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GlowJelly",
+            "displayName": "Glow Jelly"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-bee",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.glowspores",
       "category": "Accessory",
       "classes": [
@@ -34632,6 +35851,72 @@
       "evaluations": [
         {
           "stageId": "glowmoth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.goldbattery",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GoldBattery",
+            "displayName": "Gold Battery"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.goldentrowel",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GoldenTrowel",
+            "displayName": "Golden Trowel"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -34688,6 +35973,39 @@
             "mod": "SOTS",
             "item": "GraniteProtector",
             "displayName": "Granite Protector"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.gravityanchor",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GravityAnchor",
+            "displayName": "Gravity Anchor"
           }
         ]
       ],
@@ -34801,6 +36119,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.guidetoillumination",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "GuideToIllumination",
+            "displayName": "Guide to Illumination"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "glowmoth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.harpywings",
       "category": "Accessory",
       "classes": [
@@ -34849,6 +36200,72 @@
             "mod": "SOTS",
             "item": "HarvestersScythe",
             "displayName": "Harvester's Scythe"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.heartinajar",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "HeartInAJar",
+            "displayName": "Heart in a Jar"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "pharaohs-curse",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.heartofthesea",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "HeartOfTheSea",
+            "displayName": "Heart of the Sea"
           }
         ]
       ],
@@ -35150,6 +36567,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.hydrokineticantennae",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "HydrokineticAntennae",
+            "displayName": "Hydrokinetic Antennae"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.hyperdrive",
       "category": "Accessory",
       "classes": [
@@ -35200,6 +36650,39 @@
       "evaluations": [
         {
           "stageId": "glowmoth",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.infinitypouch",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "InfinityPouch",
+            "displayName": "Infinity Pouch"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -35344,6 +36827,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.emeraldring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "EmeraldRing",
+            "displayName": "Leviathan's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.diamondring",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "DiamondRing",
+            "displayName": "Light-Bringer's Ring"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.lightningboots",
       "category": "Accessory",
       "classes": [
@@ -35365,6 +36914,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.lihzahrdtail",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "LihzahrdTail",
+            "displayName": "Lihzahrd Tail"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "plantera",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -35431,6 +37013,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.machinabooster",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "MachinaBooster",
+            "displayName": "Machina Booster"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -35545,6 +37160,39 @@
             "mod": "Terraria",
             "item": "MagnetFlower",
             "displayName": "Magnet Flower"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.sapphirering",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SapphireRing",
+            "displayName": "Mammon's Ring"
           }
         ]
       ],
@@ -36060,6 +37708,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.mrburns",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "MrBurns",
+            "displayName": "Mr. Burns"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.mreepy",
       "category": "Accessory",
       "classes": [
@@ -36071,6 +37752,39 @@
             "mod": "SOTS",
             "item": "MrEepy",
             "displayName": "Mr. Eepy"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.mrglorp",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "MrGlorp",
+            "displayName": "Mr. Glorp"
           }
         ]
       ],
@@ -36403,6 +38117,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.otherworldlyamplifier",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "OtherworldlyAmplifier",
+            "displayName": "Otherworldly Amplifier"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.acidicinjection",
       "category": "Accessory",
       "classes": [
@@ -36527,6 +38274,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.particlerelocator",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ParticleRelocator",
+            "displayName": "Particle Relocator"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.peanut",
       "category": "Ammunition",
       "classes": [
@@ -36622,6 +38402,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.plasmashrimp",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "PlasmaShrimp",
+            "displayName": "Plasma Shrimp"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.platformgenerator",
       "category": "Accessory",
       "classes": [
@@ -36639,6 +38452,39 @@
       "evaluations": [
         {
           "stageId": "advisor",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.platinumbattery",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "PlatinumBattery",
+            "displayName": "Platinum Battery"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -36787,6 +38633,39 @@
             "mod": "Terraria",
             "item": "PurpleCounterweight",
             "displayName": "Purple Counterweight"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.putridcoin",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "PutridCoin",
+            "displayName": "Putrid Coin"
           }
         ]
       ],
@@ -37014,6 +38893,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.rockinghorse",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "RockingHorse",
+            "displayName": "Rocking Horse"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.rotheart",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "RotHeart",
+            "displayName": "Rot Heart"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.royalgel",
       "category": "Accessory",
       "classes": [
@@ -37035,6 +38980,39 @@
       "evaluations": [
         {
           "stageId": "king-slime",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.royaljelly",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "RoyalJelly",
+            "displayName": "Royal Jelly"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "queen-bee",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -37303,6 +39281,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.shieldofdesecar",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ShieldofDesecar",
+            "displayName": "Shield of Desecar"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.shieldofstekpla",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ShieldofStekpla",
+            "displayName": "Shield of Stekpla"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.shinyredballoon",
       "category": "Accessory",
       "classes": [
@@ -37369,6 +39413,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.shoeice",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ShoeIce",
+            "displayName": "Shoe Ice"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.shoespikes",
       "category": "Accessory",
       "classes": [
@@ -37390,6 +39467,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.skywarebattery",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SkywareBattery",
+            "displayName": "Skyware Battery"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -37691,6 +39801,72 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.luxball",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "LuxBall",
+            "displayName": "Spirit Golf Ball"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lux",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.spiritinsignia",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SpiritInsignia",
+            "displayName": "Spirit Insignia"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lux",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.spiritshield",
       "category": "Accessory",
       "classes": [
@@ -37712,6 +39888,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.spiritsymphony",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SpiritSymphony",
+            "displayName": "Spirit Symphony"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "lux",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -38042,6 +40251,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.subspaceboosters",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SubspaceBoosters",
+            "displayName": "Subspace Boosters"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "subspace-serpent",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.sots.subspacelocket",
       "category": "Accessory",
       "classes": [
@@ -38123,6 +40365,39 @@
             "mod": "SOTS",
             "item": "Sunbulb",
             "displayName": "Sunbulb"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.sunlightamulet",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SunlightAmulet",
+            "displayName": "Sunlight Amulet"
           }
         ]
       ],
@@ -38269,6 +40544,39 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.syntheticliver",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "SyntheticLiver",
+            "displayName": "Synthetic Liver"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.tabi",
       "category": "Accessory",
       "classes": [
@@ -38331,6 +40639,35 @@
       "eventIcon": ""
     },
     {
+      "key": "new.sots.thedarkeye",
+      "category": "Accessory",
+      "classes": [
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "TheDarkEye",
+            "displayName": "The Dark Eye"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "world-evil",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
       "key": "new.terraria.theplan",
       "category": "Accessory",
       "classes": [
@@ -38342,6 +40679,39 @@
             "mod": "Terraria",
             "item": "ThePlan",
             "displayName": "The Plan"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.thermalpolarizer",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ThermalPolarizer",
+            "displayName": "Thermal Polarizer"
           }
         ]
       ],
@@ -38473,6 +40843,39 @@
       "evaluations": [
         {
           "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.twilightgyroscope",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "TwilightGyroscope",
+            "displayName": "Twilight Gyroscope"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "advisor",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -38962,6 +41365,44 @@
             "mod": "Terraria",
             "item": "BlackString",
             "displayName": "Black String"
+          },
+          {
+            "mod": "Terraria",
+            "item": "RainbowString",
+            "displayName": "Rainbow String"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.wishingstar",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "WishingStar",
+            "displayName": "Wishing Star"
           }
         ]
       ],
@@ -39187,6 +41628,39 @@
       "evaluations": [
         {
           "stageId": "wall-of-flesh",
+          "tier": "FromGuide",
+          "scope": "StageOnly"
+        }
+      ],
+      "wiki": [],
+      "fishingSources": [],
+      "isSupportWeapon": false,
+      "eventCategory": null,
+      "customEventName": "",
+      "eventIcon": ""
+    },
+    {
+      "key": "new.sots.zombiehand",
+      "category": "Accessory",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "itemGroups": [
+        [
+          {
+            "mod": "SOTS",
+            "item": "ZombieHand",
+            "displayName": "Zombie Hand"
+          }
+        ]
+      ],
+      "evaluations": [
+        {
+          "stageId": "start",
           "tier": "FromGuide",
           "scope": "StageOnly"
         }
@@ -39597,6 +42071,46 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lesserhealingpotion",
+      "category": "Basic",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserHealingPotion",
+            "displayName": "Lesser Healing Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
+      "key": "new.terraria.lessermanapotion",
+      "category": "Basic",
+      "classes": [
+        "magic"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LesserManaPotion",
+            "displayName": "Lesser Mana Potion"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.terraria.burger",
       "category": "Food",
       "classes": [
@@ -39905,6 +42419,28 @@
       "fishingSources": []
     },
     {
+      "key": "new.terraria.lifecrystal",
+      "category": "Eternal",
+      "classes": [
+        "melee",
+        "ranged",
+        "magic",
+        "summoner",
+        "void"
+      ],
+      "stageId": "start",
+      "itemGroups": [
+        [
+          {
+            "mod": "Terraria",
+            "item": "LifeCrystal",
+            "displayName": "Life Crystal"
+          }
+        ]
+      ],
+      "fishingSources": []
+    },
+    {
       "key": "new.sots.roastedpeanuts",
       "category": "Potion",
       "classes": [
@@ -40037,46 +42573,6 @@
       "fishingSources": []
     },
     {
-      "key": "new.terraria.lesserhealingpotion",
-      "category": "Basic",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "void"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserHealingPotion",
-            "displayName": "Lesser Healing Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lessermanapotion",
-      "category": "Basic",
-      "classes": [
-        "magic"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LesserManaPotion",
-            "displayName": "Lesser Mana Potion"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
       "key": "new.terraria.marshmallow",
       "category": "Food",
       "classes": [
@@ -40203,28 +42699,6 @@
             "mod": "Terraria",
             "item": "Sake",
             "displayName": "Sake"
-          }
-        ]
-      ],
-      "fishingSources": []
-    },
-    {
-      "key": "new.terraria.lifecrystal",
-      "category": "Eternal",
-      "classes": [
-        "melee",
-        "ranged",
-        "magic",
-        "summoner",
-        "void"
-      ],
-      "stageId": "start",
-      "itemGroups": [
-        [
-          {
-            "mod": "Terraria",
-            "item": "LifeCrystal",
-            "displayName": "Life Crystal"
           }
         ]
       ],
