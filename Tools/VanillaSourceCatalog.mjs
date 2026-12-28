@@ -449,14 +449,8 @@ const MILESTONE_FACTS = [
       (stage.unlock?.type === "vanilla-flag"
         && ["downedMechBoss1", "downedMechBoss2", "downedMechBoss3"].includes(stage.unlock.key))
       || ["destroyer", "twins", "skeletron-prime"].includes(stage.id))?.id,
-    items: ["Terraria/HallowedBar"]
-  },
-  {
-    findStage: manifest => findVanillaFlagStage(manifest, "downedMechBoss1", "destroyer"),
     items: [
-      "Terraria/SoulofMight",
-      "Terraria/Megashark",
-            "Terraria/LivingFireBlock",
+      "Terraria/HallowedBar",
       "Terraria/SuperStarCannon",
       "Terraria/DD2BallistraTowerT2Popper",
       "Terraria/DD2ExplosiveTrapT2Popper",
@@ -465,6 +459,14 @@ const MILESTONE_FACTS = [
     ],
     shops: ["Terraria/Steampunker"],
     enemies: ["Terraria/RedDevil", "Terraria/Vampire"]
+  },
+  {
+    findStage: manifest => findVanillaFlagStage(manifest, "downedMechBoss1", "destroyer"),
+    items: [
+      "Terraria/SoulofMight",
+      "Terraria/Megashark",
+      "Terraria/LivingFireBlock"
+    ]
   },
   {
     findStage: manifest => findVanillaFlagStage(manifest, "downedMechBoss2", "twins"),

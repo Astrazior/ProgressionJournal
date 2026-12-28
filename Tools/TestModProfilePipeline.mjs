@@ -1281,16 +1281,19 @@ for (const modName of expected) {
     report.generation?.paths?.["Terraria/TaxCollectorsStickOfDoom"]?.via,
     "npc:Terraria/TaxCollector",
     `${modName}: Classy Cane must retain its Tax Collector drop source`);
+  const firstMech = support.stages.find(stage =>
+    ["downedMechBoss1", "downedMechBoss2", "downedMechBoss3"].includes(stage.unlock?.key));
+  assert(firstMech, `${modName}: missing mechanical boss stages`);
   for (const [itemId, stageId] of Object.entries({
     "Terraria/DD2BallistraTowerT1Popper": "world-evil",
-    "Terraria/DD2BallistraTowerT2Popper": "destroyer",
+    "Terraria/DD2BallistraTowerT2Popper": firstMech.id,
     "Terraria/DD2BallistraTowerT3Popper": "golem",
-    "Terraria/HallowedMask": "destroyer",
+    "Terraria/HallowedMask": firstMech.id,
     "Terraria/LuckPotion": "start",
     "Terraria/Megaphone": "wall-of-flesh"
   })) {
     assert.equal(generatedStageOf(itemId), stageId,
-      `${modName}: ${itemId} must follow the correct Old One's Army tier`);
+      `${modName}: ${itemId} must follow its progression requirements`);
   }
   assert.equal(
     generatedStageOf("Terraria/FireGauntlet"),
