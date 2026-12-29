@@ -6,6 +6,7 @@ public static partial class JournalUiTheme
 {
     internal static readonly Color DimOverlay = new(7, 7, 9, 190);
     internal static readonly Color WindowFrameBase = Color.White;
+    internal static readonly Color SteelFrameTint = Color.White;
 
     // Vanilla track pixels #495EAB and #2B3865 become charcoal after multiplication.
     internal static readonly Color ScrollbarTrack = new(133, 109, 66);
@@ -40,7 +41,7 @@ public static partial class JournalUiTheme
             return new JournalPanelStyle(background, new Color(border.R, border.G, border.B));
         }
 
-        return new JournalPanelStyle(background, Color.Lerp(PanelFrameTint, border, 0.10f));
+        return new JournalPanelStyle(background, Color.Lerp(SteelFrameTint, border, 0.10f));
     }
 
     internal static JournalButtonStyle GetSavedBuildStyle(JournalClassPalette palette) => new(

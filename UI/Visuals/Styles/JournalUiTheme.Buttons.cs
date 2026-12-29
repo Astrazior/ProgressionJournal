@@ -172,7 +172,7 @@ public static partial class JournalUiTheme
 
         return (
             Color.Lerp(background, Color.White, selected ? 0.10f : 0.04f),
-            Color.Lerp(PanelFrameTint, accent, selected ? 0.22f : 0.38f),
+            Color.Lerp(SteelFrameTint, accent, selected ? 0.22f : 0.38f),
             ItemSlotOuterShadow * (selected ? 0.72f : 0.9f),
             Color.Lerp(palette.Background, Color.Black, selected ? 0.18f : 0.26f) * 0.88f);
     }

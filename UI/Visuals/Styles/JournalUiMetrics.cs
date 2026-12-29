@@ -334,9 +334,9 @@ public static class JournalUiMetrics
 
     internal static class SourceCard
     {
-        public const int SourceCornerSize = 32;
-        public const int DestinationCornerSize = 22;
-        public const int BackgroundInset = 6;
+        public const int SourceCornerSize = 10;
+        public const int DestinationCornerSize = 10;
+        public const int BackgroundInset = 4;
     }
 
     internal static class StageButton
