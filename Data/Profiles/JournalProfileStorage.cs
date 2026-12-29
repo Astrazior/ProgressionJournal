@@ -281,7 +281,7 @@ public static class JournalProfileStorage
                     value.Classes.ToHashSet(StringComparer.OrdinalIgnoreCase), value.SourceName, value.SourceUrl,
                     value.Target)),
                 entryDocument.FishingSources.Select(static source =>
-                    new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve()))),
+                    JournalFishingSource.FromConditions(source.Conditions)),
                 entryDocument.IsAnyMechanicalBossUnlock),
 
         ];
@@ -308,7 +308,7 @@ public static class JournalProfileStorage
                 groups,
                 buffDocument.StageId,
                 fishingSources: buffDocument.FishingSources.Select(static source =>
-                    new JournalFishingSource(source.Conditions.Select(static condition => condition.Resolve())))),
+                    JournalFishingSource.FromConditions(source.Conditions))),
 
         ];
 

@@ -1,5 +1,3 @@
-using Terraria.Localization;
-
 namespace ProgressionJournal.Data.Repositories;
 
 public static partial class JournalRepository
@@ -249,44 +247,38 @@ public static partial class JournalRepository
         return new JournalItemGroup(itemIds, displayNameLocalizationKey, displayBuffId);
     }
 
-    private static JournalFishingSource FishingSource(params string[] conditions)
-    {
-        return new JournalFishingSource(conditions);
-    }
+    private static JournalFishingSource FishingSource(params JournalLocalizedText[] conditions) =>
+        JournalFishingSource.FromConditions(conditions);
 
-    private static string FishingLiquid(string liquidLocalizationKey)
+    private static JournalLocalizedText FishingLiquid(string liquidLocalizationKey)
     {
-        return Language.GetTextValue(
+        return JournalLocalizedText.FromKey(
             "Mods.ProgressionJournal.UI.FishingLiquidCondition",
-            Language.GetTextValue($"Mods.ProgressionJournal.UI.{liquidLocalizationKey}"));
+            JournalLocalizedText.FromKey($"Mods.ProgressionJournal.UI.{liquidLocalizationKey}"));
     }
 
-    private static string FishingBiome(string biomeLocalizationKey)
+    private static JournalLocalizedText FishingBiome(string biomeLocalizationKey)
     {
-        return Language.GetTextValue(
+        return JournalLocalizedText.FromKey(
             "Mods.ProgressionJournal.UI.FishingBiomeCondition",
-            Language.GetTextValue(biomeLocalizationKey));
+            JournalLocalizedText.FromKey(biomeLocalizationKey));
     }
 
-    private static string FishingBiomeDefault()
-    {
-        return Language.GetTextValue(
-            "Mods.ProgressionJournal.UI.FishingBiomeCondition",
-            Language.GetTextValue("Mods.ProgressionJournal.UI.FishingBiomeDefault"));
-    }
+    private static JournalLocalizedText FishingBiomeDefault() =>
+        FishingBiome("Mods.ProgressionJournal.UI.FishingBiomeDefault");
 
-    private static string FishingDepth(params string[] depthLocalizationKeys)
+    private static JournalLocalizedText FishingDepth(params string[] depthLocalizationKeys)
     {
-        return Language.GetTextValue(
+        return JournalLocalizedText.FromKey(
             "Mods.ProgressionJournal.UI.FishingDepthCondition",
-            string.Join(", ", depthLocalizationKeys.Select(static key => Language.GetTextValue(key))));
+            JournalLocalizedText.Join(depthLocalizationKeys.Select(static key => JournalLocalizedText.FromKey(key))));
     }
 
-    private static string FishingProgression(ProgressionStageId stageId)
+    private static JournalLocalizedText FishingProgression(ProgressionStageId stageId)
     {
-        return Language.GetTextValue(
+        return JournalLocalizedText.FromKey(
             "Mods.ProgressionJournal.UI.FishingProgressionCondition",
-            Language.GetTextValue(ProgressionStageCatalog.Get(stageId).LocalizationKey));
+            JournalLocalizedText.FromKey(ProgressionStageCatalog.Get(stageId).LocalizationKey));
     }
 }
 

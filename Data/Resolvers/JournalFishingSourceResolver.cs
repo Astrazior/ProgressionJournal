@@ -217,9 +217,7 @@ internal static class JournalFishingSourceResolver
     {
         if (observations.TryGetValue(contentId, out var contexts) && contexts.Count > 0)
         {
-            sources.Add(new JournalFishingSource(
-                BuildConditions(catalog, contexts)
-                    .Select(static condition => condition.Resolve())));
+            sources.Add(JournalFishingSource.FromConditions(BuildConditions(catalog, contexts)));
         }
     }
 
