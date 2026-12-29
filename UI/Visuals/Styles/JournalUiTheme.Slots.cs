@@ -19,6 +19,7 @@ public static partial class JournalUiTheme
     public static readonly Color ItemSlotInnerShadow = new(2, 5, 8);
     public static readonly Color ItemSlotCornerStud = new(126, 151, 172);
     public static readonly Color ItemSlotMarkerText = new(250, 254, 255);
+    private static readonly Color ItemSlotBaseTint = new(224, 224, 224);
 
     internal const float ItemSlotAccentStrength = 0.08f;
     internal const float EntryAccentStrength = 0.30f;
@@ -27,7 +28,7 @@ public static partial class JournalUiTheme
     internal static Color GetSlotTint(Color accent, bool hovered, bool disabled, bool emphasizeOuterAccent, float strength)
     {
         var tintStrength = emphasizeOuterAccent ? 0.42f : MathHelper.Clamp(strength * 0.9f, 0.06f, 0.30f);
-        var tint = Color.Lerp(SlotFrameTint, accent, tintStrength);
+        var tint = Color.Lerp(ItemSlotBaseTint, accent, tintStrength);
         if (hovered)
         {
             tint = Color.Lerp(tint, Color.White, 0.22f);
