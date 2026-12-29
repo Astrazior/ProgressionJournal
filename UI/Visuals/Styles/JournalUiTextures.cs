@@ -22,6 +22,10 @@ internal static class JournalUiTextures
     public const string SourceHeaderDivider = "ProgressionJournal/Assets/UI/Sources/SourceHeaderDivider";
     public const string SourceTokenConditionFrame = "ProgressionJournal/Assets/UI/Sources/SourceTokenConditionFrame";
     public const string StageControlFrame = "ProgressionJournal/Assets/UI/Stages/StageControlFrame";
+    public const string StageButtonNormal = "ProgressionJournal/Assets/UI/Stages/StageButton-Normal";
+    public const string StageButtonHover = "ProgressionJournal/Assets/UI/Stages/StageButton-Hover";
+    public const string StageButtonSelected = "ProgressionJournal/Assets/UI/Stages/StageButton-Selected";
+    public const string StageButtonLocked = "ProgressionJournal/Assets/UI/Stages/StageButton-Locked";
     public const string TooltipFrame = "ProgressionJournal/Assets/UI/Tooltips/TooltipFrame";
     public const string TooltipMarker = "ProgressionJournal/Assets/UI/Tooltips/TooltipMarker";
 

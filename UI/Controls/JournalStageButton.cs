@@ -16,7 +16,6 @@ public sealed class JournalStageButton : JournalHoverPanel
     private bool _isInteractable = true;
     private bool _showLockedMarker;
     private bool _isActive;
-    private JournalButtonStyle _style;
 
     private enum HeadTextureKind
     {
@@ -81,7 +80,6 @@ public sealed class JournalStageButton : JournalHoverPanel
 
     public void SetStyle(JournalButtonStyle style)
     {
-        _style = style;
         _isActive = style == JournalUiTheme.GetStageButtonStyle(active: true);
         BackgroundColor = style.Background;
         BorderColor = style.Border;
@@ -93,7 +91,6 @@ public sealed class JournalStageButton : JournalHoverPanel
         JournalStageButtonRenderer.Draw(
             spriteBatch,
             GetDimensions().ToRectangle(),
-            _style,
             _isActive,
             canHighlight,
             _isInteractable);

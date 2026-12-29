@@ -10,7 +10,6 @@ internal static class JournalStageButtonRenderer
     public static void Draw(
         SpriteBatch spriteBatch,
         Rectangle bounds,
-        JournalButtonStyle style,
         bool active,
         bool hovered,
         bool interactable)
@@ -20,43 +19,31 @@ internal static class JournalStageButtonRenderer
             return;
         }
 
-        if (active)
+        var selected = active && interactable;
+        if (selected)
         {
             bounds.Offset(0, -1);
         }
 
-        var colors = JournalUiTheme.GetStageFrameStyle(style, active, hovered, interactable);
-        var frameTexture = ModContent.Request<Texture2D>(JournalUiTextures.StageControlFrame).Value;
-        var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
+        var path = JournalUiTheme.GetStageButtonTexture(active, hovered, interactable);
+        var texture = ModContent.Request<Texture2D>(path).Value;
 
         var shadow = bounds;
-        shadow.Offset(active ? 2 : 3, active ? 3 : 4);
+        shadow.Offset(selected ? 2 : 3, selected ? 3 : 4);
         JournalNineSliceRenderer.Draw(
             spriteBatch,
-            frameTexture,
+            texture,
             shadow,
             SourceCornerSize,
             DestinationCornerSize,
-            colors.Shadow);
-
-        var face = bounds;
-        face.Inflate(-FaceInset, -FaceInset);
-        if (face is { Width: > 0, Height: > 0 })
-        {
-            spriteBatch.Draw(backgroundTexture, face, colors.Face);
-        }
+            JournalUiTheme.GetStageButtonShadow(selected));
 
         JournalNineSliceRenderer.Draw(
             spriteBatch,
-            frameTexture,
+            texture,
             bounds,
             SourceCornerSize,
             DestinationCornerSize,
-            colors.Frame);
-
-        if (active && face is { Width: > 0, Height: > 0 })
-        {
-            spriteBatch.Draw(backgroundTexture, face, colors.SelectedFace);
-        }
+            Color.White);
     }
 }

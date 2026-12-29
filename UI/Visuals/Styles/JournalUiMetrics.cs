@@ -341,9 +341,8 @@ public static class JournalUiMetrics
 
     internal static class StageButton
     {
-        public const int SourceCornerSize = 16;
-        public const int DestinationCornerSize = 9;
-        public const int FaceInset = 4;
+        public const int SourceCornerSize = 10;
+        public const int DestinationCornerSize = 10;
     }
 
     internal static class VolumetricPanel
