@@ -28,15 +28,13 @@ internal static class JournalStageButtonRenderer
         var path = JournalUiTheme.GetStageButtonTexture(active, hovered, interactable);
         var texture = ModContent.Request<Texture2D>(path).Value;
 
-        var shadow = bounds;
-        shadow.Offset(selected ? 2 : 3, selected ? 3 : 4);
-        JournalNineSliceRenderer.Draw(
+        JournalNineSliceRenderer.DrawShadow(
             spriteBatch,
             texture,
-            shadow,
+            bounds,
             SourceCornerSize,
             DestinationCornerSize,
-            JournalUiTheme.GetStageButtonShadow(selected));
+            JournalUiTheme.GetStageButtonShadow(active, interactable));
 
         JournalNineSliceRenderer.Draw(
             spriteBatch,

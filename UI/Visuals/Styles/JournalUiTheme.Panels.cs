@@ -20,7 +20,7 @@ public static partial class JournalUiTheme
     internal static readonly Color BuildSaveMessage = new(224, 146, 146);
     internal static readonly JournalPanelStyle ConditionPanel = new(new Color(39, 45, 49), Color.White);
     internal static Color WindowBackground => RootBackground * RootBackgroundOpacity;
-    internal static Color PanelShadow => ItemSlotOuterShadow * 0.78f;
+    internal static Color PanelShadow => ItemSlotOuterShadow * 0.30f;
     internal static JournalPanelStyle BuildPickerMenu => new(RootBackground * 0.96f, Color.Transparent);
 
     internal const float TooltipAccentStrength = 0.10f;
@@ -59,7 +59,7 @@ public static partial class JournalUiTheme
     internal static readonly Color DropAccent = new(216, 144, 139);
     internal static Color ShopAccent => GoldAccent;
     internal static Color FishingAccent => TealAccent;
-    internal static readonly Color SourceTokenShadow = Color.Black * 0.42f;
+    internal static Color SourceTokenShadow => ItemSlotOuterShadow * 0.26f;
 
     internal static Color GetAccentTitleColor(Color accent) => Color.Lerp(RootTitleText, accent, 0.36f);
 

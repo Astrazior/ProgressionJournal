@@ -126,7 +126,6 @@ public sealed class JournalStageButton : JournalHoverPanel
 
         var totalWidth = slotWidth * _headSlots.Count - JournalUiMetrics.StageButtonIconOverlap * (_headSlots.Count - 1);
         var startX = dimensions.Center().X - totalWidth * 0.5f + slotWidth * 0.5f;
-        var shadowColor = JournalUiTheme.IconShadow;
         var iconColor = JournalUiTheme.GetStageIconColor(canHighlight);
 
         for (var index = 0; index < _headSlots.Count; index++)
@@ -144,7 +143,11 @@ public sealed class JournalStageButton : JournalHoverPanel
             var drawPosition = new Vector2(startX + index * (slotWidth - JournalUiMetrics.StageButtonIconOverlap), dimensions.Center().Y - 1f);
             var origin = new Vector2(iconWidth * 0.5f, iconHeight * 0.5f);
 
-            spriteBatch.Draw(texture, drawPosition + new Vector2(1f, 2f), null, shadowColor, 0f, origin, scale, SpriteEffects.None, 0f);
+            if (JournalUiTheme.DrawDropShadows)
+            {
+                spriteBatch.Draw(texture, drawPosition + Vector2.One, null, JournalUiTheme.IconShadow, 0f, origin, scale, SpriteEffects.None, 0f);
+            }
+
             spriteBatch.Draw(texture, drawPosition, null, iconColor, 0f, origin, scale, SpriteEffects.None, 0f);
         }
     }

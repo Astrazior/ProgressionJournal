@@ -22,15 +22,18 @@ internal static class JournalProgressionToggleRenderer
         var frameTexture = ModContent.Request<Texture2D>(JournalUiTextures.StageControlFrame).Value;
         var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
 
-        var shadow = bounds;
-        shadow.Offset(2, 2);
-        JournalNineSliceRenderer.Draw(
-            spriteBatch,
-            frameTexture,
-            shadow,
-            SourceCornerSize,
-            DestinationCornerSize,
-            JournalUiTheme.ProgressionToggleShadow);
+        if (JournalUiTheme.DrawDropShadows)
+        {
+            var shadow = bounds;
+            shadow.Offset(1, 1);
+            JournalNineSliceRenderer.Draw(
+                spriteBatch,
+                frameTexture,
+                shadow,
+                SourceCornerSize,
+                DestinationCornerSize,
+                JournalUiTheme.ProgressionToggleShadow);
+        }
 
         var face = bounds;
         face.Inflate(-3, -3);

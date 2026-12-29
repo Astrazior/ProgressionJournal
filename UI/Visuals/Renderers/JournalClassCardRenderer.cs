@@ -28,12 +28,10 @@ internal static class JournalClassCardRenderer
         var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
 
         var colors = JournalUiTheme.GetClassCardStyle(palette, selected, hovered);
-        var shadow = bounds;
-        shadow.Offset(selected ? 3 : 4, selected ? 4 : 6);
-        JournalNineSliceRenderer.Draw(
+        JournalNineSliceRenderer.DrawShadow(
             spriteBatch,
             frameTexture,
-            shadow,
+            bounds,
             FrameSourceCornerSize,
             FrameDestinationCornerSize,
             colors.Shadow);

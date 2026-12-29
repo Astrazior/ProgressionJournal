@@ -360,15 +360,18 @@ public sealed class JournalSourceToken : UIElement
             JournalUiTextures.SourceTokenConditionFrame).Value;
         var backgroundTexture = ModContent.Request<Texture2D>(
             JournalUiTextures.VolumetricPanelBackground).Value;
-        var shadow = bounds;
-        shadow.Offset(2, 3);
-        JournalNineSliceRenderer.Draw(
-            spriteBatch,
-            frameTexture,
-            shadow,
-            JournalUiMetrics.ConditionFrameSourceCornerSize,
-            cornerSize,
-            JournalUiTheme.SourceTokenShadow);
+        if (JournalUiTheme.DrawDropShadows)
+        {
+            var shadow = bounds;
+            shadow.Offset(1, 1);
+            JournalNineSliceRenderer.Draw(
+                spriteBatch,
+                frameTexture,
+                shadow,
+                JournalUiMetrics.ConditionFrameSourceCornerSize,
+                cornerSize,
+                JournalUiTheme.SourceTokenShadow);
+        }
 
         var inner = bounds;
         inner.Inflate(-4, -4);

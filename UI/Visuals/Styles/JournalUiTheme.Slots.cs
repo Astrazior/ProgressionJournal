@@ -50,7 +50,7 @@ public static partial class JournalUiTheme
     {
         var color = disabled ? accent * 0.45f : accent;
         return new JournalBadgeStyle(
-            Color.Black * (disabled ? 0.30f : 0.50f),
+            ItemSlotOuterShadow * (disabled ? 0.16f : 0.26f),
             Color.Lerp(color, Color.Black, 0.22f),
             Color.Lerp(color, Color.White, 0.24f),
             Color.Lerp(color, Color.Black, 0.50f),

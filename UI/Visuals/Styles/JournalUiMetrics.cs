@@ -345,7 +345,5 @@ public static class JournalUiMetrics
         public const int SourceCornerSize = 10;
         public const int DestinationCornerSize = 10;
         public const int FrameInset = 4;
-        public const int ShadowOffsetX = 4;
-        public const int ShadowOffsetY = 5;
     }
 }

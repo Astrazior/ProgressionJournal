@@ -140,10 +140,13 @@ public static class JournalItemSlotRenderer
         };
 
         var colors = JournalUiTheme.GetMarkerBadgeStyle(marker.Color, disabled);
-        var shadow = badge;
-        shadow.Offset(1, 1);
+        if (JournalUiTheme.DrawDropShadows)
+        {
+            var shadow = badge;
+            shadow.Offset(1, 1);
+            DrawChamferedRectangle(spriteBatch, shadow, 2, colors.Shadow);
+        }
 
-        DrawChamferedRectangle(spriteBatch, shadow, 2, colors.Shadow);
         DrawChamferedRectangle(spriteBatch, badge, 2, colors.Background);
         DrawBevel(spriteBatch, badge, 2, colors.Top, colors.Bottom);
 

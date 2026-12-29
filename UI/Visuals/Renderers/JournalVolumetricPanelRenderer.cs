@@ -33,12 +33,10 @@ internal static class JournalVolumetricPanelRenderer
 
         if (drawShadow)
         {
-            var shadowBounds = bounds;
-            shadowBounds.Offset(ShadowOffsetX, ShadowOffsetY);
-            JournalNineSliceRenderer.Draw(
+            JournalNineSliceRenderer.DrawShadow(
                 spriteBatch,
                 frameTexture,
-                shadowBounds,
+                bounds,
                 SourceCornerSize,
                 DestinationCornerSize,
                 JournalUiTheme.PanelShadow);

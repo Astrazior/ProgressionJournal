@@ -65,7 +65,11 @@ public sealed class JournalInventoryButton : UIElement
             spriteBatch.Draw(icon, center + new Vector2(0f, 1f), null, glowColor, 0f, origin, glowScale, SpriteEffects.None, 0f);
         }
 
-        spriteBatch.Draw(icon, center + new Vector2(1f, 2f), null, JournalUiTheme.IconShadow, 0f, origin, scale * pulseScale, SpriteEffects.None, 0f);
+        if (JournalUiTheme.DrawDropShadows)
+        {
+            spriteBatch.Draw(icon, center + Vector2.One, null, JournalUiTheme.IconShadow, 0f, origin, scale * pulseScale, SpriteEffects.None, 0f);
+        }
+
         spriteBatch.Draw(icon, center, null, Color.White, 0f, origin, scale * pulseScale, SpriteEffects.None, 0f);
 
         if (IsMouseHovering)

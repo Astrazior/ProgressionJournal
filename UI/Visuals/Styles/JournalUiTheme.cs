@@ -7,6 +7,8 @@ public static partial class JournalUiTheme
 {
     // Switch between InlineRule, AccentTag, and SideRail to compare category treatments in-game.
     public const JournalCategoryHeaderStyle CategoryHeaderStyle = JournalCategoryHeaderStyle.InlineRule;
+    internal static bool DrawDropShadows => true;
+    internal const float OuterShadowStrength = 0.5f;
 
     // Graphite base colors for the window and panel gradients.
     public static readonly Color RootBackground = new(31, 36, 45);

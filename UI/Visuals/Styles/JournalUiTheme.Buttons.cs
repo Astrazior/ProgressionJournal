@@ -13,9 +13,9 @@ public static partial class JournalUiTheme
     internal static readonly Color IconHoverTint = Color.White;
     internal static readonly Color IconGlow = Color.White * 0.2f;
     internal static readonly Color IconBadgeText = Color.White;
-    internal static readonly Color IconShadow = InventoryButtonShadow * 0.55f;
+    internal static readonly Color IconShadow = InventoryButtonShadow * 0.30f;
     internal static readonly Color FilterOptionHover = Color.White * 0.08f;
-    internal static Color ProgressionToggleShadow => ItemSlotOuterShadow * 0.76f;
+    internal static Color ProgressionToggleShadow => ItemSlotOuterShadow * 0.28f;
 
     internal static readonly JournalIconStyle BuildAction = new(Color.White, Color.White);
     internal static readonly JournalIconStyle DeleteBuild = new(new Color(208, 196, 188), new Color(255, 164, 164));
@@ -119,7 +119,8 @@ public static partial class JournalUiTheme
             _ => JournalUiTextures.StageButtonNormal
         };
 
-    internal static Color GetStageButtonShadow(bool active) => ItemSlotOuterShadow * (active ? 0.70f : 0.84f);
+    internal static Color GetStageButtonShadow(bool active, bool interactable) =>
+        ItemSlotOuterShadow * (!interactable ? 0.18f : active ? 0.24f : 0.28f);
 
     internal static JournalPanelStyle GetProgressionToggleStyle(JournalButtonStyle style, bool enabled, bool hovered)
     {
@@ -173,7 +174,7 @@ public static partial class JournalUiTheme
         return (
             Color.Lerp(background, Color.White, selected ? 0.10f : 0.04f),
             Color.Lerp(SteelFrameTint, accent, selected ? 0.22f : 0.38f),
-            ItemSlotOuterShadow * (selected ? 0.72f : 0.9f),
+            ItemSlotOuterShadow * (selected ? 0.26f : 0.30f),
             Color.Lerp(palette.Background, Color.Black, selected ? 0.18f : 0.26f) * 0.88f);
     }
 }

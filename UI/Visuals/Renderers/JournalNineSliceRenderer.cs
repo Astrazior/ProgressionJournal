@@ -5,6 +5,26 @@ namespace ProgressionJournal.UI.Visuals.Renderers;
 
 internal static class JournalNineSliceRenderer
 {
+    public static void DrawShadow(
+        SpriteBatch spriteBatch,
+        Texture2D texture,
+        Rectangle bounds,
+        int sourceCornerSize,
+        int destinationCornerSize,
+        Color color)
+    {
+        if (!JournalUiTheme.DrawDropShadows)
+        {
+            return;
+        }
+
+        // Two pixel steps follow the sprite's alpha mask, including its corner cutouts.
+        bounds.Offset(1, 1);
+        Draw(spriteBatch, texture, bounds, sourceCornerSize, destinationCornerSize, color);
+        bounds.Offset(1, 1);
+        Draw(spriteBatch, texture, bounds, sourceCornerSize, destinationCornerSize, color * JournalUiTheme.OuterShadowStrength);
+    }
+
     public static void Draw(
         SpriteBatch spriteBatch,
         Texture2D texture,
