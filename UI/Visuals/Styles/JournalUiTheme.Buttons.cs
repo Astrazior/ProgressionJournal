@@ -104,12 +104,6 @@ public static partial class JournalUiTheme
         return new JournalPanelStyle(GetButtonFace(style.Background, hovered), frame);
     }
 
-    private static JournalPanelStyle GetStageControlStyle(JournalButtonStyle style, bool hovered) => hovered
-        ? new JournalPanelStyle(
-            Color.Lerp(style.Background, Color.White, 0.10f),
-            Color.Lerp(style.Border, Color.White, 0.22f))
-        : new JournalPanelStyle(style.Background, style.Border);
-
     internal static string GetStageButtonTexture(bool active, bool hovered, bool interactable) =>
         (interactable, active, hovered) switch
         {
@@ -122,15 +116,8 @@ public static partial class JournalUiTheme
     internal static Color GetStageButtonShadow(bool active, bool interactable) =>
         ItemSlotOuterShadow * (!interactable ? 0.18f : active ? 0.24f : 0.28f);
 
-    internal static JournalPanelStyle GetProgressionToggleStyle(JournalButtonStyle style, bool enabled, bool hovered)
-    {
-        var panel = GetStageControlStyle(style, hovered);
-        return new JournalPanelStyle(
-            enabled ? Color.Lerp(panel.Background, panel.Border, 0.20f) : panel.Background,
-            Color.Lerp(SlotFrameTint, panel.Border, enabled ? 0.44f : 0.18f));
-    }
-
-    internal static Color GetProgressionCheckColor(bool hovered) => hovered ? Color.White : Color.White * 0.92f;
+    internal static Color GetProgressionToggleTint(JournalButtonStyle style, bool hovered) =>
+        hovered ? Color.White : Color.Lerp(Color.White, style.Border, 0.18f);
 
     internal static JournalPanelStyle GetBuildModePanelStyle(bool hovered) => hovered
         ? new JournalPanelStyle(

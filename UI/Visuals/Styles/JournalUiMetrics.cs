@@ -17,8 +17,8 @@ public static class JournalUiMetrics
     public const float StagePanelWidth = 300f;
     public const float StagePanelTitleTop = 12f;
     public const float StagePanelTitleScale = 0.52f;
-    public const float StageProgressionToggleTop = 10f;
-    public const float StageProgressionToggleSize = 22f;
+    public const float StageProgressionToggleTop = 7f;
+    public const float StageProgressionToggleSize = 28f;
     public const float StageProgressionToggleRightInset = 10f;
     public const float StageListLeft = 12f;
     public const float StageListTop = 40f;
@@ -319,12 +319,6 @@ public static class JournalUiMetrics
         public const float ItemSizeLimit = 32f;
         public const int SourceCornerSize = 16;
         public const int DestinationCornerSize = 10;
-    }
-
-    internal static class ProgressionToggle
-    {
-        public const int SourceCornerSize = 16;
-        public const int DestinationCornerSize = 6;
     }
 
     internal static class SourceCard
