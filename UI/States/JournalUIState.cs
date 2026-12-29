@@ -130,6 +130,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     public override void OnInitialize()
     {
+        JournalEntrySlot.LoadTextures();
+
         _root = new JournalDraggablePanel
         {
             DrawShadow = false,

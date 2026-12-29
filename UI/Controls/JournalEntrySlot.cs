@@ -13,13 +13,14 @@ namespace ProgressionJournal.UI.Controls;
 public sealed class JournalEntrySlot : UIElement
 {
     private const int AlternativeCycleTicks = 90;
+    private static Asset<Texture2D> _bestiaryFilter = null!;
+    private static Asset<Texture2D> _supportStar = null!;
 
     private readonly JournalItemGroup[] _sourceGroups;
     private readonly Item[][] _itemGroups;
     private readonly int? _eventBadgeFrame;
     private readonly Asset<Texture2D>? _eventIcon;
     private readonly string? _eventLabel;
-    private readonly bool _hasCustomEvent;
     private readonly string? _supportLabel;
     private readonly Action<int>? _onItemSelected;
     private readonly Color _blockAccent;
@@ -44,7 +45,6 @@ public sealed class JournalEntrySlot : UIElement
         {
             _hasEvent = true;
             _eventLabel = entry.Entry.CustomEventName;
-            _hasCustomEvent = true;
             _eventIcon = TryResolveEventIcon(entry.Entry.EventIcon);
         }
 
@@ -73,7 +73,13 @@ public sealed class JournalEntrySlot : UIElement
 
     private static float WidthPixels => TextureAssets.InventoryBack9.Width();
 
-    private static float SlotStep => WidthPixels + 4f;
+    private static float SlotStep => WidthPixels + JournalUiMetrics.EntrySpacing;
+
+    internal static void LoadTextures()
+    {
+        _bestiaryFilter = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryFilter);
+        _supportStar = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryStar);
+    }
 
     public static float GetVisualWidth(int itemCount)
     {
@@ -107,7 +113,7 @@ public sealed class JournalEntrySlot : UIElement
 
                 Main.instance.LoadItem(displayItem.type);
                 var slotPosition = inner.TopLeft() + new Vector2(index * SlotStep, 0f);
-                DrawVanillaSlot(spriteBatch, ref displayItem, slotPosition);
+                DrawVanillaSlot(spriteBatch, displayItem, slotPosition);
                 DrawSupportBadge(spriteBatch, slotPosition);
                 DrawEventBadge(spriteBatch, slotPosition);
 
@@ -208,11 +214,8 @@ public sealed class JournalEntrySlot : UIElement
         _onItemSelected(GetDisplayedItem(hoveredIndex).type);
     }
 
-    private void DrawVanillaSlot(SpriteBatch spriteBatch, ref Item displayItem, Vector2 slotPosition)
+    private void DrawVanillaSlot(SpriteBatch spriteBatch, Item displayItem, Vector2 slotPosition)
     {
-        var accent = _hasEvent
-            ? JournalUiTheme.EventBadgeBorder
-            : _blockAccent;
         var rectangle = new Rectangle(
             (int)slotPosition.X,
             (int)slotPosition.Y,
@@ -222,9 +225,8 @@ public sealed class JournalEntrySlot : UIElement
             spriteBatch,
             displayItem,
             rectangle,
-            accent,
+            _blockAccent,
             rectangle.Contains(Main.MouseScreen.ToPoint()),
-            emphasizeOuterAccent: _hasEvent,
             accentStrength: JournalUiTheme.EntryAccentStrength);
     }
 
@@ -249,7 +251,7 @@ public sealed class JournalEntrySlot : UIElement
             return;
         }
 
-        var texture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryStar).Value;
+        var texture = _supportStar.Value;
         var iconRectangle = new Rectangle(
             (int)slotPosition.X + JournalUiMetrics.SupportIconPadding,
             (int)slotPosition.Y + JournalUiMetrics.SupportIconPadding,
@@ -261,7 +263,7 @@ public sealed class JournalEntrySlot : UIElement
 
     private void DrawEventBadge(SpriteBatch spriteBatch, Vector2 slotPosition)
     {
-        if (_eventBadgeFrame is null && !_hasCustomEvent)
+        if (!_hasEvent)
         {
             return;
         }
@@ -274,7 +276,7 @@ public sealed class JournalEntrySlot : UIElement
 
         if (_eventBadgeFrame is { } frame)
         {
-            var itemTexture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryFilter).Value;
+            var itemTexture = _bestiaryFilter.Value;
             var sourceRectangle = GetBestiaryFilterSourceRectangle(itemTexture, frame);
             const int maxIconSize = JournalUiMetrics.EventBadgeSize;
             var scale = MathF.Min(maxIconSize / (float)sourceRectangle.Width, maxIconSize / (float)sourceRectangle.Height);
