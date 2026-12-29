@@ -144,6 +144,9 @@ public static partial class JournalUiTheme
             Color.Lerp(palette.Text * 0.88f, Color.White, selected ? 0.82f : hovered ? 0.35f : 0f));
     }
 
+    // Neutralize the inset texture's brightest color so the recess keeps the class hue.
+    private static readonly Vector3 ClassTitleInsetPeak = new Color(39, 45, 56).ToVector3();
+
     internal static (Color Face, Color Frame, Color Shadow, Color TitleShade) GetClassCardStyle(
         JournalClassPalette palette, bool selected, bool hovered)
     {
@@ -162,7 +165,7 @@ public static partial class JournalUiTheme
             Color.Lerp(background, Color.White, selected ? 0.10f : 0.04f),
             Color.Lerp(SteelFrameTint, accent, selected ? 0.22f : 0.38f),
             ItemSlotOuterShadow * (selected ? 0.26f : 0.30f),
-            Color.Lerp(palette.Background, Color.Black, selected ? 0.18f : 0.26f) * 0.88f);
+            new Color(palette.Background.ToVector3() / ClassTitleInsetPeak * (selected ? 0.90f : 0.80f)));
     }
 }
 

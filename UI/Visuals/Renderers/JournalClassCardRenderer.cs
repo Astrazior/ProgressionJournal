@@ -54,17 +54,16 @@ internal static class JournalClassCardRenderer
             FrameDestinationCornerSize,
             colors.Frame);
 
-        var plate = new Rectangle(face.X + 11, face.Y + 6, face.Width - 22, 28);
-        if (plate is { Width: > 0, Height: > 0 })
+        var plateWidth = (face.Width - 22) / 3;
+        if (plateWidth <= 0)
         {
-            var titleShadeTexture = ModContent.Request<Texture2D>(JournalUiTextures.ClassTitleShade).Value;
-            JournalNineSliceRenderer.Draw(
-                spriteBatch,
-                titleShadeTexture,
-                plate,
-                TitleShadeSourceCornerSize,
-                TitleShadeDestinationCornerSize,
-                colors.TitleShade);
+            return;
         }
+
+        var plate = new Rectangle(face.X + (face.Width - plateWidth) / 2, face.Y + 6, plateWidth, TitleHeight);
+        var titleShade = ModContent.Request<Texture2D>(JournalUiTextures.ClassTitleShade).Value;
+        var titleFrame = ModContent.Request<Texture2D>(JournalUiTextures.ClassTitleFrame).Value;
+        JournalNineSliceRenderer.Draw(spriteBatch, titleShade, plate, TitleCornerSize, TitleCornerSize, colors.TitleShade);
+        JournalNineSliceRenderer.Draw(spriteBatch, titleFrame, plate, TitleCornerSize, TitleCornerSize, JournalUiTheme.SteelFrameTint);
     }
 }

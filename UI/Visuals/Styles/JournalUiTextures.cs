@@ -2,6 +2,7 @@ namespace ProgressionJournal.UI.Visuals.Styles;
 
 internal static class JournalUiTextures
 {
+    public const string ClassTitleFrame = "ProgressionJournal/Assets/UI/Classes/ClassTitleFrame";
     public const string ClassTitleShade = "ProgressionJournal/Assets/UI/Classes/ClassTitleShade";
     public const string Back = "ProgressionJournal/Assets/UI/Icons/Back";
     public const string BuildFilter = "ProgressionJournal/Assets/UI/Icons/BuildFilter";

@@ -309,8 +309,8 @@ public static class JournalUiMetrics
         public const int FrameSourceCornerSize = 10;
         public const int FrameDestinationCornerSize = 10;
         public const int FrameInset = 5;
-        public const int TitleShadeSourceCornerSize = 12;
-        public const int TitleShadeDestinationCornerSize = 9;
+        public const int TitleHeight = 28;
+        public const int TitleCornerSize = TitleHeight / 2;
     }
 
     internal static class ItemSlot
