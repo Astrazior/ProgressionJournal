@@ -26,7 +26,6 @@ internal static class JournalUiTextures
     public const string StageButtonHover = "ProgressionJournal/Assets/UI/Stages/StageButton-Hover";
     public const string StageButtonSelected = "ProgressionJournal/Assets/UI/Stages/StageButton-Selected";
     public const string StageButtonLocked = "ProgressionJournal/Assets/UI/Stages/StageButton-Locked";
-    public const string TooltipFrame = "ProgressionJournal/Assets/UI/Tooltips/TooltipFrame";
     public const string TooltipMarker = "ProgressionJournal/Assets/UI/Tooltips/TooltipMarker";
 
     public const string ManaIcon = "Images/Mana";

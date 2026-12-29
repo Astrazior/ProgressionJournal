@@ -137,16 +137,12 @@ internal static class JournalTooltip
             : ArmorInnerPadding
               + bonusTitleBlock.Size.Y
               + ArmorRowGap
-              + 1f
-              + ArmorRowGap
               + GetRowsHeight(bonusBlocks)
               + ArmorInnerPadding;
         var bonusHeight = bonusTitleBlock.IsEmpty
             ? 0f
             : ArmorSectionGap + bonusContentHeight;
         var contentHeight = titleBlock.Size.Y
-                            + ArmorRowGap
-                            + 2f
                             + ArmorRowGap
                             + defenseRowHeight
                             + effectsHeight
@@ -167,11 +163,6 @@ internal static class JournalTooltip
                 cursorY),
             ArmorContentWidth);
         cursorY += titleBlock.Size.Y + ArmorRowGap;
-
-        DrawHorizontalRule(
-            spriteBatch,
-            new Rectangle(contentX, (int)MathF.Ceiling(cursorY), (int)ArmorContentWidth, 2));
-        cursorY += 2f + ArmorRowGap;
 
         var defenseBounds = new Rectangle(
             contentX,
@@ -197,7 +188,7 @@ internal static class JournalTooltip
         if (!effectsTitleBlock.IsEmpty)
         {
             cursorY += ArmorSectionGap;
-            DrawSectionTitle(
+            DrawTextBlock(
                 spriteBatch,
                 effectsTitleBlock,
                 new Vector2(contentX, cursorY),
@@ -237,14 +228,6 @@ internal static class JournalTooltip
             new Vector2(bonusX, bonusY),
             ArmorContentWidth - ArmorInnerPadding * 2);
         bonusY += bonusTitleBlock.Size.Y + ArmorRowGap;
-        DrawHorizontalRule(
-            spriteBatch,
-            new Rectangle(
-                bonusX,
-                (int)MathF.Ceiling(bonusY),
-                bonusBounds.Width - ArmorInnerPadding * 2,
-                1));
-        bonusY += 1f + ArmorRowGap;
 
         foreach (var bonusBlock in bonusBlocks)
         {
@@ -337,30 +320,6 @@ internal static class JournalTooltip
             accentStrength: accentStrength);
     }
 
-    private static void DrawSectionTitle(
-        SpriteBatch spriteBatch,
-        TextBlock title,
-        Vector2 position,
-        float availableWidth)
-    {
-        DrawTextBlock(spriteBatch, title, position, availableWidth);
-
-        var ruleX = position.X + title.Size.X + RuleGap;
-        var ruleWidth = availableWidth - title.Size.X - RuleGap;
-        if (ruleWidth <= 0f)
-        {
-            return;
-        }
-
-        DrawHorizontalRule(
-            spriteBatch,
-            new Rectangle(
-                (int)MathF.Ceiling(ruleX),
-                (int)MathF.Ceiling(position.Y + title.Size.Y * RuleHeightFraction),
-                (int)MathF.Floor(ruleWidth),
-                1));
-    }
-
     private static void DrawEffectRow(
         SpriteBatch spriteBatch,
         TextBlock text,
@@ -383,18 +342,6 @@ internal static class JournalTooltip
             text,
             new Vector2(position.X + ArmorEffectIndent, position.Y),
             availableWidth - ArmorEffectIndent);
-    }
-
-    private static void DrawHorizontalRule(
-        SpriteBatch spriteBatch,
-        Rectangle bounds)
-    {
-        if (bounds.Width <= 0 || bounds.Height <= 0)
-        {
-            return;
-        }
-
-        JournalTooltipRenderer.DrawRule(spriteBatch, bounds);
     }
 
     private static TextBlock CreateTextBlock(string text, float maxWidth)

@@ -16,7 +16,6 @@ public static partial class JournalUiTheme
     internal static readonly Color TextOutline = Color.Black;
     internal static readonly Color HeaderOutline = Color.Black * 0.7f;
     internal static readonly Color CategoryOutline = Color.Black * 0.65f;
-    internal static readonly Color TooltipShadow = Color.Black * 0.48f;
     internal static readonly Color TooltipDefenseText = Color.White;
     internal static readonly Color BuildSaveMessage = new(224, 146, 146);
     internal static readonly JournalPanelStyle ConditionPanel = new(new Color(39, 45, 49), Color.White);
@@ -27,7 +26,7 @@ public static partial class JournalUiTheme
     internal const float TooltipAccentStrength = 0.10f;
     internal const float TooltipBonusAccentStrength = 0.12f;
 
-    internal static Color GetTooltipTint(Color accent, float strength) => Color.Lerp(SlotFrameTint, accent, strength);
+    internal static Color GetTooltipTint(Color accent, float strength) => Color.Lerp(SteelFrameTint, accent, strength);
 
     internal static Color GetScrollbarHandleColor(bool highlighted) => highlighted ? SectionHeaderText : ScrollbarHandle;
 

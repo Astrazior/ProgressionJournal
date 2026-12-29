@@ -279,8 +279,6 @@ public static class JournalUiMetrics
 
     internal static class Tooltip
     {
-        public const float RuleGap = 10f;
-        public const float RuleHeightFraction = 0.43f;
         public const float MaxWidth = 360f;
         public const float TextScale = 1f;
         public const int Padding = 10;
@@ -297,9 +295,6 @@ public static class JournalUiMetrics
         public const int ArmorEffectIndent = 14;
         public const int ArmorEffectMarkerSize = 7;
         public const int ArmorRowGap = 6;
-        public const int TextureSize = 64;
-        public const int SourceCornerSize = 12;
-        public const int DestinationCornerSize = 12;
     }
 
     internal static class BuildItemModeToggle

@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.ModLoader;
-using static ProgressionJournal.UI.Visuals.Styles.JournalUiMetrics.Tooltip;
 
 namespace ProgressionJournal.UI.Visuals.Renderers;
 
@@ -14,22 +13,14 @@ internal static class JournalTooltipRenderer
         bool drawShadow = true,
         float accentStrength = JournalUiTheme.TooltipAccentStrength)
     {
-        if (bounds is not { Width: > 0, Height: > 0 })
-        {
-            return;
-        }
-
-        if (drawShadow)
-        {
-            var shadowBounds = bounds;
-            shadowBounds.Offset(5, 6);
-            DrawNineSlice(spriteBatch, shadowBounds, JournalUiTheme.TooltipShadow);
-        }
-
-        DrawNineSlice(
+        JournalVolumetricPanelRenderer.Draw(
             spriteBatch,
             bounds,
-            JournalUiTheme.GetTooltipTint(accent, accentStrength));
+            JournalUiTheme.PanelBackground,
+            JournalUiTheme.GetTooltipTint(accent, accentStrength),
+            drawShadow,
+            preservePalette: true,
+            gradientTexturePath: JournalUiTextures.InsetBackground);
     }
 
     public static void DrawRule(
@@ -106,124 +97,7 @@ internal static class JournalTooltipRenderer
         spriteBatch.Draw(
             ModContent.Request<Texture2D>(JournalUiTextures.TooltipMarker).Value,
             bounds,
-            JournalUiTheme.PanelFrameTint);
-    }
-
-    private static Texture2D GetFrameTexture()
-    {
-        return ModContent.Request<Texture2D>(JournalUiTextures.TooltipFrame).Value;
-    }
-
-    private static void DrawNineSlice(
-        SpriteBatch spriteBatch,
-        Rectangle bounds,
-        Color color)
-    {
-        var texture = GetFrameTexture();
-        var destinationCornerWidth = Math.Min(DestinationCornerSize, bounds.Width / 2);
-        var destinationCornerHeight = Math.Min(DestinationCornerSize, bounds.Height / 2);
-        var destinationCenterWidth = bounds.Width - destinationCornerWidth * 2;
-        var destinationCenterHeight = bounds.Height - destinationCornerHeight * 2;
-        const int sourceCenterSize = TextureSize - SourceCornerSize * 2;
-
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(0, 0, SourceCornerSize, SourceCornerSize),
-            new Rectangle(bounds.X, bounds.Y, destinationCornerWidth, destinationCornerHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(SourceCornerSize, 0, sourceCenterSize, SourceCornerSize),
-            new Rectangle(
-                bounds.X + destinationCornerWidth,
-                bounds.Y,
-                destinationCenterWidth,
-                destinationCornerHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(TextureSize - SourceCornerSize, 0, SourceCornerSize, SourceCornerSize),
-            new Rectangle(
-                bounds.Right - destinationCornerWidth,
-                bounds.Y,
-                destinationCornerWidth,
-                destinationCornerHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(0, SourceCornerSize, SourceCornerSize, sourceCenterSize),
-            new Rectangle(
-                bounds.X,
-                bounds.Y + destinationCornerHeight,
-                destinationCornerWidth,
-                destinationCenterHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(SourceCornerSize, SourceCornerSize, sourceCenterSize, sourceCenterSize),
-            new Rectangle(
-                bounds.X + destinationCornerWidth,
-                bounds.Y + destinationCornerHeight,
-                destinationCenterWidth,
-                destinationCenterHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(
-                TextureSize - SourceCornerSize,
-                SourceCornerSize,
-                SourceCornerSize,
-                sourceCenterSize),
-            new Rectangle(
-                bounds.Right - destinationCornerWidth,
-                bounds.Y + destinationCornerHeight,
-                destinationCornerWidth,
-                destinationCenterHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(0, TextureSize - SourceCornerSize, SourceCornerSize, SourceCornerSize),
-            new Rectangle(
-                bounds.X,
-                bounds.Bottom - destinationCornerHeight,
-                destinationCornerWidth,
-                destinationCornerHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(
-                SourceCornerSize,
-                TextureSize - SourceCornerSize,
-                sourceCenterSize,
-                SourceCornerSize),
-            new Rectangle(
-                bounds.X + destinationCornerWidth,
-                bounds.Bottom - destinationCornerHeight,
-                destinationCenterWidth,
-                destinationCornerHeight),
-            color);
-        DrawSlice(
-            spriteBatch,
-            texture,
-            new Rectangle(
-                TextureSize - SourceCornerSize,
-                TextureSize - SourceCornerSize,
-                SourceCornerSize,
-                SourceCornerSize),
-            new Rectangle(
-                bounds.Right - destinationCornerWidth,
-                bounds.Bottom - destinationCornerHeight,
-                destinationCornerWidth,
-                destinationCornerHeight),
-            color);
+            JournalUiTheme.SteelFrameTint);
     }
 
     private static void DrawSlice(
