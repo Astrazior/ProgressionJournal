@@ -21,6 +21,7 @@ public class JournalVolumetricPanel : UIPanel
             DrawShadow,
             PreservePalette,
             UseWindowFrame ? JournalUiTextures.WindowFrame : FrameTextureOverridePath,
-            BackgroundTextureOverridePath);
+            BackgroundTextureOverridePath,
+            gradientTexturePath: JournalUiTextures.InsetBackground);
     }
 }

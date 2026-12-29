@@ -16,7 +16,8 @@ internal static class JournalVolumetricPanelRenderer
         bool drawShadow = true,
         bool preservePalette = false,
         string? frameTextureOverridePath = null,
-        string? backgroundTextureOverridePath = null)
+        string? backgroundTextureOverridePath = null,
+        string gradientTexturePath = JournalUiTextures.VolumetricPanelBackground)
     {
         if (bounds is not { Width: > 0, Height: > 0 })
         {
@@ -26,7 +27,7 @@ internal static class JournalVolumetricPanelRenderer
         var frameTexture = ModContent.Request<Texture2D>(
             frameTextureOverridePath ?? JournalUiTextures.VolumetricPanelFrame).Value;
         var backgroundTexture = backgroundTextureOverridePath is null
-            ? ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value
+            ? ModContent.Request<Texture2D>(gradientTexturePath).Value
             : Main.Assets.Request<Texture2D>(backgroundTextureOverridePath).Value;
         var colors = JournalUiTheme.GetPanelTints(background, border, preservePalette);
 

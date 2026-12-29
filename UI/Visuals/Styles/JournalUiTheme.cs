@@ -8,9 +8,9 @@ public static partial class JournalUiTheme
     // Switch between InlineRule, AccentTag, and SideRail to compare category treatments in-game.
     public const JournalCategoryHeaderStyle CategoryHeaderStyle = JournalCategoryHeaderStyle.InlineRule;
 
-    // The panel gradient darkens these tints to roughly #161D27 and #19212C at mid-height.
-    public static readonly Color RootBackground = new(32, 42, 57);
-    public static readonly Color PanelBackground = new(36, 47, 63);
+    // Graphite base colors for the window and panel gradients.
+    public static readonly Color RootBackground = new(31, 36, 45);
+    public static readonly Color PanelBackground = new(36, 42, 52);
     internal static readonly Color ButtonBackground = new(49, 71, 93); // #31475D
 
     public static readonly Color RootBorder = new(159, 162, 169);

@@ -11,6 +11,7 @@ internal static class JournalUiTextures
     public const string Close = "ProgressionJournal/Assets/UI/Icons/Close";
     public const string JournalButtonIcon = "ProgressionJournal/Assets/UI/JournalButtonIcon";
     public const string ConditionPanelFrame = "ProgressionJournal/Assets/UI/Panels/ConditionPanelFrame";
+    public const string InsetBackground = "ProgressionJournal/Assets/UI/Panels/InsetBackground";
     public const string VolumetricPanelBackground = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
     public const string VolumetricPanelFrame = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelFrame";
     public const string WindowFrame = "ProgressionJournal/Assets/UI/Panels/WindowFrame";
