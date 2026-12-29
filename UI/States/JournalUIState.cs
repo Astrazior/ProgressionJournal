@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ProgressionJournal.Systems;
+using ReLogic.Content;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -15,9 +16,6 @@ namespace ProgressionJournal.UI.States;
 
 public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 {
-    private const int BuildPickerVanillaIconItemId = ItemID.Book;
-    private const int BuildPickerModsIconItemId = ItemID.Wrench;
-    private const int BuildPickerMeleeIconItemId = ItemID.WoodenSword;
     private readonly Dictionary<string, JournalStageButton> _stageButtons =
         new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, CachedAcquisitionView> _acquisitionViewCache = new();
@@ -1298,18 +1296,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         if (selectedModGroup is null)
         {
-            _buildPickerFilterButton.SetIconAsset(
-                JournalUiTextures.BuildFilter);
-            _buildPickerFilterButton.SetItemIcon(0);
+            _buildPickerFilterButton.SetIconTexture(JournalUiTextures.Build.Filter.Value);
         }
         else
         {
             ApplyBuildPickerModIcon(_buildPickerFilterButton, selectedModGroup);
         }
-
-        _buildPickerSortButton.SetIconAsset(
-            JournalUiTextures.BuildSort);
-        _buildPickerSortButton.SetItemIcon(0);
 
         _buildPickerSearchInput.HintText = Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerSearchHint");
         _buildPickerFilterButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerFilterMenuTooltip"));
@@ -1410,14 +1402,14 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         AddBuildPickerMenuButton(
             _buildPickerFilterMenuPanel,
             NextSourceIndex(),
-            CreateBuildPickerItemIconButton(SelectBuildPickerGuideFilter, BuildPickerVanillaIconItemId),
+            new JournalBuildFilterIconButton(SelectBuildPickerGuideFilter, JournalUiTextures.Build.Vanilla),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerGuideTab"),
             _activeBuildPickerTab == BuildPickerTab.Vanilla);
 
         AddBuildPickerMenuButton(
             _buildPickerFilterMenuPanel,
             NextSourceIndex(),
-            CreateBuildPickerItemIconButton(SelectBuildPickerAllModsFilter, BuildPickerModsIconItemId),
+            new JournalBuildFilterIconButton(SelectBuildPickerAllModsFilter, JournalUiTextures.Build.Mods),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerModTab"),
             _activeBuildPickerTab == BuildPickerTab.Mods && _selectedBuildPickerModName is null);
 
@@ -1437,37 +1429,17 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         if (showDamageFilters)
         {
-            AddBuildPickerDamageFilterButton(
-                _buildPickerFilterMenuPanel,
-                0,
-                BuildPickerDamageFilter.Melee,
-                itemIconId: BuildPickerMeleeIconItemId);
-            AddBuildPickerDamageFilterButton(
-                _buildPickerFilterMenuPanel,
-                1,
-                BuildPickerDamageFilter.Ranged,
-                itemIconId: ItemID.WoodenBow);
-            AddBuildPickerDamageFilterButton(
-                _buildPickerFilterMenuPanel,
-                2,
-                BuildPickerDamageFilter.Magic,
-                JournalUiTextures.ManaIcon);
-            AddBuildPickerDamageFilterButton(
-                _buildPickerFilterMenuPanel,
-                3,
-                BuildPickerDamageFilter.Summon,
-                ItemID.SlimeStaff);
-            AddBuildPickerDamageFilterButton(
-                _buildPickerFilterMenuPanel,
-                4,
-                BuildPickerDamageFilter.Other,
-                ItemID.FallenStar);
+            AddBuildPickerDamageFilterButton(0, BuildPickerDamageFilter.Melee, JournalUiTextures.Build.Melee);
+            AddBuildPickerDamageFilterButton(1, BuildPickerDamageFilter.Ranged, JournalUiTextures.Build.Ranged);
+            AddBuildPickerDamageFilterButton(2, BuildPickerDamageFilter.Magic, JournalUiTextures.Build.Magic);
+            AddBuildPickerDamageFilterButton(3, BuildPickerDamageFilter.Summon, JournalUiTextures.Build.Summon);
+            AddBuildPickerDamageFilterButton(4, BuildPickerDamageFilter.Other, JournalUiTextures.Build.Other);
         }
 
         AddBuildPickerMenuButton(
             _buildPickerFilterMenuPanel,
             showDamageFilters ? sourceRow * JournalUiMetrics.BuildPickerMenuMaxColumns : index,
-            CreateBuildPickerAssetIconButton(ResetBuildPickerFilters, JournalUiTextures.Close),
+            new JournalBuildFilterIconButton(ResetBuildPickerFilters, JournalUiTextures.Build.Reset),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerFilterResetTooltip"),
             HasBuildPickerFilters());
         return;
@@ -1475,59 +1447,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         int NextSourceIndex() => showDamageFilters ? sourceRow++ * JournalUiMetrics.BuildPickerMenuMaxColumns : index++;
     }
 
-    private static JournalBuildFilterIconButton CreateBuildPickerAssetIconButton(
-        Action onClick,
-        string texturePath,
-        Rectangle? sourceRectangle = null)
+    private void AddBuildPickerDamageFilterButton(int row, BuildPickerDamageFilter filter, Asset<Texture2D> icon)
     {
-        var button = new JournalBuildFilterIconButton(onClick);
-        if (texturePath.StartsWith("ProgressionJournal/", StringComparison.Ordinal))
-        {
-            button.SetIconTexture(ModContent.Request<Texture2D>(texturePath).Value, sourceRectangle);
-        }
-        else
-        {
-            button.SetIconAsset(texturePath, sourceRectangle);
-        }
-
-        return button;
-    }
-
-    private static JournalBuildFilterIconButton CreateBuildPickerItemIconButton(Action onClick, int itemIconId)
-    {
-        var button = new JournalBuildFilterIconButton(onClick);
-        button.SetItemIcon(itemIconId);
-        return button;
-    }
-
-    private void AddBuildPickerDamageFilterButton(
-        UIPanel panel,
-        int row,
-        BuildPickerDamageFilter filter,
-        int itemIconId = 0)
-    {
-        AddBuildPickerDamageFilterButton(panel, row, filter, iconTexturePath: null, itemIconId);
-    }
-
-    private void AddBuildPickerDamageFilterButton(
-        UIPanel panel,
-        int row,
-        BuildPickerDamageFilter filter,
-        string? iconTexturePath,
-        int itemIconId = 0)
-    {
-        var button = new JournalBuildFilterIconButton(() => SelectBuildPickerDamageFilter(filter));
-        if (!string.IsNullOrWhiteSpace(iconTexturePath))
-        {
-            button.SetIconAsset(iconTexturePath);
-        }
-        else
-        {
-            button.SetItemIcon(itemIconId);
-        }
-
+        var button = new JournalBuildFilterIconButton(() => SelectBuildPickerDamageFilter(filter), icon);
         AddBuildPickerMenuButton(
-            panel,
+            _buildPickerFilterMenuPanel,
             row * JournalUiMetrics.BuildPickerMenuMaxColumns + 1,
             button,
             Language.GetTextValue($"Mods.ProgressionJournal.UI.BuildPickerDamage{filter}Tooltip"),
@@ -1542,21 +1466,25 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             0,
-            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Descending), JournalUiTextures.BuildSortDescending),
+            new JournalBuildFilterIconButton(
+                () => SetBuildPickerPowerSort(BuildPickerPowerSort.Descending),
+                JournalUiTextures.Build.SortDescending, JournalUiMetrics.BuildSortDescendingSource),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerPowerDescTooltip"),
             _buildPickerPowerSort == BuildPickerPowerSort.Descending);
 
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             1,
-            CreateBuildPickerAssetIconButton(() => SetBuildPickerPowerSort(BuildPickerPowerSort.Ascending), JournalUiTextures.BuildSortAscending),
+            new JournalBuildFilterIconButton(
+                () => SetBuildPickerPowerSort(BuildPickerPowerSort.Ascending),
+                JournalUiTextures.Build.SortAscending, JournalUiMetrics.BuildSortAscendingSource),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerPowerAscTooltip"),
             _buildPickerPowerSort == BuildPickerPowerSort.Ascending);
 
         AddBuildPickerMenuButton(
             _buildPickerSortMenuPanel,
             2,
-            CreateBuildPickerAssetIconButton(ResetBuildPickerPowerSort, JournalUiTextures.Close),
+            new JournalBuildFilterIconButton(ResetBuildPickerPowerSort, JournalUiTextures.Build.Reset),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerSortResetTooltip"),
             _buildPickerPowerSort != BuildPickerPowerSort.None);
     }
@@ -1621,8 +1549,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         const float buttonGap = JournalUiMetrics.BuildPickerToolbarGap;
         const float searchSortGap = JournalUiMetrics.BuildPickerSearchSortGap;
 
-        var firstSlotLeft = GetBuildPickerFirstSlotLeft(panelWidth);
-        var filterButtonLeft = MathF.Max(0f, firstSlotLeft - buttonSize - buttonGap);
+        var searchLeft = MathF.Max(GetBuildPickerFirstSlotLeft(panelWidth),
+            JournalUiMetrics.BuildPickerFilterLeft + buttonSize + buttonGap);
+        var filterButtonLeft = searchLeft - buttonSize - buttonGap;
         var sortButtonLeft = -(JournalUiMetrics.BuildPickerInset + buttonSize);
         var allItemsButtonLeft = sortButtonLeft - JournalUiMetrics.BuildPickerModeToggleWidth - buttonGap;
         var searchRightInset = JournalUiMetrics.BuildPickerInset
@@ -1638,8 +1567,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerSortButton.Left.Set(sortButtonLeft, 1f);
         _buildPickerSortMenuPanel.Left.Set(sortButtonLeft, 1f);
 
-        _buildPickerSearchBackground.Left.Set(firstSlotLeft, 0f);
-        _buildPickerSearchBackground.Width.Set(-(firstSlotLeft + searchRightInset), 1f);
+        _buildPickerSearchBackground.Left.Set(searchLeft, 0f);
+        _buildPickerSearchBackground.Width.Set(-(searchLeft + searchRightInset), 1f);
     }
 
     private void HideBuildPickerMenus()
@@ -1894,16 +1823,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             .FirstOrDefault(group => string.Equals(group.Title, _selectedBuildPickerModName, StringComparison.CurrentCultureIgnoreCase));
     }
 
-    private static void ApplyBuildPickerModIcon(JournalBuildFilterIconButton button, JournalBuildCandidateGroup? group)
+    private static void ApplyBuildPickerModIcon(JournalBuildFilterIconButton button, JournalBuildCandidateGroup group)
     {
-        button.SetIconTexture(null);
-        button.SetItemIcon(0);
-
-        if (group is null)
-        {
-            return;
-        }
-
         if (TryGetBuildPickerModIcon(group, out var iconTexture))
         {
             button.SetIconTexture(iconTexture);
@@ -2445,7 +2366,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildBackButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildBackTooltip"));
 
         _buildSaveButton = JournalUiElementFactory.CreateIconButton(
-            TextureAssets.Item[ItemID.Book],
+            JournalUiTextures.Build.Save,
             JournalUiMetrics.BuildActionSize,
             JournalUiMetrics.BuildActionSize,
             () => JournalSystem.OpenBuildSaveDialog(),
@@ -2705,9 +2626,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerCloseButton.Top.Set(8f, 0f);
         _buildPickerPanel.Append(_buildPickerCloseButton);
 
-        _buildPickerFilterButton = new JournalBuildFilterIconButton(ToggleBuildPickerFilterMenu);
-        _buildPickerFilterButton.SetIconAsset(
-            JournalUiTextures.BuildFilter);
+        _buildPickerFilterButton = new JournalBuildFilterIconButton(ToggleBuildPickerFilterMenu, JournalUiTextures.Build.Filter);
         _buildPickerFilterButton.Left.Set(filterButtonLeft, 0f);
         _buildPickerFilterButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
         _buildPickerFilterButton.Width.Set(filterButtonSize, 0f);
@@ -2722,9 +2641,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerAllItemsButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.BuildAllItemsTooltip"));
         _buildPickerPanel.Append(_buildPickerAllItemsButton);
 
-        _buildPickerSortButton = new JournalBuildFilterIconButton(ToggleBuildPickerSortMenu);
-        _buildPickerSortButton.SetIconAsset(
-            JournalUiTextures.BuildSort);
+        _buildPickerSortButton = new JournalBuildFilterIconButton(ToggleBuildPickerSortMenu, JournalUiTextures.Build.Sort);
         _buildPickerSortButton.Left.Set(sortButtonLeft, 1f);
         _buildPickerSortButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
         _buildPickerSortButton.Width.Set(filterButtonSize, 0f);
@@ -2754,7 +2671,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _buildPickerSearchInput = new JournalTextInput(string.Empty);
         _buildPickerSearchInput.Left.Set(10f, 0f);
-        _buildPickerSearchInput.Top.Set(7f, 0f);
+        _buildPickerSearchInput.Top.Set(-10f, 0.5f);
         _buildPickerSearchInput.Width.Set(-20f, 1f);
         _buildPickerSearchInput.Height.Set(20f, 0f);
         _buildPickerSearchBackground.Append(_buildPickerSearchInput);

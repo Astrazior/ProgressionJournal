@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+
 namespace ProgressionJournal.UI.Visuals.Styles;
 
 public static class JournalUiMetrics
@@ -174,11 +176,14 @@ public static class JournalUiMetrics
 
     // Build picker
     internal const int BuildPickerMenuMaxColumns = 6;
-    internal const float BuildPickerModeToggleWidth = 66f;
+    internal const float BuildPickerModeToggleWidth = 80f;
     internal const float BuildPickerMenuPadding = 5f;
     internal const float BuildPickerMenuButtonSize = 40f;
     internal const float BuildPickerMenuGap = 5f;
     internal const float FilterIconScale = 0.7f;
+    // Each arrow has a 16 px glyph and a different vertical offset in its 32 px texture.
+    internal static readonly Rectangle BuildSortAscendingSource = new(7, 8, 18, 18);
+    internal static readonly Rectangle BuildSortDescendingSource = new(7, 6, 18, 18);
     internal const float BuildCandidateHoverScale = 1.08f;
     internal const float BuildCandidateScaleSpeed = 0.35f;
     internal const float BuildPickerToolbarButtonSize = 34f;
@@ -188,8 +193,6 @@ public static class JournalUiMetrics
     internal const float BuildPickerSearchSortGap = 12f;
     internal const float BuildPickerSearchGap = 8f;
     internal const float BuildPickerFilterLeft = 4f;
-    internal const int FilterOptionInset = 4;
-    internal const int FilterOptionCornerSize = 10;
 
     // Saved builds and dialogs
     internal const float SavedBuildPreviewWidth = 126f;
@@ -299,9 +302,9 @@ public static class JournalUiMetrics
 
     internal static class BuildItemModeToggle
     {
-        public const int OuterInset = 1;
-        public const int ContentInset = 6;
-        public const int IconGap = 4;
+        public const int IconSize = 20;
+        public const int IconInset = 2;
+        public const int SwitchSize = (int)StageProgressionToggleSize;
     }
 
     internal static class ClassCard

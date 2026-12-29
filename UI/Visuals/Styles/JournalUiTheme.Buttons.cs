@@ -14,7 +14,6 @@ public static partial class JournalUiTheme
     internal static readonly Color IconGlow = Color.White * 0.2f;
     internal static readonly Color IconBadgeText = Color.White;
     internal static readonly Color IconShadow = InventoryButtonShadow * 0.30f;
-    internal static readonly Color FilterOptionHover = Color.White * 0.08f;
     internal static Color ProgressionToggleShadow => ItemSlotOuterShadow * 0.28f;
 
     internal static readonly JournalIconStyle BuildAction = new(Color.White, Color.White);
@@ -119,21 +118,8 @@ public static partial class JournalUiTheme
     internal static Color GetProgressionToggleTint(JournalButtonStyle style, bool hovered) =>
         hovered ? Color.White : Color.Lerp(Color.White, style.Border, 0.18f);
 
-    internal static JournalPanelStyle GetBuildModePanelStyle(bool hovered) => hovered
-        ? new JournalPanelStyle(
-            Color.Lerp(PanelBackground, Color.White, 0.08f),
-            Color.Lerp(PanelBorder, Color.White, 0.18f))
-        : new JournalPanelStyle(PanelBackground, PanelBorder);
-
-    internal static Color GetBuildModeIconColor(bool active, bool hovered)
-    {
-        if (!active)
-        {
-            return RootTitleText * 0.26f;
-        }
-
-        return hovered ? Color.Lerp(Color.White, SectionHeaderText, 0.18f) : Color.White;
-    }
+    internal static Color GetBuildModeIconColor(bool active, bool hovered) =>
+        active ? Color.White : Color.White * (hovered ? 0.6f : 0.39f);
 
     internal static JournalButtonStyle GetClassButtonStyle(JournalClassPalette palette, bool selected, bool hovered)
     {

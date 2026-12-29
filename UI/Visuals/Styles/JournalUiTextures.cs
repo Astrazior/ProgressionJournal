@@ -1,3 +1,7 @@
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using Terraria.ModLoader;
+
 namespace ProgressionJournal.UI.Visuals.Styles;
 
 internal static class JournalUiTextures
@@ -5,10 +9,6 @@ internal static class JournalUiTextures
     public const string ClassTitleFrame = "ProgressionJournal/Assets/UI/Classes/ClassTitleFrame";
     public const string ClassTitleShade = "ProgressionJournal/Assets/UI/Classes/ClassTitleShade";
     public const string Back = "ProgressionJournal/Assets/UI/Icons/Back";
-    public const string BuildFilter = "ProgressionJournal/Assets/UI/Icons/BuildFilter";
-    public const string BuildSort = "ProgressionJournal/Assets/UI/Icons/BuildSort";
-    public const string BuildSortAscending = "ProgressionJournal/Assets/UI/Icons/BuildSortAscending";
-    public const string BuildSortDescending = "ProgressionJournal/Assets/UI/Icons/BuildSortDescending";
     public const string Close = "ProgressionJournal/Assets/UI/Icons/Close";
     public const string JournalButtonIcon = "ProgressionJournal/Assets/UI/JournalButtonIcon";
     public const string ConditionPanelFrame = "ProgressionJournal/Assets/UI/Panels/ConditionPanelFrame";
@@ -30,16 +30,38 @@ internal static class JournalUiTextures
     public const string StageButtonLocked = "ProgressionJournal/Assets/UI/Stages/StageButton-Locked";
     public const string TooltipMarker = "ProgressionJournal/Assets/UI/Tooltips/TooltipMarker";
 
-    public const string ManaIcon = "Images/Mana";
     public const string SavedBuildBackground = "Images/MapBG5";
     public const string Achievements = "Images/UI/Achievements";
     public const string LockedStage = "Images/UI/Bestiary/Icon_Locked";
     public const string BestiaryStar = "Images/UI/Bestiary/Icon_Rank_Light";
     public const string BestiaryFilter = "Images/UI/Bestiary/Icon_Tags_Shadow";
-    public const string FilterPanel = "Images/UI/CharCreation/CategoryPanel";
-    public const string ActiveFilterPanel = "Images/UI/CharCreation/PanelGrayscale";
     public const string CraftingToggle = "Images/UI/Craft_Toggle_0";
     public const string ExportIcon = "Images/UI/IconQuickload";
     public const string Scrollbar = "Images/UI/Scrollbar";
     public const string ScrollbarInner = "Images/UI/ScrollbarInner";
+
+    internal static class Build
+    {
+        public static readonly Asset<Texture2D> Save = Load("Icons/BuildSave");
+        public static readonly Asset<Texture2D> Filter = Load("Icons/BuildFilter");
+        public static readonly Asset<Texture2D> Sort = Load("Icons/BuildSort");
+        public static readonly Asset<Texture2D> Stage = Load("Icons/BuildStage");
+        public static readonly Asset<Texture2D> All = Load("Icons/BuildAll");
+        public static readonly Asset<Texture2D> Vanilla = Load("Icons/BuildVanilla");
+        public static readonly Asset<Texture2D> Mods = Load("Icons/BuildMods");
+        public static readonly Asset<Texture2D> Melee = Load("Icons/BuildMelee");
+        public static readonly Asset<Texture2D> Ranged = Load("Icons/BuildRanged");
+        public static readonly Asset<Texture2D> Magic = Load("Icons/BuildMagic");
+        public static readonly Asset<Texture2D> Summon = Load("Icons/BuildSummon");
+        public static readonly Asset<Texture2D> Other = Load("Icons/BuildOther");
+        public static readonly Asset<Texture2D> Reset = Load("Icons/BuildReset");
+        public static readonly Asset<Texture2D> SortAscending = Load("Icons/BuildSortAscending");
+        public static readonly Asset<Texture2D> SortDescending = Load("Icons/BuildSortDescending");
+        public static readonly Asset<Texture2D> Normal = Load("Panels/BuildOption-Normal");
+        public static readonly Asset<Texture2D> Hover = Load("Panels/BuildOption-Hover");
+        public static readonly Asset<Texture2D> Selected = Load("Panels/BuildOption-Selected");
+
+        private static Asset<Texture2D> Load(string path) =>
+            ModContent.Request<Texture2D>($"ProgressionJournal/Assets/UI/{path}", AssetRequestMode.ImmediateLoad);
+    }
 }
