@@ -28,7 +28,8 @@ public static partial class JournalUiTheme
 
     internal static Color GetTooltipTint(Color accent, float strength) => Color.Lerp(SteelFrameTint, accent, strength);
 
-    internal static Color GetScrollbarHandleColor(bool highlighted) => highlighted ? SectionHeaderText : ScrollbarHandle;
+    internal static Color GetScrollbarHandleColor(bool highlighted) =>
+        highlighted ? Color.Lerp(ScrollbarHandle, Color.White, 0.55f) : ScrollbarHandle;
 
     internal static Color GetHelpMarkerColor(bool hovered, bool dimmed = false) =>
         hovered ? Color.White : dimmed ? SectionHeaderText * 0.8f : SectionHeaderText;
