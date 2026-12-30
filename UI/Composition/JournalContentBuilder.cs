@@ -105,6 +105,27 @@ public static class JournalContentBuilder
         }
     }
 
+    internal static void PopulateItemFavorites(UIList entryList, IReadOnlyList<int> itemIds, Action<int> onItemSelected)
+    {
+        if (itemIds.Count == 0)
+        {
+            entryList.Add(CreateEmptyStateNotice(Language.GetTextValue("Mods.ProgressionJournal.UI.ItemFavoritesEmpty")));
+            return;
+        }
+
+        var width = entryList.Width.GetValue(entryList.Parent.GetInnerDimensions().Width);
+        var slotStep = JournalEntrySlot.GetVisualWidth(1) + JournalUiMetrics.EntrySpacing;
+        var perRow = Math.Max(1, (int)((width + JournalUiMetrics.EntrySpacing) / slotStep));
+        // UIList.AddRange enumerates twice. Layout and input must use the same slot instances.
+        var rows = itemIds.Chunk(perRow)
+            .Select(row => new JournalEntrySlot(
+                row.Select(static id => new JournalItemGroup([id])).ToArray(),
+                JournalUiTheme.SectionHeaderText,
+                onItemSelected))
+            .ToArray();
+        entryList.AddRange(rows);
+    }
+
     public static void PopulateCombatBuffs(
         UIList entryList,
         string profileId,

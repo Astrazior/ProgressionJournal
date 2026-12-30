@@ -39,6 +39,7 @@ public static class JournalUiMetrics
     public const float ContentInset = 12f;
     public const float ContentTitleTop = 10f;
     public const float ContentTitleScale = 0.48f;
+    internal const float ItemFavoritesButtonSize = 40f;
     public const float ContentPageLabelScale = 0.38f;
     public const float ContentDescriptionLeft = 14f;
     public const float ContentDescriptionTop = 34f;

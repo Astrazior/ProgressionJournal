@@ -8,6 +8,12 @@ public sealed class JournalSmoothScrollList : UIList
 {
     private readonly JournalSmoothScrollController _scroll = new();
 
+    internal void JumpTo(float position)
+    {
+        ViewPosition = position;
+        _scroll.JumpTo(ViewPosition);
+    }
+
     public override void ScrollWheel(UIScrollWheelEvent evt)
     {
         ViewPosition = _scroll.BeginScroll(ViewPosition);

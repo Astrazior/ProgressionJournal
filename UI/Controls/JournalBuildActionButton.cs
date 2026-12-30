@@ -11,7 +11,7 @@ public sealed class JournalBuildActionButton : JournalHoverPanel
 {
     private readonly ButtonKind _kind;
     private readonly Asset<Texture2D>? _iconTexture;
-    private readonly JournalIconStyle _iconStyle;
+    private JournalIconStyle _iconStyle;
     private string? _hoverText;
 
     private JournalBuildActionButton(
@@ -40,6 +40,11 @@ public sealed class JournalBuildActionButton : JournalHoverPanel
     public static JournalBuildActionButton CreateFavorite(bool active, Action onClick)
     {
         return new JournalBuildActionButton(ButtonKind.Favorite, onClick, JournalUiTheme.GetFavoriteStyle(active));
+    }
+
+    internal void SetFavoriteActive(bool active)
+    {
+        _iconStyle = JournalUiTheme.GetFavoriteStyle(active);
     }
 
     public static JournalBuildActionButton CreateTrash(Action onClick)

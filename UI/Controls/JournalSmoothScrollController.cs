@@ -67,14 +67,16 @@ internal sealed class JournalSmoothScrollController
 
     private void EnsureInitialized(float viewPosition)
     {
-        if (_initialized)
+        if (!_initialized)
         {
-            return;
+            JumpTo(viewPosition);
         }
+    }
 
-        _visualViewPosition = viewPosition;
+    public void JumpTo(float viewPosition)
+    {
         _targetViewPosition = viewPosition;
-        _scrollVelocity = 0f;
+        SnapToTarget();
         _initialized = true;
     }
 

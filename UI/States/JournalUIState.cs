@@ -33,6 +33,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private JournalTextButton _presetsTabButton = null!;
     private UIText _contentTitle = null!;
     private UIText _contentDescription = null!;
+    private JournalBuildActionButton _itemFavoritesButton = null!;
+    private bool _showingItemFavorites;
+    private float _equipmentScrollPosition;
     private JournalIconButton _buildImportButton = null!;
     private JournalIconButton _buildBuilderButton = null!;
     private JournalIconButton _buildBackButton = null!;
@@ -41,10 +44,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private UIScrollbar _stageScrollbar = null!;
     private UIList _classSelectionContainer = null!;
     private UIScrollbar _classSelectionScrollbar = null!;
-    private UIList _entryList = null!;
+    private JournalSmoothScrollList _entryList = null!;
     private UIScrollbar _scrollbar = null!;
     private UIPanel _sourcePanel = null!;
     private JournalIconButton _sourceClearButton = null!;
+    private JournalBuildActionButton _sourceFavoriteButton = null!;
     private UIElement _sourcePreviewContainer = null!;
     private UIText _sourceItemName = null!;
     private UIList _sourceList = null!;
@@ -272,7 +276,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         ApplyNavigationLayout(hasSelectedClass);
         EnsureLayout();
         ApplyContentLayout(selectingClass, showingPresets);
-        RefreshBuildActionButtons(selectingClass, showingPresets, showingBuildBuilder);
+        RefreshContentActionButtons(selectingClass, showingPresets, showingBuildBuilder);
         UpdateStaticText(progressionModeEnabled);
         UpdateNavigationStyles(selectingClass, showingPresets);
         JournalStageButtonPresenter.Refresh(profile, _stageButtons, stageId, progressionModeEnabled);
@@ -304,6 +308,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     {
         _layoutInitialized = false;
         _windowPositionInitialized = false;
+        _showingItemFavorites = false;
         _acquisitionViewCache.Clear();
         _root.ResetDragState();
         HideArmorSetOverlay();
@@ -335,6 +340,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sourceList.Clear();
         _sourcePreviewContainer.RemoveAllChildren();
         SwitchContentMode(selectingClass);
+        _entryList.ManualSortMethod = _showingItemFavorites ? static _ => { } : null;
 
         if (selectingClass)
         {
@@ -375,6 +381,15 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             return;
         }
 
+        if (_showingItemFavorites)
+        {
+            var items = ItemFavorites.ItemIds;
+            SetContentHeader(Language.GetTextValue("Mods.ProgressionJournal.UI.ItemFavoritesTitle", items.Count));
+            JournalContentBuilder.PopulateItemFavorites(_entryList, items, JournalSystem.SelectItem);
+            RefreshAcquisitionPanel(selectedItemId);
+            return;
+        }
+
         var className = JournalProfileText.GetClassName(profile, classId);
         var stageName = JournalProfileText.GetStageName(profile, stageId);
         SetContentHeader($"{className} • {stageName}");
@@ -392,6 +407,50 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             JournalSystem.SelectItem);
 
         RefreshAcquisitionPanel(selectedItemId);
+    }
+
+    private static JournalItemFavoritesPlayer ItemFavorites => Main.LocalPlayer.GetModPlayer<JournalItemFavoritesPlayer>();
+
+    private void ShowEquipment(bool favorites)
+    {
+        if (favorites)
+        {
+            _equipmentScrollPosition = _entryList.ViewPosition;
+        }
+
+        var switching = _showingItemFavorites != favorites;
+        _showingItemFavorites = favorites;
+        JournalSystem.ShowOverviewTab();
+        if (switching)
+        {
+            _entryList.JumpTo(favorites ? 0f : _equipmentScrollPosition);
+        }
+    }
+
+    private void ToggleSelectedItemFavorite()
+    {
+        var itemId = JournalSystem.SelectedItemId;
+        ItemFavorites.Toggle(itemId);
+        if (_showingItemFavorites)
+        {
+            JournalSystem.RefreshView();
+            return;
+        }
+
+        RefreshSourceFavorite(itemId);
+    }
+
+    private void RefreshSourceFavorite(int itemId)
+    {
+        var active = ItemFavorites.ItemIds.Contains(itemId);
+        _sourceFavoriteButton.SetFavoriteActive(active);
+        _sourceFavoriteButton.SetHoverText(Language.GetTextValue(active
+            ? "Mods.ProgressionJournal.UI.BuildFavoriteActiveTooltip"
+            : "Mods.ProgressionJournal.UI.BuildFavoriteTooltip"));
+        if (_sourceFavoriteButton.Parent is null)
+        {
+            _sourcePanel.Append(_sourceFavoriteButton);
+        }
     }
 
     private void RefreshAcquisitionPanel(int selectedItemId)
@@ -413,6 +472,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             return;
         }
 
+        RefreshSourceFavorite(selectedItemId);
         var itemNameMaxWidth = MathF.Max(80f, _sourcePanel.GetDimensions().Width - JournalUiMetrics.AcquisitionPanelInset * 2f - 18f);
         _sourceItemName.SetText(JournalTextUtilities.TrimToPixelWidth(
             Lang.GetItemNameValue(selectedItemId),
@@ -489,6 +549,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private void ClearAcquisitionPanel()
     {
         _renderedAcquisitionItemId = ItemID.None;
+        _sourceFavoriteButton.Remove();
         _sourcePreviewContainer.RemoveAllChildren();
         _sourceItemName.SetText(Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemEmpty"));
         _sourceList.Clear();
@@ -2337,6 +2398,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _contentTitle.Top.Set(JournalUiMetrics.ContentTitleTop, 0f);
         _contentPanel.Append(_contentTitle);
 
+        _itemFavoritesButton = JournalBuildActionButton.CreateFavorite(false, () => ShowEquipment(!_showingItemFavorites));
+        _itemFavoritesButton.Width.Set(JournalUiMetrics.ItemFavoritesButtonSize, 0f);
+        _itemFavoritesButton.Height.Set(JournalUiMetrics.ItemFavoritesButtonSize, 0f);
+        _itemFavoritesButton.Left.Set(-JournalUiMetrics.ItemFavoritesButtonSize - 4f, 1f);
+        _itemFavoritesButton.Top.Set(2f, 0f);
+
         _buildImportButton = JournalUiElementFactory.CreateIconButton(
             TextureAssets.Camera[6],
             JournalUiMetrics.BuildActionSize,
@@ -2422,8 +2489,19 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         InitializeAcquisitionPanel();
     }
 
-    private void RefreshBuildActionButtons(bool selectingClass, bool showingPresets, bool showingBuildBuilder)
+    private void RefreshContentActionButtons(bool selectingClass, bool showingPresets, bool showingBuildBuilder)
     {
+        var equipment = !selectingClass && !showingPresets;
+        if (!equipment)
+        {
+            _showingItemFavorites = false;
+        }
+
+        ToggleContentButton(_itemFavoritesButton, equipment);
+        _itemFavoritesButton.SetFavoriteActive(_showingItemFavorites);
+        _itemFavoritesButton.SetHoverText(Language.GetTextValue(_showingItemFavorites
+            ? "Mods.ProgressionJournal.UI.ItemFavoritesHide"
+            : "Mods.ProgressionJournal.UI.ItemFavoritesShow"));
         ToggleContentButton(_buildImportButton, !selectingClass && showingPresets && !showingBuildBuilder);
         ToggleContentButton(_buildBuilderButton, !selectingClass && showingPresets && !showingBuildBuilder);
         ToggleContentButton(_buildBackButton, !selectingClass && showingPresets && showingBuildBuilder);
@@ -2464,7 +2542,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             1f);
         _sourceClearButton.Left.Set(-30f, 1f);
         _sourceClearButton.Top.Set(6f, 0f);
-        _sourcePanel.Append(_sourceClearButton);
+
+        _sourceFavoriteButton = JournalBuildActionButton.CreateFavorite(false, ToggleSelectedItemFavorite);
+        _sourceFavoriteButton.Width.Set(JournalUiMetrics.DialogCloseSize, 0f);
+        _sourceFavoriteButton.Height.Set(JournalUiMetrics.DialogCloseSize, 0f);
+        _sourceFavoriteButton.Left.Set(6f, 0f);
+        _sourceFavoriteButton.Top.Set(6f, 0f);
 
         _sourcePreviewContainer = new UIElement();
         _root.AddDragTarget(_sourcePreviewContainer);
@@ -2473,6 +2556,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _sourcePreviewContainer.Width.Set(-(JournalUiMetrics.AcquisitionPanelInset * 2f), 1f);
         _sourcePreviewContainer.Height.Set(40f, 0f);
         _sourcePanel.Append(_sourcePreviewContainer);
+        _sourcePanel.Append(_sourceClearButton);
 
         _sourceItemName = new UIText(string.Empty, JournalUiMetrics.AcquisitionPanelItemNameScale, true)
         {
@@ -2981,7 +3065,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
         _overviewTabButton = JournalUiElementFactory.CreateTextButton(
             string.Empty, 0f, JournalUiMetrics.TopTabsButtonHeight,
-            () => JournalSystem.ShowOverviewTab(), JournalUiMetrics.TopTabTextScale);
+            () => ShowEquipment(false), JournalUiMetrics.TopTabTextScale);
         _overviewTabButton.Left.Set(JournalUiMetrics.TopTabsGap / 3f, 1f / 3f);
         _overviewTabButton.Top.Set(JournalUiMetrics.TopTabsButtonTop, 0f);
         _overviewTabButton.Width.Set(widthOffset, 1f / 3f);
