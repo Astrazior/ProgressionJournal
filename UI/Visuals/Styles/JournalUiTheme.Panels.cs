@@ -74,17 +74,10 @@ public static partial class JournalUiTheme
             : new JournalPanelStyle(background, PanelFrameTint);
     }
 
-    internal static JournalPanelStyle GetSourceTokenStyle(bool bestiary, bool hovered)
+    internal static Color GetSourceTokenTint(bool bestiary, bool hovered)
     {
-        var border = bestiary ? WorldGenerationAccent : CraftingAccent;
-        var background = Color.Lerp(PanelBackground, border, 0.09f);
-        if (hovered)
-        {
-            background = Color.Lerp(background, Color.White, 0.10f);
-            border = Color.Lerp(border, Color.White, 0.24f);
-        }
-
-        return new JournalPanelStyle(background, Color.Lerp(PanelFrameTint, border, 0.65f));
+        var accent = bestiary ? WorldGenerationAccent : CraftingAccent;
+        return GetSlotTint(accent, hovered, disabled: false, emphasizeOuterAccent: false, strength: 0.18f);
     }
 
     internal static (Color Background, Color Rail, Color Top, Color Bottom, Color Rule) GetCategoryTag(Color accent) =>

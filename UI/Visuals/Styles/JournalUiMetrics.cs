@@ -155,7 +155,6 @@ public static class JournalUiMetrics
     internal const int BestiaryFilterIconRows = 5;
     internal const int EventBadgeSize = 18;
     internal const int EventBadgePadding = 2;
-    internal const int ConditionFrameSourceCornerSize = 12;
     internal const int AchievementIconSize = 64;
     internal const float ItemStripSlotSpacing = 4f;
     internal const int DividerLeftCapWidth = 6;

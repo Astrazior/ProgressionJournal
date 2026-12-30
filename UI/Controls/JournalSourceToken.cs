@@ -27,6 +27,7 @@ public readonly record struct JournalSourceTokenData(
 public sealed class JournalSourceToken : UIElement
 {
     private const string AchievementTexturePrefix = "achievement:";
+    private static Vector2[] _bestiaryCenters = [];
     private readonly JournalSourceTokenData _data;
 
     public JournalSourceToken(JournalSourceTokenData data)
@@ -136,11 +137,70 @@ public sealed class JournalSourceToken : UIElement
         DrawTexture(spriteBatch, npcTexture, sourceRectangle, inner, anchorBottom: true);
     }
 
+    internal static void PrepareBestiaryIcons()
+    {
+        _bestiaryCenters = [];
+        try
+        {
+            var atlas = Main.Assets.Request<Texture2D>(
+                JournalUiTextures.BestiaryFilter, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            if (atlas.Format != SurfaceFormat.Color)
+            {
+                return;
+            }
+
+            var pixels = new Color[atlas.Width * atlas.Height];
+            atlas.GetData(pixels);
+            var centers = new Vector2[JournalUiMetrics.BestiaryFilterIconColumns * JournalUiMetrics.BestiaryFilterIconRows];
+            for (var frame = 0; frame < centers.Length; frame++)
+            {
+                centers[frame] = GetVisibleCenter(pixels, atlas.Width, GetBestiaryFilterSourceRectangle(atlas, frame));
+            }
+
+            _bestiaryCenters = centers;
+        }
+        catch (Exception exception)
+        {
+            ProgressionJournal.Instance?.Logger.Debug("Failed to measure bestiary icons for source tokens.", exception);
+        }
+    }
+
+    private static Vector2 GetVisibleCenter(Color[] pixels, int width, Rectangle frame)
+    {
+        var left = frame.Right;
+        var right = frame.Left;
+        var top = frame.Bottom;
+        var bottom = frame.Top;
+        for (var y = frame.Top; y < frame.Bottom; y++)
+        {
+            for (var x = frame.Left; x < frame.Right; x++)
+            {
+                // The bestiary sheet includes a translucent shadow below and to the right.
+                if (pixels[y * width + x].A < 128)
+                {
+                    continue;
+                }
+
+                left = Math.Min(left, x);
+                right = Math.Max(right, x + 1);
+                top = Math.Min(top, y);
+                bottom = Math.Max(bottom, y + 1);
+            }
+        }
+
+        return left >= right
+            ? frame.Size() * 0.5f
+            : new Vector2((left + right) * 0.5f - frame.X, (top + bottom) * 0.5f - frame.Y);
+    }
+
     private void DrawBestiaryIcon(SpriteBatch spriteBatch, Rectangle inner)
     {
         var iconTexture = Main.Assets.Request<Texture2D>(JournalUiTextures.BestiaryFilter).Value;
         var sourceRectangle = GetBestiaryFilterSourceRectangle(iconTexture, _data.Value);
-        DrawTexture(spriteBatch, iconTexture, sourceRectangle, inner, anchorBottom: false);
+        var center = (uint)_data.Value < (uint)_bestiaryCenters.Length
+            ? _bestiaryCenters[_data.Value]
+            : sourceRectangle.Size() * 0.5f;
+        DrawTexture(spriteBatch, iconTexture, sourceRectangle, inner, anchorBottom: false, center: center);
     }
 
     private void DrawTextureIcon(SpriteBatch spriteBatch, Rectangle inner)
@@ -287,7 +347,13 @@ public sealed class JournalSourceToken : UIElement
             JournalUiMetrics.AchievementIconSize);
     }
 
-    private static void DrawTexture(SpriteBatch spriteBatch, Texture2D texture, Rectangle sourceRectangle, Rectangle inner, bool anchorBottom)
+    private static void DrawTexture(
+        SpriteBatch spriteBatch,
+        Texture2D texture,
+        Rectangle sourceRectangle,
+        Rectangle inner,
+        bool anchorBottom,
+        Vector2? center = null)
     {
         if (sourceRectangle.Width <= 0 || sourceRectangle.Height <= 0)
         {
@@ -299,7 +365,7 @@ public sealed class JournalSourceToken : UIElement
             : inner.Center.ToVector2();
         var origin = anchorBottom
             ? new Vector2(sourceRectangle.Width * 0.5f, sourceRectangle.Height)
-            : sourceRectangle.Size() * 0.5f;
+            : center ?? sourceRectangle.Size() * 0.5f;
 
         spriteBatch.Draw(
             texture,
@@ -339,44 +405,19 @@ public sealed class JournalSourceToken : UIElement
             IsMouseHovering);
     }
 
-    private void DrawConditionTokenFrame(
-        SpriteBatch spriteBatch,
-        Rectangle bounds)
+    private void DrawConditionTokenFrame(SpriteBatch spriteBatch, Rectangle bounds)
     {
         var bestiary = _data.Kind == JournalSourceTokenKind.Bestiary;
-        var colors = JournalUiTheme.GetSourceTokenStyle(bestiary, IsMouseHovering);
-        var cornerSize = bestiary ? 11 : 8;
+        var tint = JournalUiTheme.GetSourceTokenTint(bestiary, IsMouseHovering);
         var frameTexture = ModContent.Request<Texture2D>(
             JournalUiTextures.SourceTokenConditionFrame).Value;
-        var backgroundTexture = ModContent.Request<Texture2D>(
-            JournalUiTextures.VolumetricPanelBackground).Value;
         if (JournalUiTheme.DrawDropShadows)
         {
             var shadow = bounds;
             shadow.Offset(1, 1);
-            JournalNineSliceRenderer.Draw(
-                spriteBatch,
-                frameTexture,
-                shadow,
-                JournalUiMetrics.ConditionFrameSourceCornerSize,
-                cornerSize,
-                JournalUiTheme.SourceTokenShadow);
+            spriteBatch.Draw(frameTexture, shadow, JournalUiTheme.SourceTokenShadow);
         }
 
-        var inner = bounds;
-        inner.Inflate(-4, -4);
-        if (inner is { Width: > 0, Height: > 0 })
-        {
-            spriteBatch.Draw(backgroundTexture, inner, colors.Background);
-        }
-
-        JournalNineSliceRenderer.Draw(
-            spriteBatch,
-            frameTexture,
-            bounds,
-            JournalUiMetrics.ConditionFrameSourceCornerSize,
-            cornerSize,
-            colors.Border);
+        spriteBatch.Draw(frameTexture, bounds, tint);
     }
-
 }

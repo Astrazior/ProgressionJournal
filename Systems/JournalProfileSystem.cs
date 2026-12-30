@@ -26,6 +26,7 @@ public sealed class JournalProfileSystem : ModSystem
         }
 
         var profiles = JournalProfileRegistry.All;
+        Main.QueueMainThreadAction(JournalSourceToken.PrepareBestiaryIcons);
         JournalProfileIconResolver.Prepare(profiles);
         JournalStageIconCatalog.Prepare(profiles);
         JournalLegacyDirectDropAnalyzer.PrepareRuntimeCatalog();
