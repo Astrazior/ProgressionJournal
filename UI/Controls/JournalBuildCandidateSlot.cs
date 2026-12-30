@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Localization;
@@ -11,7 +10,6 @@ public sealed class JournalBuildCandidateSlot : UIElement
     private readonly Item _item;
     private readonly bool _selected;
     private readonly bool _disabled;
-    private float _visualScale = 1f;
 
     public JournalBuildCandidateSlot(
         Item item,
@@ -41,21 +39,10 @@ public sealed class JournalBuildCandidateSlot : UIElement
         };
     }
 
-    public override void Update(GameTime gameTime)
-    {
-        base.Update(gameTime);
-        var targetScale = IsMouseHovering && !_disabled ? JournalUiMetrics.BuildCandidateHoverScale : 1f;
-        _visualScale = MathHelper.Lerp(_visualScale, targetScale, JournalUiMetrics.BuildCandidateScaleSpeed);
-    }
-
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
 
-        var dimensions = GetInnerDimensions().ToRectangle();
-        var position = dimensions.TopLeft() + new Vector2(
-            dimensions.Width * (1f - _visualScale) * 0.5f,
-            dimensions.Height * (1f - _visualScale) * 0.5f);
         var oldScale = Main.inventoryScale;
         var displayItem = _item.Clone();
         try
@@ -66,20 +53,14 @@ public sealed class JournalBuildCandidateSlot : UIElement
             }
 
             Main.instance.LoadItem(displayItem.type);
-            Main.inventoryScale = _visualScale;
-            var rectangle = new Rectangle(
-                (int)position.X,
-                (int)position.Y,
-                (int)(dimensions.Width * _visualScale),
-                (int)(dimensions.Height * _visualScale));
+            Main.inventoryScale = 1f;
             JournalItemSlotRenderer.Draw(
                 spriteBatch,
                 displayItem,
-                rectangle,
+                GetInnerDimensions().ToRectangle(),
                 _selected ? JournalUiTheme.InventoryButtonActiveGlow : JournalUiTheme.ItemSlotDefaultAccent,
                 IsMouseHovering && !_disabled,
-                _disabled,
-                _visualScale);
+                _disabled);
         }
         finally
         {
@@ -97,8 +78,6 @@ public sealed class JournalBuildCandidateSlot : UIElement
             hoverItem.SetNameOverride($"{hoverItem.HoverName} ({Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerAlreadySelected")})");
         }
 
-        Main.HoverItem = hoverItem;
-        Main.hoverItemName = hoverItem.HoverName;
-        Main.mouseText = true;
+        JournalItemTooltip.Show(hoverItem);
     }
 }

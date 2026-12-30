@@ -81,15 +81,10 @@ public sealed class JournalBuildEquipmentSlot : UIElement
 
         if (JournalItemUtilities.TryCreateItem(itemId, out var hoverItem))
         {
-            Main.HoverItem = hoverItem;
-            Main.hoverItemName = hoverItem.HoverName;
-        }
-        else
-        {
-            Main.HoverItem = new Item();
-            Main.hoverItemName = _hoverText;
-            Main.mouseText = true;
+            JournalItemTooltip.Show(hoverItem);
+            return;
         }
 
+        JournalItemTooltip.ShowText(_hoverText);
     }
 }

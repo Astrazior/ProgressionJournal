@@ -112,14 +112,11 @@ public sealed class JournalItemStrip : UIElement
         if (_items[hoveredIndex].IsLoaded && JournalItemUtilities.TryCreateItem(_items[hoveredIndex].Type, out var hoverItem))
         {
             hoverItem.stack = _stacks[hoveredIndex];
-            Main.HoverItem = hoverItem;
-            Main.hoverItemName = hoverItem.HoverName;
+            JournalItemTooltip.Show(hoverItem);
             return;
         }
 
-        Main.HoverItem = new Item();
-        Main.hoverItemName = GetUnloadedHoverText(_items[hoveredIndex]);
-        Main.mouseText = true;
+        JournalItemTooltip.ShowText(GetUnloadedHoverText(_items[hoveredIndex]));
     }
 
     private int GetHoveredItemIndex(Rectangle inner)

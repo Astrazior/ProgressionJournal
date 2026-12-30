@@ -37,6 +37,8 @@ public sealed class JournalProfileSystem : ModSystem
         if (!Main.dedServ)
         {
             JournalItemSourceResolver.Prepare();
+            JournalRepository.PrepareComparisonWeapons();
+            JournalUiState.PrepareComparisonIcons();
         }
     }
 
@@ -74,6 +76,8 @@ public sealed class JournalProfileSystem : ModSystem
     public override void Unload()
     {
         JournalItemSourceResolver.Clear();
+        JournalRepository.ClearComparisonWeapons();
+        JournalUiState.ClearComparisonIcons();
         JournalProfileIconResolver.Clear();
         JournalStageIconCatalog.Clear();
         JournalBuildStorage.Clear();

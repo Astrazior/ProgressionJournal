@@ -97,23 +97,13 @@ public sealed class JournalSourceToken : UIElement
             return;
         }
 
-        if (_data.Kind == JournalSourceTokenKind.Item)
+        if (_data.Kind == JournalSourceTokenKind.Item && JournalItemUtilities.TryCreateItem(_data.Value, out var hoverItem))
         {
-            if (!JournalItemUtilities.TryCreateItem(_data.Value, out var hoverItem))
-            {
-                Main.HoverItem = new Item();
-                Main.hoverItemName = _data.HoverText;
-                Main.mouseText = true;
-                return;
-            }
-
-            hoverItem.SetNameOverride(_data.HoverText);
-            Main.HoverItem = hoverItem;
-            Main.hoverItemName = _data.HoverText;
+            JournalItemTooltip.Show(hoverItem, _data.HoverText);
             return;
         }
 
-        Main.hoverItemName = _data.HoverText;
+        JournalItemTooltip.ShowText(_data.HoverText);
     }
 
     private void DrawItem(SpriteBatch spriteBatch, Rectangle inner)

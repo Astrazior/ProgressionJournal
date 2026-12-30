@@ -14,7 +14,7 @@ using static ProgressionJournal.Data.Repositories.JournalRepository;
 
 namespace ProgressionJournal.UI.States;
 
-public sealed class JournalUiState(JournalSystem journalSystem) : UIState
+public sealed partial class JournalUiState(JournalSystem journalSystem) : UIState
 {
     private readonly Dictionary<string, JournalStageButton> _stageButtons =
         new(StringComparer.OrdinalIgnoreCase);
@@ -67,7 +67,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private UIPanel _buildPickerSortMenuPanel = null!;
     private UIPanel _buildPickerSearchBackground = null!;
     private JournalTextInput _buildPickerSearchInput = null!;
-    private UIList _buildPickerList = null!;
+    private JournalSmoothScrollList _buildPickerList = null!;
     private UIScrollbar _buildPickerScrollbar = null!;
     private JournalDimOverlay _buildSaveOverlay = null!;
     private UIPanel _buildSavePanel = null!;
@@ -112,7 +112,8 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private enum BuildPickerTab
     {
         Vanilla,
-        Mods
+        Mods,
+        All
     }
 
     private enum BuildPickerPowerSort
@@ -151,6 +152,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         InitializeHeader();
         InitializeStagePanel();
         InitializeMainPanel();
+        InitializeWeaponComparison();
         InitializeArmorSetOverlay();
         InitializeBuildPickerOverlay();
         InitializeBuildSaveOverlay();
@@ -171,10 +173,18 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         var currentBuildPickerSearchText = _buildPickerSearchInput.CurrentString;
-        if (JournalSystem.ActiveBuildSlotKey is not null
+        if ((PickingComparisonWeapon || JournalSystem.ActiveBuildSlotKey is not null)
             && !string.Equals(currentBuildPickerSearchText, _appliedBuildPickerSearchText, StringComparison.CurrentCulture))
         {
-            JournalSystem.RefreshView();
+            if (PickingComparisonWeapon)
+            {
+                _appliedBuildPickerSearchText = currentBuildPickerSearchText;
+                PopulateComparisonWeapons(_buildPickerPanel.Width.Pixels);
+            }
+            else
+            {
+                JournalSystem.RefreshView();
+            }
         }
 
         if (!Main.keyState.IsKeyDown(Keys.Escape) || !Main.oldKeyState.IsKeyUp(Keys.Escape))
@@ -206,7 +216,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             return;
         }
 
-        if (JournalSystem.ActiveBuildSlotKey is not null)
+        if (PickingComparisonWeapon || JournalSystem.ActiveBuildSlotKey is not null)
         {
             if (_buildPickerFilterMenuOpen || _buildPickerSortMenuOpen)
             {
@@ -215,7 +225,13 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
                 return;
             }
 
-            JournalSystem.CloseBuildSlotPicker();
+            CloseItemPicker();
+            return;
+        }
+
+        if (ComparisonOpen)
+        {
+            CloseComparison();
             return;
         }
 
@@ -273,6 +289,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         EnsureProfileNavigation(profile, stageId);
+        if (selectingClass || showingPresets || activeArmorSet is not null)
+        {
+            ResetComparison();
+        }
+
         ApplyNavigationLayout(hasSelectedClass);
         EnsureLayout();
         ApplyContentLayout(selectingClass, showingPresets);
@@ -306,6 +327,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     public void ResetLayout()
     {
+        ResetComparison();
         _layoutInitialized = false;
         _windowPositionInitialized = false;
         _showingItemFavorites = false;
@@ -385,7 +407,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         {
             var items = ItemFavorites.ItemIds;
             SetContentHeader(Language.GetTextValue("Mods.ProgressionJournal.UI.ItemFavoritesTitle", items.Count));
-            JournalContentBuilder.PopulateItemFavorites(_entryList, items, JournalSystem.SelectItem);
+            JournalContentBuilder.PopulateItemFavorites(_entryList, items, ShowItemSources);
             RefreshAcquisitionPanel(selectedItemId);
             return;
         }
@@ -398,13 +420,13 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             profile.Id,
             stageId,
             JournalArmorSetOverviewResolver.GetPrepared(profile.Id, stageId, classId),
-            JournalSystem.SelectItem,
+            ShowItemSources,
             JournalSystem.OpenArmorSet);
         JournalContentBuilder.PopulateCombatBuffs(
             _entryList,
             profile.Id,
             GetCombatBuffEntries(profile.Id, stageId, classId),
-            JournalSystem.SelectItem);
+            ShowItemSources);
 
         RefreshAcquisitionPanel(selectedItemId);
     }
@@ -455,6 +477,12 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void RefreshAcquisitionPanel(int selectedItemId)
     {
+        if (ComparisonOpen)
+        {
+            ShowComparisonPanel();
+            return;
+        }
+
         _sourceClearButton.SetStyle(JournalUiTheme.GetHeaderButtonStyle(danger: true));
         _sourceClearButton.SetHoverText(Language.GetTextValue("Mods.ProgressionJournal.UI.SelectedItemClearTooltip"));
         if (_renderedAcquisitionItemId != selectedItemId)
@@ -1216,12 +1244,14 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         bool showingPresets,
         bool showingBuildBuilder)
     {
-        if (!showingPresets
-            || !showingBuildBuilder
+        var activeSlot = PickingComparisonWeapon
+            ? JournalBuildPlannerCatalog.PrimaryWeaponSlotKey
+            : JournalSystem.ActiveBuildSlotKey;
+        if ((!PickingComparisonWeapon && (!showingPresets || !showingBuildBuilder))
             || JournalSystem.ShowingBuildSaveDialog
             || JournalSystem.ShowingBuildExportDialog
             || JournalSystem.ShowingSharedBuildPreview
-            || JournalSystem.ActiveBuildSlotKey is not { } slotKey)
+            || activeSlot is not { } slotKey)
         {
             HideBuildPickerOverlay();
             return;
@@ -1249,7 +1279,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         if (!string.Equals(_activeBuildPickerSlotKey, slotKey, StringComparison.OrdinalIgnoreCase))
         {
             _activeBuildPickerSlotKey = slotKey;
-            _activeBuildPickerTab = BuildPickerTab.Vanilla;
+            _activeBuildPickerTab = DefaultPickerTab;
             _buildPickerPowerSort = BuildPickerPowerSort.None;
             _buildPickerDamageFilter = BuildPickerDamageFilter.None;
             _selectedBuildPickerModName = null;
@@ -1258,11 +1288,21 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         }
 
         var visualClass = JournalClassIds.ToLegacy(classId);
-        _buildPickerTitle.SetText(JournalBuildPlannerCatalog.GetSlotDisplayName(slotKey, visualClass));
+        _buildPickerTitle.SetText(PickingComparisonWeapon
+            ? Language.GetTextValue(_allComparisonWeapons
+                ? "Mods.ProgressionJournal.UI.ComparisonAll"
+                : "Mods.ProgressionJournal.UI.ComparisonInventory")
+            : JournalBuildPlannerCatalog.GetSlotDisplayName(slotKey, visualClass));
         RefreshBuildPickerControls(profileId, classId, slotKey);
-        _buildPickerList.Clear();
         _appliedBuildPickerSearchText = _buildPickerSearchInput.CurrentString;
 
+        if (PickingComparisonWeapon)
+        {
+            PopulateComparisonWeapons(panelWidth);
+            return;
+        }
+
+        _buildPickerList.Clear();
         if (_activeBuildPickerTab == BuildPickerTab.Mods)
         {
             PopulateModBuildPicker(profileId, stageId, classId, slotKey, panelWidth);
@@ -1349,12 +1389,9 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         var selectedModGroup = GetSelectedBuildPickerModGroup(profileId, classId, slotKey);
 
         _buildPickerFilterButton.SetActive(_buildPickerFilterMenuOpen
-            || _activeBuildPickerTab == BuildPickerTab.Mods
+            || _activeBuildPickerTab != DefaultPickerTab
             || _buildPickerDamageFilter != BuildPickerDamageFilter.None);
-        _buildPickerAllItemsButton.SetAllItemsEnabled(JournalSystem.BuildAllItemsEnabled);
-        _buildPickerAllItemsButton.SetHoverText(Language.GetTextValue(JournalSystem.BuildAllItemsEnabled
-            ? "Mods.ProgressionJournal.UI.BuildProgressionItemsTooltip"
-            : "Mods.ProgressionJournal.UI.BuildAllItemsTooltip"));
+        RefreshItemModeToggle();
         _buildPickerSortButton.SetActive(_buildPickerSortMenuOpen || _buildPickerPowerSort != BuildPickerPowerSort.None);
 
         if (selectedModGroup is null)
@@ -1442,12 +1479,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     {
         _buildPickerFilterMenuPanel.RemoveAllChildren();
 
-        var groups = GetModBuildCandidateGroups(
-            profileId,
-            classId,
-            slotKey,
-            JournalSystem.SelectedStageId,
-            JournalSystem.BuildAllItemsEnabled).ToArray();
+        var groups = GetPickerModGroups(profileId, classId, slotKey);
         var showDamageFilters = CanUseBuildPickerDamageFilters(slotKey);
         var sourceButtonCount = 3 + groups.Length;
         if (showDamageFilters)
@@ -1505,6 +1537,11 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             new JournalBuildFilterIconButton(ResetBuildPickerFilters, JournalUiTextures.Build.Reset),
             Language.GetTextValue("Mods.ProgressionJournal.UI.BuildPickerFilterResetTooltip"),
             HasBuildPickerFilters());
+        if (PickingComparisonWeapon)
+        {
+            WrapComparisonFilters();
+        }
+
         return;
 
         int NextSourceIndex() => showDamageFilters ? sourceRow++ * JournalUiMetrics.BuildPickerMenuMaxColumns : index++;
@@ -1594,16 +1631,22 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         string hoverText,
         bool active)
     {
-        var column = index % JournalUiMetrics.BuildPickerMenuMaxColumns;
-        var row = index / JournalUiMetrics.BuildPickerMenuMaxColumns;
-        button.Left.Set(JournalUiMetrics.BuildPickerMenuPadding + column * (JournalUiMetrics.BuildPickerMenuButtonSize + JournalUiMetrics.BuildPickerMenuGap), 0f);
-        button.Top.Set(JournalUiMetrics.BuildPickerMenuPadding + row * (JournalUiMetrics.BuildPickerMenuButtonSize + JournalUiMetrics.BuildPickerMenuGap), 0f);
+        PositionBuildPickerMenuButton(button, index);
         button.Width.Set(JournalUiMetrics.BuildPickerMenuButtonSize, 0f);
         button.Height.Set(JournalUiMetrics.BuildPickerMenuButtonSize, 0f);
         button.UseOptionTileStyle();
         button.SetHoverText(hoverText);
         button.SetActive(active);
         panel.Append(button);
+    }
+
+    private static void PositionBuildPickerMenuButton(UIElement button, int index)
+    {
+        const float step = JournalUiMetrics.BuildPickerMenuButtonSize + JournalUiMetrics.BuildPickerMenuGap;
+        var column = index % JournalUiMetrics.BuildPickerMenuMaxColumns;
+        var row = index / JournalUiMetrics.BuildPickerMenuMaxColumns;
+        button.Left.Set(JournalUiMetrics.BuildPickerMenuPadding + column * step, 0f);
+        button.Top.Set(JournalUiMetrics.BuildPickerMenuPadding + row * step, 0f);
     }
 
     private void ApplyBuildPickerToolbarLayout(float panelWidth)
@@ -1652,7 +1695,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void SelectBuildPickerGuideFilter()
     {
-        _activeBuildPickerTab = BuildPickerTab.Vanilla;
+        _activeBuildPickerTab = _activeBuildPickerTab == BuildPickerTab.Vanilla ? DefaultPickerTab : BuildPickerTab.Vanilla;
         _selectedBuildPickerModName = null;
         JournalSystem.RefreshView();
     }
@@ -1661,7 +1704,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     {
         if (_activeBuildPickerTab == BuildPickerTab.Mods && _selectedBuildPickerModName is null)
         {
-            _activeBuildPickerTab = BuildPickerTab.Vanilla;
+            _activeBuildPickerTab = DefaultPickerTab;
         }
         else
         {
@@ -1678,7 +1721,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         if (_activeBuildPickerTab == BuildPickerTab.Mods
             && string.Equals(_selectedBuildPickerModName, modName, StringComparison.CurrentCultureIgnoreCase))
         {
-            _activeBuildPickerTab = BuildPickerTab.Vanilla;
+            _activeBuildPickerTab = DefaultPickerTab;
             _selectedBuildPickerModName = null;
         }
         else
@@ -1710,7 +1753,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void ResetBuildPickerFilters()
     {
-        _activeBuildPickerTab = BuildPickerTab.Vanilla;
+        _activeBuildPickerTab = DefaultPickerTab;
         _selectedBuildPickerModName = null;
         _buildPickerDamageFilter = BuildPickerDamageFilter.None;
         _buildPickerPowerSort = BuildPickerPowerSort.None;
@@ -1720,7 +1763,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private bool HasBuildPickerFilters()
     {
-        return _activeBuildPickerTab != BuildPickerTab.Vanilla
+        return _activeBuildPickerTab != DefaultPickerTab
             || _selectedBuildPickerModName is not null
             || _buildPickerDamageFilter != BuildPickerDamageFilter.None
             || _buildPickerPowerSort != BuildPickerPowerSort.None
@@ -1877,18 +1920,19 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             return null;
         }
 
-        return GetModBuildCandidateGroups(
-                profileId,
-                classId,
-                slotKey,
-                JournalSystem.SelectedStageId,
-                JournalSystem.BuildAllItemsEnabled)
+        return GetPickerModGroups(profileId, classId, slotKey)
             .FirstOrDefault(group => string.Equals(group.Title, _selectedBuildPickerModName, StringComparison.CurrentCultureIgnoreCase));
     }
 
-    private static void ApplyBuildPickerModIcon(JournalBuildFilterIconButton button, JournalBuildCandidateGroup group)
+    private void ApplyBuildPickerModIcon(JournalBuildFilterIconButton button, JournalBuildCandidateGroup group)
     {
-        if (TryGetBuildPickerModIcon(group, out var iconTexture))
+        if (PickingComparisonWeapon && ComparisonModIcons.TryGetValue(group.Title, out var icon))
+        {
+            button.SetIconTexture(icon.Value);
+            return;
+        }
+
+        if (!PickingComparisonWeapon && TryGetBuildPickerModIcon(group, out var iconTexture))
         {
             button.SetIconTexture(iconTexture);
             return;
@@ -2073,6 +2117,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
     private void HideBuildPickerOverlay()
     {
         HideBuildPickerMenus();
+        _buildPickerSearchInput.Focused = false;
 
         if (_buildPickerOverlay.Parent is not null)
         {
@@ -2143,22 +2188,26 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         var items = candidates
             .Select(static candidate => JournalItemUtilities.CreateItem(candidate.ItemId))
             .ToArray();
+        return CreatePickerRow(items, item => new JournalBuildCandidateSlot(
+            item,
+            highlightedItemIds.Contains(item.type),
+            blockedItemIds.Contains(item.type),
+            () => JournalSystem.SelectActiveBuildItem(item.type)));
+    }
+
+    private static UIElement CreatePickerRow(Item[] items, Func<Item, JournalBuildCandidateSlot> createSlot)
+    {
         var row = new UIElement
         {
             HAlign = 0.5f
         };
-        row.Width.Set(GetBuildCandidateRowWidth(candidates.Count), 0f);
+        row.Width.Set(GetBuildCandidateRowWidth(items.Length), 0f);
         row.Height.Set(JournalUiMetrics.BuildSlotSize, 0f);
 
         var left = 0f;
-        for (var index = 0; index < candidates.Count; index++)
+        foreach (var item in items)
         {
-            var index1 = index;
-            var slot = new JournalBuildCandidateSlot(
-                items[index],
-                highlightedItemIds.Contains(candidates[index].ItemId),
-                blockedItemIds.Contains(candidates[index].ItemId),
-                () => JournalSystem.SelectActiveBuildItem(candidates[index1].ItemId));
+            var slot = createSlot(item);
             slot.Left.Set(left, 0f);
             row.Append(slot);
             left += JournalUiMetrics.BuildSlotSize + JournalUiMetrics.BuildSlotGap;
@@ -2687,7 +2736,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         const float sortButtonLeft = -(JournalUiMetrics.BuildPickerInset + filterButtonSize);
         const float allItemsButtonLeft = sortButtonLeft - JournalUiMetrics.BuildPickerModeToggleWidth - JournalUiMetrics.BuildPickerToolbarGap;
 
-        _buildPickerOverlay = new JournalDimOverlay(() => JournalSystem.CloseBuildSlotPicker());
+        _buildPickerOverlay = new JournalDimOverlay(CloseItemPicker);
 
         _buildPickerPanel = JournalUiElementFactory.CreatePanel();
         _buildPickerPanel.SetPadding(0f);
@@ -2706,7 +2755,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
             JournalUiTextures.Close,
             JournalUiMetrics.DialogCloseSize,
             JournalUiMetrics.DialogCloseSize,
-            () => JournalSystem.CloseBuildSlotPicker(),
+            CloseItemPicker,
             JournalUiMetrics.CloseIconScale);
         _buildPickerCloseButton.Left.Set(-34f, 1f);
         _buildPickerCloseButton.Top.Set(8f, 0f);
@@ -2719,7 +2768,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
         _buildPickerFilterButton.Height.Set(filterButtonSize, 0f);
         _buildPickerPanel.Append(_buildPickerFilterButton);
 
-        _buildPickerAllItemsButton = new JournalBuildItemModeToggle(JournalSystem.ToggleBuildAllItems);
+        _buildPickerAllItemsButton = new JournalBuildItemModeToggle(ToggleItemMode);
         _buildPickerAllItemsButton.Left.Set(allItemsButtonLeft, 1f);
         _buildPickerAllItemsButton.Top.Set(JournalUiMetrics.BuildPickerToolbarTop, 0f);
         _buildPickerAllItemsButton.Width.Set(JournalUiMetrics.BuildPickerModeToggleWidth, 0f);
@@ -3013,7 +3062,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
 
     private void RefreshProfileButtonVisibility()
     {
-        var visible = JournalSystem is { ShowingProfileManager: false, ShowingBuildSaveDialog: false, ShowingBuildExportDialog: false, ShowingSharedBuildPreview: false, ActiveBuildSlotKey: null };
+        var visible = !PickingComparisonWeapon && JournalSystem is { ShowingProfileManager: false, ShowingBuildSaveDialog: false, ShowingBuildExportDialog: false, ShowingSharedBuildPreview: false, ActiveBuildSlotKey: null };
 
         if (visible)
         {
@@ -3316,7 +3365,7 @@ public sealed class JournalUiState(JournalSystem journalSystem) : UIState
                 + JournalUiMetrics.ScrollbarWidth * 0.5f), 1f);
             _sourcePanel.Left.Set(-sourceWidth, 1f);
 
-            if (_sourcePanel.Parent is null)
+            if (!ComparisonOpen && _sourcePanel.Parent is null)
             {
                 _contentPanel.Append(_sourcePanel);
             }

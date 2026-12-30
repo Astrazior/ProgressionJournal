@@ -98,19 +98,13 @@ public sealed class JournalBuffSlot : UIElement
             hoverName = $"{hoverName} [{_classSpecificLabel}]";
         }
 
-        if (hoveredGroup.DisplayBuffId is null)
+        if (hoveredGroup.DisplayBuffId is not null)
         {
-            var hoverItem = GetDisplayedItem(hoveredIndex).Clone();
-            hoverItem.SetNameOverride(hoverName);
-            Main.HoverItem = hoverItem;
-        }
-        else
-        {
-            Main.HoverItem = new Item();
+            JournalItemTooltip.ShowText(hoverName);
+            return;
         }
 
-        Main.hoverItemName = hoverName;
-        Main.mouseText = true;
+        JournalItemTooltip.Show(GetDisplayedItem(hoveredIndex), hoverName);
     }
 
     private int GetHoveredItemIndex(Rectangle inner)

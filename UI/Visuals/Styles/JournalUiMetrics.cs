@@ -185,8 +185,6 @@ public static class JournalUiMetrics
     // Each arrow has a 16 px glyph and a different vertical offset in its 32 px texture.
     internal static readonly Rectangle BuildSortAscendingSource = new(7, 8, 18, 18);
     internal static readonly Rectangle BuildSortDescendingSource = new(7, 6, 18, 18);
-    internal const float BuildCandidateHoverScale = 1.08f;
-    internal const float BuildCandidateScaleSpeed = 0.35f;
     internal const float BuildPickerToolbarButtonSize = 34f;
     internal const float BuildPickerToolbarGap = 4f;
     internal const float BuildPickerToolbarTop = 84f;

@@ -157,9 +157,22 @@ public sealed class JournalEntrySlot : UIElement
             hoverName = $"{hoverName} [{string.Join(", ", tagLabels)}]";
         }
 
-        hoverItem.SetNameOverride(hoverName);
-        Main.HoverItem = hoverItem;
-        Main.hoverItemName = hoverName;
+        var actions = _onItemSelected is not null && JournalRepository.IsComparisonWeapon(hoverItem)
+            ? JournalItemTooltip.WeaponActions
+            : null;
+        JournalItemTooltip.Show(hoverItem, hoverName, actions);
+    }
+
+    internal Item? GetHoveredWeapon()
+    {
+        var index = GetHoveredItemIndex(GetInnerDimensions().ToRectangle());
+        if (index < 0 || _onItemSelected is null)
+        {
+            return null;
+        }
+
+        var item = GetDisplayedItem(index);
+        return JournalRepository.IsComparisonWeapon(item) ? item : null;
     }
 
     private int GetHoveredItemIndex(Rectangle inner)
