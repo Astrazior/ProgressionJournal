@@ -89,7 +89,7 @@ public sealed class JournalIconTextButton : JournalHoverPanel
                 break;
             case FrameKind.ProfileEntry:
             case FrameKind.ActiveProfileEntry:
-                JournalNavigationButtonRenderer.DrawProfile(
+                JournalNavigationButtonRenderer.DrawOption(
                     spriteBatch, dimensions, _frame == FrameKind.ActiveProfileEntry, IsMouseHovering);
                 break;
             default:

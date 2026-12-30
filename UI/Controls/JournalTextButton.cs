@@ -11,6 +11,7 @@ public sealed class JournalTextButton : JournalHoverPanel
     private JournalButtonStyle _style;
     private string? _hoverText;
     private bool _useTopTabFrame;
+    private bool _topTabActive;
     private bool _useSlotFrame;
 
     public JournalTextButton(string text, float textScale, Action onClick)
@@ -31,6 +32,12 @@ public sealed class JournalTextButton : JournalHoverPanel
 
     public void EnableTopTabFrame() => _useTopTabFrame = true;
 
+    internal void SetTopTabActive(bool active)
+    {
+        _topTabActive = active;
+        SetStyle(JournalUiTheme.GetTabButtonStyle(active));
+    }
+
     public void EnableSlotFrame() => _useSlotFrame = true;
 
     public void SetStyle(JournalButtonStyle style)
@@ -50,11 +57,8 @@ public sealed class JournalTextButton : JournalHoverPanel
 
         if (_useTopTabFrame)
         {
-            JournalNavigationButtonRenderer.DrawTab(
-                spriteBatch,
-                GetDimensions().ToRectangle(),
-                _style,
-                IsMouseHovering);
+            JournalNavigationButtonRenderer.DrawOption(
+                spriteBatch, GetDimensions().ToRectangle(), _topTabActive, IsMouseHovering);
         }
         else if (_useSlotFrame)
         {

@@ -44,18 +44,10 @@ public static partial class JournalUiTheme
             : new JournalButtonStyle(PanelBackground, PanelBorder, PresetPanelText);
     }
 
-    public static JournalButtonStyle GetTabButtonStyle(bool active)
-    {
-        // The existing vertical texture shades the obsidian faces. The frame and label show selection.
-        return active
-            ? new JournalButtonStyle(new Color(8, 7, 10), new Color(255, 224, 154), SectionHeaderText)
-            : new JournalButtonStyle(new Color(7, 7, 9), new Color(194, 177, 152), new Color(202, 201, 205));
-    }
+    public static JournalButtonStyle GetTabButtonStyle(bool active) =>
+        new(PanelBackground, SteelFrameTint, active ? Color.White : ContentDescriptionText);
 
     internal static JournalButtonStyle ProfileTab => new(WindowBackground, SteelFrameTint, RootTitleText);
-
-    internal static JournalButtonStyle GetProfileButtonStyle(bool active) =>
-        new(PanelBackground, SteelFrameTint, active ? SectionHeaderText : ContentDescriptionText);
 
     public static JournalButtonStyle GetOverlayActionButtonStyle()
     {
@@ -87,11 +79,6 @@ public static partial class JournalUiTheme
 
     private static Color GetButtonFace(Color background, bool hovered) =>
         hovered ? Color.Lerp(background, Color.White, 0.14f) : background;
-
-    internal static JournalPanelStyle GetNavigationStyle(JournalButtonStyle style, bool hovered) =>
-        hovered
-            ? new JournalPanelStyle(Color.Lerp(style.Background, Color.White, 0.045f), Color.Lerp(style.Border, Color.White, 0.28f))
-            : new JournalPanelStyle(style.Background, style.Border);
 
     internal static string GetStageButtonTexture(bool active, bool hovered, bool interactable) =>
         (interactable, active, hovered) switch

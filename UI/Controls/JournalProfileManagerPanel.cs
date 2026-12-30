@@ -76,7 +76,7 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
                 profileIcon.SourceRectangle);
             button.Width.Set(0f, 1f);
             button.EnableProfileFrame(active);
-            button.SetStyle(JournalUiTheme.GetProfileButtonStyle(active));
+            button.SetStyle(JournalUiTheme.GetTabButtonStyle(active));
             _profileList.Add(button);
         }
 

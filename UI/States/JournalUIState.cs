@@ -3160,9 +3160,9 @@ public sealed partial class JournalUiState(JournalSystem journalSystem) : UIStat
         _closeButton.SetStyle(JournalUiTheme.GetHeaderButtonStyle(danger: true));
         _progressionModeToggleButton.SetStyle(JournalUiTheme.GetDefaultTextButtonStyle());
         _profileButton.SetStyle(JournalUiTheme.ProfileTab);
-        _classButton.SetStyle(JournalUiTheme.GetTabButtonStyle(selectingClass));
-        _overviewTabButton.SetStyle(JournalUiTheme.GetTabButtonStyle(!selectingClass && !showingPresets));
-        _presetsTabButton.SetStyle(JournalUiTheme.GetTabButtonStyle(!selectingClass && showingPresets));
+        _classButton.SetTopTabActive(selectingClass);
+        _overviewTabButton.SetTopTabActive(!selectingClass && !showingPresets);
+        _presetsTabButton.SetTopTabActive(!selectingClass && showingPresets);
     }
 
     private void PopulateClassSelection(JournalProfile profile, string selectedClassId)

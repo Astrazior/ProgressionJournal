@@ -122,9 +122,6 @@ public static class JournalUiMetrics
     internal const float TopTabTextScale = 0.92f;
     internal const float CloseIconScale = 1.12f;
     internal const float DialogCloseSize = 24f;
-    internal const int TabSourceCornerSize = 16;
-    internal const int TabCornerSize = 8;
-    internal const int TabFaceInset = 4;
 
     // Profiles, classes and stages
     internal const float StageButtonIconPadding = 6f;
