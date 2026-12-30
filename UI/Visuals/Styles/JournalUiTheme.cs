@@ -28,7 +28,6 @@ public static partial class JournalUiTheme
 
     // These textures already contain blue shading. Compensate for it before adding an accent.
     internal static readonly Color PanelFrameTint = new(255, 244, 198);
-    internal static readonly Color SlotFrameTint = new(255, 212, 166);
 
     private static readonly Color SageAccent = new(143, 191, 153);
     private static readonly Color AmberAccent = new(218, 177, 115);

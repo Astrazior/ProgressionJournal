@@ -140,9 +140,6 @@ public static class JournalUiMetrics
     internal const float ProfileEntryScale = 0.78f;
     internal const float ClassPreviewScale = 1.42f;
     internal const float PetPreviewMaxScale = 1.35f;
-    internal const int ProfileSourceCornerSize = 24;
-    internal const int ProfileCornerSize = 12;
-    internal const int ProfileFaceVerticalInset = 5;
     internal const float ProfileCloseSize = 36f;
     internal const float ProfileEntryHeight = 48f;
     internal const float ClassButtonTitleOffset = 5f;

@@ -58,8 +58,10 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
         _profileScrollbar.Height.Set(-(132f + WarningAreaHeight), 1f);
         Append(_profileScrollbar);
 
+        var activeId = JournalProfileRegistry.Active.Id;
         foreach (var profile in JournalProfileRegistry.All)
         {
+            var active = string.Equals(profile.Id, activeId, StringComparison.OrdinalIgnoreCase);
             var warning = profile.HasVersionMismatch
                 ? $"  {Language.GetTextValue("Mods.ProgressionJournal.UI.ProfileVersionWarning")}"
                 : string.Empty;
@@ -73,9 +75,8 @@ public sealed class JournalProfileManagerPanel : JournalVolumetricPanel
                 JournalUiMetrics.ProfileEntryScale,
                 profileIcon.SourceRectangle);
             button.Width.Set(0f, 1f);
-            button.EnableProfileFrame();
-            button.SetStyle(JournalUiTheme.GetProfileButtonStyle(
-                string.Equals(profile.Id, JournalProfileRegistry.Active.Id, StringComparison.OrdinalIgnoreCase)));
+            button.EnableProfileFrame(active);
+            button.SetStyle(JournalUiTheme.GetProfileButtonStyle(active));
             _profileList.Add(button);
         }
 

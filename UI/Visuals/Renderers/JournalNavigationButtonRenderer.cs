@@ -13,16 +13,29 @@ internal static class JournalNavigationButtonRenderer
         JournalButtonStyle style,
         bool hovered)
     {
-        Draw(
+        if (bounds is not { Width: > 0, Height: > 0 })
+        {
+            return;
+        }
+
+        var colors = JournalUiTheme.GetNavigationStyle(style, hovered);
+        var frame = ModContent.Request<Texture2D>(JournalUiTextures.StageControlFrame).Value;
+        JournalNineSliceRenderer.Draw(
             spriteBatch,
+            frame,
             bounds,
-            JournalUiTheme.GetNavigationStyle(style, hovered, profile: false),
-            JournalUiTextures.StageControlFrame,
             JournalUiMetrics.TabSourceCornerSize,
             JournalUiMetrics.TabCornerSize,
-            JournalUiMetrics.TabFaceInset,
-            JournalUiMetrics.TabFaceInset,
-            faceAfterFrame: true);
+            colors.Border);
+
+        bounds.Inflate(-JournalUiMetrics.TabFaceInset, -JournalUiMetrics.TabFaceInset);
+        if (bounds is not { Width: > 0, Height: > 0 })
+        {
+            return;
+        }
+
+        var background = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
+        spriteBatch.Draw(background, bounds, colors.Background);
     }
 
     public static void DrawProfileTab(SpriteBatch spriteBatch, Rectangle bounds, JournalButtonStyle style)
@@ -41,84 +54,9 @@ internal static class JournalNavigationButtonRenderer
             spriteBatch, frame, bounds, SourceCornerSize, DestinationCornerSize, style.Border, openTop: true);
     }
 
-    public static void DrawProfile(
-        SpriteBatch spriteBatch,
-        Rectangle bounds,
-        JournalButtonStyle style,
-        bool hovered)
+    public static void DrawProfile(SpriteBatch spriteBatch, Rectangle bounds, bool active, bool hovered)
     {
-        Draw(
-            spriteBatch,
-            bounds,
-            JournalUiTheme.GetNavigationStyle(style, hovered, profile: true),
-            JournalUiTextures.ProfileButtonFrame,
-            JournalUiMetrics.ProfileSourceCornerSize,
-            JournalUiMetrics.ProfileCornerSize,
-            0,
-            JournalUiMetrics.ProfileFaceVerticalInset,
-            faceAfterFrame: false);
-    }
-
-    private static void Draw(
-        SpriteBatch spriteBatch,
-        Rectangle bounds,
-        JournalPanelStyle colors,
-        string frameTexturePath,
-        int sourceCornerSize,
-        int destinationCornerSize,
-        int faceHorizontalInset,
-        int faceVerticalInset,
-        bool faceAfterFrame)
-    {
-        if (bounds is not { Width: > 0, Height: > 0 })
-        {
-            return;
-        }
-
-        if (!faceAfterFrame)
-        {
-            DrawFace(
-                spriteBatch,
-                bounds,
-                faceHorizontalInset,
-                faceVerticalInset,
-                colors.Background);
-        }
-
-        var frameTexture = ModContent.Request<Texture2D>(frameTexturePath).Value;
-        JournalNineSliceRenderer.Draw(
-            spriteBatch,
-            frameTexture,
-            bounds,
-            sourceCornerSize,
-            destinationCornerSize,
-            colors.Border);
-
-        if (faceAfterFrame)
-        {
-            DrawFace(
-                spriteBatch,
-                bounds,
-                faceHorizontalInset,
-                faceVerticalInset,
-                colors.Background);
-        }
-    }
-
-    private static void DrawFace(
-        SpriteBatch spriteBatch,
-        Rectangle bounds,
-        int horizontalInset,
-        int verticalInset,
-        Color faceColor)
-    {
-        bounds.Inflate(-horizontalInset, -verticalInset);
-        if (bounds is not { Width: > 0, Height: > 0 })
-        {
-            return;
-        }
-
-        var backgroundTexture = ModContent.Request<Texture2D>(JournalUiTextures.VolumetricPanelBackground).Value;
-        spriteBatch.Draw(backgroundTexture, bounds, faceColor);
+        var frame = JournalUiTextures.Build.GetOptionTexture(active, hovered);
+        JournalNineSliceRenderer.Draw(spriteBatch, frame, bounds, SourceCornerSize, DestinationCornerSize, Color.White);
     }
 }

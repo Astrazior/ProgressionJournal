@@ -54,12 +54,8 @@ public static partial class JournalUiTheme
 
     internal static JournalButtonStyle ProfileTab => new(WindowBackground, SteelFrameTint, RootTitleText);
 
-    internal static JournalButtonStyle GetProfileButtonStyle(bool active)
-    {
-        return active
-            ? new JournalButtonStyle(ButtonBackground, Color.Transparent, SectionHeaderText)
-            : new JournalButtonStyle(PanelBackground, Color.Transparent, ContentDescriptionText);
-    }
+    internal static JournalButtonStyle GetProfileButtonStyle(bool active) =>
+        new(PanelBackground, SteelFrameTint, active ? SectionHeaderText : ContentDescriptionText);
 
     public static JournalButtonStyle GetOverlayActionButtonStyle()
     {
@@ -92,18 +88,10 @@ public static partial class JournalUiTheme
     private static Color GetButtonFace(Color background, bool hovered) =>
         hovered ? Color.Lerp(background, Color.White, 0.14f) : background;
 
-    internal static JournalPanelStyle GetNavigationStyle(JournalButtonStyle style, bool hovered, bool profile)
-    {
-        if (!profile)
-        {
-            return hovered
-                ? new JournalPanelStyle(Color.Lerp(style.Background, Color.White, 0.045f), Color.Lerp(style.Border, Color.White, 0.28f))
-                : new JournalPanelStyle(style.Background, style.Border);
-        }
-
-        var frame = hovered ? SlotFrameTint : SlotFrameTint * 0.92f;
-        return new JournalPanelStyle(GetButtonFace(style.Background, hovered), frame);
-    }
+    internal static JournalPanelStyle GetNavigationStyle(JournalButtonStyle style, bool hovered) =>
+        hovered
+            ? new JournalPanelStyle(Color.Lerp(style.Background, Color.White, 0.045f), Color.Lerp(style.Border, Color.White, 0.28f))
+            : new JournalPanelStyle(style.Background, style.Border);
 
     internal static string GetStageButtonTexture(bool active, bool hovered, bool interactable) =>
         (interactable, active, hovered) switch

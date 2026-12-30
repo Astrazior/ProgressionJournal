@@ -20,6 +20,7 @@ public sealed class JournalIconTextButton : JournalHoverPanel
     {
         Default,
         ProfileEntry,
+        ActiveProfileEntry,
         ProfileTab
     }
 
@@ -56,7 +57,8 @@ public sealed class JournalIconTextButton : JournalHoverPanel
 
     public void SetHoverText(string hoverText) => _hoverText = hoverText;
 
-    public void EnableProfileFrame() => _frame = FrameKind.ProfileEntry;
+    public void EnableProfileFrame(bool active = false) =>
+        _frame = active ? FrameKind.ActiveProfileEntry : FrameKind.ProfileEntry;
 
     internal void EnableProfileTab()
     {
@@ -86,7 +88,9 @@ public sealed class JournalIconTextButton : JournalHoverPanel
                 JournalNavigationButtonRenderer.DrawProfileTab(spriteBatch, dimensions, style);
                 break;
             case FrameKind.ProfileEntry:
-                JournalNavigationButtonRenderer.DrawProfile(spriteBatch, dimensions, _style, IsMouseHovering);
+            case FrameKind.ActiveProfileEntry:
+                JournalNavigationButtonRenderer.DrawProfile(
+                    spriteBatch, dimensions, _frame == FrameKind.ActiveProfileEntry, IsMouseHovering);
                 break;
             default:
                 base.DrawSelf(spriteBatch);

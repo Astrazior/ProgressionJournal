@@ -16,7 +16,6 @@ internal static class JournalUiTextures
     public const string VolumetricPanelBackground = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelBackground";
     public const string VolumetricPanelFrame = "ProgressionJournal/Assets/UI/Panels/VolumetricPanelFrame";
     public const string WindowFrame = "ProgressionJournal/Assets/UI/Panels/WindowFrame";
-    public const string ProfileButtonFrame = "ProgressionJournal/Assets/UI/Profiles/ProfileButtonFrame";
     public const string ProgressionModeOff = "ProgressionJournal/Assets/UI/Stages/ProgressionMode-Off";
     public const string ProgressionModeOn = "ProgressionJournal/Assets/UI/Stages/ProgressionMode-On";
     public const string ItemSlot = "ProgressionJournal/Assets/UI/Slots/ItemSlot";
@@ -57,9 +56,12 @@ internal static class JournalUiTextures
         public static readonly Asset<Texture2D> Reset = Load("Icons/BuildReset");
         public static readonly Asset<Texture2D> SortAscending = Load("Icons/BuildSortAscending");
         public static readonly Asset<Texture2D> SortDescending = Load("Icons/BuildSortDescending");
-        public static readonly Asset<Texture2D> Normal = Load("Panels/BuildOption-Normal");
-        public static readonly Asset<Texture2D> Hover = Load("Panels/BuildOption-Hover");
-        public static readonly Asset<Texture2D> Selected = Load("Panels/BuildOption-Selected");
+        private static readonly Asset<Texture2D> Normal = Load("Panels/BuildOption-Normal");
+        private static readonly Asset<Texture2D> Hover = Load("Panels/BuildOption-Hover");
+        private static readonly Asset<Texture2D> Selected = Load("Panels/BuildOption-Selected");
+
+        internal static Texture2D GetOptionTexture(bool active, bool hovered) =>
+            (active ? Selected : hovered ? Hover : Normal).Value;
 
         private static Asset<Texture2D> Load(string path) =>
             ModContent.Request<Texture2D>($"ProgressionJournal/Assets/UI/{path}", AssetRequestMode.ImmediateLoad);

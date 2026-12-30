@@ -93,10 +93,8 @@ public sealed class JournalBuildFilterIconButton : JournalHoverPanel
         var bounds = GetDimensions().ToRectangle();
         if (_useOptionTileStyle)
         {
-            var panel = _active ? JournalUiTextures.Build.Selected
-                : IsMouseHovering ? JournalUiTextures.Build.Hover
-                : JournalUiTextures.Build.Normal;
-            spriteBatch.Draw(panel.Value, bounds, Color.White);
+            var panel = JournalUiTextures.Build.GetOptionTexture(_active, IsMouseHovering);
+            spriteBatch.Draw(panel, bounds, Color.White);
         }
 
         var icon = _itemIconId > 0 ? TextureAssets.Item[_itemIconId].Value : _iconAsset?.Value ?? _iconTexture;
