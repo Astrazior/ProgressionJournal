@@ -28,7 +28,8 @@ public static class JournalUiMetrics
     public const float StageListBottomInset = 52f;
     public const float StageScrollbarOffset = 24f;
     public const float ProfileButtonHeight = 36f;
-    public const float ProfileButtonOverlap = 2f;
+    // The straight bottom edge of WindowFrame ends one pixel above the texture boundary.
+    public const float ProfileButtonOverlap = 1f;
     public const float ProfileButtonTextScale = 0.82f;
     public const float TopTabsHeight = 40f;
     public const float TopTabsGap = 12f;

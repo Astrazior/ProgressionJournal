@@ -31,7 +31,8 @@ internal static class JournalNineSliceRenderer
         Rectangle bounds,
         int sourceCornerSize,
         int destinationCornerSize,
-        Color color)
+        Color color,
+        bool openTop = false)
     {
         if (bounds is not { Width: > 0, Height: > 0 })
         {
@@ -52,6 +53,7 @@ internal static class JournalNineSliceRenderer
         var destinationCornerHeight = Math.Min(
             destinationCornerSize,
             bounds.Height / 2);
+        var destinationTopHeight = openTop ? 0 : destinationCornerHeight;
         var sourceCenterWidth = Math.Max(
             0,
             texture.Width - sourceCornerWidth * 2);
@@ -63,7 +65,7 @@ internal static class JournalNineSliceRenderer
             bounds.Width - destinationCornerWidth * 2);
         var destinationCenterHeight = Math.Max(
             0,
-            bounds.Height - destinationCornerHeight * 2);
+            bounds.Height - destinationTopHeight - destinationCornerHeight);
 
         DrawSlice(
             spriteBatch,
@@ -73,7 +75,7 @@ internal static class JournalNineSliceRenderer
                 bounds.X,
                 bounds.Y,
                 destinationCornerWidth,
-                destinationCornerHeight),
+                destinationTopHeight),
             color);
         DrawSlice(
             spriteBatch,
@@ -87,7 +89,7 @@ internal static class JournalNineSliceRenderer
                 bounds.X + destinationCornerWidth,
                 bounds.Y,
                 destinationCenterWidth,
-                destinationCornerHeight),
+                destinationTopHeight),
             color);
         DrawSlice(
             spriteBatch,
@@ -101,7 +103,7 @@ internal static class JournalNineSliceRenderer
                 bounds.Right - destinationCornerWidth,
                 bounds.Y,
                 destinationCornerWidth,
-                destinationCornerHeight),
+                destinationTopHeight),
             color);
         DrawSlice(
             spriteBatch,
@@ -113,7 +115,7 @@ internal static class JournalNineSliceRenderer
                 sourceCenterHeight),
             new Rectangle(
                 bounds.X,
-                bounds.Y + destinationCornerHeight,
+                bounds.Y + destinationTopHeight,
                 destinationCornerWidth,
                 destinationCenterHeight),
             color);
@@ -127,7 +129,7 @@ internal static class JournalNineSliceRenderer
                 sourceCenterHeight),
             new Rectangle(
                 bounds.X + destinationCornerWidth,
-                bounds.Y + destinationCornerHeight,
+                bounds.Y + destinationTopHeight,
                 destinationCenterWidth,
                 destinationCenterHeight),
             color);
@@ -141,7 +143,7 @@ internal static class JournalNineSliceRenderer
                 sourceCenterHeight),
             new Rectangle(
                 bounds.Right - destinationCornerWidth,
-                bounds.Y + destinationCornerHeight,
+                bounds.Y + destinationTopHeight,
                 destinationCornerWidth,
                 destinationCenterHeight),
             color);

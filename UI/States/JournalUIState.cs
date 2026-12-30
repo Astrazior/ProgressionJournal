@@ -2418,7 +2418,7 @@ public sealed partial class JournalUiState(JournalSystem journalSystem) : UIStat
             JournalUiMetrics.ProfileButtonHeight,
             () => JournalSystem.OpenProfileManager(),
             JournalUiMetrics.ProfileButtonTextScale);
-        _profileButton.EnableProfileFrame();
+        _profileButton.EnableProfileTab();
         Append(_profileButton);
     }
 
@@ -3083,11 +3083,9 @@ public sealed partial class JournalUiState(JournalSystem journalSystem) : UIStat
 
     private void PositionProfileButton()
     {
-        var rootDimensions = _root.GetDimensions();
-        _profileButton.Left.Set(rootDimensions.X + JournalUiMetrics.OuterPadding, 0f);
-        _profileButton.Top.Set(
-            rootDimensions.Y + rootDimensions.Height - JournalUiMetrics.ProfileButtonOverlap,
-            0f);
+        var window = _root.GetDimensions().ToRectangle();
+        _profileButton.Left.Set(window.X + JournalUiMetrics.OuterPadding, 0f);
+        _profileButton.Top.Set(window.Bottom - JournalUiMetrics.ProfileButtonOverlap, 0f);
         _profileButton.Recalculate();
     }
 
@@ -3161,7 +3159,7 @@ public sealed partial class JournalUiState(JournalSystem journalSystem) : UIStat
     {
         _closeButton.SetStyle(JournalUiTheme.GetHeaderButtonStyle(danger: true));
         _progressionModeToggleButton.SetStyle(JournalUiTheme.GetDefaultTextButtonStyle());
-        _profileButton.SetStyle(JournalUiTheme.GetDefaultTextButtonStyle());
+        _profileButton.SetStyle(JournalUiTheme.ProfileTab);
         _classButton.SetStyle(JournalUiTheme.GetTabButtonStyle(selectingClass));
         _overviewTabButton.SetStyle(JournalUiTheme.GetTabButtonStyle(!selectingClass && !showingPresets));
         _presetsTabButton.SetStyle(JournalUiTheme.GetTabButtonStyle(!selectingClass && showingPresets));

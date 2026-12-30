@@ -52,6 +52,8 @@ public static partial class JournalUiTheme
             : new JournalButtonStyle(new Color(7, 7, 9), new Color(194, 177, 152), new Color(202, 201, 205));
     }
 
+    internal static JournalButtonStyle ProfileTab => new(WindowBackground, SteelFrameTint, RootTitleText);
+
     internal static JournalButtonStyle GetProfileButtonStyle(bool active)
     {
         return active

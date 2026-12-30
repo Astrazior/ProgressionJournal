@@ -14,7 +14,14 @@ public sealed class JournalIconTextButton : JournalHoverPanel
     private readonly UIText _label;
     private JournalButtonStyle _style;
     private string? _hoverText;
-    private bool _useProfileFrame;
+    private FrameKind _frame;
+
+    private enum FrameKind
+    {
+        Default,
+        ProfileEntry,
+        ProfileTab
+    }
 
     public JournalIconTextButton(
         Asset<Texture2D> iconTexture,
@@ -49,7 +56,13 @@ public sealed class JournalIconTextButton : JournalHoverPanel
 
     public void SetHoverText(string hoverText) => _hoverText = hoverText;
 
-    public void EnableProfileFrame() => _useProfileFrame = true;
+    public void EnableProfileFrame() => _frame = FrameKind.ProfileEntry;
+
+    internal void EnableProfileTab()
+    {
+        _frame = FrameKind.ProfileTab;
+        _label.Top.Set(-JournalUiMetrics.VolumetricPanel.FrameInset * 0.5f, 0f);
+    }
 
     public void SetStyle(JournalButtonStyle style)
     {
@@ -66,25 +79,25 @@ public sealed class JournalIconTextButton : JournalHoverPanel
         BorderColor = style.Border;
         _label.TextColor = style.Text;
 
-        if (_useProfileFrame)
+        var dimensions = GetDimensions().ToRectangle();
+        switch (_frame)
         {
-            JournalNavigationButtonRenderer.DrawProfile(
-                spriteBatch,
-                GetDimensions().ToRectangle(),
-                _style,
-                IsMouseHovering);
-        }
-        else
-        {
-            base.DrawSelf(spriteBatch);
+            case FrameKind.ProfileTab:
+                JournalNavigationButtonRenderer.DrawProfileTab(spriteBatch, dimensions, style);
+                break;
+            case FrameKind.ProfileEntry:
+                JournalNavigationButtonRenderer.DrawProfile(spriteBatch, dimensions, _style, IsMouseHovering);
+                break;
+            default:
+                base.DrawSelf(spriteBatch);
+                break;
         }
 
-        var dimensions = GetDimensions().ToRectangle();
         var texture = _iconTexture.Value;
         var sourceWidth = _iconSourceRectangle?.Width ?? texture.Width;
         var sourceHeight = _iconSourceRectangle?.Height ?? texture.Height;
         var scale = MathF.Min(IconSize / sourceWidth, IconSize / sourceHeight);
-        var iconCenter = new Vector2(dimensions.X + IconPaddingLeft + IconSize * 0.5f, dimensions.Center.Y);
+        var iconCenter = new Vector2(dimensions.X + IconPaddingLeft + IconSize * 0.5f, dimensions.Center.Y + _label.Top.Pixels);
         var drawColor = IsMouseHovering ? JournalUiTheme.IconHoverTint : JournalUiTheme.IconTint;
 
         spriteBatch.Draw(
