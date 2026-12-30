@@ -19,9 +19,12 @@ public static class JournalProfileRegistry
 
     public static bool IsLoaded => _active is not null;
 
+    internal static Dictionary<int, JournalLocalizedText[]> VanillaFishingConditions { get; private set; } = [];
+
     public static void Load(IReadOnlyList<JournalEntry> vanillaEntries)
     {
         Profiles.Clear();
+        VanillaFishingConditions = JournalFishingSourceResolver.BuildVanillaConditions();
         Register(JournalProfileStorage.CreateVanillaProfile(vanillaEntries));
         LoadBundledProfiles();
         JournalProfileUnlockRegistry.PrepareModFlags(Profiles.Values.Where(IsAvailable));
@@ -76,6 +79,7 @@ public static class JournalProfileRegistry
     public static void Unload()
     {
         Profiles.Clear();
+        VanillaFishingConditions.Clear();
         _active = null;
         JournalProfileUnlockRegistry.Clear();
         JournalNpcUnlockTracker.Clear();

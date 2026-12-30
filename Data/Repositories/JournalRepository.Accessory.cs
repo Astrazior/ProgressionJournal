@@ -170,8 +170,7 @@ public static partial class JournalRepository
             Entry("shinyRedBalloonPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.ShinyRedBalloon,
                             Eval(ProgressionStageId.PreBoss, RecommendationTier.NotRecommended)),
 
-            FishingEntry("balloonPufferfishPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.BalloonPufferfish,
-                            FishingSource(FishingLiquid("FishingLiquidWater")),
+            Entry("balloonPufferfishPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.BalloonPufferfish,
                             Eval(ProgressionStageId.PreBoss, RecommendationTier.Additional)),
 
             Entry("shacklePreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.Shackle,
@@ -183,8 +182,7 @@ public static partial class JournalRepository
             Entry("frogGearPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.FrogGear,
                             Eval(ProgressionStageId.PreBoss, RecommendationTier.Additional)),
 
-            FishingEntry("frogLegPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.FrogLeg,
-                            FishingSource(FishingLiquid("FishingLiquidWater")),
+            Entry("frogLegPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.FrogLeg,
                             Eval(ProgressionStageId.PreBoss, RecommendationTier.Useless)),
 
             Entry("frogFlipperPreBoss", JournalItemCategory.Accessory, CombatClass.All, ItemID.FrogFlipper,

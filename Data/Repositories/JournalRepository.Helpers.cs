@@ -54,23 +54,6 @@ public static partial class JournalRepository
         return new JournalEntry(key, category, classes, [itemId], evaluations);
     }
 
-    private static JournalEntry FishingEntry(
-        string key,
-        JournalItemCategory category,
-        CombatClass classes,
-        int itemId,
-        JournalFishingSource fishingSource,
-        params StageEvaluation[] evaluations)
-    {
-        return new JournalEntry(
-            key,
-            category,
-            JournalClassIds.FromLegacyFlags(classes),
-            [Group(itemId)],
-            evaluations,
-            fishingSources: [fishingSource]);
-    }
-
     private static JournalEntry EventEntry(
         string key,
         JournalItemCategory category,
@@ -80,25 +63,6 @@ public static partial class JournalRepository
         params StageEvaluation[] evaluations)
     {
         return new JournalEntry(key, category, classes, [itemId], evaluations, eventCategory);
-    }
-
-    private static JournalEntry FishingEventEntry(
-        string key,
-        JournalItemCategory category,
-        CombatClass classes,
-        JournalEventCategory eventCategory,
-        int itemId,
-        JournalFishingSource fishingSource,
-        params StageEvaluation[] evaluations)
-    {
-        return new JournalEntry(
-            key,
-            category,
-            JournalClassIds.FromLegacyFlags(classes),
-            [Group(itemId)],
-            evaluations,
-            eventCategory,
-            fishingSources: [fishingSource]);
     }
 
     private static JournalEntry SupportEntry(
@@ -245,40 +209,6 @@ public static partial class JournalRepository
     private static JournalItemGroup NamedBuffGroup(string displayNameLocalizationKey, int displayBuffId, params int[] itemIds)
     {
         return new JournalItemGroup(itemIds, displayNameLocalizationKey, displayBuffId);
-    }
-
-    private static JournalFishingSource FishingSource(params JournalLocalizedText[] conditions) =>
-        JournalFishingSource.FromConditions(conditions);
-
-    private static JournalLocalizedText FishingLiquid(string liquidLocalizationKey)
-    {
-        return JournalLocalizedText.FromKey(
-            "Mods.ProgressionJournal.UI.FishingLiquidCondition",
-            JournalLocalizedText.FromKey($"Mods.ProgressionJournal.UI.{liquidLocalizationKey}"));
-    }
-
-    private static JournalLocalizedText FishingBiome(string biomeLocalizationKey)
-    {
-        return JournalLocalizedText.FromKey(
-            "Mods.ProgressionJournal.UI.FishingBiomeCondition",
-            JournalLocalizedText.FromKey(biomeLocalizationKey));
-    }
-
-    private static JournalLocalizedText FishingBiomeDefault() =>
-        FishingBiome("Mods.ProgressionJournal.UI.FishingBiomeDefault");
-
-    private static JournalLocalizedText FishingDepth(params string[] depthLocalizationKeys)
-    {
-        return JournalLocalizedText.FromKey(
-            "Mods.ProgressionJournal.UI.FishingDepthCondition",
-            JournalLocalizedText.Join(depthLocalizationKeys.Select(static key => JournalLocalizedText.FromKey(key))));
-    }
-
-    private static JournalLocalizedText FishingProgression(ProgressionStageId stageId)
-    {
-        return JournalLocalizedText.FromKey(
-            "Mods.ProgressionJournal.UI.FishingProgressionCondition",
-            JournalLocalizedText.FromKey(ProgressionStageCatalog.Get(stageId).LocalizationKey));
     }
 }
 

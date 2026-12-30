@@ -10,7 +10,7 @@ using Terraria.Utilities;
 
 namespace ProgressionJournal.Data.Resolvers;
 
-internal static class JournalFishingSourceResolver
+internal static partial class JournalFishingSourceResolver
 {
     private const int DefaultRandomSeedCount = 32;
     private const int ScenarioRandomSeedCount = 32;
@@ -532,17 +532,21 @@ internal static class JournalFishingSourceResolver
             method.Name == "FishingCheck_RollDropLevels");
         var rollEnemySpawns = methods.FirstOrDefault(static method =>
             method.Name == "FishingCheck_RollEnemySpawns");
-        var rollItemDrop = methods.FirstOrDefault(static method =>
-            method.Name == "FishingCheck_RollItemDrop");
+        var rollItemDrop = GetRollItemDropMethod();
         return rollDropLevels is null || rollEnemySpawns is null || rollItemDrop is null
             ? null
             : new FishingPipeline(rollDropLevels, rollEnemySpawns, rollItemDrop);
     }
 
-    private static IReadOnlyList<ProbeEnvironment> CreateEnvironments()
+    private static MethodInfo? GetRollItemDropMethod() => typeof(Projectile).GetMethod(
+        "FishingCheck_RollItemDrop",
+        BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public,
+        [typeof(FishingAttempt).MakeByRefType()]);
+
+    private static List<ProbeEnvironment> CreateVanillaEnvironments()
     {
-        var environments = new List<ProbeEnvironment>
-        {
+        return
+        [
             new(
                 JournalLocalizedText.FromKey("Mods.ProgressionJournal.UI.FishingBiomeDefault"),
                 false,
@@ -603,8 +607,12 @@ internal static class JournalFishingSourceResolver
                 null,
                 null,
                 static player => player.ZoneGlowshroom = true)
-        };
+        ];
+    }
 
+    private static IReadOnlyList<ProbeEnvironment> CreateEnvironments()
+    {
+        var environments = CreateVanillaEnvironments();
         var relevantMods = GetRelevantModNames();
         var modBiomes = ModContent.GetContent<ModBiome>()
             .Where(biome => relevantMods.Count == 0 || relevantMods.Contains(biome.Mod.Name))
@@ -870,27 +878,33 @@ internal static class JournalFishingSourceResolver
             3 => Math.Min(Main.maxTilesY - 10, (int)Main.rockLayer + 100),
             _ => Main.maxTilesY - 100
         };
-        var environment = catalog.Environments[context.EnvironmentIndex];
+        var attempt = CreateBaseAttempt(context, catalog.Environments[context.EnvironmentIndex].IsOcean, fishingLevel);
+        player.Center = new Vector2(attempt.X * 16f, y * 16f);
+        projectile.Center = player.Center;
+        attempt.playerFishingConditions = new PlayerFishingConditions
+        {
+            FinalFishingLevel = fishingLevel,
+            LevelMultipliers = 1f,
+            Pole = CreateItem(equipment.PoleItemId),
+            Bait = CreateItem(equipment.BaitItemId)
+        };
+        attempt.Y = y;
+        attempt.heightLevel = GetHeightLevel(y);
+        return attempt;
+    }
+
+    private static FishingAttempt CreateBaseAttempt(ProbeContext context, bool ocean, int fishingLevel)
+    {
         var x = Main.maxTilesX / 2;
-        if (environment.IsOcean)
+        if (ocean)
         {
             var distance = Math.Min(200, Main.maxTilesX / 10);
             x = context.RightShore ? Main.maxTilesX - distance : distance;
         }
-        player.Center = new Vector2(x * 16f, y * 16f);
-        projectile.Center = player.Center;
 
         return new FishingAttempt
         {
-            playerFishingConditions = new PlayerFishingConditions
-            {
-                FinalFishingLevel = fishingLevel,
-                LevelMultipliers = 1f,
-                Pole = CreateItem(equipment.PoleItemId),
-                Bait = CreateItem(equipment.BaitItemId)
-            },
             X = x,
-            Y = y,
             bobberType = ProjectileID.BobberGolden,
             inLava = context.Liquid == ProbeLiquid.Lava,
             inHoney = context.Liquid == ProbeLiquid.Honey,
@@ -899,7 +913,7 @@ internal static class JournalFishingSourceResolver
             waterNeededToFish = 300,
             fishingLevel = fishingLevel,
             questFish = -1,
-            heightLevel = GetHeightLevel(y)
+            heightLevel = context.Depth
         };
     }
 
@@ -999,19 +1013,7 @@ internal static class JournalFishingSourceResolver
         FishingCatalog catalog,
         IReadOnlyCollection<ProbeContext> contexts)
     {
-        var conditions = new List<JournalLocalizedText>();
-        var liquids = contexts.Select(static context => context.Liquid).Distinct().Order().ToArray();
-        var hasWaterStyleOnlyObservation = contexts.Any(context =>
-            !catalog.Environments[context.EnvironmentIndex].IsPlayerFacingBiome);
-        var biomeIndexes = contexts
-            .Select(static context => context.EnvironmentIndex)
-            .Where(index => catalog.Environments[index].IsPlayerFacingBiome)
-            .Distinct()
-            .Order()
-            .ToArray();
-        var biomeCount = catalog.Environments.Count(static environment =>
-            environment.IsPlayerFacingBiome);
-        var depths = contexts.Select(static context => context.Depth).Distinct().Order().ToArray();
+        var conditions = BuildLocationConditions(catalog.Environments, contexts);
         var worlds = contexts
             .Select(static context => Worlds[context.WorldIndex])
             .Distinct()
@@ -1023,6 +1025,29 @@ internal static class JournalFishingSourceResolver
             .Order()
             .ToArray();
 
+        AppendProgressionCondition(conditions, catalog, progressionIndexes);
+        AppendWorldConditions(conditions, worlds);
+        return conditions;
+    }
+
+    private static List<JournalLocalizedText> BuildLocationConditions(
+        IReadOnlyList<ProbeEnvironment> environments,
+        IReadOnlyCollection<ProbeContext> contexts)
+    {
+        var conditions = new List<JournalLocalizedText>();
+        var liquids = contexts.Select(static context => context.Liquid).Distinct().Order().ToArray();
+        var hasWaterStyleOnlyObservation = contexts.Any(context =>
+            !environments[context.EnvironmentIndex].IsPlayerFacingBiome);
+        var biomeIndexes = contexts
+            .Select(static context => context.EnvironmentIndex)
+            .Where(index => environments[index].IsPlayerFacingBiome)
+            .Distinct()
+            .Order()
+            .ToArray();
+        var biomeCount = environments.Count(static environment =>
+            environment.IsPlayerFacingBiome);
+        var depths = contexts.Select(static context => context.Depth).Distinct().Order().ToArray();
+
         if (liquids.Length < Enum.GetValues<ProbeLiquid>().Length)
         {
             conditions.Add(JournalLocalizedText.FromKey(
@@ -1033,16 +1058,16 @@ internal static class JournalFishingSourceResolver
         if (!hasWaterStyleOnlyObservation && biomeIndexes.Length < biomeCount)
         {
             var singleShore = contexts
-                .Where(context => catalog.Environments[context.EnvironmentIndex].IsOcean)
+                .Where(context => environments[context.EnvironmentIndex].IsOcean)
                 .Select(static context => context.RightShore)
                 .Distinct()
                 .Count() == 1;
             conditions.Add(JournalLocalizedText.FromKey(
                 "Mods.ProgressionJournal.UI.FishingBiomeCondition",
                 JournalLocalizedText.Join(biomeIndexes.Select(index =>
-                    singleShore && catalog.Environments[index].IsOcean
+                    singleShore && environments[index].IsOcean
                         ? JournalLocalizedText.FromKey("Mods.ProgressionJournal.UI.FishingBiomeOneShore")
-                        : catalog.Environments[index].DisplayName))));
+                        : environments[index].DisplayName))));
         }
 
         if (depths.Length < DepthLocalizationKeys.Length)
@@ -1053,8 +1078,6 @@ internal static class JournalFishingSourceResolver
                     JournalLocalizedText.FromKey(DepthLocalizationKeys[depth])))));
         }
 
-        AppendProgressionCondition(conditions, catalog, progressionIndexes);
-        AppendWorldConditions(conditions, worlds);
         return conditions;
     }
 

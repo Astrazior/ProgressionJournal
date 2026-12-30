@@ -197,6 +197,13 @@ public static class JournalItemSourceResolver
         }
 
         var profile = JournalProfileRegistry.Active;
+        if (profile.Id == JournalProfileIds.Vanilla && itemId < ItemID.Count)
+        {
+            return JournalProfileRegistry.VanillaFishingConditions.TryGetValue(itemId, out var conditions)
+                ? [JournalFishingSource.FromConditions(conditions)]
+                : [];
+        }
+
         return profile.Entries
             .Where(entry => entry.ItemIds.Contains(itemId))
             .SelectMany(static entry => entry.FishingSources)
