@@ -312,8 +312,9 @@ public static class JournalUiMetrics
     {
         public const int BadgeHeight = 13;
         public const float ItemSizeLimit = 32f;
-        public const int SourceCornerSize = 16;
-        public const int DestinationCornerSize = 10;
+        // Keep the one-pixel outline at native scale when stretching the slot.
+        public const int SourceCornerSize = 10;
+        public const int DestinationCornerSize = SourceCornerSize;
     }
 
     internal static class SourceCard
