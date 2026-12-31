@@ -21,8 +21,8 @@ const combatBuffRepositorySource = fs.readFileSync(
 const journalContentBuilderSource = fs.readFileSync(
   path.join(root, "UI", "Composition", "JournalContentBuilder.cs"),
   "utf8");
-const mechanicalBossDividerSource = fs.readFileSync(
-  path.join(root, "UI", "Visuals", "Elements", "JournalMechanicalBossDivider.cs"),
+const mechanicalBossHelpMarkerSource = fs.readFileSync(
+  path.join(root, "UI", "Visuals", "Elements", "JournalMechanicalBossHelpMarker.cs"),
   "utf8");
 const localizedTextSource = fs.readFileSync(
   path.join(root, "Data", "Profiles", "JournalLocalizedText.cs"),
@@ -48,20 +48,22 @@ assert(journalContentBuilderSource.includes(
     "armorSet.Variants.Max(static variant => variant.TotalDefense)")
   && journalContentBuilderSource.includes("_ => 0"),
 "Only New equipment must sort armor and weapons by descending strength");
-assert(journalContentBuilderSource.includes("AppendEntryRows")
+assert(journalContentBuilderSource.includes("CreateMechanicalBossPanel")
   && journalContentBuilderSource.includes("AnyMechanicalBossEntryGap")
-  && journalContentBuilderSource.includes("JournalMechanicalBossDivider")
+  && journalContentBuilderSource.includes("new JournalConditionPanel()")
+  && journalContentBuilderSource.includes("panel.Append(row)")
+  && !journalContentBuilderSource.includes("JournalMechanicalBossDivider")
+  && journalContentBuilderSource.includes("rowIndex == rows.Length - 1")
   && journalContentBuilderSource.includes("JournalMechanicalBossHelpMarker")
   && journalContentBuilderSource.includes("GetRowWidth(rowEntries)")
   && journalContentBuilderSource.includes("AnyMechanicalBossEquipmentTooltip")
   && journalContentBuilderSource.includes("entry.Entry.IsAnyMechanicalBossUnlock")
   && journalContentBuilderSource.includes("palette.Border"),
-"Any-mechanical-boss equipment must render last with a help marker after its final slot");
-assert(mechanicalBossDividerSource.includes("JournalTooltipRenderer.DrawRule")
-  && mechanicalBossDividerSource.includes("JournalMechanicalBossHelpMarker")
-  && !mechanicalBossDividerSource.includes("TextureAssets.MagicPixel")
-  && !mechanicalBossDividerSource.includes("JournalItemSlotRenderer.DrawBackground"),
-"The mechanical-boss help marker must use the existing divider texture without an item-slot frame");
+"Shared mechanical-boss equipment must render in the condition panel with a help marker after its final slot");
+assert(mechanicalBossHelpMarkerSource.includes("JournalTooltip.Request(hoverText)")
+  && !mechanicalBossHelpMarkerSource.includes("JournalTooltipRenderer.DrawRule")
+  && !mechanicalBossHelpMarkerSource.includes("JournalItemSlotRenderer.DrawBackground"),
+"The mechanical-boss help marker must keep its tooltip without a divider or an item-slot frame");
 assert(localizedTextSource.includes("Language.Exists(Key)")
   && localizedTextSource.includes("ReadLocaleValues(root, result)")
   && localizedTextSource.includes("WriteLocaleValues(writer, value)"),
@@ -317,6 +319,9 @@ const profileStorageSource = fs.readFileSync(
   "utf8");
 const journalUiStateSource = fs.readFileSync(
   path.join(root, "UI", "States", "JournalUIState.cs"),
+  "utf8");
+const panelThemeSource = fs.readFileSync(
+  path.join(root, "UI", "Visuals", "Styles", "JournalUiTheme.Panels.cs"),
   "utf8");
 const journalRepositorySource = fs.readFileSync(
   path.join(root, "Data", "Repositories", "JournalRepository.cs"),
@@ -636,7 +641,8 @@ assert(journalUiStateSource.includes("if (conditionIndex > 0)")
 assert(!acquisitionVisualsSource.includes("HardmodeTexturePath")
   && !acquisitionVisualsSource.includes("AddHardmodeToken")
   && acquisitionVisualsSource.includes("IsHardmodeOnlyCondition")
-  && journalUiStateSource.includes("new Color(235, 91, 91)"),
+  && journalUiStateSource.includes("JournalUiTheme.GetConditionTextColor(JournalAcquisitionVisuals.IsHardmodeCondition(condition))")
+  && panelThemeSource.includes("hardmode ? new Color(235, 91, 91) : new Color(238, 204, 94)"),
 "Hardmode conditions must use canonical red text instead of an achievement icon");
 assert(acquisitionVisualsSource.includes("return new JournalConditionVisuals([], normalizedConditions)")
   && !acquisitionVisualsSource.includes("TryCreateConditionTokens")
@@ -1147,7 +1153,9 @@ assert(profileGeneratorSource.includes("createWorldGenSources(")
   && profileGeneratorSource.includes("sourceReference: normalizeWorldGenSourceReference(drop.source)")
   && journalUiStateSource.indexOf("info.WorldGenSources.Count")
     < journalUiStateSource.indexOf("info.Recipes.Count")
-  && journalUiStateSource.includes("(ItemID.WorldGlobe, new Color(104, 184, 132))")
+  && journalUiStateSource.includes("(ItemID.WorldGlobe, JournalUiTheme.WorldGenerationAccent)")
+  && journalUiStateSource.includes("CreateDropSourceCard(source, JournalUiTheme.WorldGenerationAccent)")
+  && panelThemeSource.includes("WorldGenerationAccent => SageAccent")
   && englishLocalizationSource.includes("SelectedItemWorldGeneration: World Generation")
   && russianLocalizationSource.includes("SelectedItemWorldGeneration: Генерация мира"),
 "World-generation sources must be embedded in profiles and rendered before fallback acquisition methods");

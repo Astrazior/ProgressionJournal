@@ -61,13 +61,14 @@ public static class JournalContentBuilder
                 "Mods.ProgressionJournal.UI.WikiRecommendationsTooltip",
                 group.Key);
             var palette = JournalUiTheme.GetWikiRecommendationBlockStyle();
-            entryList.Add(CreateRecommendationBlock(
+            AppendRecommendationBlock(
+                entryList,
                 title,
                 group.ToArray(),
                 palette,
                 onItemSelected,
                 onArmorSetSelected,
-                hoverText));
+                hoverText);
         }
 
         if (newEntries.Length == 0)
@@ -95,13 +96,14 @@ public static class JournalContentBuilder
             var title = tier == RecommendationTier.FromGuide
                 ? Language.GetTextValue("Mods.ProgressionJournal.UI.NewEquipmentBlock")
                 : GetTierTitle(tier);
-            entryList.Add(CreateRecommendationBlock(
+            AppendRecommendationBlock(
+                entryList,
                 title,
                 regularTierEntries,
                 palette,
                 onItemSelected,
                 onArmorSetSelected,
-                anyMechanicalBossEntries: anyMechanicalBossEntries));
+                anyMechanicalBossEntries: anyMechanicalBossEntries);
         }
     }
 
@@ -879,7 +881,8 @@ public static class JournalContentBuilder
         return container;
     }
 
-    private static UIPanel CreateRecommendationBlock(
+    private static void AppendRecommendationBlock(
+        UIList entryList,
         string title,
         IReadOnlyList<JournalStageEntry> entries,
         JournalPanelStyle palette,
@@ -917,39 +920,51 @@ public static class JournalContentBuilder
                 top += JournalUiMetrics.AnyMechanicalBossEntryGap;
             }
 
-            var divider = new JournalMechanicalBossDivider();
-            divider.Left.Set(JournalUiMetrics.BlockHorizontalPadding, 0f);
-            divider.Top.Set(top, 0f);
-            divider.Width.Set(-(JournalUiMetrics.BlockHorizontalPadding * 2f), 1f);
-            divider.Height.Set(JournalUiMetrics.AnyMechanicalBossDividerHeight, 0f);
-            block.Append(divider);
-            top += JournalUiMetrics.AnyMechanicalBossDividerHeight
-                   + JournalUiMetrics.AnyMechanicalBossEntryGap;
-
-            AppendEntryRows(
-                block,
+            var blockWidth = entryList.Width.GetValue(entryList.Parent.GetInnerDimensions().Width);
+            var panel = CreateMechanicalBossPanel(
+                blockWidth,
                 anyMechanicalBossEntries,
-                ref top,
                 palette.Border,
                 onItemSelected,
-                onArmorSetSelected,
-                Language.GetTextValue("Mods.ProgressionJournal.UI.AnyMechanicalBossEquipmentTooltip"));
+                onArmorSetSelected);
+            panel.Top.Set(top, 0f);
+            block.Append(panel);
+            top += panel.Height.Pixels + JournalUiMetrics.AnyMechanicalBossPanelInset;
+        }
+        else
+        {
+            top += 4f;
         }
 
-        block.Height.Set(top + 4f, 0f);
-        return block;
+        block.Height.Set(top, 0f);
+        entryList.Add(block);
     }
 
-    private static void AppendEntryRows(
-        UIElement parent,
+    private static JournalConditionPanel CreateMechanicalBossPanel(
+        float blockWidth,
         IReadOnlyList<JournalStageEntry> entries,
-        ref float top,
         Color blockAccent,
         Action<int>? onItemSelected,
-        Action<JournalArmorSetFamily>? onArmorSetSelected,
-        string helpText)
+        Action<JournalArmorSetFamily>? onArmorSetSelected)
     {
-        var rows = ChunkEntries(entries, JournalUiMetrics.EntrySlotsPerRow).ToArray();
+        const float inset = JournalUiMetrics.AnyMechanicalBossPanelInset;
+        const float rowLeft = JournalUiMetrics.BlockHorizontalPadding + JournalUiMetrics.CategoryContentIndent;
+        const float padding = rowLeft - inset;
+        const float markerWidth = JournalUiMetrics.AnyMechanicalBossHelpMarkerSpacing
+                                  + JournalUiMetrics.AnyMechanicalBossHelpMarkerSize;
+        var panel = new JournalConditionPanel();
+        panel.SetPadding(padding);
+        panel.Left.Set(inset, 0f);
+        panel.Width.Set(-2f * inset, 1f);
+
+        var slotStep = JournalEntrySlot.GetVisualWidth(1) + JournalUiMetrics.EntrySpacing;
+        var availableWidth = blockWidth - 2f * rowLeft - markerWidth;
+        var slotsPerRow = Math.Clamp(
+            (int)((availableWidth + JournalUiMetrics.EntrySpacing) / slotStep),
+            1,
+            JournalUiMetrics.EntrySlotsPerRow);
+        var rows = ChunkEntries(entries, slotsPerRow).ToArray();
+        var top = 0f;
         for (var rowIndex = 0; rowIndex < rows.Length; rowIndex++)
         {
             var rowEntries = rows[rowIndex];
@@ -957,7 +972,8 @@ public static class JournalContentBuilder
             if (rowIndex == rows.Length - 1)
             {
                 var markerLeft = GetRowWidth(rowEntries) + JournalUiMetrics.AnyMechanicalBossHelpMarkerSpacing;
-                var marker = new JournalMechanicalBossHelpMarker(helpText);
+                var marker = new JournalMechanicalBossHelpMarker(
+                    Language.GetTextValue("Mods.ProgressionJournal.UI.AnyMechanicalBossEquipmentTooltip"));
                 marker.Left.Set(markerLeft, 0f);
                 marker.Top.Set(
                     (JournalUiMetrics.RowHeight - JournalUiMetrics.AnyMechanicalBossHelpMarkerSize) * 0.5f,
@@ -968,13 +984,13 @@ public static class JournalContentBuilder
                 row.Width.Set(markerLeft + JournalUiMetrics.AnyMechanicalBossHelpMarkerSize, 0f);
             }
 
-            row.Left.Set(JournalUiMetrics.BlockHorizontalPadding + JournalUiMetrics.CategoryContentIndent, 0f);
             row.Top.Set(top, 0f);
-            parent.Append(row);
+            panel.Append(row);
             top += JournalUiMetrics.RowHeight + JournalUiMetrics.RowSpacing;
         }
 
-        top -= JournalUiMetrics.RowSpacing;
+        panel.Height.Set(top - JournalUiMetrics.RowSpacing + 2f * padding, 0f);
+        return panel;
     }
 
     private static bool AppendEntryCategories(
