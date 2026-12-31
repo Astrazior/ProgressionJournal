@@ -19,9 +19,9 @@ public static class JournalUiMetrics
     public const float StagePanelWidth = 300f;
     public const float StagePanelTitleTop = 12f;
     public const float StagePanelTitleScale = 0.52f;
-    public const float StageProgressionToggleTop = 7f;
+    public const float StageProgressionToggleTop = 9f;
     public const float StageProgressionToggleSize = 28f;
-    public const float StageProgressionToggleRightInset = 10f;
+    public const float StageProgressionToggleRightInset = 24f;
     public const float StageListLeft = 12f;
     public const float StageListTop = 40f;
     public const float StageListHorizontalInset = 42f;
