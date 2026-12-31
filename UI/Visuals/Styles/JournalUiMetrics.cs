@@ -126,7 +126,7 @@ public static class JournalUiMetrics
     // Profiles, classes and stages
     internal const float StageButtonIconPadding = 6f;
     internal const float StageButtonIconOverlap = 10f;
-    internal const float MechanicalBossMarkerTextScale = 0.72f;
+    internal const float MechanicalBossMarkerTextScale = 0.92f;
     internal const float InventoryActiveScale = 1.06f;
     internal const float InventoryHoverScale = 1.02f;
     internal const float InventoryGlowScaleIncrease = 0.08f;

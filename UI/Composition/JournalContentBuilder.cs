@@ -968,7 +968,7 @@ public static class JournalContentBuilder
         for (var rowIndex = 0; rowIndex < rows.Length; rowIndex++)
         {
             var rowEntries = rows[rowIndex];
-            var row = CreateSlotRow(rowEntries, onItemSelected, blockAccent, onArmorSetSelected);
+            var row = CreateSlotRow(rowEntries, onItemSelected, blockAccent, onArmorSetSelected, slotVAlign: 0.5f);
             if (rowIndex == rows.Length - 1)
             {
                 var markerLeft = GetRowWidth(rowEntries) + JournalUiMetrics.AnyMechanicalBossHelpMarkerSpacing;
@@ -1100,7 +1100,8 @@ public static class JournalContentBuilder
         JournalStageEntry[] entries,
         Action<int>? onItemSelected,
         Color blockAccent,
-        Action<JournalArmorSetFamily>? onArmorSetSelected = null)
+        Action<JournalArmorSetFamily>? onArmorSetSelected = null,
+        float slotVAlign = 0f)
     {
         var row = new UIElement();
         row.Width.Set(GetRowWidth(entries), 0f);
@@ -1113,6 +1114,7 @@ public static class JournalContentBuilder
                 ? new JournalArmorSetSlot(armorSet, blockAccent, onArmorSetSelected)
                 : new JournalEntrySlot(entry, blockAccent, onItemSelected);
             slot.Left.Set(left, 0f);
+            slot.VAlign = slotVAlign;
             row.Append(slot);
             left += GetEntryVisualWidth(entry) + JournalUiMetrics.EntrySpacing;
         }
