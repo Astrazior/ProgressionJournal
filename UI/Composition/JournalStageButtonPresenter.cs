@@ -35,9 +35,9 @@ public static class JournalStageButtonPresenter
                 isAvailable = unlocked || !conditionResolved;
             }
 
+            ApplyContent(button, profile, stage);
             if (isAvailable)
             {
-                ApplyContent(button, profile, stage);
                 var tooltip = GetStageName(profile, stage);
                 if (!conditionResolved)
                 {
@@ -47,7 +47,6 @@ public static class JournalStageButtonPresenter
             }
             else
             {
-                button.SetLockedDisplay();
                 button.SetTooltip(Language.GetTextValue("Mods.ProgressionJournal.UI.LockedStageTooltip"));
             }
 

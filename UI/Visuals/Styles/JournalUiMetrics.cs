@@ -131,7 +131,6 @@ public static class JournalUiMetrics
     internal const float InventoryHoverScale = 1.02f;
     internal const float InventoryGlowScaleIncrease = 0.08f;
     internal const float StageIconMaxScale = 1.35f;
-    internal const float LockedStageIconMaxScale = 1.1f;
     internal const float ProfileTitleScale = 0.74f;
     internal const float ProfileCloseScale = 1.08f;
     internal const float ProfileEntryScale = 0.78f;

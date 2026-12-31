@@ -34,7 +34,6 @@ internal static class JournalUiTextures
     public const string VanillaProfileIcon = "Images/UI/WorldCreation/Seed_Normal";
     public const string WorkshopWorlds = "Images/UI/Workshop/HubWorlds";
     public const string Achievements = "Images/UI/Achievements";
-    public const string LockedStage = "Images/UI/Bestiary/Icon_Locked";
     public const string BestiaryStar = "Images/UI/Bestiary/Icon_Rank_Light";
     public const string BestiaryFilter = "Images/UI/Bestiary/Icon_Tags_Shadow";
     public const string CraftingToggle = "Images/UI/Craft_Toggle_0";

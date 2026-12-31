@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.GameContent;
 
@@ -8,13 +7,9 @@ namespace ProgressionJournal.UI.Controls;
 
 public sealed class JournalStageButton : JournalHoverPanel
 {
-    private static readonly Asset<Texture2D> LockedMarkerTexture =
-        Main.Assets.Request<Texture2D>(JournalUiTextures.LockedStage);
-
     private readonly List<(HeadTextureKind Kind, int Slot)> _headSlots = [];
     private string _tooltipText = string.Empty;
     private bool _isInteractable = true;
-    private bool _showLockedMarker;
     private bool _isActive;
 
     private enum HeadTextureKind
@@ -50,7 +45,6 @@ public sealed class JournalStageButton : JournalHoverPanel
 
     public void SetBossHeadDisplay(params int[] bossHeadSlots)
     {
-        _showLockedMarker = false;
         _headSlots.Clear();
         foreach (var bossHeadSlot in bossHeadSlots)
         {
@@ -60,22 +54,14 @@ public sealed class JournalStageButton : JournalHoverPanel
 
     public void SetNpcHeadDisplay(int npcHeadSlot)
     {
-        _showLockedMarker = false;
         _headSlots.Clear();
         _headSlots.Add((HeadTextureKind.Town, npcHeadSlot));
     }
 
     public void SetItemDisplay(int itemType)
     {
-        _showLockedMarker = false;
         _headSlots.Clear();
         _headSlots.Add((HeadTextureKind.Item, itemType));
-    }
-
-    public void SetLockedDisplay()
-    {
-        _showLockedMarker = true;
-        _headSlots.Clear();
     }
 
     public void SetStyle(JournalButtonStyle style)
@@ -102,11 +88,6 @@ public sealed class JournalStageButton : JournalHoverPanel
 
         if (_headSlots.Count == 0)
         {
-            if (_showLockedMarker)
-            {
-                DrawLockedMarker(spriteBatch);
-            }
-
             return;
         }
 
@@ -126,7 +107,7 @@ public sealed class JournalStageButton : JournalHoverPanel
 
         var totalWidth = slotWidth * _headSlots.Count - JournalUiMetrics.StageButtonIconOverlap * (_headSlots.Count - 1);
         var startX = dimensions.Center().X - totalWidth * 0.5f + slotWidth * 0.5f;
-        var iconColor = JournalUiTheme.GetStageIconColor(canHighlight);
+        var iconColor = _isInteractable ? JournalUiTheme.GetStageIconColor(canHighlight) : Color.Black;
 
         for (var index = 0; index < _headSlots.Count; index++)
         {
@@ -143,7 +124,7 @@ public sealed class JournalStageButton : JournalHoverPanel
             var drawPosition = new Vector2(startX + index * (slotWidth - JournalUiMetrics.StageButtonIconOverlap), dimensions.Center().Y - 1f);
             var origin = new Vector2(iconWidth * 0.5f, iconHeight * 0.5f);
 
-            if (JournalUiTheme.DrawDropShadows)
+            if (_isInteractable && JournalUiTheme.DrawDropShadows)
             {
                 spriteBatch.Draw(texture, drawPosition + Vector2.One, null, JournalUiTheme.IconShadow, 0f, origin, scale, SpriteEffects.None, 0f);
             }
@@ -172,22 +153,5 @@ public sealed class JournalStageButton : JournalHoverPanel
                 texture = null!;
                 return false;
         }
-    }
-
-    private void DrawLockedMarker(SpriteBatch spriteBatch)
-    {
-        var dimensions = GetInnerDimensions();
-        var texture = LockedMarkerTexture.Value;
-        var maxWidth = Math.Max(1f, dimensions.Width - JournalUiMetrics.StageButtonIconPadding * 2f);
-        var maxHeight = Math.Max(1f, dimensions.Height - JournalUiMetrics.StageButtonIconPadding * 2f);
-        var scale = MathF.Min(maxWidth / texture.Width, maxHeight / texture.Height);
-        scale = MathF.Min(scale, JournalUiMetrics.LockedStageIconMaxScale);
-
-        var center = dimensions.Center();
-        var position = new Vector2(center.X, center.Y);
-        var origin = new Vector2(texture.Width * 0.5f, texture.Height * 0.5f);
-        var drawColor = JournalUiTheme.GetStageIconColor(_isInteractable && IsMouseHovering);
-
-        spriteBatch.Draw(texture, position, null, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
     }
 }
