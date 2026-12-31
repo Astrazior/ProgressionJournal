@@ -22,19 +22,20 @@ public static class JournalBuildChat
     {
         _unloaded = false;
         ChatManager.Register<BuildTagHandler>(BuildTagName);
+        ChatManager.Register<JournalMouseButtonTag>(JournalMouseButtonTag.Name);
     }
 
     public static void Unload()
     {
         _unloaded = true;
 
-        TryUnregisterChatTag();
+        TryUnregisterChatTags();
         TryClearChatHistory();
 
         BuildSnippet.ClearCachedAssets();
     }
 
-    private static void TryUnregisterChatTag()
+    private static void TryUnregisterChatTags()
     {
         try
         {
@@ -45,12 +46,13 @@ public static class JournalBuildChat
             if (handlersField?.GetValue(null) is IDictionary handlers)
             {
                 handlers.Remove(BuildTagName);
+                handlers.Remove(JournalMouseButtonTag.Name);
             }
         }
         catch (Exception exception)
         {
             ProgressionJournal.Instance?.Logger.Debug(
-                $"Failed to unregister ProgressionJournal chat tag '{BuildTagName}': {exception}");
+                $"Failed to unregister ProgressionJournal chat tags: {exception}");
         }
     }
 

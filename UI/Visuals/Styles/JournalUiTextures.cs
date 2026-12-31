@@ -10,6 +10,8 @@ internal static class JournalUiTextures
     public const string ClassTitleShade = "ProgressionJournal/Assets/UI/Classes/ClassTitleShade";
     public const string Back = "ProgressionJournal/Assets/UI/Icons/Back";
     public const string Close = "ProgressionJournal/Assets/UI/Icons/Close";
+    public const string MouseLeft = "ProgressionJournal/Assets/UI/Icons/MouseLeft";
+    public const string MouseRight = "ProgressionJournal/Assets/UI/Icons/MouseRight";
     public const string JournalButtonIcon = "ProgressionJournal/Assets/UI/JournalButtonIcon";
     public const string ConditionPanelFrame = "ProgressionJournal/Assets/UI/Panels/ConditionPanelFrame";
     public const string InsetBackground = "ProgressionJournal/Assets/UI/Panels/InsetBackground";

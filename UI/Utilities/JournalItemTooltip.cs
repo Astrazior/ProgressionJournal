@@ -54,9 +54,8 @@ internal sealed class JournalItemTooltip : GlobalItem
             return;
         }
 
-        var title = tooltips.FindIndex(static line => line is { Mod: "Terraria", Name: "ItemName" });
-        tooltips.Insert(title < 0 ? tooltips.Count : title + 1, new TooltipLine(Mod, "WeaponActions",
-            Language.GetTextValue(_actionKey))
+        tooltips.Add(new TooltipLine(Mod, "WeaponActions",
+            Language.GetTextValue(_actionKey, JournalMouseButtonTag.Left, JournalMouseButtonTag.Right))
         {
             OverrideColor = JournalUiTheme.SectionHeaderText
         });
