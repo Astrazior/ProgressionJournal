@@ -24,7 +24,8 @@ Controls pass the current state to the theme and renderers draw the resulting co
 | `JournalUiMetrics.cs` | Dimensions, spacing, text and icon scales, frame corners |
 | `JournalUiTextures.cs` | Texture paths shared by controls and renderers |
 
-Keep asset loading in the drawing code. Use `Color.White` directly for untinted
+`JournalProfileSystem.PostSetupContent` preloads textures under `Assets/UI`.
+Renderers should reuse those assets. Use `Color.White` directly for untinted
 textures and `Color.Transparent` to suppress built-in panel drawing.
 
 ## Renderers
